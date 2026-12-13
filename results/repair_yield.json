@@ -1,0 +1,205 @@
+{
+  "n_reviews": 4940,
+  "initial_triples": 23150,
+  "final_triples": 22775,
+  "initial_correct": 11818,
+  "final_correct": 11791,
+  "net_correct_change": -27,
+  "counts": {
+    "retained_correct": 11714,
+    "still_wrong": 10939,
+    "still_wrong_same_value": 10873,
+    "dropped_wrong": 334,
+    "repaired": 59,
+    "lost_correct": 104,
+    "added_wrong": 38,
+    "added_correct": 18
+  },
+  "examples": {
+    "lost_correct": [
+      [
+        "asap-10144",
+        "Food#Taste",
+        "pos",
+        "dropped",
+        "pos"
+      ],
+      [
+        "asap-10223",
+        "Food#Taste",
+        "pos",
+        "dropped",
+        "pos"
+      ],
+      [
+        "asap-11021",
+        "Ambience#Decoration",
+        "pos",
+        "dropped",
+        "pos"
+      ],
+      [
+        "asap-12435",
+        "Service#Timely",
+        "neg",
+        "dropped",
+        "neg"
+      ],
+      [
+        "asap-12903",
+        "Food#Appearance",
+        "pos",
+        "dropped",
+        "pos"
+      ]
+    ],
+    "repaired": [
+      [
+        "asap-10035",
+        "Price#Level",
+        "neg",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-12826",
+        "Service#Queue",
+        "neg",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-13221",
+        "Food#Portion",
+        "neg",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-13792",
+        "Ambience#Decoration",
+        "neg",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-1414",
+        "Price#Level",
+        "neutral",
+        "pos",
+        "pos"
+      ]
+    ],
+    "added_correct": [
+      [
+        "asap-12377",
+        "Ambience#Noise",
+        "-",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-14850",
+        "Price#Cost_effective",
+        "-",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-16314",
+        "Food#Recommend",
+        "-",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-16733",
+        "Location#Transportation",
+        "-",
+        "pos",
+        "pos"
+      ],
+      [
+        "asap-20141",
+        "Location#Transportation",
+        "-",
+        "pos",
+        "pos"
+      ]
+    ],
+    "added_wrong": [
+      [
+        "asap-11701",
+        "Service#Parking",
+        "-",
+        "neg",
+        "neutral"
+      ],
+      [
+        "asap-13329",
+        "Service#Queue",
+        "-",
+        "neg",
+        "-"
+      ],
+      [
+        "asap-16314",
+        "Price#Cost_effective",
+        "-",
+        "pos",
+        "-"
+      ],
+      [
+        "asap-18102",
+        "Price#Cost_effective",
+        "-",
+        "pos",
+        "-"
+      ],
+      [
+        "asap-18980",
+        "Food#Portion",
+        "-",
+        "neg",
+        "-"
+      ]
+    ],
+    "dropped_wrong": [
+      [
+        "asap-10010",
+        "Food#Taste",
+        "pos",
+        "dropped",
+        "neutral"
+      ],
+      [
+        "asap-10022",
+        "Service#Timely",
+        "neutral",
+        "dropped",
+        "-"
+      ],
+      [
+        "asap-10179",
+        "Food#Taste",
+        "pos",
+        "dropped",
+        "neutral"
+      ],
+      [
+        "asap-10268",
+        "Food#Appearance",
+        "pos",
+        "dropped",
+        "-"
+      ],
+      [
+        "asap-10508",
+        "Service#Timely",
+        "pos",
+        "dropped",
+        "-"
+      ]
+    ]
+  }
+}

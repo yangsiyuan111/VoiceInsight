@@ -1,0 +1,7287 @@
+{
+  "stats": {
+    "n_claims": 169,
+    "ce_threshold": 0.85,
+    "llm": {
+      "original": {
+        "n": 169,
+        "supported": 123,
+        "rate": 0.727810650887574,
+        "wilson": [
+          0.6561989335235279,
+          0.7892956696275655
+        ]
+      },
+      "ce_add": {
+        "n": 169,
+        "supported": 126,
+        "rate": 0.7455621301775148,
+        "wilson": [
+          0.674942368442578,
+          0.8052660998891198
+        ]
+      },
+      "ce_clean": {
+        "n": 169,
+        "supported": 100,
+        "rate": 0.591715976331361,
+        "wilson": [
+          0.5163717832583056,
+          0.6629831868414852
+        ]
+      },
+      "ce_clean_add": {
+        "n": 169,
+        "supported": 102,
+        "rate": 0.6035502958579881,
+        "wilson": [
+          0.528286410782611,
+          0.6742111361042494
+        ]
+      }
+    },
+    "ce": {
+      "original": {
+        "n": 169,
+        "supported": 133,
+        "rate": 0.7869822485207101,
+        "wilson": [
+          0.7192302939767923,
+          0.8419771931096498
+        ]
+      },
+      "ce_add": {
+        "n": 169,
+        "supported": 155,
+        "rate": 0.9171597633136095,
+        "wilson": [
+          0.8657612241271312,
+          0.9500146076170785
+        ]
+      },
+      "ce_clean": {
+        "n": 169,
+        "supported": 155,
+        "rate": 0.9171597633136095,
+        "wilson": [
+          0.8657612241271312,
+          0.9500146076170785
+        ]
+      },
+      "ce_clean_add": {
+        "n": 169,
+        "supported": 155,
+        "rate": 0.9171597633136095,
+        "wilson": [
+          0.8657612241271312,
+          0.9500146076170785
+        ]
+      }
+    },
+    "ce_citation_precision": {
+      "original": 0.596646942800789,
+      "ce_add": 0.6612426035502958,
+      "ce_clean": 0.9171597633136095,
+      "ce_clean_add": 0.9171597633136095
+    },
+    "mcnemar_llm": {
+      "ce_add": {
+        "a_correct_b_wrong": 1,
+        "b_correct_a_wrong": 4,
+        "n_discordant": 5,
+        "p_value": 0.375
+      },
+      "ce_clean": {
+        "a_correct_b_wrong": 30,
+        "b_correct_a_wrong": 7,
+        "n_discordant": 37,
+        "p_value": 0.00019107642583549023
+      },
+      "ce_clean_add": {
+        "a_correct_b_wrong": 29,
+        "b_correct_a_wrong": 8,
+        "n_discordant": 37,
+        "p_value": 0.0007528970600105822
+      }
+    }
+  },
+  "details": [
+    {
+      "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003613"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003613",
+            "os-003060"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003060"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003060"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在一定的负面反馈，部分客户认为商品不值这个价格。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003354",
+        "os-000306"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "书籍的外观设计受到部分客户好评，但也有客户认为画面凌乱。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001168",
+        "os-003356"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001168",
+            "os-003356",
+            "os-002741"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003356"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003356",
+            "os-002741"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "书籍的质量评价两极分化，部分客户认为纸质和制作精良，但也有客户认为内容缺乏新意。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-000861",
+        "os-002842"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-000861",
+            "os-002842",
+            "os-002195"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-000861",
+            "os-002842"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-000861",
+            "os-002842",
+            "os-002195"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对书籍内容的满意度较低，部分客户认为内容一般或不喜欢。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003060",
+        "os-002430"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003060",
+            "os-002430"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003060",
+            "os-002430"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003060",
+            "os-002430"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户服务在某些情况下存在不足，部分客户表示需要多次联系快递。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003613"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对书籍的性价比表示认可，认为物超所值。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001820"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001820",
+            "os-000307"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-000307"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-000307"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "书籍的真伪问题引发部分客户的疑虑，有客户感到上当。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003785"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003785"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003785"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003785"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对书籍的外观和内容表示中性评价，认为其表现一般。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003164"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003164",
+            "os-003356"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003356"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003356"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "快递服务在某些情况下表现良好，部分客户对送货速度表示满意。",
+      "source": "unverified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001820"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001820",
+            "os-000955"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-001820"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-001820",
+            "os-000955"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格与价值的匹配度存在争议，部分消费者认为商品不值该价格。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003354",
+        "os-000306"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分消费者好评，但也有消费者认为画面凌乱。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001168",
+        "os-003356"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001168",
+            "os-003356",
+            "os-002741"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003356"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003356",
+            "os-002741"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度和配送服务存在较大差异，部分消费者对配送速度不满意。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003539",
+        "os-003613"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003539",
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003539",
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003539",
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "书籍内容质量参差不齐，部分消费者认为内容一般或缺乏新意。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003060",
+        "os-002842"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003060",
+            "os-002842",
+            "os-002195"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-002842"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-002842",
+            "os-002195"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对书籍的制作质量表示满意，如纸质和制作工艺。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-000861",
+        "os-001168"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-000861",
+            "os-001168",
+            "os-001208"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-000861",
+            "os-001168"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-000861",
+            "os-001168",
+            "os-001208"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容一般。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001208",
+        "os-003060"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001208",
+            "os-003060"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-001208",
+            "os-003060"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-001208",
+            "os-003060"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对快递员的服务态度表示满意，但也有消费者对服务体验不满意。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001820",
+        "os-003613"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001820",
+            "os-003613",
+            "os-003060"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-001820",
+            "os-003613"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-001820",
+            "os-003613",
+            "os-003060"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对商品的真伪存在疑虑，认为有上当的感觉。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003785"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003785"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003785"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003785"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者认为商品价格合理，物超所值。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-001820",
+        "os-000307"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-001820",
+            "os-000307"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-000307"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-000307"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对书籍的体验持中性态度，认为其表现一般。",
+      "source": "verified",
+      "category": "书籍",
+      "original_ids": [
+        "os-003121",
+        "os-003164"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-003121",
+            "os-003164",
+            "os-003060"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-003121"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-003121",
+            "os-003060"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验整体较为积极，但存在部分卡顿问题。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-008090",
+        "os-012779"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-008090",
+            "os-012779"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-008090"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-008090"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量评价两极分化，部分用户反映设备反应迟钝。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-012258",
+        "os-012779"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-012258",
+            "os-012779"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-012258"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-012258"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流服务表现良好，但存在个别发货速度慢的情况。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-012779",
+        "os-006618"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-012779",
+            "os-006618"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-012779"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-012779"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格评价存在分歧，部分用户认为性价比高，但也有用户觉得价格偏高。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-007141",
+        "os-005496"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-007141",
+            "os-005496",
+            "os-009367"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-007141",
+            "os-005496"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-007141",
+            "os-005496",
+            "os-009367"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分用户好评，但也有用户认为设备较重。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-007900",
+        "os-006618"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客服服务存在负面反馈，部分用户对服务态度不满意。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-004077",
+        "os-012324"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-004077",
+            "os-012324",
+            "os-008090"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-012324"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-012324",
+            "os-008090"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品真实性受到质疑，部分用户担心存在假冒伪劣问题。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-011405",
+        "os-013730"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-011405",
+            "os-013730"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-011405",
+            "os-013730"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-011405",
+            "os-013730"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品性能表示满意，认为其省电且使用体验良好。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-007778",
+        "os-007615"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-007778",
+            "os-007615",
+            "os-004077"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-004077"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-004077"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "品牌认可度较高，部分用户对华为品牌表示信任。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-006736",
+        "os-005753"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-006736",
+            "os-005753"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-006736"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-006736"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户认为产品外观设计符合预期，但也有用户对整体外观表示一般。",
+      "source": "unverified",
+      "category": "平板",
+      "original_ids": [
+        "os-009367",
+        "os-010757"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-009367",
+            "os-010757",
+            "os-006618"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-010757"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-010757",
+            "os-006618"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验整体较为积极，但部分用户反映设备运行不够流畅。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-008090",
+        "os-012779"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-008090",
+            "os-012779"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-008090"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-008090"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量存在争议，部分用户认为设备反应迟钝，但也有用户认可其耐用性。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-012779",
+        "os-007778"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-012779",
+            "os-007778",
+            "os-012258"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-012258"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-012258"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流服务表现不一，部分用户对发货速度表示满意，但也有用户抱怨发货缓慢。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-006618",
+        "os-012779"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-006618",
+            "os-012779"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-012779"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-012779"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在正负面评价，部分用户认为性价比高，但也有用户认为价格偏高。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-007141",
+        "os-005496"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-007141",
+            "os-005496",
+            "os-009367"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-007141",
+            "os-005496"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-007141",
+            "os-005496",
+            "os-009367"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-005753",
+        "os-012324"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-005753",
+            "os-012324",
+            "os-008090"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-012324"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-012324",
+            "os-008090"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分用户认可，但也有用户认为设备重量较大。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-007900",
+        "os-006618"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品真实性受到部分用户质疑，但也有用户认可其品牌正品性。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-011405",
+        "os-006736"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-011405",
+            "os-006736",
+            "os-013730"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-011405",
+            "os-006736"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-011405",
+            "os-006736",
+            "os-013730"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对设备的电池续航能力表示满意，认为其省电。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-007778",
+        "os-007615"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-007778",
+            "os-007615",
+            "os-004077"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-004077"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-004077"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户认为设备的外观设计手感不错，但也有用户认为外观一般。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-006975",
+        "os-010757"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-006975",
+            "os-010757",
+            "os-006618"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-010757"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-010757",
+            "os-006618"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对设备的使用体验表示满意，认为其实用。",
+      "source": "verified",
+      "category": "平板",
+      "original_ids": [
+        "os-005856",
+        "os-004077"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-005856",
+            "os-004077"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-005856",
+            "os-004077"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-005856",
+            "os-004077"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-015758",
+        "os-016053"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015758",
+            "os-016053"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015758"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015758"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验存在负面反馈，部分用户认为铃声偏小。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-015075",
+        "os-015564"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015075",
+            "os-015564"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分用户好评，但也有用户认为不够时尚。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-014288",
+        "os-015564"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-014288",
+            "os-015564"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015564"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015564"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在正负面评价，部分用户认为价格偏高。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-015175",
+        "os-014694"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015175",
+            "os-014694"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015175",
+            "os-014694"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015175",
+            "os-014694"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "售后服务体验较差，用户反馈售后问题无法解决。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-015331",
+        "os-015150"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015331",
+            "os-015150",
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015331",
+            "os-015150"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015331",
+            "os-015150",
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流配送体验存在差异，部分用户反映物流速度较慢。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-015767",
+        "os-016132"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015767",
+            "os-016132",
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015075"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015075"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对商品的真伪表示怀疑，认为存在欺骗行为。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-015203"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015203",
+            "os-015123"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015123"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015123"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对商品的配置表示不满，认为内存较小。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-016053"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-016053",
+            "os-015767"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015767"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015767"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对商品的外观设计表示满意，认为外观好。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-014288"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-014288",
+            "os-014969"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-014288"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-014288",
+            "os-014969"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对商品的使用体验表示满意，认为操作简单。",
+      "source": "unverified",
+      "category": "手机",
+      "original_ids": [
+        "os-014268"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-014268",
+            "os-014969"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-014969"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-014969"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-015758",
+        "os-016053"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015758",
+            "os-016053"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015758"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015758"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验存在负面反馈，部分用户对铃声和操作体验不满意。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-015075",
+        "os-015564"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015075",
+            "os-015564"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015075"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分用户好评，但也有用户认为不够时尚。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-014288",
+        "os-015564"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-014288",
+            "os-015564"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-014288",
+            "os-015564"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-014288",
+            "os-015564"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在正反两面评价，部分用户认为价格低廉，但也有用户认为价格偏高。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-014694",
+        "os-015175"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-014694",
+            "os-015175"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-014694",
+            "os-015175"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-014694",
+            "os-015175"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "售后服务存在明显问题，用户反馈售后无法解决相关问题。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-015331",
+        "os-015150"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015331",
+            "os-015150"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015331",
+            "os-015150"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015331",
+            "os-015150"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流服务存在不稳定表现，部分用户反映物流速度慢或配件不全。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-015767",
+        "os-016053"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015767",
+            "os-016053"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-016053"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-016053"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品真实性受到质疑，有用户认为存在欺骗行为。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-015123"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-015123"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015123"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015123"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流服务中存在中性评价，部分用户对反映速度和充电器质量表示关注。",
+      "source": "verified",
+      "category": "手机",
+      "original_ids": [
+        "os-016132",
+        "os-014498"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-016132",
+            "os-014498",
+            "os-015331"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-015331"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-015331"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度是客户体验中的关键因素，部分客户对物流速度表示不满。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-020630"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-020630",
+            "os-022870"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-024117",
+            "os-020630"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-024117",
+            "os-020630",
+            "os-022870"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量存在较大问题，多个评论指出产品不新鲜或质量差。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-020630",
+        "os-024201"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-020630",
+            "os-024201",
+            "os-017265"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-017265"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-017265"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "价格被部分客户认为偏高，影响购买决策。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-025082"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品外观和包装质量参差不齐，部分客户对产品外观不满意。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-024201",
+        "os-022435"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024201",
+            "os-022435",
+            "os-024117"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-024201",
+            "os-022435"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-024201",
+            "os-022435",
+            "os-024117"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对部分产品的口感评价不一，存在正面和负面反馈。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-017265",
+        "os-016282",
+        "os-022435"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.3333333333333333
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-017265",
+            "os-016282",
+            "os-022435",
+            "os-022870"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-016282"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-016282",
+            "os-022870"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "服务体验整体较好，部分客户对服务表示满意。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-016487"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-016487",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-016487"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-016487",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-025915"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-025915"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-025915"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-025915"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格合理性受到部分客户质疑，认为价格与价值不匹配。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-025082"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对商品的外观和包装表示满意，认为包装完好。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-018733",
+        "os-018805"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-018733",
+            "os-018805",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-018733",
+            "os-018805"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-018733",
+            "os-018805",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对商品的性价比表示认可，认为价格合理。",
+      "source": "unverified",
+      "category": "水果",
+      "original_ids": [
+        "os-021111",
+        "os-016499"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-021111",
+            "os-016499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-021111",
+            "os-016499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-021111",
+            "os-016499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度是客户体验中的关键优势，但部分客户反馈物流较慢。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-020630"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-020630"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-024117",
+            "os-020630"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-024117",
+            "os-020630"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "商品质量存在较大争议，部分客户认为商品不新鲜或质量不佳。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-020630",
+        "os-024201"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-020630",
+            "os-024201",
+            "os-017265"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.25
+        },
+        "ce_clean": {
+          "ids": [
+            "os-017265"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-017265"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在负面反馈，部分客户认为价格偏高。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-024117",
+        "os-025082"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024117",
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-025082"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "商品外观和包装质量存在负面反馈，部分客户认为外观不佳。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-024201",
+        "os-022435"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024201",
+            "os-022435",
+            "os-020630"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-024201",
+            "os-022435"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-024201",
+            "os-022435",
+            "os-020630"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对商品的口感评价两极分化，部分客户认为口感好，部分认为口感差。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-017265",
+        "os-022435",
+        "os-016982"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-017265",
+            "os-022435",
+            "os-016982",
+            "os-022870"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.25
+        },
+        "ce_clean": {
+          "ids": [
+            "os-022870"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-022870"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "服务体验整体评价较低，部分客户对服务不满意。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-016499",
+        "os-016487"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-016499",
+            "os-016487",
+            "os-022870"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-022870"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-022870"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户认为商品的性价比较高，价格合理。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-021111",
+        "os-025817"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-021111",
+            "os-025817",
+            "os-016499"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-021111"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-021111",
+            "os-016499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "商品的多样性受到部分客户认可，认为商品种类丰富。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-017024"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-017024",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-016282"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-016282"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对商品的外观和包装表示满意，认为包装完好。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-018733",
+        "os-018805"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-018733",
+            "os-018805",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-018733",
+            "os-018805"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-018733",
+            "os-018805",
+            "os-016282"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对商品的外观大小表示不满，认为个头较小。",
+      "source": "verified",
+      "category": "水果",
+      "original_ids": [
+        "os-024201",
+        "os-016657"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-024201",
+            "os-016657",
+            "os-022435"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-024201"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-024201",
+            "os-022435"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036676",
+        "os-036340"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036676",
+            "os-036340"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036676",
+        "os-036245"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036676",
+            "os-036245"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036676"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036676"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格被部分用户认为实惠，但也有用户对配件价格表示不满。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036293",
+        "os-036245"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036293",
+            "os-036245"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036245"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036245"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验整体较好，但安装服务存在不足。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036365"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036613",
+        "os-036346"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036613",
+            "os-036346",
+            "os-036621"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036621"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036621"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品外观设计受到部分用户好评，但未有负面反馈。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036392",
+        "os-036407"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036392",
+            "os-036407"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036407"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036407"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品实物体验表示中性，缺乏明确评价。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036521"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036521",
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品真实性受到用户认可，但未有负面反馈。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036293",
+        "os-036454"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036293",
+            "os-036454"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036293"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036293"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036613"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036613",
+            "os-036365"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品耐用性表示担忧，但未有明确负面评价。",
+      "source": "unverified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036340"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036676",
+        "os-036340"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036676",
+            "os-036340"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036340"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户普遍认为产品价格合理，但部分用户对配件价格表示不满。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036293",
+        "os-036245"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036293",
+            "os-036245"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036245"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036245"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036245",
+        "os-036676"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036245",
+            "os-036676"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036676"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036676"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客服服务受到部分用户认可，但整体服务体验仍有提升空间。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036613",
+        "os-036346"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036613",
+            "os-036346",
+            "os-036239"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036239"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036239"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品外观设计受到用户好评，但部分用户对产品外观表示中性评价。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036392",
+        "os-036340"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036392",
+            "os-036340",
+            "os-036621"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036621"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036621"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验整体较好，但安装服务存在不足。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036365",
+        "os-036229"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036365",
+            "os-036229"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036365"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品真实性表示认可，但也有用户对产品真实性表示怀疑。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036293",
+        "os-036454"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036293",
+            "os-036454"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036293"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036293"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品性价比表示认可，但也有用户认为配件价格偏高。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036245",
+        "os-036229"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036245",
+            "os-036229"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036245"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036245"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品使用体验表示中性评价，但也有用户对体验表示满意。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036521",
+        "os-036239"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036521",
+            "os-036239",
+            "os-036365"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036239"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036239",
+            "os-036365"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品外观和质量表示满意，但也有用户对质量表示担忧。",
+      "source": "verified",
+      "category": "热水器",
+      "original_ids": [
+        "os-036392",
+        "os-036340"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036392",
+            "os-036340",
+            "os-036239"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036392",
+            "os-036340"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036392",
+            "os-036340",
+            "os-036239"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品外观设计存在负面反馈，部分消费者认为其不够吸引人。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037381",
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在较多负面评价，消费者认为产品定价偏高。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037179",
+        "os-036790"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品品质受到部分消费者的质疑，存在质量问题反馈。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037381",
+        "os-036802"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037381",
+            "os-036802"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037381"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037381"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "品牌真实性受到部分消费者的质疑，存在负面评价。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037849",
+        "os-038201"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "消费者对品牌的服务态度表示认可，部分评论提到服务态度良好。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-036802",
+        "os-037668"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037404"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037404",
+            "os-036966"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037404"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037404",
+            "os-036966"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对品牌体验表示满意，认为产品使用后有良好感受。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-036966",
+        "os-037500"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036966",
+            "os-037500"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036966",
+            "os-037500"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036966",
+            "os-037500"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "品牌在某些方面表现出色，如促销活动和赠品策略。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-038188"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-038188"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-038188"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-038188"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037958"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037958",
+            "os-036771"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037958",
+            "os-036771"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037399",
+        "os-037823"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037399",
+            "os-037823"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037399",
+            "os-037823"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037399",
+            "os-037823"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037381",
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在较多负面反馈，需关注定价策略是否符合消费者预期。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037179",
+        "os-036790"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品真实性受到质疑，需加强品牌信任度建设。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037849",
+        "os-038201"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量问题频发，需加强质量控制和产品改进。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037381",
+        "os-036802"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037381",
+            "os-036802"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037381"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037381"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "消费者对品牌的服务态度和公关能力表示认可，可作为品牌宣传亮点。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-036802",
+        "os-037668"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流体验整体良好，但需保持服务一致性以提升客户满意度。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037404"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037404",
+            "os-036966"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-037404"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-037404",
+            "os-036966"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对品牌有较高的忠诚度，可进一步挖掘其潜在价值。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037168"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037168",
+            "os-036802"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036802"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036802"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "品牌在某些方面表现出色，如用户体验和产品品质，需持续强化。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-036966",
+        "os-037079"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-036966",
+            "os-037079"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-036966",
+            "os-037079"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-036966",
+            "os-037079"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对品牌活动（如促销）有积极反馈，可加强相关营销策略。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-038188"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-038188"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-038188"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-038188"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "部分消费者对品牌存在误解或不合理的期待，需加强沟通与教育。",
+      "source": "verified",
+      "category": "蒙牛",
+      "original_ids": [
+        "os-037366",
+        "os-038031"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-037366",
+            "os-038031"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-038031"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-038031"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量是客户关注的重点，但存在一定的负面反馈。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-045463",
+        "os-045770",
+        "os-048230"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-045463",
+            "os-045770",
+            "os-048230"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-045463",
+            "os-045770"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-045463",
+            "os-045770"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-045492",
+        "os-039808"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-045492",
+            "os-039808",
+            "os-041428"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-041428"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-041428"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-039153",
+        "os-044773",
+        "os-048302"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-039153",
+            "os-044773",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-044773",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-044773",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格被认为是商品的优势，但部分客户认为价格偏高。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-041361",
+        "os-039464",
+        "os-044189"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-041361",
+            "os-039464",
+            "os-044189",
+            "os-044909"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.75
+        },
+        "ce_clean": {
+          "ids": [
+            "os-041361",
+            "os-044189"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-041361",
+            "os-044189",
+            "os-044909"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户服务整体表现良好，但存在个别负面反馈。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-041488",
+        "os-042308",
+        "os-048302"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-041488",
+            "os-042308",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-042308"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-042308"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "商品的真伪问题引发了部分客户的不满。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-044773",
+        "os-046987"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-044773",
+            "os-046987"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-046987"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-046987"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对商品的舒适度评价较高，但部分评论指出体验一般。",
+      "source": "unverified",
+      "category": "衣服",
+      "original_ids": [
+        "os-041428",
+        "os-040262",
+        "os-041428"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-041428",
+            "os-040262",
+            "os-041428"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-040262"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-040262"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量是客户关注的重点，但存在一定的负面反馈。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-045463",
+        "os-045770",
+        "os-048230"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-045463",
+            "os-045770",
+            "os-048230"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-045463",
+            "os-045770"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-045463",
+            "os-045770"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-045492",
+        "os-039808"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-045492",
+            "os-039808",
+            "os-041428"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-041428"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-041428"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-039153",
+        "os-044773",
+        "os-048302"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-039153",
+            "os-044773",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-044773",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-044773",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格被认为是商品的优势，但部分客户认为价格偏高。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-041361",
+        "os-039464",
+        "os-044189"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-041361",
+            "os-039464",
+            "os-044189",
+            "os-044909"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.75
+        },
+        "ce_clean": {
+          "ids": [
+            "os-041361",
+            "os-044189"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-041361",
+            "os-044189",
+            "os-044909"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户服务整体表现良好，但存在个别负面反馈。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-041488",
+        "os-042308",
+        "os-048302"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-041488",
+            "os-042308",
+            "os-048302"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-042308"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-042308"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "商品的真伪问题引发了部分客户的不满。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-044773",
+        "os-046987"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-044773",
+            "os-046987"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-046987"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-046987"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对商品的舒适度评价较高，但部分评论指出体验一般。",
+      "source": "verified",
+      "category": "衣服",
+      "original_ids": [
+        "os-041428",
+        "os-040262",
+        "os-041428"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-041428",
+            "os-040262",
+            "os-041428"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-040262"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-040262"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格是消费者关注的主要因素，部分用户认为产品价格偏低，但也有用户认为性价比高。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-050647",
+        "os-049989",
+        "os-048886"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-050647",
+            "os-049989",
+            "os-048886"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050647",
+            "os-049989",
+            "os-048886"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050647",
+            "os-049989",
+            "os-048886"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量存在一定的负面反馈，部分用户反映产品存在性能问题和质量问题。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-048734",
+        "os-051117"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-048734",
+            "os-051117"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-048734"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-048734"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度差异较大，部分用户对物流速度表示满意，但也有用户对物流时间表示不满。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049147",
+        "os-051201"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049147",
+            "os-051201",
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-049147",
+            "os-051201"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-049147",
+            "os-051201",
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分用户的认可，但也有用户对产品外观和屏幕色彩表示不满。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049653",
+        "os-049050",
+        "os-052451",
+        "os-052084"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049653",
+            "os-049050",
+            "os-052451",
+            "os-052084"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-049653",
+            "os-049050",
+            "os-052451",
+            "os-052084"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-049653",
+            "os-049050",
+            "os-052451",
+            "os-052084"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "售后服务整体评价较好，但仍有部分用户对服务体验表示不满。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-048957",
+        "os-049387"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-048957",
+            "os-049387",
+            "os-050825"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验存在一定的负面反馈，部分用户反映产品发热严重和电量消耗快。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-050825",
+        "os-051059"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-050825",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品真实性受到部分用户的质疑，有用户指出产品不带正版系统。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-051646",
+        "os-051059"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品的配置和做工表示认可，认为其配置较强且做工精致。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049393",
+        "os-049050"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049393",
+            "os-049050"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-049050"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-049050"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品的内存配置表示中性评价，认为其内存为单条2G。",
+      "source": "unverified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049687"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049687",
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "价格是消费者关注的主要因素，部分用户认为产品价格偏低。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049989",
+        "os-048886"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049989",
+            "os-048886",
+            "os-050144"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050144"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050144"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "产品质量存在一定的负面反馈，部分用户反映产品性能一般或存在较多问题。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-048734",
+        "os-051117"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-048734",
+            "os-051117"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-048734"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-048734"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流速度差异较大，部分用户对配送时间表示不满。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-051201",
+        "os-050780"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-051201",
+            "os-050780"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-051201",
+            "os-050780"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-051201",
+            "os-050780"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "外观设计受到部分用户好评，但也有用户对尺寸和屏幕色彩表示不满。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049050",
+        "os-052084"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049050",
+            "os-052084",
+            "os-049653"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-049050",
+            "os-052084"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-049050",
+            "os-052084",
+            "os-049653"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "用户体验存在负面反馈，部分用户反映设备发热严重或电量消耗快。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-050825",
+        "os-051059"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-050825",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "售后服务受到部分用户认可，但也有用户对服务体验表示不满。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-048957"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-048957",
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-048957"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-048957",
+            "os-050825"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品的正品性表示担忧，认为可能存在欺诈行为。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-051646",
+        "os-051059"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户认为产品性价比高，认为价格与性能匹配。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049989",
+        "os-049653"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049989",
+            "os-049653",
+            "os-048886"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-049989"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-049989",
+            "os-048886"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品的外观设计和做工表示满意，认为其精致。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-049050",
+        "os-049653"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-049050",
+            "os-049653",
+            "os-049319"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-049653"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-049653",
+            "os-049319"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分用户对产品价格的快速下降表示不满，认为其影响购买决策。",
+      "source": "verified",
+      "category": "计算机",
+      "original_ids": [
+        "os-050144"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-050144"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-050144"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-050144"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-062389",
+        "os-058363",
+        "os-058363"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在较多负面反馈，客户认为价格偏高，需优化定价策略。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-062389",
+        "os-058363",
+        "os-058363"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363",
+            "os-053065"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "客户对房间环境的评价两极分化，部分客户认为环境不错，但也有较多负面反馈。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-053065",
+        "os-053958",
+        "os-053416"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-053065",
+            "os-053958",
+            "os-053416"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "客户对整体入住体验的负面评价较多，需提升整体入住体验。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-061755",
+        "os-058942",
+        "os-053085"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-061755",
+            "os-058942",
+            "os-053085"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-061755",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-061755",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流相关评价中，停车和交通便利性是主要关注点，需优化交通和停车设施。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-058316",
+        "os-057434",
+        "os-056996"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-058316",
+            "os-057434",
+            "os-056996"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-058316",
+            "os-056996"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-058316",
+            "os-056996"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对酒店质量的负面评价较多，设备老旧是主要问题，需加强维护和更新。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-054901",
+        "os-060569",
+        "os-060499"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-054901",
+            "os-060569",
+            "os-060499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-054901",
+            "os-060569"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-054901",
+            "os-060569"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户认为性价比高，但整体价格反馈不一致，需进一步分析定价策略。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-054471",
+        "os-056519",
+        "os-058363"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-054471",
+            "os-056519",
+            "os-058363"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.6666666666666666
+        },
+        "ce_clean": {
+          "ids": [
+            "os-054471",
+            "os-056519"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-054471",
+            "os-056519"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对酒店外观的评价较为中性，需提升外观设计以增强吸引力。",
+      "source": "unverified",
+      "category": "酒店",
+      "original_ids": [
+        "os-057434",
+        "os-053416",
+        "os-053065"
+      ],
+      "original": {
+        "llm_supported": false,
+        "ce_supported": true,
+        "ce_citation_precision": 0.3333333333333333
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-057434",
+            "os-053416",
+            "os-053065",
+            "os-053958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-053416"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-053416",
+            "os-053958"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "服务体验是客户最关注的方面，但存在较多负面反馈。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-062389",
+        "os-058363",
+        "os-058363"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "价格方面存在较多负面评价，客户认为价格偏高。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-062389",
+        "os-058363",
+        "os-058363"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363",
+            "os-053065"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    },
+    {
+      "claim": "客户对房间的环境和外观评价不一，部分客户认为环境不错，但也有负面反馈。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-053065",
+        "os-053958",
+        "os-053416"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.6666666666666666
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-053065",
+            "os-053958",
+            "os-053416",
+            "os-060499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.75
+        },
+        "ce_clean": {
+          "ids": [
+            "os-053958",
+            "os-053416"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-053958",
+            "os-053416",
+            "os-060499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对酒店的整体体验评价两极分化，部分客户表示满意，但也有较多负面反馈。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-052777",
+        "os-061755",
+        "os-058942"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-052777",
+            "os-061755",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-052777",
+            "os-061755",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-052777",
+            "os-061755",
+            "os-058942"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "物流和交通便利性是客户关注的方面，但存在部分负面反馈。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-053257",
+        "os-058316",
+        "os-057434"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.3333333333333333
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-053257",
+            "os-058316",
+            "os-057434"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.3333333333333333
+        },
+        "ce_clean": {
+          "ids": [
+            "os-058316"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-058316"
+          ],
+          "llm_supported": false,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对酒店的设备质量评价较低，认为设备老旧。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-054901",
+        "os-060569"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-054901",
+            "os-060569"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-054901",
+            "os-060569"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-054901",
+            "os-060569"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户认为酒店的装修和房间大小不符合预期。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-060499",
+        "os-053416"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 0.5
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-060499",
+            "os-053416"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 0.5
+        },
+        "ce_clean": {
+          "ids": [
+            "os-060499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-060499"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对酒店的性价比评价不一，部分客户认为性价比高。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-054471",
+        "os-056519"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-054471",
+            "os-056519"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-054471",
+            "os-056519"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-054471",
+            "os-056519"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "客户对酒店的真伪性存在负面评价，认为是黑店。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-062093"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": true,
+        "ce_citation_precision": 1.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-062093"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-062093"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-062093"
+          ],
+          "llm_supported": true,
+          "ce_supported": true,
+          "ce_citation_precision": 1.0
+        }
+      }
+    },
+    {
+      "claim": "部分客户对酒店的卫生间和停车便利性表示不满。",
+      "source": "verified",
+      "category": "酒店",
+      "original_ids": [
+        "os-057434",
+        "os-058316"
+      ],
+      "original": {
+        "llm_supported": true,
+        "ce_supported": false,
+        "ce_citation_precision": 0.0
+      },
+      "variants": {
+        "ce_add": {
+          "ids": [
+            "os-057434",
+            "os-058316",
+            "os-053065"
+          ],
+          "llm_supported": true,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        },
+        "ce_clean_add": {
+          "ids": [
+            "os-053065"
+          ],
+          "llm_supported": false,
+          "ce_supported": false,
+          "ce_citation_precision": 0.0
+        }
+      }
+    }
+  ]
+}

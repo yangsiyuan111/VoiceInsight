@@ -92,3 +92,17 @@
 - 测试集（9,403）：Accuracy 0.9420，Macro-F1 **0.9420**
 - 2k 子集：Accuracy 0.9410，Macro-F1 0.9408
 - 结论：BERT 微调 > TF-IDF（0.9336）> Qwen3-8B zero-shot（0.8847）
+
+## 2026-12-13 21:00 GPU：faithful claim repair
+
+- 合成数据：4,468 条未参与真实报告的电商评论（9 品类 × 500，热水器 468）；450 个 100 条评论 pack；450 个合成报告；18,446 条 (claim, review) 对（train/val/test = 12,799/2,572/3,075；正/负 = 7,874/10,572）。
+- GPU 窗口：停 `vllm-jiesujiban.service`，训练 BERT + RoBERTa cross-encoder（每个 87.1s，batch 32，max_len 384，bf16），随后 `systemctl start`；vLLM `/v1/models` 200，显存回到 22.5GB，jiesuban 端口 302/200。停机约 4 分钟。
+- 合成 held-out：BERT acc 0.9889 / F1 0.9869 / AUC 0.9978；RoBERTa acc 0.9763 / F1 0.9721 / AUC 0.9946。
+- 真实 169 条有引用 claim：
+  - LLM 整体归因：原始 72.8%（123/169）；LLM 重选 72.8%（10/10，p=1.0）；CE 替换 43.8%（55/6，p<1e-10）；仅改写 71.6%（9/7，p=0.80）；引用增补 74.6%（1/4，p=0.375）。
+  - BERT 原子归因：原始 78.7%；LLM 重选 84.6%（1/11，p=0.006）；CE 替换 91.7%（0/22，p<1e-6）；仅改写 75.7%；引用增补 91.7%。
+  - RoBERTa 原子归因复现：原始 82.2%；LLM 重选 87.0%；CE 替换 92.9%；仅改写 80.5%。
+  - Judge 一致性：LLM vs BERT κ=0.103，vs RoBERTa κ=0.095。
+  - 引用精确率（BERT）：原始 0.597；LLM 重选 0.614；仅改写 0.609；引用增补 0.661；CE 替换 0.917（按构造，非公平对比）。
+  - 反馈改写（46 条原始不支持）：修复 8 条（17.4%，0/8，p=0.0078），无 drop；长度比 0.98，方面 Jaccard 0.866，43.5% 文本不变；样例存在收窄/弱化。
+- 结论：原 +7–8pp 主要来自带反馈的 claim 改写，而非换引用；纯引用动作在原 judge 下不提升；推荐“增补而非替换”+ 双 judge 协议。详见 docs/FAITHFUL_REPAIR.md。

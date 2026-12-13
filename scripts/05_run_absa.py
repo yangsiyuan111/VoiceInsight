@@ -75,7 +75,9 @@ def main() -> None:
         "n_rejected_triples": n_rej, "elapsed_seconds": round(time.time() - t0, 1),
         "output": str(out), "input": args.input, "config_params": CONFIGS[args.config],
     }
-    with open(RESULTS / f"absa_{args.taxonomy}_{args.config}_summary.json", "w", encoding="utf-8") as f:
+    summary_path = (RESULTS / f"{out.stem}_summary.json") if args.out else (
+        RESULTS / f"absa_{args.taxonomy}_{args.config}_summary.json")
+    with open(summary_path, "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=2)
     print(json.dumps(summary, ensure_ascii=False))
 

@@ -80,6 +80,61 @@ def build_attribution_messages(claim: str, cited: list[tuple[str, str]]) -> list
 REPAIR_CLAIM_PROMPT_VERSION = "claim_repair_v1"
 
 
+def build_recite_messages(claim: str, agg: dict) -> list[dict]:
+    """Keep the claim text fixed; only re-select citations from the pool."""
+    pool = "\n".join(
+        f"[{e['review_id']}] ({e['aspect']}/{e['polarity']}) {e['evidence']}"
+        for e in agg["evidence"]
+    )
+    user = (
+        f"原 claim（必须保持原文，不得改写、缩短或增删）：{claim}\n\n"
+        f"证据池（引用只能从这里选择）：\n{pool}\n\n"
+        "请只重新选择 1-3 个能直接支持该 claim 的评论 id；"
+        "如果证据池里没有任何评论能直接支持它，返回空列表。"
+        '严格输出 JSON：{"review_ids": ["id"]}'
+    )
+    return [{"role": "system", "content": VERIFY_SYSTEM},
+            {"role": "user", "content": user}]
+
+
+def build_rewrite_only_messages(claim: str, cited_ids: list[str], agg: dict) -> list[dict]:
+    """Keep the citations fixed; only rewrite the claim to fit them."""
+    pool = "\n".join(
+        f"[{e['review_id']}] ({e['aspect']}/{e['polarity']}) {e['evidence']}"
+        for e in agg["evidence"]
+    )
+    user = (
+        f"原 claim：{claim}\n"
+        f"必须保留的引用：{', '.join(cited_ids) if cited_ids else '（无）'}\n\n"
+        f"证据池（仅供理解上下文，不得更换引用）：\n{pool}\n\n"
+        "请只改写 claim，使其能被上述引用直接支持；引用保持不变。"
+        "如果无法改写，返回 drop=true。"
+        '严格输出 JSON：{"claim": "...", "drop": false}'
+    )
+    return [{"role": "system", "content": VERIFY_SYSTEM},
+            {"role": "user", "content": user}]
+
+
+def build_rewrite_feedback_messages(claim: str, cited_ids: list[str], feedback: str,
+                                    agg: dict) -> list[dict]:
+    """Citations fixed; rewrite the claim with the attribution feedback."""
+    pool = "\n".join(
+        f"[{e['review_id']}] ({e['aspect']}/{e['polarity']}) {e['evidence']}"
+        for e in agg["evidence"]
+    )
+    user = (
+        f"原 claim：{claim}\n"
+        f"必须保留的引用：{', '.join(cited_ids) if cited_ids else '（无）'}\n"
+        f"核查反馈：{feedback}\n\n"
+        f"证据池（仅供理解上下文，不得更换引用）：\n{pool}\n\n"
+        "请只改写 claim，使其能被上述引用直接支持；引用保持不变。"
+        "如果无法改写，返回 drop=true。"
+        '严格输出 JSON：{"claim": "...", "drop": false}'
+    )
+    return [{"role": "system", "content": VERIFY_SYSTEM},
+            {"role": "user", "content": user}]
+
+
 def build_claim_repair_messages(claim: str, cited_ids: list[str], feedback: str,
                                 agg: dict) -> list[dict]:
     pool = "\n".join(

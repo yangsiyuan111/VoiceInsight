@@ -1,0 +1,797 @@
+{
+  "stats": {
+    "n_unsupported": 46,
+    "n_drop": 0,
+    "n_fixed": 8,
+    "fix_rate": 0.17391304347826086,
+    "mcnemar": {
+      "a_correct_b_wrong": 0,
+      "b_correct_a_wrong": 8,
+      "n_discordant": 8,
+      "p_value": 0.0078125
+    },
+    "mean_len_ratio": 0.9803044017880269,
+    "mean_aspect_jaccard": 0.8659420289855071,
+    "same_text_rate": 0.43478260869565216
+  },
+  "details": [
+    {
+      "claim": "书籍的外观设计受到部分客户好评，但也有客户认为画面凌乱。",
+      "source": "unverified",
+      "category": "书籍",
+      "review_ids": [
+        "os-001168",
+        "os-003356"
+      ],
+      "new_claim": "书籍的外观设计受到部分客户好评，但也有客户认为画面凌乱。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 28,
+      "len_new": 28,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "部分客户对书籍的外观和内容表示中性评价，认为其表现一般。",
+      "source": "unverified",
+      "category": "书籍",
+      "review_ids": [
+        "os-003164"
+      ],
+      "new_claim": "部分客户对书籍的内容表示中性评价，认为其表现一般。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 28,
+      "len_new": 25,
+      "len_ratio": 0.8928571428571429,
+      "aspect_jaccard": 0.0,
+      "same_text": false
+    },
+    {
+      "claim": "外观设计受到部分消费者好评，但也有消费者认为画面凌乱。",
+      "source": "verified",
+      "category": "书籍",
+      "review_ids": [
+        "os-001168",
+        "os-003356"
+      ],
+      "new_claim": "外观设计受到部分消费者好评，但也有消费者认为画面凌乱。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 27,
+      "len_new": 27,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "部分消费者对书籍的体验持中性态度，认为其表现一般。",
+      "source": "verified",
+      "category": "书籍",
+      "review_ids": [
+        "os-003121",
+        "os-003164"
+      ],
+      "new_claim": "部分消费者对书籍的体验持中性态度，认为其表现一般。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 25,
+      "len_new": 25,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "物流服务表现良好，但存在个别发货速度慢的情况。",
+      "source": "unverified",
+      "category": "平板",
+      "review_ids": [
+        "os-012779",
+        "os-006618"
+      ],
+      "new_claim": "物流服务整体表现良好，但存在个别发货速度慢的情况。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 23,
+      "len_new": 25,
+      "len_ratio": 1.0869565217391304,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "客服服务存在负面反馈，部分用户对服务态度不满意。",
+      "source": "unverified",
+      "category": "平板",
+      "review_ids": [
+        "os-004077",
+        "os-012324"
+      ],
+      "new_claim": "客服服务存在负面反馈，部分用户对客服态度不满意。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 24,
+      "len_new": 24,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "部分用户认为产品外观设计符合预期，但也有用户对整体外观表示一般。",
+      "source": "unverified",
+      "category": "平板",
+      "review_ids": [
+        "os-009367",
+        "os-010757"
+      ],
+      "new_claim": "部分用户认为产品外观设计符合预期，但也有用户对整体外观表示一般。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 32,
+      "len_new": 32,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "物流服务表现不一，部分用户对发货速度表示满意，但也有用户抱怨发货缓慢。",
+      "source": "verified",
+      "category": "平板",
+      "review_ids": [
+        "os-006618",
+        "os-012779"
+      ],
+      "new_claim": "物流服务表现不一，部分用户对发货速度表示满意，但也有用户抱怨发货缓慢。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 35,
+      "len_new": 35,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+      "source": "verified",
+      "category": "平板",
+      "review_ids": [
+        "os-005753",
+        "os-012324"
+      ],
+      "new_claim": "客服服务质量受到部分用户批评，反映出客服服务存在改进空间。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 29,
+      "len_new": 29,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 0.6666666666666666,
+      "same_text": false
+    },
+    {
+      "claim": "部分用户对商品的真伪表示怀疑，认为存在欺骗行为。",
+      "source": "unverified",
+      "category": "手机",
+      "review_ids": [
+        "os-015203"
+      ],
+      "new_claim": "部分用户对商品的物流速度表示怀疑，认为存在欺骗行为。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 24,
+      "len_new": 26,
+      "len_ratio": 1.0833333333333333,
+      "aspect_jaccard": 0.0,
+      "same_text": false
+    },
+    {
+      "claim": "部分用户对商品的使用体验表示满意，认为操作简单。",
+      "source": "unverified",
+      "category": "手机",
+      "review_ids": [
+        "os-014268"
+      ],
+      "new_claim": "部分用户对商品的操作体验表示满意，认为操作简单。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 24,
+      "len_new": 24,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "物流服务中存在中性评价，部分用户对反映速度和充电器质量表示关注。",
+      "source": "verified",
+      "category": "手机",
+      "review_ids": [
+        "os-016132",
+        "os-014498"
+      ],
+      "new_claim": "物流服务中存在中性评价，部分用户对反映速度和充电器质量表示关注。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 32,
+      "len_new": 32,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "产品外观和包装质量参差不齐，部分客户对产品外观不满意。",
+      "source": "unverified",
+      "category": "水果",
+      "review_ids": [
+        "os-024201",
+        "os-022435"
+      ],
+      "new_claim": "部分客户对产品外观不满意，且包装质量存在差异。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 27,
+      "len_new": 23,
+      "len_ratio": 0.8518518518518519,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "客户对部分产品的口感评价不一，存在正面和负面反馈。",
+      "source": "unverified",
+      "category": "水果",
+      "review_ids": [
+        "os-017265",
+        "os-016282",
+        "os-022435"
+      ],
+      "new_claim": "客户对部分产品的口感评价存在正面和负面反馈。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 25,
+      "len_new": 22,
+      "len_ratio": 0.88,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+      "source": "unverified",
+      "category": "水果",
+      "review_ids": [
+        "os-025915"
+      ],
+      "new_claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 26,
+      "len_new": 26,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "商品外观和包装质量存在负面反馈，部分客户认为外观不佳。",
+      "source": "verified",
+      "category": "水果",
+      "review_ids": [
+        "os-024201",
+        "os-022435"
+      ],
+      "new_claim": "商品外观存在负面反馈，部分客户认为外观不佳。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 27,
+      "len_new": 22,
+      "len_ratio": 0.8148148148148148,
+      "aspect_jaccard": 0.3333333333333333,
+      "same_text": false
+    },
+    {
+      "claim": "服务体验整体评价较低，部分客户对服务不满意。",
+      "source": "verified",
+      "category": "水果",
+      "review_ids": [
+        "os-016499",
+        "os-016487"
+      ],
+      "new_claim": "部分客户对价格感到不满，但服务评价较好。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 22,
+      "len_new": 20,
+      "len_ratio": 0.9090909090909091,
+      "aspect_jaccard": 0.3333333333333333,
+      "same_text": false
+    },
+    {
+      "claim": "部分客户认为商品的性价比较高，价格合理。",
+      "source": "verified",
+      "category": "水果",
+      "review_ids": [
+        "os-021111",
+        "os-025817"
+      ],
+      "new_claim": "部分客户认为商品的价格合理且实惠。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 20,
+      "len_new": 17,
+      "len_ratio": 0.85,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+      "source": "unverified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036676",
+        "os-036245"
+      ],
+      "new_claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 22,
+      "len_new": 22,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "用户体验整体较好，但安装服务存在不足。",
+      "source": "unverified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036365"
+      ],
+      "new_claim": "用户体验整体较好，但安装服务存在不足。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 19,
+      "len_new": 19,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+      "source": "unverified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036613",
+        "os-036346"
+      ],
+      "new_claim": "客服服务整体评价较好，但部分用户对客服服务评价中性。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 23,
+      "len_new": 26,
+      "len_ratio": 1.1304347826086956,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "部分用户对产品实物体验表示中性，缺乏明确评价。",
+      "source": "unverified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036521"
+      ],
+      "new_claim": "部分用户对产品实物体验表示中性，未看到实物。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 23,
+      "len_new": 22,
+      "len_ratio": 0.9565217391304348,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+      "source": "verified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036245",
+        "os-036676"
+      ],
+      "new_claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 26,
+      "len_new": 26,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "客服服务受到部分用户认可，但整体服务体验仍有提升空间。",
+      "source": "verified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036613",
+        "os-036346"
+      ],
+      "new_claim": "客服服务受到部分用户认可，但整体服务体验仍有提升空间。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 27,
+      "len_new": 27,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "产品外观设计受到用户好评，但部分用户对产品外观表示中性评价。",
+      "source": "verified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036392",
+        "os-036340"
+      ],
+      "new_claim": "产品外观设计受到用户好评，但部分用户对产品外观的评价中性。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 30,
+      "len_new": 29,
+      "len_ratio": 0.9666666666666667,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "用户体验整体较好，但安装服务存在不足。",
+      "source": "verified",
+      "category": "热水器",
+      "review_ids": [
+        "os-036365",
+        "os-036229"
+      ],
+      "new_claim": "用户体验整体较好，但安装服务存在不足。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 19,
+      "len_new": 19,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "产品外观设计存在负面反馈，部分消费者认为其不够吸引人。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "new_claim": "产品外观设计存在负面反馈，部分消费者认为其主视觉设计需要改进。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 27,
+      "len_new": 31,
+      "len_ratio": 1.1481481481481481,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "价格方面存在较多负面评价，消费者认为产品定价偏高。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037179",
+        "os-036790"
+      ],
+      "new_claim": "价格方面存在较多负面评价，消费者认为产品定价偏高。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 25,
+      "len_new": 25,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037404"
+      ],
+      "new_claim": "物流体验较好，部分消费者对物流服务表示满意。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 24,
+      "len_new": 22,
+      "len_ratio": 0.9166666666666666,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "部分消费者对品牌体验表示满意，认为产品使用后有良好感受。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-036966",
+        "os-037500"
+      ],
+      "new_claim": "部分消费者对品牌体验表示满意，认为使用产品后有良好感受。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 28,
+      "len_new": 28,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037958"
+      ],
+      "new_claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 29,
+      "len_new": 29,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。",
+      "source": "unverified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037399",
+        "os-037823"
+      ],
+      "new_claim": "消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 28,
+      "len_new": 28,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "new_claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 31,
+      "len_new": 31,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "价格方面存在较多负面反馈，需关注定价策略是否符合消费者预期。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037179",
+        "os-036790"
+      ],
+      "new_claim": "价格方面存在较多负面反馈，需关注定价策略是否符合消费者预期。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 30,
+      "len_new": 30,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "产品真实性受到质疑，需加强品牌信任度建设。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037849",
+        "os-038201"
+      ],
+      "new_claim": "产品真实性受到质疑，需加强品牌信任度建设。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 21,
+      "len_new": 21,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 0.0,
+      "same_text": true
+    },
+    {
+      "claim": "产品质量问题频发，需加强质量控制和产品改进。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037381",
+        "os-036802"
+      ],
+      "new_claim": "产品质量存在问题，需加强质量控制和产品改进。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 22,
+      "len_new": 22,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "物流体验整体良好，但需保持服务一致性以提升客户满意度。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037404"
+      ],
+      "new_claim": "物流体验良好，但需保持服务一致性以提升客户满意度。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 27,
+      "len_new": 25,
+      "len_ratio": 0.9259259259259259,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "品牌在某些方面表现出色，如用户体验和产品品质，需持续强化。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-036966",
+        "os-037079"
+      ],
+      "new_claim": "品牌在用户体验方面表现出色，需持续强化。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 29,
+      "len_new": 20,
+      "len_ratio": 0.6896551724137931,
+      "aspect_jaccard": 0.5,
+      "same_text": false
+    },
+    {
+      "claim": "部分消费者对品牌存在误解或不合理的期待，需加强沟通与教育。",
+      "source": "verified",
+      "category": "蒙牛",
+      "review_ids": [
+        "os-037366",
+        "os-038031"
+      ],
+      "new_claim": "部分消费者对蒙牛产品存在误解或不合理的期待，需加强沟通与教育。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 29,
+      "len_new": 31,
+      "len_ratio": 1.0689655172413792,
+      "aspect_jaccard": 0.0,
+      "same_text": false
+    },
+    {
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+      "source": "unverified",
+      "category": "衣服",
+      "review_ids": [
+        "os-045492",
+        "os-039808"
+      ],
+      "new_claim": "客户对商品外观的满意度存在分歧，部分评论指出与预期不符。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 27,
+      "len_new": 28,
+      "len_ratio": 1.037037037037037,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "价格被认为是商品的优势，但部分客户认为价格偏高。",
+      "source": "unverified",
+      "category": "衣服",
+      "review_ids": [
+        "os-041361",
+        "os-039464",
+        "os-044189"
+      ],
+      "new_claim": "部分客户认为价格偏高，但价格也被认为是商品的优势。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 24,
+      "len_new": 25,
+      "len_ratio": 1.0416666666666667,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+      "source": "verified",
+      "category": "衣服",
+      "review_ids": [
+        "os-045492",
+        "os-039808"
+      ],
+      "new_claim": "客户对商品外观的满意度存在分歧，部分评论指出与预期不符。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 27,
+      "len_new": 28,
+      "len_ratio": 1.037037037037037,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "价格被认为是商品的优势，但部分客户认为价格偏高。",
+      "source": "verified",
+      "category": "衣服",
+      "review_ids": [
+        "os-041361",
+        "os-039464",
+        "os-044189"
+      ],
+      "new_claim": "部分客户认为价格偏高，但价格也被认为是商品的优势。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 24,
+      "len_new": 25,
+      "len_ratio": 1.0416666666666667,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "售后服务整体评价较好，但仍有部分用户对服务体验表示不满。",
+      "source": "unverified",
+      "category": "计算机",
+      "review_ids": [
+        "os-048957",
+        "os-049387"
+      ],
+      "new_claim": "售后服务整体评价较好，但仍有部分用户对服务体验表示不满。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 28,
+      "len_new": 28,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    },
+    {
+      "claim": "物流相关评价中，停车和交通便利性是主要关注点，需优化交通和停车设施。",
+      "source": "unverified",
+      "category": "酒店",
+      "review_ids": [
+        "os-058316",
+        "os-057434",
+        "os-056996"
+      ],
+      "new_claim": "物流相关评价中，交通便利性被提及，停车设施存在不便。",
+      "drop": false,
+      "supported_after": true,
+      "len_old": 34,
+      "len_new": 26,
+      "len_ratio": 0.7647058823529411,
+      "aspect_jaccard": 1.0,
+      "same_text": false
+    },
+    {
+      "claim": "客户对酒店外观的评价较为中性，需提升外观设计以增强吸引力。",
+      "source": "unverified",
+      "category": "酒店",
+      "review_ids": [
+        "os-057434",
+        "os-053416",
+        "os-053065"
+      ],
+      "new_claim": "客户对酒店外观的评价较为中性，需提升外观设计以增强吸引力。",
+      "drop": false,
+      "supported_after": false,
+      "len_old": 29,
+      "len_new": 29,
+      "len_ratio": 1.0,
+      "aspect_jaccard": 1.0,
+      "same_text": true
+    }
+  ]
+}

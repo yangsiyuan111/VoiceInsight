@@ -1,0 +1,12 @@
+{
+  "n_packs": 450,
+  "n_claims_used": 2643,
+  "n_claims_skipped": 1660,
+  "n_pairs": 18446,
+  "pair_labels": {
+    "1": 7874,
+    "0": 10572
+  },
+  "out_pairs": "/home/jsjb/data/nlp_final/trustvoc/results/claim_pairs.jsonl",
+  "out_reports": "/home/jsjb/data/nlp_final/trustvoc/results/synth_reports.jsonl"
+}
