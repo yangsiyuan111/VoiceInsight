@@ -11,7 +11,8 @@
 ### 1. 文档级情感（冻结 2k 子集 / 全测试集）
 | 方法 | Macro-F1 |
 |---|---|
-| TF-IDF 字符 n-gram + LR | **0.9323**（全测试集 0.9336） |
+| BERT-base-chinese 微调（CPU，15k 样本） | **0.9420**（全测试集） |
+| TF-IDF 字符 n-gram + LR | 0.9336（全测试集）/ 0.9323（2k 子集） |
 | Qwen3-8B zero-shot | 0.8847 |
 | Qwen3-8B few-shot (k=6) | 0.8827 |
 
@@ -31,9 +32,6 @@
 - claim 级核验+修复：分条件提升 8–11 个百分点、零退化；合并配对检验 p=0.0039（以最终结果为准）。
 
 ## 目录
-
-> 团队早期的规划文档与 NoCode/Vite 脚手架保留在 `legacy/`，最终实现为本仓库根目录的 Python/Streamlit 项目。
-
 ```
 src/absa/       taxonomy、抽取、验证（宽松/严格）、修复流水线
 src/report/     聚合、报告生成、claim 核验与修复

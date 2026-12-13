@@ -84,3 +84,11 @@
   - 验证：75.3% → 78.8%（修复 4、退化 1，p=0.375）
   - 合并 169 条：修复 11、退化 1，p=0.0063
 - 逐品类配对统计见 docs/CLAIM_REPAIR_STATS.md。
+
+## 2026-12-13 19:45 BERT 完成
+
+- 模型：bert-base-chinese，CPU（14 核），15,000 条训练样本，2 epoch，训练 10,754.6s
+- 验证集 macro-F1：epoch 1 = 0.9322，epoch 2 = 0.9377（取最优）
+- 测试集（9,403）：Accuracy 0.9420，Macro-F1 **0.9420**
+- 2k 子集：Accuracy 0.9410，Macro-F1 0.9408
+- 结论：BERT 微调 > TF-IDF（0.9336）> Qwen3-8B zero-shot（0.8847）

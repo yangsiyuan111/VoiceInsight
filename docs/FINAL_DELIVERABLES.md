@@ -16,7 +16,7 @@
 - 来源、MD5、许可：`docs/DATA_PROVENANCE.md`
 
 ## 3. 实验
-- 文档级情感：TF-IDF / BERT（CPU）/ Qwen3-8B zero-shot / few-shot
+- 文档级情感：BERT 0.9420 / TF-IDF 0.9336 / Qwen3-8B zero-shot 0.8847 / few-shot 0.8827
 - ASAP 方面级：single_pass / verify_only / evidence_only / full（4,940 条）
 - 验证器敏感性：lenient vs strict（500 条）
 - 报告忠实性：2×2（未验证/已验证 × 无引用/有引用），9 品类 882 条，36 份报告、317 条 claims
@@ -37,11 +37,11 @@
 
 ## 5. 演示
 - 服务器 Streamlit：`127.0.0.1:8501`
-- 本地隧道：`ssh -L 8501:127.0.0.1:8501 jsjb@<server-ip>`
+- 本地隧道：`ssh -L 8501:127.0.0.1:8501 jsjb@<server-host>`
 - 页面：数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / ASAP 结果
 
 ## 6. 待完成
-- BERT CPU 微调（epoch 1 约 300/469 步，完成后补入情感对比表）
+- BERT CPU 微调已完成：test Macro-F1 0.9420（2k 子集 0.9408）
 - Git 提交已完成；GitHub 推送需用户确认仓库名与可见性
 - docx/pdf 已导出到本地：docs/report.docx、docs/report.pdf（基于报告草稿，课程模板到手后可重排）
 - 课程报告模板（如有）到手后按模板重排
