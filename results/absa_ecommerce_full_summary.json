@@ -1,0 +1,16 @@
+{
+  "model": "qwen3-8b",
+  "config": "full",
+  "taxonomy": "ecommerce",
+  "n_reviews": 382,
+  "n_accepted_triples": 633,
+  "n_rejected_triples": 22,
+  "elapsed_seconds": 55.3,
+  "output": "results/absa_ecommerce_full_extra.jsonl",
+  "input": "data/interim/report_sample_extra.csv",
+  "config_params": {
+    "use_verifier": true,
+    "use_repair": true,
+    "verify_mode": "full"
+  }
+}

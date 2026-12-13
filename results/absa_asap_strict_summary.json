@@ -1,0 +1,16 @@
+{
+  "model": "qwen3-8b",
+  "config": "strict",
+  "taxonomy": "asap",
+  "n_reviews": 500,
+  "n_accepted_triples": 2144,
+  "n_rejected_triples": 659,
+  "elapsed_seconds": 155.2,
+  "output": "results/absa_asap_strict_500.jsonl",
+  "input": "data/interim/asap_test_500.csv",
+  "config_params": {
+    "use_verifier": true,
+    "use_repair": true,
+    "verify_mode": "strict"
+  }
+}

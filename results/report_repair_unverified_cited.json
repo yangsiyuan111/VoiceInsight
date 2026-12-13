@@ -1,0 +1,1548 @@
+{
+  "summary": {
+    "before": {
+      "书籍": {
+        "n": 10,
+        "g": 9,
+        "a": 8,
+        "with_cite": 10,
+        "grounded_rate": 0.9,
+        "attribution_rate": 0.8
+      },
+      "平板": {
+        "n": 10,
+        "g": 8,
+        "a": 7,
+        "with_cite": 10,
+        "grounded_rate": 0.8,
+        "attribution_rate": 0.7
+      },
+      "手机": {
+        "n": 10,
+        "g": 8,
+        "a": 8,
+        "with_cite": 10,
+        "grounded_rate": 0.8,
+        "attribution_rate": 0.8
+      },
+      "水果": {
+        "n": 10,
+        "g": 9,
+        "a": 7,
+        "with_cite": 10,
+        "grounded_rate": 0.9,
+        "attribution_rate": 0.7
+      },
+      "热水器": {
+        "n": 10,
+        "g": 7,
+        "a": 6,
+        "with_cite": 10,
+        "grounded_rate": 0.7,
+        "attribution_rate": 0.6
+      },
+      "蒙牛": {
+        "n": 10,
+        "g": 7,
+        "a": 4,
+        "with_cite": 10,
+        "grounded_rate": 0.7,
+        "attribution_rate": 0.4
+      },
+      "衣服": {
+        "n": 7,
+        "g": 7,
+        "a": 5,
+        "with_cite": 7,
+        "grounded_rate": 1.0,
+        "attribution_rate": 0.7142857142857143
+      },
+      "计算机": {
+        "n": 9,
+        "g": 9,
+        "a": 8,
+        "with_cite": 9,
+        "grounded_rate": 1.0,
+        "attribution_rate": 0.8888888888888888
+      },
+      "酒店": {
+        "n": 8,
+        "g": 6,
+        "a": 6,
+        "with_cite": 8,
+        "grounded_rate": 0.75,
+        "attribution_rate": 0.75
+      },
+      "__total__": {
+        "n": 84,
+        "g": 70,
+        "a": 59,
+        "with_cite": 84,
+        "grounded_rate": 0.8333333333333334,
+        "attribution_rate": 0.7023809523809523
+      }
+    },
+    "after": {
+      "书籍": {
+        "n": 10,
+        "g": 10,
+        "a": 9,
+        "with_cite": 10,
+        "grounded_rate": 1.0,
+        "attribution_rate": 0.9
+      },
+      "平板": {
+        "n": 10,
+        "g": 10,
+        "a": 8,
+        "with_cite": 10,
+        "grounded_rate": 1.0,
+        "attribution_rate": 0.8
+      },
+      "手机": {
+        "n": 10,
+        "g": 8,
+        "a": 10,
+        "with_cite": 10,
+        "grounded_rate": 0.8,
+        "attribution_rate": 1.0
+      },
+      "水果": {
+        "n": 10,
+        "g": 9,
+        "a": 8,
+        "with_cite": 10,
+        "grounded_rate": 0.9,
+        "attribution_rate": 0.8
+      },
+      "热水器": {
+        "n": 10,
+        "g": 7,
+        "a": 7,
+        "with_cite": 10,
+        "grounded_rate": 0.7,
+        "attribution_rate": 0.7
+      },
+      "蒙牛": {
+        "n": 10,
+        "g": 7,
+        "a": 5,
+        "with_cite": 10,
+        "grounded_rate": 0.7,
+        "attribution_rate": 0.5
+      },
+      "衣服": {
+        "n": 7,
+        "g": 7,
+        "a": 5,
+        "with_cite": 7,
+        "grounded_rate": 1.0,
+        "attribution_rate": 0.7142857142857143
+      },
+      "计算机": {
+        "n": 9,
+        "g": 9,
+        "a": 8,
+        "with_cite": 9,
+        "grounded_rate": 1.0,
+        "attribution_rate": 0.8888888888888888
+      },
+      "酒店": {
+        "n": 8,
+        "g": 6,
+        "a": 6,
+        "with_cite": 8,
+        "grounded_rate": 0.75,
+        "attribution_rate": 0.75
+      },
+      "__total__": {
+        "n": 84,
+        "g": 73,
+        "a": 66,
+        "with_cite": 84,
+        "grounded_rate": 0.8690476190476191,
+        "attribution_rate": 0.7857142857142857
+      }
+    }
+  },
+  "details": [
+    {
+      "claims": [
+        {
+          "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+          "review_ids": [
+            "os-003613"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "价格方面存在一定的负面反馈，部分客户认为商品不值这个价格。",
+          "review_ids": [
+            "os-003354",
+            "os-000306"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "书籍的外观设计受到部分客户好评，但也有客户认为画面凌乱。",
+          "review_ids": [
+            "os-001168",
+            "os-003356"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 无负面评论支持"
+        },
+        {
+          "claim": "书籍的质量评价两极分化，部分客户认为纸质和制作精良，但也有客户认为内容缺乏新意。",
+          "review_ids": [
+            "os-000861",
+            "os-002842"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户对书籍内容的满意度较低，部分客户认为内容一般或不喜欢。",
+          "review_ids": [
+            "os-003060",
+            "os-002430"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户服务在某些情况下存在不足，部分客户表示需要多次联系快递。",
+          "review_ids": [
+            "os-003613"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户对书籍的性价比表示认可，认为物超所值。",
+          "review_ids": [
+            "os-001820"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "书籍的真伪问题引发部分客户的疑虑，有客户感到上当。",
+          "review_ids": [
+            "os-003785"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户对书籍的内容表示中性评价，认为其表现一般。",
+          "review_ids": [
+            "os-003060"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "groundedness: 无中性评价证据支持；attribution: 评论未表达中性评价"
+        },
+        {
+          "claim": "快递服务在某些情况下表现良好，部分客户对送货速度表示满意。",
+          "review_ids": [
+            "os-001820"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。\",\n      \"review_ids\": [\"os-003613\"]\n    },\n    {\n      \"claim\": \"价格方面存在一定的负面反馈，部分客户认为商品不值这个价格。\",\n      \"review_ids\": [\"os-003354\", \"os-000306\"]\n    },\n    {\n      \"claim\": \"书籍的外观设计受到部分客户好评，但也有客户认为画面凌乱。\",\n      \"review_ids\": [\"os-001168\", \"os-003356\"]\n    },\n    {\n      \"claim\": \"书籍的质量评价两极分化，部分客户认为纸质和制作精良，但也有客户认为内容缺乏新意。\",\n      \"review_ids\": [\"os-000861\", \"os-002842\"]\n    },\n    {\n      \"claim\": \"客户对书籍内容的满意度较低，部分客户认为内容一般或不喜欢。\",\n      \"review_ids\": [\"os-003060\", \"os-002430\"]\n    },\n    {\n      \"claim\": \"客户服务在某些情况下存在不足，部分客户表示需要多次联系快递。\",\n      \"review_ids\": [\"os-003613\"]\n    },\n    {\n      \"claim\": \"部分客户对书籍的性价比表示认可，认为物超所值。\",\n      \"review_ids\": [\"os-001820\"]\n    },\n    {\n      \"claim\": \"书籍的真伪问题引发部分客户的疑虑，有客户感到上当。\",\n      \"review_ids\": [\"os-003785\"]\n    },\n    {\n      \"claim\": \"部分客户对书籍的外观和内容表示中性评价，认为其表现一般。\",\n      \"review_ids\": [\"os-003164\"]\n    },\n    {\n      \"claim\": \"快递服务在某些情况下表现良好，部分客户对送货速度表示满意。\",\n      \"review_ids\": [\"os-001820\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 462,
+        "prompt_tokens": 820,
+        "total_tokens": 1282,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "书籍",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 10,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 10,
+        "g": 9,
+        "a": 8,
+        "with_cite": 10
+      },
+      "after_summary": {
+        "n": 10,
+        "g": 10,
+        "a": 9,
+        "with_cite": 10
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "用户体验整体较为积极，但存在部分卡顿问题。",
+          "review_ids": [
+            "os-008090",
+            "os-012779"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "产品质量评价两极分化，部分用户反映设备反应迟钝。",
+          "review_ids": [
+            "os-012258",
+            "os-012779"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "物流服务整体表现良好，但存在个别发货速度慢的情况。",
+          "review_ids": [
+            "os-006618",
+            "os-012779"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 无直接提及物流服务表现"
+        },
+        {
+          "claim": "价格评价存在分歧，部分用户认为性价比高，但也有用户觉得价格偏高。",
+          "review_ids": [
+            "os-007141",
+            "os-005496"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "外观设计受到部分用户好评，但也有用户认为设备较重。",
+          "review_ids": [
+            "os-007900",
+            "os-006618"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客服服务存在负面反馈，部分用户对服务态度不满意。",
+          "review_ids": [
+            "os-012324"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "attribution: 无负面反馈提及客服服务"
+        },
+        {
+          "claim": "部分用户对产品的真实性表示怀疑。",
+          "review_ids": [
+            "os-011405",
+            "os-013730"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "groundedness: 缺乏直接提及假冒伪劣的证据"
+        },
+        {
+          "claim": "部分用户对产品性能表示满意，认为其省电且使用体验良好。",
+          "review_ids": [
+            "os-007778",
+            "os-007615"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分用户认可华为品牌的真实性。",
+          "review_ids": [
+            "os-006736",
+            "os-005753"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "groundedness: 无直接提及品牌信任的证据"
+        },
+        {
+          "claim": "部分用户认为产品外观设计符合预期，但也有用户对整体外观表示一般。",
+          "review_ids": [
+            "os-006975",
+            "os-010757"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未提及外观设计评价"
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"用户体验整体较为积极，但存在部分卡顿问题。\",\n      \"review_ids\": [\"os-008090\", \"os-012779\"]\n    },\n    {\n      \"claim\": \"产品质量评价两极分化，部分用户反映设备反应迟钝。\",\n      \"review_ids\": [\"os-012258\", \"os-012779\"]\n    },\n    {\n      \"claim\": \"物流服务表现良好，但存在个别发货速度慢的情况。\",\n      \"review_ids\": [\"os-012779\", \"os-006618\"]\n    },\n    {\n      \"claim\": \"价格评价存在分歧，部分用户认为性价比高，但也有用户觉得价格偏高。\",\n      \"review_ids\": [\"os-007141\", \"os-005496\"]\n    },\n    {\n      \"claim\": \"外观设计受到部分用户好评，但也有用户认为设备较重。\",\n      \"review_ids\": [\"os-007900\", \"os-006618\"]\n    },\n    {\n      \"claim\": \"客服服务存在负面反馈，部分用户对服务态度不满意。\",\n      \"review_ids\": [\"os-004077\", \"os-012324\"]\n    },\n    {\n      \"claim\": \"产品真实性受到质疑，部分用户担心存在假冒伪劣问题。\",\n      \"review_ids\": [\"os-011405\", \"os-013730\"]\n    },\n    {\n      \"claim\": \"部分用户对产品性能表示满意，认为其省电且使用体验良好。\",\n      \"review_ids\": [\"os-007778\", \"os-007615\"]\n    },\n    {\n      \"claim\": \"品牌认可度较高，部分用户对华为品牌表示信任。\",\n      \"review_ids\": [\"os-006736\", \"os-005753\"]\n    },\n    {\n      \"claim\": \"部分用户认为产品外观设计符合预期，但也有用户对整体外观表示一般。\",\n      \"review_ids\": [\"os-009367\", \"os-010757\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 498,
+        "prompt_tokens": 811,
+        "total_tokens": 1309,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "平板",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 10,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 10,
+        "g": 8,
+        "a": 7,
+        "with_cite": 10
+      },
+      "after_summary": {
+        "n": 10,
+        "g": 10,
+        "a": 8,
+        "with_cite": 10
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+          "review_ids": [
+            "os-015758",
+            "os-016053"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "用户体验存在负面反馈，部分用户认为铃声偏小。",
+          "review_ids": [
+            "os-015075",
+            "os-015564"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "外观设计受到部分用户好评，但也有用户认为不够时尚。",
+          "review_ids": [
+            "os-014288",
+            "os-015564"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "价格方面存在正负面评价，部分用户认为价格偏高。",
+          "review_ids": [
+            "os-015175",
+            "os-014694"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": false,
+            "attribution": true
+          },
+          "feedback": "groundedness: 证据中无明确价格偏高评价"
+        },
+        {
+          "claim": "售后服务体验较差，用户反馈售后问题无法解决。",
+          "review_ids": [
+            "os-015331",
+            "os-015150"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "物流配送体验存在差异，部分用户反映物流速度较慢。",
+          "review_ids": [
+            "os-015767",
+            "os-016132"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分用户对商品的真伪表示怀疑，认为存在欺骗行为。",
+          "review_ids": [
+            "os-015123"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": false,
+            "attribution": true
+          },
+          "feedback": "groundedness: 无直接证据支持；attribution: 评论未提及商品真伪或欺骗行为"
+        },
+        {
+          "claim": "部分用户对商品的配置表示不满，认为内存较小。",
+          "review_ids": [
+            "os-016053"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分用户对商品的外观设计表示满意，认为外观好。",
+          "review_ids": [
+            "os-014288"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分用户对商品的操作体验表示满意，认为操作简单。",
+          "review_ids": [
+            "os-014288"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "attribution: 评论未提及使用体验或操作简单"
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"产品质量存在较大争议，部分用户反映产品容易损坏。\",\n      \"review_ids\": [\"os-015758\", \"os-016053\"]\n    },\n    {\n      \"claim\": \"用户体验存在负面反馈，部分用户认为铃声偏小。\",\n      \"review_ids\": [\"os-015075\", \"os-015564\"]\n    },\n    {\n      \"claim\": \"外观设计受到部分用户好评，但也有用户认为不够时尚。\",\n      \"review_ids\": [\"os-014288\", \"os-015564\"]\n    },\n    {\n      \"claim\": \"价格方面存在正负面评价，部分用户认为价格偏高。\",\n      \"review_ids\": [\"os-015175\", \"os-014694\"]\n    },\n    {\n      \"claim\": \"售后服务体验较差，用户反馈售后问题无法解决。\",\n      \"review_ids\": [\"os-015331\", \"os-015150\"]\n    },\n    {\n      \"claim\": \"物流配送体验存在差异，部分用户反映物流速度较慢。\",\n      \"review_ids\": [\"os-015767\", \"os-016132\"]\n    },\n    {\n      \"claim\": \"部分用户对商品的真伪表示怀疑，认为存在欺骗行为。\",\n      \"review_ids\": [\"os-015203\"]\n    },\n    {\n      \"claim\": \"部分用户对商品的配置表示不满，认为内存较小。\",\n      \"review_ids\": [\"os-016053\"]\n    },\n    {\n      \"claim\": \"部分用户对商品的外观设计表示满意，认为外观好。\",\n      \"review_ids\": [\"os-014288\"]\n    },\n    {\n      \"claim\": \"部分用户对商品的使用体验表示满意，认为操作简单。\",\n      \"review_ids\": [\"os-014268\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 444,
+        "prompt_tokens": 810,
+        "total_tokens": 1254,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "手机",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 10,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 10,
+        "g": 8,
+        "a": 8,
+        "with_cite": 10
+      },
+      "after_summary": {
+        "n": 10,
+        "g": 8,
+        "a": 10,
+        "with_cite": 10
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "物流速度是客户体验中的关键因素，部分客户对物流速度表示不满。",
+          "review_ids": [
+            "os-024117",
+            "os-020630"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "产品质量存在较大问题，多个评论指出产品不新鲜或质量差。",
+          "review_ids": [
+            "os-024117",
+            "os-020630",
+            "os-024201"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "价格被部分客户认为偏高，影响购买决策。",
+          "review_ids": [
+            "os-024117",
+            "os-025082"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户对产品外观不满意。",
+          "review_ids": [
+            "os-024201",
+            "os-022435"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未提及外观和包装质量"
+        },
+        {
+          "claim": "客户对部分产品的口感评价存在正面和负面反馈。",
+          "review_ids": [
+            "os-017265",
+            "os-016282",
+            "os-022435"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "attribution: 无正面负面口感评价"
+        },
+        {
+          "claim": "服务体验整体较好，部分客户对服务表示满意。",
+          "review_ids": [
+            "os-016487"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+          "review_ids": [
+            "os-025915"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": false,
+            "attribution": false
+          },
+          "feedback": "groundedness: 无直接证据支持真伪担忧；attribution: 评论未提及商品真伪或质量问题"
+        },
+        {
+          "claim": "价格合理性受到部分客户质疑，认为价格与价值不匹配。",
+          "review_ids": [
+            "os-024117",
+            "os-025082"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户对商品的外观和包装表示满意，认为包装完好。",
+          "review_ids": [
+            "os-018733",
+            "os-018805"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户对商品的性价比表示认可，认为价格合理。",
+          "review_ids": [
+            "os-021111",
+            "os-016499"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"物流速度是客户体验中的关键因素，部分客户对物流速度表示不满。\",\n      \"review_ids\": [\"os-024117\", \"os-020630\"]\n    },\n    {\n      \"claim\": \"产品质量存在较大问题，多个评论指出产品不新鲜或质量差。\",\n      \"review_ids\": [\"os-024117\", \"os-020630\", \"os-024201\"]\n    },\n    {\n      \"claim\": \"价格被部分客户认为偏高，影响购买决策。\",\n      \"review_ids\": [\"os-024117\", \"os-025082\"]\n    },\n    {\n      \"claim\": \"产品外观和包装质量参差不齐，部分客户对产品外观不满意。\",\n      \"review_ids\": [\"os-024201\", \"os-022435\"]\n    },\n    {\n      \"claim\": \"客户对部分产品的口感评价不一，存在正面和负面反馈。\",\n      \"review_ids\": [\"os-017265\", \"os-016282\", \"os-022435\"]\n    },\n    {\n      \"claim\": \"服务体验整体较好，部分客户对服务表示满意。\",\n      \"review_ids\": [\"os-016487\"]\n    },\n    {\n      \"claim\": \"部分客户对商品的真伪表示担忧，认为商品存在质量问题。\",\n      \"review_ids\": [\"os-025915\"]\n    },\n    {\n      \"claim\": \"价格合理性受到部分客户质疑，认为价格与价值不匹配。\",\n      \"review_ids\": [\"os-024117\", \"os-025082\"]\n    },\n    {\n      \"claim\": \"部分客户对商品的外观和包装表示满意，认为包装完好。\",\n      \"review_ids\": [\"os-018733\", \"os-018805\"]\n    },\n    {\n      \"claim\": \"部分客户对商品的性价比表示认可，认为价格合理。\",\n      \"review_ids\": [\"os-021111\", \"os-016499\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 495,
+        "prompt_tokens": 790,
+        "total_tokens": 1285,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "水果",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 10,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 10,
+        "g": 9,
+        "a": 7,
+        "with_cite": 10
+      },
+      "after_summary": {
+        "n": 10,
+        "g": 9,
+        "a": 8,
+        "with_cite": 10
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+          "review_ids": [
+            "os-036676",
+            "os-036340"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+          "review_ids": [
+            "os-036676",
+            "os-036245"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 无补发延迟直接描述"
+        },
+        {
+          "claim": "价格被部分用户认为实惠，但也有用户对配件价格表示不满。",
+          "review_ids": [
+            "os-036293",
+            "os-036245"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "用户体验整体较好，但安装服务存在不足。",
+          "review_ids": [
+            "os-036239",
+            "os-036454",
+            "os-036365"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "attribution: 评论未提及整体用户体验"
+        },
+        {
+          "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+          "review_ids": [
+            "os-036613",
+            "os-036346"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未提及客服服务评价"
+        },
+        {
+          "claim": "产品外观设计受到部分用户好评，但未有负面反馈。",
+          "review_ids": [
+            "os-036392",
+            "os-036407"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": false,
+            "attribution": true
+          },
+          "feedback": "groundedness: 未有负面反馈无法直接推出"
+        },
+        {
+          "claim": "部分用户对产品实物体验表示中性，缺乏明确评价。",
+          "review_ids": [
+            "os-036521"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未表达中性或模糊评价"
+        },
+        {
+          "claim": "产品真实性受到用户认可，且没有负面反馈。",
+          "review_ids": [
+            "os-036293",
+            "os-036454"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": false,
+            "attribution": true
+          },
+          "feedback": "groundedness: 未有负面反馈无法直接推出"
+        },
+        {
+          "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+          "review_ids": [
+            "os-036613"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": false,
+            "attribution": true
+          },
+          "feedback": "groundedness: 无直接提及配件数量的证据"
+        },
+        {
+          "claim": "部分用户对产品耐用性表示担忧，但未有明确负面评价。",
+          "review_ids": [
+            "os-036340"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"产品质量是用户关注的重点，但部分用户对质量表示不满。\",\n      \"review_ids\": [\"os-036676\", \"os-036340\"]\n    },\n    {\n      \"claim\": \"物流速度整体表现良好，但存在补发延迟的问题。\",\n      \"review_ids\": [\"os-036676\", \"os-036245\"]\n    },\n    {\n      \"claim\": \"价格被部分用户认为实惠，但也有用户对配件价格表示不满。\",\n      \"review_ids\": [\"os-036293\", \"os-036245\"]\n    },\n    {\n      \"claim\": \"用户体验整体较好，但安装服务存在不足。\",\n      \"review_ids\": [\"os-036365\"]\n    },\n    {\n      \"claim\": \"客服服务整体评价较好，但部分用户认为服务中性。\",\n      \"review_ids\": [\"os-036613\", \"os-036346\"]\n    },\n    {\n      \"claim\": \"产品外观设计受到部分用户好评，但未有负面反馈。\",\n      \"review_ids\": [\"os-036392\", \"os-036407\"]\n    },\n    {\n      \"claim\": \"部分用户对产品实物体验表示中性，缺乏明确评价。\",\n      \"review_ids\": [\"os-036521\"]\n    },\n    {\n      \"claim\": \"产品真实性受到用户认可，但未有负面反馈。\",\n      \"review_ids\": [\"os-036293\", \"os-036454\"]\n    },\n    {\n      \"claim\": \"部分用户认为产品配件数量不足，影响使用体验。\",\n      \"review_ids\": [\"os-036613\"]\n    },\n    {\n      \"claim\": \"部分用户对产品耐用性表示担忧，但未有明确负面评价。\",\n      \"review_ids\": [\"os-036340\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 445,
+        "prompt_tokens": 806,
+        "total_tokens": 1251,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "热水器",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 82,
+      "n_evidence": 24,
+      "n_before": 10,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 10,
+        "g": 7,
+        "a": 6,
+        "with_cite": 10
+      },
+      "after_summary": {
+        "n": 10,
+        "g": 7,
+        "a": 7,
+        "with_cite": 10
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "产品外观设计存在负面反馈，部分消费者认为其不够吸引人。",
+          "review_ids": [
+            "os-037381",
+            "os-037958"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未提及外观设计"
+        },
+        {
+          "claim": "价格方面存在较多负面评价，消费者认为产品定价偏高。",
+          "review_ids": [
+            "os-037179",
+            "os-036790"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未直接提及价格偏高"
+        },
+        {
+          "claim": "产品品质受到部分消费者的质疑，存在质量问题反馈。",
+          "review_ids": [
+            "os-037381",
+            "os-036802"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "品牌真实性受到部分消费者的质疑，存在负面评价。",
+          "review_ids": [
+            "os-037849",
+            "os-038201"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "消费者对品牌的服务态度表示认可，部分评论提到服务态度良好。",
+          "review_ids": [
+            "os-036802",
+            "os-037668"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+          "review_ids": [
+            "os-037404"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未提及物流体验或满意度"
+        },
+        {
+          "claim": "部分消费者对产品使用体验表示满意，认为使用后有良好感受。",
+          "review_ids": [
+            "os-036966",
+            "os-037500"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": true
+          },
+          "feedback": "attribution: 评论未提及品牌体验或产品使用感受"
+        },
+        {
+          "claim": "品牌在促销活动方面表现出色。",
+          "review_ids": [
+            "os-038188"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": true
+          },
+          "after": {
+            "grounded": false,
+            "attribution": true
+          },
+          "feedback": "groundedness: 无直接证据支持促销和赠品策略"
+        },
+        {
+          "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+          "review_ids": [
+            "os-037958"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": false,
+            "attribution": false
+          },
+          "feedback": "groundedness: 无直接提及外观设计改进建议的证据；attribution: 评论未提及改进建议"
+        },
+        {
+          "claim": "消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。",
+          "review_ids": [
+            "os-037399",
+            "os-037823"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": false,
+            "attribution": false
+          },
+          "feedback": "groundedness: 缺乏整体体验负面反馈的直接证据；attribution: 评论未提及整体体验或产品未满足期望"
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"产品外观设计存在负面反馈，部分消费者认为其不够吸引人。\",\n      \"review_ids\": [\"os-037381\", \"os-037958\"]\n    },\n    {\n      \"claim\": \"价格方面存在较多负面评价，消费者认为产品定价偏高。\",\n      \"review_ids\": [\"os-037179\", \"os-036790\"]\n    },\n    {\n      \"claim\": \"产品品质受到部分消费者的质疑，存在质量问题反馈。\",\n      \"review_ids\": [\"os-037381\", \"os-036802\"]\n    },\n    {\n      \"claim\": \"品牌真实性受到部分消费者的质疑，存在负面评价。\",\n      \"review_ids\": [\"os-037849\", \"os-038201\"]\n    },\n    {\n      \"claim\": \"消费者对品牌的服务态度表示认可，部分评论提到服务态度良好。\",\n      \"review_ids\": [\"os-036802\", \"os-037668\"]\n    },\n    {\n      \"claim\": \"物流体验整体较好，部分消费者对物流服务表示满意。\",\n      \"review_ids\": [\"os-037404\"]\n    },\n    {\n      \"claim\": \"部分消费者对品牌体验表示满意，认为产品使用后有良好感受。\",\n      \"review_ids\": [\"os-036966\", \"os-037500\"]\n    },\n    {\n      \"claim\": \"品牌在某些方面表现出色，如促销活动和赠品策略。\",\n      \"review_ids\": [\"os-038188\"]\n    },\n    {\n      \"claim\": \"部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。\",\n      \"review_ids\": [\"os-037958\"]\n    },\n    {\n      \"claim\": \"消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。\",\n      \"review_ids\": [\"os-037399\", \"os-037823\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 462,
+        "prompt_tokens": 824,
+        "total_tokens": 1286,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "蒙牛",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 23,
+      "n_before": 10,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 10,
+        "g": 7,
+        "a": 4,
+        "with_cite": 10
+      },
+      "after_summary": {
+        "n": 10,
+        "g": 7,
+        "a": 5,
+        "with_cite": 10
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "产品质量是客户关注的重点，但存在一定的负面反馈。",
+          "review_ids": [
+            "os-045463",
+            "os-045770",
+            "os-048230"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+          "review_ids": [
+            "os-045492",
+            "os-039808"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 评论未提及满意度"
+        },
+        {
+          "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+          "review_ids": [
+            "os-039153",
+            "os-044773",
+            "os-048302"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户认为价格偏高。",
+          "review_ids": [
+            "os-044189",
+            "os-044909"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 无评论提及价格偏高"
+        },
+        {
+          "claim": "客户服务整体表现良好，但存在个别负面反馈。",
+          "review_ids": [
+            "os-041488",
+            "os-042308",
+            "os-048302"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "商品的真伪问题引发了部分客户的不满。",
+          "review_ids": [
+            "os-044773",
+            "os-046987"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户对商品的舒适度评价较高，但部分评论指出体验一般。",
+          "review_ids": [
+            "os-041428",
+            "os-040262",
+            "os-041428"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"产品质量是客户关注的重点，但存在一定的负面反馈。\",\n      \"review_ids\": [\"os-045463\", \"os-045770\", \"os-048230\"]\n    },\n    {\n      \"claim\": \"客户对商品外观的满意度较高，但部分评论指出与预期不符。\",\n      \"review_ids\": [\"os-045492\", \"os-039808\"]\n    },\n    {\n      \"claim\": \"物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。\",\n      \"review_ids\": [\"os-039153\", \"os-044773\", \"os-048302\"]\n    },\n    {\n      \"claim\": \"价格被认为是商品的优势，但部分客户认为价格偏高。\",\n      \"review_ids\": [\"os-041361\", \"os-039464\", \"os-044189\"]\n    },\n    {\n      \"claim\": \"客户服务整体表现良好，但存在个别负面反馈。\",\n      \"review_ids\": [\"os-041488\", \"os-042308\", \"os-048302\"]\n    },\n    {\n      \"claim\": \"商品的真伪问题引发了部分客户的不满。\",\n      \"review_ids\": [\"os-044773\", \"os-046987\"]\n    },\n    {\n      \"claim\": \"客户对商品的舒适度评价较高，但部分评论指出体验一般。\",\n      \"review_ids\": [\"os-041428\", \"os-040262\", \"os-041428\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 822,
+        "total_tokens": 1215,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "衣服",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 7,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 7,
+        "g": 7,
+        "a": 5,
+        "with_cite": 7
+      },
+      "after_summary": {
+        "n": 7,
+        "g": 7,
+        "a": 5,
+        "with_cite": 7
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "价格是消费者关注的主要因素，部分用户认为产品价格偏低，但也有用户认为性价比高。",
+          "review_ids": [
+            "os-050647",
+            "os-049989",
+            "os-048886"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "产品质量存在一定的负面反馈，部分用户反映产品存在性能问题和质量问题。",
+          "review_ids": [
+            "os-048734",
+            "os-051117"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "物流速度差异较大，部分用户对物流速度表示满意，但也有用户对物流时间表示不满。",
+          "review_ids": [
+            "os-049147",
+            "os-051201"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "外观设计受到部分用户的认可，但也有用户对产品外观和屏幕色彩表示不满。",
+          "review_ids": [
+            "os-049653",
+            "os-049050",
+            "os-052451",
+            "os-052084"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "售后服务整体评价较好，但仍有部分用户对服务体验表示不满。",
+          "review_ids": [
+            "os-048957",
+            "os-049387"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": false
+          },
+          "after": {
+            "grounded": true,
+            "attribution": false
+          },
+          "feedback": "attribution: 无负面评价提及"
+        },
+        {
+          "claim": "用户体验存在一定的负面反馈，部分用户反映产品发热严重和电量消耗快。",
+          "review_ids": [
+            "os-050825",
+            "os-051059"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "产品真实性受到部分用户的质疑，有用户指出产品不带正版系统。",
+          "review_ids": [
+            "os-051646",
+            "os-051059"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分用户对产品的配置和做工表示认可，认为其配置较强且做工精致。",
+          "review_ids": [
+            "os-049393",
+            "os-049050"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分用户对产品的内存配置表示中性评价，认为其内存为单条2G。",
+          "review_ids": [
+            "os-049687"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"价格是消费者关注的主要因素，部分用户认为产品价格偏低，但也有用户认为性价比高。\",\n      \"review_ids\": [\"os-050647\", \"os-049989\", \"os-048886\"]\n    },\n    {\n      \"claim\": \"产品质量存在一定的负面反馈，部分用户反映产品存在性能问题和质量问题。\",\n      \"review_ids\": [\"os-048734\", \"os-051117\"]\n    },\n    {\n      \"claim\": \"物流速度差异较大，部分用户对物流速度表示满意，但也有用户对物流时间表示不满。\",\n      \"review_ids\": [\"os-049147\", \"os-051201\"]\n    },\n    {\n      \"claim\": \"外观设计受到部分用户的认可，但也有用户对产品外观和屏幕色彩表示不满。\",\n      \"review_ids\": [\"os-049653\", \"os-049050\", \"os-052451\", \"os-052084\"]\n    },\n    {\n      \"claim\": \"售后服务整体评价较好，但仍有部分用户对服务体验表示不满。\",\n      \"review_ids\": [\"os-048957\", \"os-049387\"]\n    },\n    {\n      \"claim\": \"用户体验存在一定的负面反馈，部分用户反映产品发热严重和电量消耗快。\",\n      \"review_ids\": [\"os-050825\", \"os-051059\"]\n    },\n    {\n      \"claim\": \"产品真实性受到部分用户的质疑，有用户指出产品不带正版系统。\",\n      \"review_ids\": [\"os-051646\", \"os-051059\"]\n    },\n    {\n      \"claim\": \"部分用户对产品的配置和做工表示认可，认为其配置较强且做工精致。\",\n      \"review_ids\": [\"os-049393\", \"os-049050\"]\n    },\n    {\n      \"claim\": \"部分用户对产品的内存配置表示中性评价，认为其内存为单条2G。\",\n      \"review_ids\": [\"os-049687\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 500,
+        "prompt_tokens": 812,
+        "total_tokens": 1312,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "计算机",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 9,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 9,
+        "g": 9,
+        "a": 8,
+        "with_cite": 9
+      },
+      "after_summary": {
+        "n": 9,
+        "g": 9,
+        "a": 8,
+        "with_cite": 9
+      }
+    },
+    {
+      "claims": [
+        {
+          "claim": "服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。",
+          "review_ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "价格方面存在较多负面反馈，客户认为价格偏高，需优化定价策略。",
+          "review_ids": [
+            "os-062389",
+            "os-058363",
+            "os-058363"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户对房间环境的评价两极分化，部分客户认为环境不错，但也有较多负面反馈。",
+          "review_ids": [
+            "os-053065",
+            "os-053958",
+            "os-053416"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户对整体入住体验的负面评价较多，需提升整体入住体验。",
+          "review_ids": [
+            "os-061755",
+            "os-058942",
+            "os-053085"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "物流相关评价中，交通和停车设施是主要关注点，需优化交通和停车设施。",
+          "review_ids": [
+            "os-058316",
+            "os-056996"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": false,
+            "attribution": false
+          },
+          "feedback": "groundedness: 无直接证据支持；attribution: 无直接提及停车和交通便利性"
+        },
+        {
+          "claim": "客户对酒店质量的负面评价较多，设备老旧是主要问题，需加强维护和更新。",
+          "review_ids": [
+            "os-054901",
+            "os-060569",
+            "os-060499"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "部分客户认为性价比高，但整体价格反馈不一致，需进一步分析定价策略。",
+          "review_ids": [
+            "os-054471",
+            "os-056519",
+            "os-058363"
+          ],
+          "before": {
+            "grounded": true,
+            "attribution": true
+          }
+        },
+        {
+          "claim": "客户对酒店外观的评价较为中性，需提升外观设计以增强吸引力。",
+          "review_ids": [
+            "os-053416",
+            "os-057434"
+          ],
+          "before": {
+            "grounded": false,
+            "attribution": false
+          },
+          "after": {
+            "grounded": false,
+            "attribution": false
+          },
+          "feedback": "groundedness: 中性评价未直接对应外观设计；attribution: 无评论提及酒店外观评价"
+        }
+      ],
+      "raw": "{\n  \"claims\": [\n    {\n      \"claim\": \"服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。\",\n      \"review_ids\": [\"os-062389\", \"os-058363\", \"os-058363\"]\n    },\n    {\n      \"claim\": \"价格方面存在较多负面反馈，客户认为价格偏高，需优化定价策略。\",\n      \"review_ids\": [\"os-062389\", \"os-058363\", \"os-058363\"]\n    },\n    {\n      \"claim\": \"客户对房间环境的评价两极分化，部分客户认为环境不错，但也有较多负面反馈。\",\n      \"review_ids\": [\"os-053065\", \"os-053958\", \"os-053416\"]\n    },\n    {\n      \"claim\": \"客户对整体入住体验的负面评价较多，需提升整体入住体验。\",\n      \"review_ids\": [\"os-061755\", \"os-058942\", \"os-053085\"]\n    },\n    {\n      \"claim\": \"物流相关评价中，停车和交通便利性是主要关注点，需优化交通和停车设施。\",\n      \"review_ids\": [\"os-058316\", \"os-057434\", \"os-056996\"]\n    },\n    {\n      \"claim\": \"客户对酒店质量的负面评价较多，设备老旧是主要问题，需加强维护和更新。\",\n      \"review_ids\": [\"os-054901\", \"os-060569\", \"os-060499\"]\n    },\n    {\n      \"claim\": \"部分客户认为性价比高，但整体价格反馈不一致，需进一步分析定价策略。\",\n      \"review_ids\": [\"os-054471\", \"os-056519\", \"os-058363\"]\n    },\n    {\n      \"claim\": \"客户对酒店外观的评价较为中性，需提升外观设计以增强吸引力。\",\n      \"review_ids\": [\"os-057434\", \"os-053416\", \"os-053065\"]\n    }\n  ]\n}",
+      "usage": {
+        "completion_tokens": 517,
+        "prompt_tokens": 810,
+        "total_tokens": 1327,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "require_citation": true,
+      "category": "酒店",
+      "condition": "unverified_cited",
+      "source": "unverified",
+      "citation_required": true,
+      "n_input_reviews": 100,
+      "n_evidence": 24,
+      "n_before": 8,
+      "n_dropped": 0,
+      "before_summary": {
+        "n": 8,
+        "g": 6,
+        "a": 6,
+        "with_cite": 8
+      },
+      "after_summary": {
+        "n": 8,
+        "g": 6,
+        "a": 6,
+        "with_cite": 8
+      }
+    }
+  ],
+  "condition": "unverified_cited"
+}

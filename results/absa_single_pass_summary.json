@@ -1,0 +1,14 @@
+{
+  "model": "qwen3-8b",
+  "config": "single_pass",
+  "n_reviews": 300,
+  "n_accepted_triples": 489,
+  "n_rejected_triples": 0,
+  "elapsed_seconds": 41.7,
+  "output": "/home/jsjb/data/nlp_final/trustvoc/results/absa_single_pass.jsonl",
+  "input": "/home/jsjb/data/nlp_final/trustvoc/data/interim/absa_annotation_sheet.csv",
+  "config_params": {
+    "use_verifier": false,
+    "use_repair": false
+  }
+}

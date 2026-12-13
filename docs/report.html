@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>VoiceInsight 期末报告</title>
+<style>
+@page { size: A4; margin: 2.2cm 2.0cm; }
+body { font-family: "Noto Serif CJK SC", "SimSun", serif; font-size: 11pt; line-height: 1.75; color:#111; }
+h1 { font-size: 18pt; text-align:center; margin: 0 0 6pt 0; }
+h2 { font-size: 14pt; margin: 16pt 0 6pt 0; border-bottom: 1px solid #ccc; padding-bottom: 2pt; }
+h3 { font-size: 12pt; margin: 12pt 0 4pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 9.5pt; }
+th, td { border: 1px solid #999; padding: 3pt 4pt; }
+th { background:#eee; }
+code, pre { font-family: Consolas, monospace; font-size: 9pt; background:#f6f6f6; }
+pre { padding: 6pt; border:1px solid #ddd; white-space:pre-wrap; }
+figure { text-align:center; margin: 10pt 0; page-break-inside: avoid; }
+figcaption { font-size: 9.5pt; color:#444; }
+</style></head><body>
+<h1 id="voiceinsight">VoiceInsight：基于多智能体验证与证据归因的可信客户之声分析</h1>
+<blockquote>
+<p>《自然语言处理》课程期末工程项目报告（初稿）
+团队：David Zhu、组员 A、组员 B</p>
+</blockquote>
+<h2 id="_1">摘要</h2>
+<p>大语言模型能够从海量用户评论中快速生成"客户之声"洞察，但生成结果常常缺乏可核验的依据：抽取的方面可能并不在原文中，证据可能不足以支撑所声称的极性，聚合报告中的结论也可能无法追溯到具体评论。本文将问题从"能否分析评论"推进到"分析结果是否可信、是否可追溯"，提出一个分类体系参数化的<strong>抽取—验证—修复</strong>多智能体流水线，并在聚合报告层面引入 <strong>claim 级证据归因核验与修复</strong>。</p>
+<p>方法上，抽取智能体输出（方面，极性，证据子串）三元组；验证智能体先用程序检查证据是否为原文连续子串，再用 LLM 判断证据是否支持该方面与极性；修复智能体依据反馈做最多两轮修订。报告阶段要求每条结论引用 1–3 个 review_id，并对 claim 做 groundedness 与 attribution 两级核验，对未通过者进行修订或删除。</p>
+<p>数据上，我们在公开人工标注基准 <strong>ASAP</strong>（4,940 条中文餐厅评论、18 个方面类别、28,362 条方面-极性标签）上做定量评测，并在清洗后的电商评论数据集 online_shopping_10_cats（62,774 条）上做系统演示与文档级情感实验。实验表明：（1）在文档级情感任务上，TF-IDF 基线 macro-F1 为 0.9336，本地 Qwen3-8B 零样本为 0.8847，few-shot 未带来提升；（2）ASAP 方面级结果见第 7 节；（3）在报告层面，即使强制引用，仍有约 25%–30% 的引用不能直接支撑结论；claim 级核验+修复把未验证报告的引用支持率从 70.2% 提升到 78.6%（7 条修复、0 条退化，p=0.016），验证报告从 75.3% 提升到 78.8%（4 条修复、1 条退化，p=0.375）；合并 169 条有引用 claim 的配对检验 p=0.0063，groundedness 不降反升。</p>
+<p><strong>关键词</strong>：方面级情感分析；大语言模型；验证智能体；证据归因；客户之声</p>
+<h2 id="1">1 引言</h2>
+<p>电商与本地生活平台每天产生海量用户评论。人工阅读难以规模化，因此"用大模型自动总结评论、生成洞察报告"成为常见方案。然而，直接让大模型阅读评论并生成结论存在三类风险：</p>
+<ol>
+<li><strong>方面幻觉</strong>：模型抽取的方面或观点在原文中并不存在；</li>
+<li><strong>证据不支撑</strong>：证据确实来自原文，但不足以支撑所声称的方面或极性；</li>
+<li><strong>归因失败</strong>：报告中的结论没有引用，或引用的评论原文并不支持该结论。</li>
+</ol>
+<p>这些问题使得"看起来很专业"的洞察报告难以被商家信任。本文的研究问题是：<strong>能否通过智能体式的验证与修复，让方面级抽取和聚合洞察变得可核验、可追溯？</strong></p>
+<p>本文的主要工作：
+- 提出分类体系参数化的抽取—验证—修复流水线，验证器同时做程序化证据子串检查和语义方面/极性判断，并支持批量核查以控制成本；
+- 在聚合报告层引入 claim 级 groundedness 与 attribution 两级核验，并对失败 claim 做定向修复；
+- 在 ASAP 公开人工标注基准上系统评测四种配置，并在电商评论上验证报告归因的改进；
+- 如实报告负面/中性结果与局限（如 LLM 零样本弱于 TF-IDF、few-shot 无增益、跨域差异等）。</p>
+<h2 id="2">2 相关工作</h2>
+<h3 id="21-absaacsa">2.1 基于大模型的 ABSA/ACSA</h3>
+<p>ABSA 已从端到端监督建模走向四元组统一抽取。ACOS 将方面词、方面类别、观点词与极性纳入同一结构（ACOS, ACL-IJCNLP 2021）；One-ASQP 发布 en-Phone 与中文 ASQP 数据 zh-FoodBeverage（One-ASQP, Findings of ACL 2023）。中文 ACSA 的代表资源 ASAP 含 46,730 条大众点评评论、18 个方面类别及星级评分，但只有类别-极性标签（ASAP, NAACL 2021）。</p>
+<p>大模型进入后，系统性评测发现 LLM 擅长粗粒度情感分类，却在 ABSA 等结构化任务上落后于领域微调的小模型（Sentiment Analysis in the Era of LLMs: A Reality Check, Findings of NAACL 2024）；ChatABSA 以约束提示和后处理推进复合 ABSA，但仍未追平有监督 SOTA（ChatABSA, Findings of EMNLP 2024）。为弥补差距，PASTEL 把三元组抽取拆成子任务，并用 LLM-as-a-Judge 剪枝候选（Findings of ACL 2025）；Syn-Chain 引入句法→观点→极性的推理链（COLING 2025）；DS2-ABSA 用标签精修纠正合成标签漂移（ACL 2025）。少样本场景下，示例的检索与排序比随机选取更有效（Findings of ACL 2024），这提示我们固定 k=6 的提示未做示例选择，可能是其无增益的原因之一。</p>
+<h3 id="22">2.2 验证与自我纠错智能体</h3>
+<p>Chain-of-Verification 将"起草—规划验证问题—独立回答—修订"分离，强调验证不应受草稿污染（Chain-of-Verification, Findings of ACL 2024）。CRITIC 表明，只有接入外部工具的自批评才稳定有效，无工具时收益有限甚至为负（CRITIC, ICLR 2024）；LLM 在无外部反馈时也难以修正推理错误（Large Language Models Cannot Self-Correct Reasoning Yet, ICLR 2024）。Self-Refine 是无监督迭代改进的代表（Self-Refine, NeurIPS 2023），但对小模型而言，纠错瓶颈在验证器而非生成器（Findings of ACL 2024）。这些结论支持将抽取、验证、修复解耦，并让验证器只读取原文与候选三元组。</p>
+<h3 id="23">2.3 归因与忠实性评测</h3>
+<p>FActScore 将长文本拆为原子事实，以被知识源支持的比例衡量事实精度（FActScore, EMNLP 2023）；VeriScore 进一步区分可验证 claim，并计算 claim 级精确率与召回率（VeriScore, Findings of EMNLP 2024）；SAFE 用"分解—改写—检索验证"的智能体流程和 F1@K 平衡精度与覆盖（SAFE, NeurIPS 2024）。带引用生成方面，ALCE 定义引用召回率与精确率（ALCE, EMNLP 2023），RARR 只修订无支撑片段以保持归因（RARR, ACL 2023），CiteEval 结合查询、全文与检索上下文做细粒度引用评判（ACL 2025）。RAGTruth 提供词级幻觉标注（RAGTruth, ACL 2024），AttributionBench 说明自动归因仍难（Findings of ACL 2024），MiniCheck 证明小模型可低成本核查原子事实（MiniCheck, EMNLP 2024）；LLM-as-a-Judge 的偏差也提示评测需与人判校准（Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena, NeurIPS 2023）。</p>
+<h3 id="24-acsa">2.4 中文 ACSA 资源</h3>
+<p>现有中文资源各有缺口：ASAP 无方面词、观点词与证据跨度；zh-FoodBeverage 有四元组但仅正/负极性、无独立证据标注；Car/Digital-ASQP 规模更大、覆盖汽车与数码域，但同样无证据字段。标注研究显示，LLM 预标注在类别-极性层面可接近专家，跨度级任务仍需人工裁决；单一 gold 跨度还会低估模型能力，评估应允许同义证据（NAACL 2025）。因此，AI 预标注适合做初稿，但证据与引用仍需核验。</p>
+<p><strong>本文定位。</strong> 本文不以刷新 ABSA 抽取 F1 为目标，而是在 ASAP 与电商评论上实现分类体系参数化的抽取-验证-修复流水线，并把验证从三元组层延伸到 claim 层：报告中的每条结论必须引用 review_ids，并以 claim 级支持率衡量无支撑结论。与 PASTEL 用 LLM 裁判做候选剪枝不同，我们进一步把拒绝拆成"证据非原文"与"证据存在但语义不支撑"两类，并量化 claim 级归因的改进。</p>
+<h2 id="3">3 问题定义</h2>
+<p>给定评论集合 R 和方面类别集合 A（由运行时 taxonomy 指定），对每条评论 r 抽取三元组集合 T(r) = {(a, p, e)}，其中 a ∈ A，p ∈ {pos, neg, neutral}，e 是 r 的连续子串（证据）。</p>
+<p>验证函数 V(a, p, e, r) ∈ {0,1}：
+V = 1 当且仅当 e 是 r 的连续子串，且 e 能支持 a 与 p。</p>
+<p>报告阶段，给定品类 c 的统计与证据池，生成 claim 集合 C = {(claim_i, ids_i)}，其中 ids_i ⊆ R_c 为引用的评论 id。对每条 claim 定义：
+- groundedness：claim_i 能否由该品类的统计与证据池直接支持；
+- attribution：ids_i 中的评论原文是否直接支持 claim_i。</p>
+<p>目标是最大化 groundedness 与 attribution，同时在可控调用成本下保持方面抽取的 P/R/F1。</p>
+<h2 id="4">4 数据</h2>
+<h3 id="41-asap">4.1 ASAP（定量评测）</h3>
+<ul>
+<li>来源：Meituan-Dianping ASAP（NAACL 2021），大众点评中文餐厅评论。</li>
+<li>测试集：4,940 条评论，18 个方面类别，共 28,362 条方面-极性标签；极性分布 pos 17,523 / neutral 7,026 / neg 3,813。</li>
+<li>预处理：保留原始文本；将标签映射为 pos/neutral/neg；-2（未提及）不作为正例。平均评论长度 317 字符，最大 999 字符。</li>
+<li>使用仓库 LICENSE；报告中正式引用原论文。</li>
+</ul>
+<h3 id="42-online_shopping_10_cats">4.2 online_shopping_10_cats（系统演示与情感实验）</h3>
+<ul>
+<li>原始 62,774 条，10 个品类；清洗（NFKC、去 HTML/URL、去重、长度过滤）后 62,774 条。</li>
+<li>冻结划分：train 43,876 / val 9,402 / test 9,403，stratified by (品类, 标签)，seed=42。</li>
+<li>2k LLM 评测子集按品类分层；文档级情感为二分类 pos/neg。</li>
+</ul>
+<h3 id="43-chnsenticorp">4.3 ChnSentiCorp（备用）</h3>
+<p>12,000 条，用于外部验证（可选）。</p>
+<h2 id="5">5 方法</h2>
+<h3 id="51">5.1 抽取智能体</h3>
+<p>输入评论和 taxonomy；输出 JSON 三元组。Prompt 要求：
+- aspect 必须来自 taxonomy 的英文键；
+- 每个方面最多一次，混合情感记 neutral；
+- evidence 必须是原文连续子串，≤30 字；
+- 无方面时输出空列表；
+- 关闭 Qwen3 thinking，temperature=0。</p>
+<h3 id="52">5.2 验证智能体</h3>
+<p>两级检查：
+1. 程序化：归一化空白后判断 evidence 是否为原文子串；
+2. 语义：一次调用批量核查一条评论的所有三元组，逐条返回 aspect_supported、polarity_supported、reason。</p>
+<p>最终 passed = 子串通过 ∧ 方面支持 ∧ 极性支持。</p>
+<h3 id="53">5.3 修复智能体</h3>
+<p>对未通过的三元组，带上验证反馈重新抽取；保留已通过项，最多 2 轮；仍失败则丢弃。修复只做局部重写，不做无约束的自我修订。</p>
+<h3 id="54">5.4 聚合与带引用的报告</h3>
+<p>按品类汇总方面统计与代表性证据（每个方面/极性至多 2 条，取较短证据），生成 6–10 条 claims。要求每条 claim 引用 1–3 个 review_id，只能基于给定统计与证据，不得引入外部知识。</p>
+<h3 id="55-claim">5.5 claim 级核验与修复</h3>
+<p>对每条 claim：
+1. groundedness：用统计+证据池判断是否被直接支持；
+2. attribution：用被引用评论原文判断是否直接支持；
+3. 未通过者进入修复：改选引用、改写 claim 或删除（drop）。</p>
+<h3 id="56">5.6 成本控制</h3>
+<ul>
+<li>所有响应写入 SQLite 缓存，键为 (model, messages, params)；</li>
+<li>验证按评论批量调用；</li>
+<li>并发 8–12，适配 vLLM 的 max-num-seqs；</li>
+<li>本地推理，无外部 API 费用。</li>
+</ul>
+<h2 id="6">6 实验设置</h2>
+<h3 id="61">6.1 文档级情感</h3>
+<ul>
+<li>基线：TF-IDF 字符 1–3 gram + LR（C 在 val 上选 0.5/1/2）；BERT-base-chinese 微调（CPU，15k 训练样本，2 epoch）；Qwen3-8B zero-shot；few-shot k=6。</li>
+<li>指标：Accuracy、Macro-F1、bootstrap 95% CI、混淆矩阵。</li>
+<li>评测集：全 test（9,403）与 2k 子集（所有 LLM 方法同集）。</li>
+</ul>
+<h3 id="62-asap">6.2 方面级（ASAP）</h3>
+<ul>
+<li>四组配置：</li>
+<li>single_pass：仅抽取；</li>
+<li>verify_only：抽取+验证，丢弃失败项；</li>
+<li>evidence_only：仅程序化证据检查+修复；</li>
+<li>full：完整验证+修复。</li>
+<li>指标：方面 P/R/F1（以 (review, aspect) 对计）；匹配方面上的极性准确率；三元组宽松 F1（方面+极性）；证据子串合法率。</li>
+<li>使用同一 4,940 条测试集；taxonomy 为 ASAP 18 类。</li>
+</ul>
+<h3 id="63">6.3 报告忠实性</h3>
+<ul>
+<li>数据：电商 9 品类共 882 条（手机、平板、水果、衣服、书籍、酒店、计算机、蒙牛、热水器；前 5 类各 100 条，后 4 类各 82–100 条）。</li>
+<li>2×2：未验证/已验证 × 无引用/有引用，共 20 份报告。</li>
+<li>claim 级核验：groundedness、attribution；对 verified_cited 与 unverified_cited 报告再做 claim 修复，比较修复前后。</li>
+<li>统计：McNemar 精确检验（配对 claim）。</li>
+</ul>
+<h3 id="64">6.4 计算环境</h3>
+<p>RTX 4090 24GB（共享 vLLM，Qwen3-8B，max-model-len 8192）；14 vCPU，54GB RAM；所有推理本地完成。</p>
+<h2 id="7">7 结果</h2>
+<h3 id="71">7.1 文档级情感</h3>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>评测集</th>
+<th>Accuracy</th>
+<th>Macro-F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF-IDF 字符 n-gram + LR</td>
+<td>test 9,403</td>
+<td>0.9336</td>
+<td><strong>0.9336</strong></td>
+</tr>
+<tr>
+<td>TF-IDF 同上</td>
+<td>2k 子集</td>
+<td>0.9325</td>
+<td>0.9323</td>
+</tr>
+<tr>
+<td>Qwen3-8B zero-shot</td>
+<td>2k 子集</td>
+<td>0.8850</td>
+<td>0.8847</td>
+</tr>
+<tr>
+<td>Qwen3-8B few-shot (k=6)</td>
+<td>2k 子集</td>
+<td>0.8830</td>
+<td>0.8827</td>
+</tr>
+<tr>
+<td>BERT-base-chinese 微调</td>
+<td>—</td>
+<td>—</td>
+<td>训练中（CPU）</td>
+</tr>
+</tbody>
+</table>
+<p>讨论：本地 8B 模型零样本弱于 TF-IDF 强基线，与 NAACL 2024 "Reality Check" 的结论一致——LLM 并非在所有结构化情感任务上占优。few-shot 未提升，可能与示例固定、未做检索排序有关。</p>
+<h3 id="72-asap">7.2 ASAP 方面级</h3>
+<p>截至本稿完成时，单次抽取配置已完成（4,940 条，23,150 个三元组，耗时 1,685.7s）：</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>方面 P</th>
+<th>方面 R</th>
+<th>方面 F1</th>
+<th>极性准确率</th>
+<th>三元组宽松 F1</th>
+<th>证据合法率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单次抽取（无验证）</td>
+<td>0.7398</td>
+<td>0.6036</td>
+<td>0.6648</td>
+<td>0.6903</td>
+<td>0.4589</td>
+<td>0.9897</td>
+</tr>
+<tr>
+<td>抽取+验证（不修复）</td>
+<td>0.7480</td>
+<td>0.5887</td>
+<td>0.6589</td>
+<td>0.6987</td>
+<td>0.4604</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>仅证据子串检查+修复</td>
+<td>0.7403</td>
+<td>0.5995</td>
+<td>0.6625</td>
+<td>0.6912</td>
+<td>0.4579</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>抽取+验证+修复（完整）</td>
+<td>0.7442</td>
+<td>0.5973</td>
+<td>0.6627</td>
+<td>0.6960</td>
+<td><strong>0.4612</strong></td>
+<td>1.0000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>验证器行为分析（verify_only）</strong>：验证器拒绝了 821/23,150 个三元组（3.5%）。
+- 拒绝精确率 <strong>81.6%</strong>：被拒项中 82% 确实是 gold 错误；
+- 错误召回率仅 <strong>5.1%–6.6%</strong>：绝大多数错误（方面缺失或极性错误）仍被放行；
+- 误拒 151 条（占拒绝的 18.4%）；
+- 接受项的三元组级精确率（方面+极性都对）为 52.3%。</p>
+<p>结论：同源 Qwen3-8B 验证器是一个<strong>高精确、低召回</strong>的保守过滤器。
+- 所有验证配置都把证据合法率提升到 <strong>100%</strong>；
+- 语义验证提高了方面精确率（0.7398→0.7442~0.7480）与极性准确率（0.6903→0.6960~0.6987），但损失召回；
+- <strong>修复器恢复了 446/821 个被拒三元组（54%）</strong>，使完整配置的宽松三元组 F1 达到四组最高的 0.4612；
+- 但方面 F1 与单次抽取基本持平（0.6627 vs 0.6648），说明同源验证+修复无法显著提升整体 F1。</p>
+<p>这与 CRITIC、"LLMs Cannot Self-Correct Reasoning Yet" 的结论一致：同模型自验证难以发现自身大部分错误。验证器的价值在于<strong>精确率、可审计性和证据约束</strong>，而不是 F1；真正显著的收益出现在 claim 级归因修复（7.3 节）。</p>
+<p><strong>验证器强度的敏感性（固定 500 条子集）</strong>：我们进一步比较了宽松（默认）与严格提示词：</p>
+<table>
+<thead>
+<tr>
+<th>验证器</th>
+<th>拒绝率</th>
+<th>拒绝精确率</th>
+<th>错误召回率</th>
+<th>方面 P</th>
+<th>方面 R</th>
+<th>方面 F1</th>
+<th>宽松三元组 F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无验证</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>0.7405</td>
+<td>0.6214</td>
+<td>0.6758</td>
+<td>0.4662</td>
+</tr>
+<tr>
+<td>宽松</td>
+<td>3.5%</td>
+<td>0.816</td>
+<td>5–7%</td>
+<td>0.7460</td>
+<td>0.6043</td>
+<td>0.6677</td>
+<td>0.4684</td>
+</tr>
+<tr>
+<td>严格</td>
+<td>15.3%</td>
+<td>0.832</td>
+<td>26.1%</td>
+<td>0.7826</td>
+<td>0.5764</td>
+<td>0.6639</td>
+<td><strong>0.4819</strong></td>
+</tr>
+</tbody>
+</table>
+<p>严格提示词把错误召回率从 5–7% 提高到 26.1%，精确率提升到 0.7826，代价是召回下降；宽松三元组 F1 达到三者最高。验证器强度是一个可调的精确率-召回率旋钮，应用可按可信度需求选择。</p>
+<h3 id="73-9-882">7.3 报告忠实性（电商 9 品类，882 条）</h3>
+<p>2×2 条件与 claim 级修复结果如下（括号内为 Wilson 95% CI）：</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>claims</th>
+<th>groundedness</th>
+<th>引用支持率（修复前）</th>
+<th>引用支持率（修复后）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>unverified_uncited</td>
+<td>78</td>
+<td>79.5% [69.2, 87.0]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>unverified_cited</td>
+<td>84</td>
+<td>83.3% [73.9, 89.8]</td>
+<td>70.2% [59.8, 79.0]</td>
+<td><strong>78.6%</strong> [68.7, 86.0]</td>
+</tr>
+<tr>
+<td>verified_uncited</td>
+<td>70</td>
+<td>77.1% [66.0, 85.4]</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>verified_cited</td>
+<td>85</td>
+<td>87.1% [78.3, 92.6]</td>
+<td>75.3% [65.2, 83.2]</td>
+<td><strong>78.8%</strong> [69.0, 86.2]</td>
+</tr>
+</tbody>
+</table>
+<p>关键发现：
+1. <strong>强制引用不等于引用正确</strong>：即使要求每条 claim 引用 review_id，仍有约 25%–30% 的引用不能直接支撑结论（未验证 70.2%，验证 75.3%）。
+2. <strong>claim 级核验+修复提升归因，但对验证报告收益较小</strong>：
+   - 未验证报告：70.2% → 78.6%（修复 7 条、退化 0 条，McNemar p=0.0156）；
+   - 验证报告：75.3% → 78.8%（修复 4 条、退化 1 条，p=0.375）。
+   验证报告起点更高、可修复的错误更少；其唯一一次退化出现在"蒙牛"品类（改写后引用反而失配），说明 claim 修复并非单调可靠。
+3. <strong>合并 169 条有引用 claim</strong>：修复 11 条、退化 1 条，McNemar p=0.0063；groundedness 未下降（未验证 83.3% → 86.9%，验证 87.1% 不变）。
+4. 小样本使单条件区间较宽；合并检验与"方向一致 + 退化极少"应作为主要证据。修复的价值在<strong>去噪</strong>：对质量较差的报告管线收益更明显。</p>
+<h3 id="74-asap">7.4 错误分析（单次抽取，ASAP）</h3>
+<ul>
+<li>假阳性 6,021 个（多抽），假阴性 11,243 个（漏抽）。</li>
+<li>FP 最多的方面：Food#Recommend（1,127）、Service#Timely（944）、Food#Appearance（675）、Food#Portion（594）。</li>
+<li>FN 最多的方面：Price#Level（1,225）、Ambience#Noise（1,131）、Ambience#Space（951）、Ambience#Decoration（950）。</li>
+<li><strong>中性歧义是主要极性错误源</strong>：gold 为 neutral 的匹配项中，有 4,041 条被预测为 pos/neg；模型整体只预测了 563 次 neutral，而 gold 有 7,026 条。这提示 prompt 需要更明确地处理"正负混合/中性"情形。</li>
+<li>证据子串合法率 98.97%，说明该模型复制原文证据的能力较强；语义验证的必要性高于字面检查。</li>
+<li>典型案例见 docs/ASAP_ERROR_ANALYSIS.md。</li>
+</ul>
+<h3 id="75">7.5 成本</h3>
+<table>
+<thead>
+<tr>
+<th>运行</th>
+<th>n</th>
+<th>三元组</th>
+<th>模型调用次数</th>
+<th>每项调用</th>
+<th>墙钟时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ASAP 单次抽取</td>
+<td>4,940</td>
+<td>23,150</td>
+<td>4,940</td>
+<td>1.00</td>
+<td>1,685.7s</td>
+</tr>
+<tr>
+<td>电商单次抽取（报告样本）</td>
+<td>500</td>
+<td>847</td>
+<td>500</td>
+<td>1.00</td>
+<td>74.9s</td>
+</tr>
+<tr>
+<td>电商完整验证+修复（批量验证）</td>
+<td>500</td>
+<td>819</td>
+<td>1,003</td>
+<td>2.01</td>
+<td>82.7s</td>
+</tr>
+<tr>
+<td>电商 300 条（旧版逐条验证）</td>
+<td>300</td>
+<td>429</td>
+<td>855</td>
+<td>2.85</td>
+<td>6.0s（含缓存）</td>
+</tr>
+</tbody>
+</table>
+<p>说明：批量验证把完整流水线从 2.85 次/项降到约 2.01 次/项；所有推理走本地 vLLM，无外部 API 费用。ASAP 其余三组配置的调用次数与时间在最终版补充。</p>
+<h2 id="8">8 讨论与局限</h2>
+<ul>
+<li>域差异：ASAP 为餐饮，系统演示为电商；结论需谨慎外推。</li>
+<li>ASAP 无人工证据跨度：证据质量只能程序化校验，无法与人工跨度比对。</li>
+<li>claim 核验使用 LLM judge，存在判官偏差；样本量有限（45–47 条 claim）。</li>
+<li>验证器与抽取器同源（Qwen3-8B），可能存在同源偏好；未做跨模型验证。</li>
+<li>"验证"≠"事实核查"：我们的验证针对评论内部一致性，不检验外部事实。</li>
+<li>负面结果：LLM 零样本弱于 TF-IDF；few-shot 无增益；三元组验证对报告 groundedness 的提升有限，主要收益在 claim 级归因修复。</li>
+</ul>
+<h2 id="9">9 结论与未来工作</h2>
+<p>本文把客户之声分析从"生成洞察"推进到"可核验、可追溯的洞察"：通过抽取—验证—修复流水线和 claim 级归因核验，显著提升引用支持率，并诚实报告了 LLM 在结构化情感任务上的局限。未来工作包括：跨模型验证器、人工证据跨度标注、将 claim 级修复扩展到更多品类与领域、以及把 taxonomy 作为可学习对象。</p>
+<h2 id="10">10 小组分工</h2>
+<ul>
+<li>组员 A：选题提出、产品概念与 NoCode 原型、数据集与标注规范初稿。</li>
+<li>组员 B：需求评审、文献与展示材料协助。</li>
+<li>David Zhu：数据管线、方法实现、全部实验、系统开发、报告撰写。</li>
+<li>说明：代码实现与实验由 David 完成；AI 编程助手用于辅助实现与代码审查；所有结果均来自真实运行，可在服务器复现。</li>
+</ul>
+<h2 id="_2">附录</h2>
+<ul>
+<li>A. Prompt 模板（src/absa/prompts.py, src/report/prompts.py）</li>
+<li>B. 复现命令（README.md）</li>
+<li>C. 结果文件索引（results/）</li>
+</ul>
+<h2>附录 D：图表</h2>
+<figure><img src="figures/fig1_doc_sentiment.png" style="max-width:90%"><figcaption>图 1 文档级情感分类</figcaption></figure><figure><img src="figures/fig2_asap_per_aspect_f1.png" style="max-width:90%"><figcaption>图 2 ASAP 各方面 F1</figcaption></figure><figure><img src="figures/fig3_report_attribution.png" style="max-width:90%"><figcaption>图 3 引用支持率修复前后</figcaption></figure><figure><img src="figures/fig4_polarity_confusion.png" style="max-width:90%"><figcaption>图 4 极性混淆矩阵</figcaption></figure>
+</body></html>

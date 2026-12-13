@@ -1,0 +1,16 @@
+{
+  "model": "qwen3-8b",
+  "config": "full",
+  "taxonomy": "asap",
+  "n_reviews": 4940,
+  "n_accepted_triples": 22775,
+  "n_rejected_triples": 1118,
+  "elapsed_seconds": 3.4,
+  "output": "/home/jsjb/data/nlp_final/trustvoc/results/absa_asap_full.jsonl",
+  "input": "data/interim/asap_test.csv",
+  "config_params": {
+    "use_verifier": true,
+    "use_repair": true,
+    "verify_mode": "full"
+  }
+}

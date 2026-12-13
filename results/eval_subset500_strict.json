@@ -1,0 +1,114 @@
+{
+  "n_reviews": 500,
+  "n_missing_prediction": 0,
+  "aspect": {
+    "precision": 0.7826492537313433,
+    "recall": 0.5764342150463758,
+    "f1": 0.663897131552918,
+    "tp": 1678,
+    "fp": 466,
+    "fn": 1233
+  },
+  "polarity_accuracy_on_matched": 0.7258641239570918,
+  "triple": {
+    "strict_supported": false,
+    "loose_precision": 0.5680970149253731,
+    "loose_recall": 0.4184129165235314,
+    "loose_f1": 0.48189910979228484
+  },
+  "evidence_substring_validity_rate": 1.0,
+  "n_evidence_checked": 2144,
+  "per_aspect": {
+    "Ambience#Decoration": {
+      "tp": 107,
+      "fp": 11,
+      "fn": 111
+    },
+    "Ambience#Noise": {
+      "tp": 26,
+      "fp": 3,
+      "fn": 111
+    },
+    "Ambience#Sanitary": {
+      "tp": 92,
+      "fp": 15,
+      "fn": 75
+    },
+    "Ambience#Space": {
+      "tp": 90,
+      "fp": 32,
+      "fn": 107
+    },
+    "Food#Appearance": {
+      "tp": 62,
+      "fp": 41,
+      "fn": 73
+    },
+    "Food#Portion": {
+      "tp": 156,
+      "fp": 44,
+      "fn": 55
+    },
+    "Food#Recommend": {
+      "tp": 43,
+      "fp": 103,
+      "fn": 36
+    },
+    "Food#Taste": {
+      "tp": 389,
+      "fp": 6,
+      "fn": 93
+    },
+    "Location#Downtown": {
+      "tp": 16,
+      "fp": 14,
+      "fn": 74
+    },
+    "Location#Easy_to_find": {
+      "tp": 67,
+      "fp": 36,
+      "fn": 28
+    },
+    "Location#Transportation": {
+      "tp": 56,
+      "fp": 1,
+      "fn": 46
+    },
+    "Price#Cost_effective": {
+      "tp": 70,
+      "fp": 36,
+      "fn": 39
+    },
+    "Price#Discount": {
+      "tp": 83,
+      "fp": 13,
+      "fn": 74
+    },
+    "Price#Level": {
+      "tp": 107,
+      "fp": 5,
+      "fn": 164
+    },
+    "Service#Hospitality": {
+      "tp": 202,
+      "fp": 12,
+      "fn": 71
+    },
+    "Service#Parking": {
+      "tp": 20,
+      "fp": 0,
+      "fn": 17
+    },
+    "Service#Queue": {
+      "tp": 34,
+      "fp": 18,
+      "fn": 44
+    },
+    "Service#Timely": {
+      "tp": 58,
+      "fp": 76,
+      "fn": 15
+    }
+  },
+  "n_subset": 500
+}

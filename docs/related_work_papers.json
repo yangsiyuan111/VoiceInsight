@@ -1,0 +1,258 @@
+[
+  {
+    "title": "PASTEL: Polarity-Aware Sentiment Triplet Extraction with LLM-as-a-Judge",
+    "venue": "Findings of ACL 2025",
+    "year": "2025",
+    "key_idea": "Decomposes aspect sentiment triplet extraction into structured subtasks: fine-tuned LLMs separately extract aspect terms and polarity-aware opinion-sentiment sets, a Cartesian product forms candidate triples, and an LLM-as-a-Judge validates and prunes the candidates.",
+    "relevance": "This is the closest published analogue of our verifier agent, i.e., a separate LLM judge that filters candidate aspect-polarity-evidence triples after extraction, and our ablation (12.1% rejected by the full verifier vs. 1.2% by a substring check) is a direct extension of this design.",
+    "url": "https://aclanthology.org/2025.findings-acl.1309/"
+  },
+  {
+    "title": "Sentiment Analysis in the Era of Large Language Models: A Reality Check",
+    "venue": "Findings of NAACL 2024",
+    "year": "2024",
+    "key_idea": "Evaluates LLMs on 13 sentiment tasks over 26 datasets and finds they handle simple sentiment classification but lag behind domain-fine-tuned small models on complex structured tasks such as ABSA, while outperforming small models in few-shot settings; proposes the SentiEval benchmark.",
+    "relevance": "It supplies the empirical backdrop for our own result that zero-shot Qwen3-8B (0.8847 Macro-F1) trails a TF-IDF+LR baseline (0.9323), motivating verification and claim-level attribution instead of trusting raw LLM output.",
+    "url": "https://aclanthology.org/2024.findings-naacl.246/"
+  },
+  {
+    "title": "Is Compound Aspect-Based Sentiment Analysis Addressed by LLMs?",
+    "venue": "Findings of EMNLP 2024",
+    "year": "2024",
+    "key_idea": "Introduces ChatABSA, a constrained-prompt plus post-processing framework, and benchmarks ChatGPT/LLaMA on 5 compound ABSA tasks over 8 datasets; LLMs beat few-shot supervised baselines and sometimes even fully supervised ones, but generally still trail SOTA fine-tuned models.",
+    "relevance": "It provides a reusable protocol for measuring LLM extraction of aspect-polarity tuples and documents where LLM extraction breaks, directly informing our extractor prompts and our error taxonomy for the verifier.",
+    "url": "https://aclanthology.org/2024.findings-emnlp.460/"
+  },
+  {
+    "title": "Single Ground Truth Is Not Enough: Adding Flexibility to Aspect-Based Sentiment Analysis Evaluation",
+    "venue": "NAACL 2025 (Long Papers)",
+    "year": "2025",
+    "key_idea": "Proposes a fully automated pipeline that augments ABSA evaluation sets with alternative valid aspect and opinion span annotations, showing that single-answer gold labels understate LLM span-extraction ability (up to 10 percentage points higher Kendall's Tau agreement with humans).",
+    "relevance": "It directly informs our annotation and evaluation design: evidence spans have many valid surface forms, so allowing multiple valid evidence substrings or fuzzy matching is fairer than a single exact gold span when we compute inter-annotator agreement and Kappa on the 300-review set.",
+    "url": "https://aclanthology.org/2025.naacl-long.603/"
+  },
+  {
+    "title": "Instruction Tuning with Retrieval-based Examples Ranking for Aspect-based Sentiment Analysis",
+    "venue": "Findings of ACL 2024",
+    "year": "2024",
+    "key_idea": "Uses the language model itself as a scorer to rank candidate in-context examples by output likelihood, labels examples as positive/negative by rank, and alternates training of the retriever and the LM to build better instruction prompts for ABSA generation across three subtasks.",
+    "relevance": "It explains why our fixed k=6 few-shot prompt produced no gain and shows that example selection/ranking, not just adding shots, is the lever to pull if we revisit few-shot extraction.",
+    "url": "https://aclanthology.org/2024.findings-acl.284/"
+  },
+  {
+    "title": "DS2-ABSA: Dual-Stream Data Synthesis with Label Refinement for Few-Shot Aspect-Based Sentiment Analysis",
+    "venue": "ACL 2025 (Long Papers)",
+    "year": "2025",
+    "key_idea": "Synthesizes few-shot ABSA training data from two complementary perspectives (key-point-driven and instance-driven) and adds a label refinement module that corrects LLM-generated labels that drift from task requirements.",
+    "relevance": "It mirrors the AI-prefill plus human-verify annotation workflow we are using for the 300-review gold set, and its label-refinement module is a direct template for our repair agent when pre-filled aspect/polarity labels are inconsistent.",
+    "url": "https://aclanthology.org/2025.acl-long.752/"
+  },
+  {
+    "title": "Aspect-Based Sentiment Analysis with Syntax-Opinion-Sentiment Reasoning Chain",
+    "venue": "COLING 2025",
+    "year": "2025",
+    "key_idea": "Proposes Syn-Chain, a multi-step zero-shot reasoning chain that first analyzes syntactic dependencies, then extracts opinion terms, then classifies sentiment, and distills GPT-3.5-generated chains into smaller LLMs to reach state-of-the-art ABSA performance.",
+    "relevance": "It offers a concrete zero-shot prompt decomposition (syntax to opinion to polarity) that we can adapt for our extractor agent on Chinese restaurant/e-commerce reviews, and its distillation route matches our Qwen3-8B deployment constraints.",
+    "url": "https://aclanthology.org/2025.coling-main.210/"
+  },
+  {
+    "title": "Error Comparison Optimization for Large Language Models on Aspect-Based Sentiment Analysis",
+    "venue": "ACL 2025 (Long Papers)",
+    "year": "2025",
+    "key_idea": "Trains ABSA LLMs with comparative error pairs, contrasting acceptable versus severe model errors via calibration losses, so the model learns to perceive error severity instead of only matching reference labels.",
+    "relevance": "It formalizes the graded-error notion our verifier applies (evidence present but non-supporting vs. outright wrong) and suggests how rejected triples from the verifier could be fed back to improve the extractor.",
+    "url": "https://aclanthology.org/2025.acl-long.913/"
+  },
+  {
+    "title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+    "venue": "Findings of ACL",
+    "year": "2024",
+    "key_idea": "A four-stage prompting loop: draft an initial answer, plan targeted verification questions, answer each question independently so verification is not biased by the draft, then revise the answer using the verified facts. It substantially reduces hallucination on list QA, closed-book QA, and long-form biography generation.",
+    "relevance": "It is the closest template for our extractor-verifier-repair loop, and its factored 'verify without seeing the draft' design directly motivates a verifier that sees only the review text plus the extracted triple, not the extractor's rationale.",
+    "url": "https://aclanthology.org/2024.findings-acl.212/"
+  },
+  {
+    "title": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing",
+    "venue": "ICLR",
+    "year": "2024",
+    "key_idea": "A verify-then-correct framework in which an LLM critiques its own output by interacting with external tools (search engine, code interpreter, toxicity classifier) and then revises it; the ablation 'CRITIC without tools' shows that self-critique alone yields marginal or negative gains.",
+    "relevance": "It justifies treating exact-substring evidence matching as an external, non-negotiable check and predicts that our grounded semantic verifier should outperform asking the extractor to self-critique its own triples.",
+    "url": "https://openreview.net/forum?id=Sx038qxjek"
+  },
+  {
+    "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+    "venue": "ICLR",
+    "year": "2024",
+    "key_idea": "A systematic study of intrinsic self-correction showing that, without external feedback, LLMs rarely fix reasoning errors and often degrade their answers; apparent gains in prior work are attributed to self-consistency/voting or prompt-design artifacts.",
+    "relevance": "It motivates our architectural separation of extractor and verifier and predicts that repair must be conditioned on verifier feedback rather than unconstrained self-revision by the same model.",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/8b4add8b0aa8749d80a34ca5d941c355-Abstract-Conference.html"
+  },
+  {
+    "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+    "venue": "NeurIPS",
+    "year": "2023",
+    "key_idea": "A single LLM generates an initial output, produces its own feedback on it, and iteratively refines the output without extra training or supervision, reporting roughly 20% average improvement across seven tasks while failing to improve with weaker models.",
+    "relevance": "It is the canonical baseline for our repair agent and its weakness on smaller models supports giving Qwen3-8B structured verifier feedback instead of free-form self-refinement.",
+    "url": "https://papers.nips.cc/paper_files/paper/2023/hash/91edff07232fb1b55a505a9e9f6c0ff3-Abstract-Conference.html"
+  },
+  {
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "venue": "ICLR",
+    "year": "2023",
+    "key_idea": "Instead of greedy decoding, sample a diverse set of reasoning paths and marginalize over them by selecting the most consistent answer, which improves arithmetic and commonsense reasoning substantially over standard chain-of-thought prompting.",
+    "relevance": "It provides a cheap uncertainty signal for ABSA extraction (low agreement across k sampled aspect-polarity triples can flag candidates for verification or human review) and is the standard baseline our verifier must beat.",
+    "url": "https://openreview.net/forum?id=1PL1NIMMrw"
+  },
+  {
+    "title": "RARR: Researching and Revising What Language Models Say, Using Language Models",
+    "venue": "ACL",
+    "year": "2023",
+    "key_idea": "A post-hoc research-and-revision system that retrieves evidence for spans of a generated text and edits only the unsupported spans, making the output attributable while maximally preserving the original supported content.",
+    "relevance": "It is directly analogous to our insight-report stage, where every claim must cite review_ids and repair should minimally revise unsupported claims rather than regenerate the whole report.",
+    "url": "https://aclanthology.org/2023.acl-long.910/"
+  },
+  {
+    "title": "VeriScore: Evaluating the Factuality of Verifiable Claims in Long-Form Text Generation",
+    "venue": "Findings of EMNLP",
+    "year": "2024",
+    "key_idea": "Decompose a long-form output into atomic claims, filter to only verifiable claims, and verify each claim against retrieved evidence to compute claim-level precision and recall rather than a single document-level factuality score.",
+    "relevance": "It supplies the evaluation formulation for our claim-level attribution metric: treat each report claim as verifiable or unverifiable and measure the supported-claim rate against the review_ids it cites.",
+    "url": "https://aclanthology.org/2024.findings-emnlp.552/"
+  },
+  {
+    "title": "Small Language Models Need Strong Verifiers to Self-Correct Reasoning",
+    "venue": "Findings of ACL",
+    "year": "2024",
+    "key_idea": "Shows that models of 13B parameters or fewer can be fine-tuned into better refiners, but self-correction remains bottlenecked by weak self-verification; reliable gains require a strong external verifier to decide when and how to correct.",
+    "relevance": "It matches our local Qwen3-8B setting and predicts that verifier strength, not extractor strength, is the limiting factor, directly supporting our verifier-strength and evidence-only-check ablations.",
+    "url": "https://aclanthology.org/2024.findings-acl.924/"
+  },
+  {
+    "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+    "venue": "EMNLP 2023",
+    "year": "2023",
+    "key_idea": "Decomposes a long-form generation into atomic facts and reports factual precision as the fraction of facts supported by a trusted knowledge source. An automated estimator uses retrieval plus a strong LM and stays within about 2% of human judgment, enabling cheap evaluation of thousands of generations.",
+    "relevance": "Provides the core claim-level metric for our insight reports: split each report into atomic claims, require each claim to be entailed by its cited review_ids, and report the supported-claim rate (equivalently, the unsupported-insight rate). Its decompose-then-verify design maps directly onto our extractor and verifier stages.",
+    "url": "https://aclanthology.org/2023.emnlp-main.741/"
+  },
+  {
+    "title": "Enabling Large Language Models to Generate Text with Citations",
+    "venue": "EMNLP 2023",
+    "year": "2023",
+    "key_idea": "Introduces ALCE, the first reproducible benchmark for evaluating LLM generation with citations over ASQA, QAMPARI, and ELI5. It defines automatic metrics for fluency, correctness, and citation quality, where citation recall and precision are computed by checking whether cited passages entail each generated statement.",
+    "relevance": "Citation recall and precision transfer directly to claims citing review_ids: recall is the fraction of claims fully supported by at least one cited review, and precision is the fraction of review citations that actually entail their claim. The NLI-based implementation gives us an automatic attribution metric to complement human spot-checks.",
+    "url": "https://aclanthology.org/2023.emnlp-main.398/"
+  },
+  {
+    "title": "RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models",
+    "venue": "ACL 2024",
+    "year": "2024",
+    "key_idea": "Releases roughly 18,000 naturally generated RAG responses from diverse LLMs with manual case-level and word-level hallucination annotations plus intensity ratings. It benchmarks hallucination detection methods and shows that a small fine-tuned LM can be competitive with GPT-4-based prompting for detection and can also mitigate hallucination.",
+    "relevance": "Supplies a hallucination typology and annotation protocol we can adapt to review-grounded insight reports. Word-level span annotations let us measure whether our verifier localizes the unsupported part of a claim, and its detector benchmark informs verifier design and training rather than relying only on prompting.",
+    "url": "https://aclanthology.org/2024.acl-long.585/"
+  },
+  {
+    "title": "AttributionBench: How Hard is Automatic Attribution Evaluation?",
+    "venue": "Findings of ACL 2024",
+    "year": "2024",
+    "key_idea": "Unifies seven attribution datasets into a single binary claim-evidence support benchmark with in-distribution and out-of-distribution splits. Even a fine-tuned GPT-3.5 reaches only about 80 macro-F1, and error analysis shows fine-grained information insensitivity (dates, names, numbers) is the dominant failure mode.",
+    "relevance": "Demonstrates that automatic claim-evidence attribution remains hard, which justifies our dedicated verifier plus repair stage and human spot-checks instead of trusting an LLM judge end-to-end. Its error taxonomy directly informs verifier prompts and adversarial test cases for review-id citations.",
+    "url": "https://aclanthology.org/2024.findings-acl.886/"
+  },
+  {
+    "title": "MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents",
+    "venue": "EMNLP 2024",
+    "year": "2024",
+    "key_idea": "Trains small fact-checking models on synthetic data generated by GPT-4 to verify each atomic fact in a claim against grounding documents. The 770M MiniCheck-FT5 matches GPT-4 accuracy on the unified LLM-AggreFact benchmark at roughly 400x lower cost and handles evidence synthesized across sentences.",
+    "relevance": "A strong candidate backbone for our verifier: given a claim and the text of its cited reviews, it predicts supported versus unsupported cheaply enough to run over hundreds of claims per report. Cross-sentence handling matters when one claim aggregates evidence from multiple reviews.",
+    "url": "https://aclanthology.org/2024.emnlp-main.499/"
+  },
+  {
+    "title": "Long-form factuality in large language models",
+    "venue": "NeurIPS 2024",
+    "year": "2024",
+    "key_idea": "Builds LongFact, a benchmark of fact-seeking prompts across 38 topics, and proposes SAFE, an LLM-agent autorater that decomposes a response into individual facts, rewrites each fact to be self-contained, filters irrelevant facts, and verifies each through multi-step search. The F1@K metric balances factual precision against recall relative to a desired response length, and SAFE agrees with human annotators about 72% of the time at over 20x lower cost.",
+    "relevance": "The closest methodological template for our agentic pipeline: decompose an insight report into claims, decontextualize each claim, judge relevance to the requested aspect, then verify it against the cited reviews. F1@K offers a principled way to trade off unsupported claims against coverage of useful insights.",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/937ae0e83eb08d2cb8627fe1def8c751-Paper-Conference.pdf"
+  },
+  {
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+    "venue": "NeurIPS 2023 (Datasets and Benchmarks Track)",
+    "year": "2023",
+    "key_idea": "Systematically studies whether strong LLMs can substitute for human evaluators using MT-Bench and Chatbot Arena. GPT-4-class judges reach over 80% agreement with human preferences, comparable to human-human agreement, but the paper documents position, verbosity, and self-enhancement biases and proposes mitigations.",
+    "relevance": "Our claim-level evaluation will likely use an LLM judge, so this paper supplies the validation protocol: measure agreement against human annotators, randomize presentation order, control for verbosity, and avoid using a model to judge its own outputs. It also cautions that judge scores alone are not evidence of faithfulness.",
+    "url": "https://papers.nips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html"
+  },
+  {
+    "title": "CiteEval: Principle-Driven Citation Evaluation for Source Attribution",
+    "venue": "ACL 2025",
+    "year": "2025",
+    "key_idea": "Argues that binary or ternary NLI supportiveness is too coarse for citation evaluation. CiteEval judges a citation using the user query, generated text, cited source, and the full retrieval context, with principle-driven fine-grained criteria and six citation-edit actions; it introduces the CiteBench human-annotated benchmark and CiteEval-Auto metrics that correlate strongly with human judgments.",
+    "relevance": "The most directly aligned work for review-id citations: a claim's citation should be assessed against all retrieved reviews, not only the cited one, and errors should be diagnosed as missing evidence, misleading citation, redundancy, and similar categories. Those categories can drive our repair agent and yield a richer error analysis than a single supported/unsupported rate.",
+    "url": "https://aclanthology.org/2025.acl-long.1574/"
+  },
+  {
+    "title": "ASAP: A Chinese Review Dataset Towards Aspect Category Sentiment Analysis and Rating Prediction",
+    "venue": "NAACL-HLT 2021",
+    "year": "2021",
+    "key_idea": "Meituan-Dianping's ASAP is a large-scale Chinese restaurant/O2O review benchmark: 46,730 Dianping reviews, 18 fine-grained aspect categories, a 5-star rating, and per-aspect polarity labels (positive/neutral/negative/not-mentioned), split 36,850/4,940/4,940 for train/dev/test. It defines joint aspect-category sentiment analysis (ACSA) and rating prediction, but the gold labels are category-polarity pairs rather than full aspect-opinion-evidence quadruples.",
+    "relevance": "The domain anchor and the dataset named in the project. Use it for Chinese restaurant ACSA, neutral-class calibration, and domain pretraining. Critical gap for the pipeline: ASAP has no aspect-term, opinion-term, or evidence-span annotations, so it cannot directly evaluate the evidence-substring verifier or claim-level attribution; those require a re-annotated subset or a quad dataset such as zh-FoodBeverage. Data: github.com/Meituan-Dianping/asap.",
+    "url": "https://aclanthology.org/2021.naacl-main.167/"
+  },
+  {
+    "title": "Aspect-Category-Opinion-Sentiment Quadruple Extraction with Implicit Aspects and Opinions",
+    "venue": "ACL-IJCNLP 2021",
+    "year": "2021",
+    "key_idea": "Introduces the ACOS quadruple task: extract every (aspect term, aspect category, opinion term, sentiment) tuple from a review sentence, including implicit aspects and implicit opinions (often NULL spans). Releases Restaurant-ACOS, an extension of SemEval Restaurant, and Laptop-ACOS, both fully annotated for quadruples and implicit cases.",
+    "relevance": "Canonical schema for the extractor's output and the clearest source of implicit-aspect/implicit-opinion test cases for the verifier and repair agent. Important caveat: although the project brief groups ACOS with Chinese datasets, both ACOS datasets are English (restaurant/laptop), not Chinese. Use them for schema design and implicit-case stress tests, and use zh-FoodBeverage or Car-ASQP for Chinese evaluation.",
+    "url": "https://aclanthology.org/2021.acl-long.29/"
+  },
+  {
+    "title": "A Unified One-Step Solution for Aspect Sentiment Quad Prediction",
+    "venue": "Findings of ACL 2023",
+    "year": "2023",
+    "key_idea": "Releases en-Phone and zh-FoodBeverage, described as the first Chinese ASQP dataset: 9,570 food-and-beverage review samples with about 24,973 quadruples, high quadruple density, positive/negative polarity only, and NULL for implicit aspect/opinion. Proposes One-ASQP, a one-step token-pair tagging model that detects aspect categories and aspect-opinion-sentiment triplets simultaneously.",
+    "relevance": "The closest public Chinese ASQP benchmark for the pipeline: same (aspect, category, opinion, sentiment) structure and a food-delivery/e-commerce domain. Its opinion spans can seed the evidence field, but it has no separate evidence annotation and no neutral label, so add evidence verification and neutral cases from ASAP/online_shopping. Data: github.com/Datastory-CN/ASQP-Datasets.",
+    "url": "https://aclanthology.org/2023.findings-acl.777/"
+  },
+  {
+    "title": "An Empirical Study of Benchmarking Chinese Aspect Sentiment Quad Prediction",
+    "venue": "arXiv preprint (arXiv:2311.01713)",
+    "year": "2023",
+    "key_idea": "Builds Car-ASQP (10,894 samples) and Digital-ASQP (10,580 samples) from Chinese forums, news, JD/Taobao, Xiaohongshu and Weibo, with much longer sentences, about 3.5 quads per sentence, rich aspect categories, and 7:1.5:1.5 splits. Benchmarks ASQP baselines and GPT-3.5, finding weak zero-shot quad performance and NEU/NEG confusion.",
+    "relevance": "Largest Chinese e-commerce-oriented ASQP resource for cross-domain robustness: train on food/restaurant data, test on car/digital reviews. It has no implicit aspects, so it will not exercise implicit-aspect repair, but its GPT results support the project's 'LLM alone is not enough' motivation and give a Chinese stress test for the extractor/verifier. Data in the Datastory ASQP repo.",
+    "url": "https://arxiv.org/abs/2311.01713"
+  },
+  {
+    "title": "FOCUS: A Fine-Grained Customer-Oriented Sentiment Dialogue Summarization Dataset for Chinese Customer Service",
+    "venue": "Findings of ACL 2026",
+    "year": "2026",
+    "key_idea": "Chinese e-commerce customer-service dataset built on JD.com dialogue data: 12,948 dialogues annotated with multi-level aspects, aspect-level sentiment polarity, opinion content, emotions, and customer-oriented formatted/free-style sentiment summaries. Proposes a three-stage construction pipeline and benchmarks summarization models, including a Chain-of-Thought baseline.",
+    "relevance": "Recent top-conference Chinese e-commerce sentiment work and the closest analogue to the project's insight-report layer: it explicitly evaluates whether generated summaries keep aspect and sentiment aligned. Caveat: it is dialogue summarization, not review-level quadruple extraction or claim-level citation, so use it for aspect-taxonomy design and faithfulness evaluation ideas, not as a direct ABSA benchmark. Its summary-level faithfulness metric still falls short of claim-level review_id attribution, which is the project's novelty.",
+    "url": "https://aclanthology.org/2026.findings-acl.1141/"
+  },
+  {
+    "title": "Do we still need Human Annotators? Prompting Large Language Models for Aspect Sentiment Quad Prediction",
+    "venue": "XLLM 2025 (ACL workshop)",
+    "year": "2025",
+    "key_idea": "Evaluates zero- and few-shot LLMs on ASQP across five datasets. In the 20-shot Rest16 setting LLMs reach F1 51.54 versus 60.39 for the fine-tuned MvP model; on TASD they reach 68.93 (30-shot) versus 72.76. The authors conclude that LLMs can reduce the need for extensive manual annotation but human annotators remain essential for optimal performance.",
+    "relevance": "Direct evidence on the user's question: AI can pre-annotate ASQP and cut labeling effort, but the roughly 9-point gap on full quads means it should not be treated as gold. Supports the project's LLM-prefill plus human-correction workflow and motivates the verifier/repair stage; also a citable baseline for 'LLM annotation is not enough'.",
+    "url": "https://aclanthology.org/2025.xllm-1.15/"
+  },
+  {
+    "title": "Annotation Quality in Aspect-Based Sentiment Analysis: A Case Study Comparing Experts, Students, Crowdworkers, and Large Language Models",
+    "venue": "RESOURCEFUL 2026 (LREC 2026 workshop)",
+    "year": "2026",
+    "key_idea": "German ABSA case study that re-annotates an existing dataset with experts to create gold, then compares experts, students, crowdworkers, and LLMs using inter-annotator agreement (micro-F1, Krippendorff's alpha) and downstream ACSA/TASD performance. Reports that LLM annotations approach expert level on ACSA but only student/crowdworker level on span-level TASD, and that high agreement does not necessarily imply high label quality; includes cost/effort analysis.",
+    "relevance": "Most directly relevant to the annotation plan: AI pre-annotation is defensible for category-polarity labels, but span-level aspect/evidence annotation still needs human adjudication. The 'high IAA does not equal high quality' finding is a warning for the project's Kappa plan: report agreement alongside downstream/verification quality. German rather than Chinese, but the annotator-comparison design transfers directly; no Chinese-specific head-to-head LLM-vs-human ABSA annotation study surfaced in this survey, which is a gap the project can fill.",
+    "url": "https://aclanthology.org/2026.resourceful-4.8/"
+  },
+  {
+    "title": "AnnoABSA: A Web-Based Annotation Tool for Aspect-Based Sentiment Analysis with Retrieval-Augmented Suggestions",
+    "venue": "LREC 2026",
+    "year": "2026",
+    "key_idea": "Open-source web annotation tool covering the full ABSA task spectrum (ACD, TASD, ASQP, etc.), with optional LLM retrieval-augmented suggestions: it retrieves the 10 most similar already-annotated examples and adds them as few-shot prompts, so suggestions improve as annotation progresses. A controlled user study with expert annotators reports a 30.51% reduction in annotation time; RAG-based sampling beats random few-shot sampling by up to about 6 points.",
+    "relevance": "Closest published precedent for the project's HTML annotation tool. It validates the 'AI pre-annotate, human verify' workflow and suggests a concrete improvement: retrieve similar already-labeled reviews as few-shot context instead of using a fixed prompt, while keeping the human annotator in control. The 30.51% time reduction is a concrete label-efficiency number for the report. Code: github.com/NilsHellwig/AnnoABSA.",
+    "url": "https://aclanthology.org/2026.lrec-1.634/"
+  }
+]

@@ -1,0 +1,9 @@
+datasets
+scikit-learn
+openai
+plotly
+jieba
+scipy
+pyyaml
+python-dotenv
+tqdm

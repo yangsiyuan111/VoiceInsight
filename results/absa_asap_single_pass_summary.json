@@ -1,0 +1,15 @@
+{
+  "model": "qwen3-8b",
+  "config": "single_pass",
+  "taxonomy": "asap",
+  "n_reviews": 4940,
+  "n_accepted_triples": 23150,
+  "n_rejected_triples": 0,
+  "elapsed_seconds": 1685.7,
+  "output": "/home/jsjb/data/nlp_final/trustvoc/results/absa_asap_single_pass.jsonl",
+  "input": "data/interim/asap_test.csv",
+  "config_params": {
+    "use_verifier": false,
+    "use_repair": false
+  }
+}

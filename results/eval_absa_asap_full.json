@@ -1,0 +1,113 @@
+{
+  "n_reviews": 4931,
+  "n_missing_prediction": 0,
+  "aspect": {
+    "precision": 0.7441686799912146,
+    "recall": 0.5973133065369156,
+    "f1": 0.6627026815576897,
+    "tp": 16941,
+    "fp": 5824,
+    "fn": 11421
+  },
+  "polarity_accuracy_on_matched": 0.6960037778171301,
+  "triple": {
+    "strict_supported": false,
+    "loose_precision": 0.5179442126070722,
+    "loose_recall": 0.4157323178901347,
+    "loose_f1": 0.4612435699336945
+  },
+  "evidence_substring_validity_rate": 1.0,
+  "n_evidence_checked": 22765,
+  "per_aspect": {
+    "Ambience#Decoration": {
+      "tp": 1181,
+      "fp": 100,
+      "fn": 954
+    },
+    "Ambience#Noise": {
+      "tp": 306,
+      "fp": 85,
+      "fn": 1137
+    },
+    "Ambience#Sanitary": {
+      "tp": 851,
+      "fp": 270,
+      "fn": 782
+    },
+    "Ambience#Space": {
+      "tp": 788,
+      "fp": 338,
+      "fn": 955
+    },
+    "Food#Appearance": {
+      "tp": 527,
+      "fp": 644,
+      "fn": 728
+    },
+    "Food#Portion": {
+      "tp": 1492,
+      "fp": 584,
+      "fn": 606
+    },
+    "Food#Recommend": {
+      "tp": 449,
+      "fp": 1108,
+      "fn": 412
+    },
+    "Food#Taste": {
+      "tp": 3843,
+      "fp": 71,
+      "fn": 836
+    },
+    "Location#Downtown": {
+      "tp": 201,
+      "fp": 148,
+      "fn": 669
+    },
+    "Location#Easy_to_find": {
+      "tp": 722,
+      "fp": 393,
+      "fn": 260
+    },
+    "Location#Transportation": {
+      "tp": 576,
+      "fp": 85,
+      "fn": 402
+    },
+    "Price#Cost_effective": {
+      "tp": 675,
+      "fp": 433,
+      "fn": 402
+    },
+    "Price#Discount": {
+      "tp": 882,
+      "fp": 179,
+      "fn": 674
+    },
+    "Price#Level": {
+      "tp": 1175,
+      "fp": 74,
+      "fn": 1260
+    },
+    "Service#Hospitality": {
+      "tp": 2018,
+      "fp": 123,
+      "fn": 785
+    },
+    "Service#Parking": {
+      "tp": 182,
+      "fp": 32,
+      "fn": 144
+    },
+    "Service#Queue": {
+      "tp": 485,
+      "fp": 242,
+      "fn": 243
+    },
+    "Service#Timely": {
+      "tp": 588,
+      "fp": 915,
+      "fn": 172
+    }
+  }
+}

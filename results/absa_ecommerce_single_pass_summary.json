@@ -1,0 +1,15 @@
+{
+  "model": "qwen3-8b",
+  "config": "single_pass",
+  "taxonomy": "ecommerce",
+  "n_reviews": 382,
+  "n_accepted_triples": 638,
+  "n_rejected_triples": 0,
+  "elapsed_seconds": 35.2,
+  "output": "results/absa_ecommerce_single_pass_extra.jsonl",
+  "input": "data/interim/report_sample_extra.csv",
+  "config_params": {
+    "use_verifier": false,
+    "use_repair": false
+  }
+}

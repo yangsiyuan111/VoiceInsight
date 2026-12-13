@@ -1,0 +1,50 @@
+{
+  "accuracy": 0.885,
+  "macro_f1": 0.8847454025943309,
+  "weighted_f1": 0.8844799712565057,
+  "per_class": {
+    "neg": {
+      "precision": 0.8153980752405949,
+      "recall": 0.9800210304942166,
+      "f1": 0.8901623686723973,
+      "support": 951
+    },
+    "pos": {
+      "precision": 0.9778296382730455,
+      "recall": 0.7988560533841754,
+      "f1": 0.8793284365162645,
+      "support": 1049
+    }
+  },
+  "confusion_matrix": [
+    [
+      932,
+      19
+    ],
+    [
+      211,
+      838
+    ]
+  ],
+  "labels": [
+    "neg",
+    "pos"
+  ],
+  "n": 2000,
+  "bootstrap_ci_macro_f1": {
+    "mean": 0.8849205057336907,
+    "ci95": [
+      0.8692672501188016,
+      0.8988700179285865
+    ]
+  },
+  "model": "qwen3-8b",
+  "prompt_version": "sentiment_v1",
+  "mode": "zero_shot",
+  "n_total": 2000,
+  "n_valid": 2000,
+  "invalid_rate": 0.0,
+  "elapsed_seconds": 60.9,
+  "total_tokens": 263241,
+  "avg_tokens_per_item": 131.6
+}

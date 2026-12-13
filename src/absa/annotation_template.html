@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>VoiceInsight ABSA 标注工具 v1</title>
+<style>
+  :root { --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e8eaf0; --muted:#9aa3b2;
+          --accent:#4f8cff; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --line:#2a2f3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         background:var(--bg); color:var(--fg); height:100vh; display:flex; flex-direction:column; }
+  header { padding:10px 16px; background:var(--panel); border-bottom:1px solid var(--line);
+           display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .progress { font-size:13px; color:var(--muted); }
+  .spacer { flex:1; }
+  button { background:var(--panel2); color:var(--fg); border:1px solid var(--line);
+           border-radius:6px; padding:6px 10px; cursor:pointer; font-size:13px; }
+  button:hover { border-color:var(--accent); }
+  button.ok { background:var(--ok); border-color:var(--ok); color:#04120a; }
+  input, select, textarea { background:#12151b; color:var(--fg); border:1px solid var(--line);
+           border-radius:5px; padding:5px 7px; font-size:13px; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
+  .layout { flex:1; display:flex; min-height:0; }
+  aside { width:270px; overflow:auto; border-right:1px solid var(--line); background:var(--panel); }
+  aside .item { padding:7px 10px; border-bottom:1px solid var(--line); cursor:pointer; font-size:12px; }
+  aside .item:hover { background:var(--panel2); }
+  aside .item.active { background:#22304d; }
+  aside .item .meta { color:var(--muted); }
+  .badge { display:inline-block; padding:1px 6px; border-radius:10px; font-size:11px; margin-left:6px; }
+  .badge.done { background:#12351f; color:#5ee08a; }
+  .badge.pending { background:#33270f; color:#f5b84d; }
+  main { flex:1; overflow:auto; padding:18px 22px; }
+  .review-text { background:var(--panel2); border:1px solid var(--line); border-radius:8px;
+                 padding:12px 14px; line-height:1.7; font-size:15px; white-space:pre-wrap; }
+  .review-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; color:var(--muted); font-size:13px; }
+  table { width:100%; border-collapse:collapse; margin-top:14px; }
+  th, td { padding:6px 6px; text-align:left; font-size:13px; vertical-align:top; }
+  th { color:var(--muted); font-weight:500; border-bottom:1px solid var(--line); }
+  td select.aspect { width:120px; } td select.pol { width:92px; }
+  td input.ev { width:100%; min-width:220px; }
+  .ev-status { font-size:12px; white-space:nowrap; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .muted { color:var(--muted); }
+  .toolbar { display:flex; gap:8px; margin-top:14px; align-items:center; flex-wrap:wrap; }
+  .note { margin-top:10px; width:100%; min-height:44px; }
+  details.guide { margin-top:16px; background:var(--panel2); border:1px solid var(--line);
+                  border-radius:8px; padding:10px 14px; font-size:13px; line-height:1.75; }
+  details.guide summary { cursor:pointer; color:var(--accent); }
+  .warnbox { color:var(--warn); font-size:12px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>VoiceInsight · 方面级标注 v1</h1>
+  <span class="progress" id="progress"></span>
+  <span class="spacer"></span>
+  <label class="muted">标注者：<input id="annotator" size="10" value="A1"></label>
+  <label class="muted">筛选：
+    <select id="filter">
+      <option value="all">全部</option>
+      <option value="pending">未完成</option>
+      <option value="done">已完成</option>
+    </select>
+  </label>
+  <button id="export">导出 CSV</button>
+</header>
+<div class="layout">
+  <aside id="list"></aside>
+  <main>
+    <div class="review-head"><span id="rid"></span><span class="badge pending" id="status"></span></div>
+    <div class="review-text" id="text"></div>
+    <div class="warnbox" id="prehint"></div>
+    <table>
+      <thead><tr><th>#</th><th>方面</th><th>极性</th><th>证据（原文连续子串，≤30 字）</th><th>校验</th></tr></thead>
+      <tbody id="slots"></tbody>
+    </table>
+    <textarea class="note" id="note" placeholder="备注（可选）：如 OTHER 的建议命名、争议说明、混合情感说明。"></textarea>
+    <div class="toolbar">
+      <button id="prev">← 上一条</button>
+      <button class="ok" id="doneNext">完成并下一条 →</button>
+      <button id="next">下一条 →</button>
+      <button id="clearAll">本评论无方面</button>
+      <span class="spacer"></span>
+      <span class="muted" id="saveState"></span>
+    </div>
+    <details class="guide">
+      <summary>标注规则（务必先读）</summary>
+      <ol>
+        <li>只依据<b>评论文本本身</b>判断，不要臆测；没有方面就点「本评论无方面」。</li>
+        <li>方面只能从下拉框选择；一个方面在一条评论中<b>最多一次</b>；同一方面正负并存时极性选 <b>neutral</b> 并在备注说明 mixed。</li>
+        <li>极性：pos（明确好评）/ neg（明确差评）/ neutral（无明确倾向或正负混合）。</li>
+        <li>证据必须是<b>评论原文的连续子串</b>，直接复制粘贴，不超过 30 字；右侧会实时校验。</li>
+        <li>隐式方面：如「挺好的」未指明对象，可记为 quality；无法判断则 OTHER+备注。</li>
+        <li>反讽按真实倾向标注（例：「真是'太好了'，三天就坏」→ quality/neg）。</li>
+        <li>系统已预填模型抽取结果，你的任务是<b>逐条核对修正</b>，不是从零标。</li>
+        <li>两人独立标注，不要商量；完成全部后导出 CSV 发回。</li>
+      </ol>
+      <div id="guideAspects"></div>
+    </details>
+  </main>
+</div>
+<script>
+const DATA = __PAYLOAD__;
+const SLOTS = DATA.nSlots;
+const ASPECT_OPTS = DATA.aspects.map(a => `<option value="${a.key}">${a.key}（${a.zh}）</option>`).join("");
+let cur = 0, filterMode = "all";
+let state = {annotator: "A1", items: {}};
+
+function norm(s){ return (s||"").normalize("NFKC").replace(/\s+/g,""); }
+function evOk(ev, text){ if(!ev) return null; return norm(text).includes(norm(ev)); }
+function stateKey(name){ return "vi_absa_v1_" + name; }
+function loadState(name){
+  const raw = localStorage.getItem(stateKey(name));
+  if(raw){ try { state = JSON.parse(raw); } catch(e){ state = {annotator:name, items:{}}; } }
+  else state = {annotator:name, items:{}};
+  state.annotator = name;
+}
+function saveState(){
+  state.updated = new Date().toISOString();
+  localStorage.setItem(stateKey(state.annotator), JSON.stringify(state));
+  const el = document.getElementById("saveState");
+  el.textContent = "已自动保存 " + new Date().toLocaleTimeString();
+}
+function emptySlots(){ return Array.from({length:SLOTS}, () => ({a:"", p:"", e:""})); }
+function getItem(rid){
+  if(!state.items[rid]) state.items[rid] = {slots: emptySlots(), note:"", done:false, pre:true};
+  return state.items[rid];
+}
+function initPrefill(){
+  DATA.reviews.forEach(r => {
+    if(!state.items[r.id]){
+      const slots = emptySlots();
+      r.pre.forEach((t,i) => { if(i < SLOTS) slots[i] = {a:t.a, p:t.p, e:t.e}; });
+      state.items[r.id] = {slots, note:"", done:false, pre:true};
+    }
+  });
+}
+function doneCount(){ return DATA.reviews.filter(r => (state.items[r.id]||{}).done).length; }
+function renderProgress(){
+  document.getElementById("progress").textContent = `已完成 ${doneCount()} / ${DATA.reviews.length}`;
+}
+function visibleReviews(){
+  if(filterMode === "done") return DATA.reviews.filter(r => (state.items[r.id]||{}).done);
+  if(filterMode === "pending") return DATA.reviews.filter(r => !(state.items[r.id]||{}).done);
+  return DATA.reviews;
+}
+function renderList(){
+  const list = document.getElementById("list");
+  const vis = visibleReviews();
+  list.innerHTML = vis.map(r => {
+    const it = state.items[r.id] || {};
+    const badge = it.done ? '<span class="badge done">✓</span>' : '<span class="badge pending">…</span>';
+    const active = (DATA.reviews[cur] && DATA.reviews[cur].id === r.id) ? " active" : "";
+    return `<div class="item${active}" data-id="${r.id}">
+      <div>${r.id} ${badge}</div><div class="meta">${r.cat} · ${r.text.slice(0,22)}…</div></div>`;
+  }).join("");
+  list.querySelectorAll(".item").forEach(el => {
+    el.onclick = () => { const i = DATA.reviews.findIndex(r => r.id === el.dataset.id); if(i>=0){ cur=i; render(); } };
+  });
+}
+function render(){
+  const r = DATA.reviews[cur];
+  const it = getItem(r.id);
+  document.getElementById("rid").textContent = `${r.id} · ${r.cat}`;
+  document.getElementById("text").textContent = r.text;
+  const st = document.getElementById("status");
+  st.textContent = it.done ? "已完成" : "未完成";
+  st.className = "badge " + (it.done ? "done" : "pending");
+  document.getElementById("note").value = it.note || "";
+  const hint = document.getElementById("prehint");
+  const nPre = (r.pre||[]).length;
+  hint.textContent = nPre ? `已预填 ${nPre} 个模型抽取结果，请核对修正（可直接修改/清空）。` : "该条没有预填结果，请人工判断。";
+  const tbody = document.getElementById("slots");
+  tbody.innerHTML = "";
+  it.slots.forEach((s, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="muted">${i+1}</td>
+      <td><select class="aspect" data-i="${i}"><option value="">— 无 —</option>${ASPECT_OPTS}</select></td>
+      <td><select class="pol" data-i="${i}">
+          <option value="">—</option>
+          <option value="pos">pos</option><option value="neg">neg</option><option value="neutral">neutral</option>
+      </select></td>
+      <td><input class="ev" data-i="${i}" placeholder="从上方原文复制粘贴证据"></td>
+      <td><span class="ev-status" id="evs${i}"></span></td>`;
+    tbody.appendChild(tr);
+  });
+  it.slots.forEach((s, i) => {
+    const a = tbody.querySelector(`select.aspect[data-i="${i}"]`);
+    const p = tbody.querySelector(`select.pol[data-i="${i}"]`);
+    const e = tbody.querySelector(`input.ev[data-i="${i}"]`);
+    a.value = s.a || ""; p.value = s.p || ""; e.value = s.e || "";
+    const update = () => {
+      s.a = a.value; s.p = p.value; s.e = e.value;
+      const ok = evOk(s.e, r.text);
+      const el = document.getElementById(`evs${i}`);
+      if(!s.e){ el.textContent = ""; el.className = "ev-status"; }
+      else if(ok){ el.textContent = "✓ 原文子串"; el.className = "ev-status ok"; }
+      else { el.textContent = "✗ 非原文子串"; el.className = "ev-status bad"; }
+      saveState();
+    };
+    a.onchange = update; p.onchange = update; e.oninput = update;
+    update();
+  });
+  renderList(); renderProgress();
+}
+function collectCSV(){
+  const esc = v => `"${String(v==null?"":v).replace(/"/g,'""')}"`;
+  const head = ["review_id","cat","review_text"];
+  for(let i=1;i<=SLOTS;i++) head.push(`aspect${i}`,`polarity${i}`,`evidence${i}`);
+  head.push("note","annotator","completed");
+  const rows = [head.join(",")];
+  DATA.reviews.forEach(r => {
+    const it = getItem(r.id);
+    const row = [r.id, r.cat, r.text];
+    for(let i=0;i<SLOTS;i++){ const s = it.slots[i]||{}; row.push(s.a||"", s.p||"", s.e||""); }
+    row.push(it.note||"", state.annotator, it.done ? "1" : "0");
+    rows.push(row.map(esc).join(","));
+  });
+  return "﻿" + rows.join("\r\n");
+}
+document.getElementById("annotator").onchange = e => {
+  saveState();
+  loadState(e.target.value.trim() || "A1");
+  initPrefill(); render(); saveState();
+};
+document.getElementById("filter").onchange = e => { filterMode = e.target.value; renderList(); };
+document.getElementById("prev").onclick = () => { cur = (cur - 1 + DATA.reviews.length) % DATA.reviews.length; render(); };
+document.getElementById("next").onclick = () => { cur = (cur + 1) % DATA.reviews.length; render(); };
+document.getElementById("doneNext").onclick = () => {
+  const it = getItem(DATA.reviews[cur].id); it.done = true;
+  saveState();
+  cur = (cur + 1) % DATA.reviews.length; render();
+};
+document.getElementById("clearAll").onclick = () => {
+  const it = getItem(DATA.reviews[cur].id);
+  it.slots = emptySlots(); it.done = true; saveState(); render();
+};
+document.getElementById("note").oninput = e => { getItem(DATA.reviews[cur].id).note = e.target.value; saveState(); };
+document.getElementById("export").onclick = () => {
+  const blob = new Blob([collectCSV()], {type:"text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  const ts = new Date().toISOString().slice(0,10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `absa_${state.annotator}_${ts}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById("guideAspects").innerHTML = "<ul>" + DATA.aspects.map(a =>
+  `<li><b>${a.key}</b>（${a.zh}）：${a.def}</li>`).join("") + "</ul>";
+loadState(document.getElementById("annotator").value);
+initPrefill(); render(); renderProgress();
+</script>
+</body>
+</html>

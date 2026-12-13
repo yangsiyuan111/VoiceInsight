@@ -1,0 +1,114 @@
+{
+  "n_reviews": 500,
+  "n_missing_prediction": 0,
+  "aspect": {
+    "precision": 0.7404830126893164,
+    "recall": 0.6214359326691858,
+    "f1": 0.675756443780351,
+    "tp": 1809,
+    "fp": 634,
+    "fn": 1102
+  },
+  "polarity_accuracy_on_matched": 0.6898839137645107,
+  "triple": {
+    "strict_supported": false,
+    "loose_precision": 0.5108473188702415,
+    "loose_recall": 0.42871865338371695,
+    "loose_f1": 0.46619350018677624
+  },
+  "evidence_substring_validity_rate": 0.9922226770364306,
+  "n_evidence_checked": 2443,
+  "per_aspect": {
+    "Ambience#Decoration": {
+      "tp": 110,
+      "fp": 11,
+      "fn": 108
+    },
+    "Ambience#Noise": {
+      "tp": 30,
+      "fp": 7,
+      "fn": 107
+    },
+    "Ambience#Sanitary": {
+      "tp": 104,
+      "fp": 29,
+      "fn": 63
+    },
+    "Ambience#Space": {
+      "tp": 93,
+      "fp": 38,
+      "fn": 104
+    },
+    "Food#Appearance": {
+      "tp": 68,
+      "fp": 67,
+      "fn": 67
+    },
+    "Food#Portion": {
+      "tp": 163,
+      "fp": 61,
+      "fn": 48
+    },
+    "Food#Recommend": {
+      "tp": 45,
+      "fp": 133,
+      "fn": 34
+    },
+    "Food#Taste": {
+      "tp": 399,
+      "fp": 7,
+      "fn": 83
+    },
+    "Location#Downtown": {
+      "tp": 21,
+      "fp": 26,
+      "fn": 69
+    },
+    "Location#Easy_to_find": {
+      "tp": 74,
+      "fp": 47,
+      "fn": 21
+    },
+    "Location#Transportation": {
+      "tp": 61,
+      "fp": 4,
+      "fn": 41
+    },
+    "Price#Cost_effective": {
+      "tp": 68,
+      "fp": 40,
+      "fn": 41
+    },
+    "Price#Discount": {
+      "tp": 100,
+      "fp": 18,
+      "fn": 57
+    },
+    "Price#Level": {
+      "tp": 134,
+      "fp": 7,
+      "fn": 137
+    },
+    "Service#Hospitality": {
+      "tp": 211,
+      "fp": 13,
+      "fn": 62
+    },
+    "Service#Parking": {
+      "tp": 20,
+      "fp": 6,
+      "fn": 17
+    },
+    "Service#Queue": {
+      "tp": 45,
+      "fp": 26,
+      "fn": 33
+    },
+    "Service#Timely": {
+      "tp": 63,
+      "fp": 94,
+      "fn": 10
+    }
+  },
+  "n_subset": 500
+}
