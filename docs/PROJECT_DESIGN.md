@@ -37,7 +37,7 @@
 |---|---|---|
 | 文档级情感 | TF-IDF+LR / BERT 微调 / Qwen3-8B zero-shot / few-shot | 同一 2k 冻结子集与全测试集 |
 | 方面级（ASAP） | single_pass / verify_only / evidence_only / full | 同一 4,940 条测试集，18 类 taxonomy |
-| 报告 2×2 | 未验证/已验证 × 无引用/有引用 | 电商 5 品类各 100 条；claim 级核验 |
+| 报告 2×2 | 未验证/已验证 × 无引用/有引用 | 电商 9 品类共 882 条评论、36 份报告、317 条 claim |
 | 消融 | 去掉验证、去掉修复、仅证据检查、修复轮数 | 量化各组件贡献 |
 | 成本 | LLM 调用次数、token、延迟 | 本地 vLLM，无外部 API 费用 |
 
