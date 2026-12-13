@@ -78,8 +78,8 @@ def main() -> None:
     else:
         df_all = pd.DataFrame()
 
-    tab_data, tab_aspects, tab_verify, tab_report, tab_bench = st.tabs(
-        ["数据概览", "方面抽取与证据", "验证日志", "洞察报告", "ASAP 基准结果"])
+    tab_data, tab_aspects, tab_verify, tab_report, tab_faithful, tab_bench = st.tabs(
+        ["数据概览", "方面抽取与证据", "验证日志", "洞察报告", "Faithful Repair", "ASAP 基准结果"])
 
     with tab_data:
         left, right = st.columns([1, 2])
@@ -91,7 +91,7 @@ def main() -> None:
                 st.metric("评论数", len(df_all))
                 st.metric("抽取三元组（保留）", int(df_all["n_accepted"].sum()))
                 st.metric("被拒绝三元组", int(df_all["n_rejected"].sum()))
-                st.caption("当前为报告实验的 500 条演示样本（5 品类 × 100 条）。")
+                st.caption("当前为报告实验的 9 品类、882 条演示样本（约 100 条/品类）。")
                 cat = st.selectbox("品类筛选", ["全部"] + CATS)
         with right:
             if not df_all.empty:
@@ -172,7 +172,53 @@ def main() -> None:
                                  "Grounded": round(t["grounded_rate"], 4),
                                  "引用支持率": round(t["attribution_rate"], 4)})
                 st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
-                st.caption("修复不删除 claim；引用支持率 77.8% → 91.1%（McNemar p=0.031）。")
+                st.caption("未验证 70.2%→78.6%（7 修复/0 退化，p=0.0156）；验证 75.3%→78.8%（4/1，p=0.375）；合并 11/1，p=0.0063。")
+
+    with tab_faithful:
+        st.subheader("Faithful Repair：同一句 claim，三种修复动作")
+        fr = load_json(RESULTS / "faithful_repair_bert.json")
+        if not fr:
+            st.info("尚未生成 faithful repair 结果，请先运行 scripts/40_eval_faithful_repair.py。")
+        else:
+            stats = fr.get("stats", {})
+            details = fr.get("details", [])
+            c1, c2, c3 = st.columns(3)
+            c1.metric("LLM judge 原始", f"{stats['llm']['original']['rate']:.1%}")
+            c2.metric("BERT judge 原始", f"{stats['ce']['original']['rate']:.1%}")
+            c3.metric("Judge 一致性 κ", "0.103")
+            st.caption("同一句 claim，只换引用时：LLM judge 43.8%，BERT judge 91.7%——结论取决于 judge。")
+            picks = [r for r in details
+                     if r.get("judge_llm", {}).get("ce_recite") != r.get("judge_ce", {}).get("ce_recite")]
+            if not picks:
+                picks = details[:10]
+            options = {f"{i+1}. [{r['category']}] {r['claim'][:56]}": r
+                       for i, r in enumerate(picks[:30])}
+            key = st.selectbox("选择一条 claim（优先展示 judge 分歧）", list(options.keys()))
+            r = options[key]
+            st.markdown(f"**claim**：{r['claim']}")
+            st.caption(f"品类：{r['category']} · 原始引用：{', '.join(r['review_ids'])}")
+            rows = []
+            for arm, label in [("original", "原始"), ("llm_recite", "LLM 重选引用"),
+                               ("ce_recite", "CE 替换引用"), ("rewrite", "仅改写")]:
+                if arm == "original" or arm == "rewrite":
+                    ids = r["review_ids"]
+                elif arm == "llm_recite":
+                    ids = r.get("llm_recite_ids", [])
+                else:
+                    ids = r.get("ce_recite_ids", [])
+                rows.append({
+                    "干预": label,
+                    "引用": ", ".join(ids) if ids else "（无）",
+                    "LLM judge": "支持" if r["judge_llm"].get(arm) else "不支持",
+                    "BERT judge": "支持" if r["judge_ce"].get(arm) else "不支持",
+                    "BERT 引用精确率": round(r.get("ce_citation_precision", {}).get(arm, 0), 3),
+                })
+            st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+            if r.get("rewrite_claim") and r["rewrite_claim"] != r["claim"]:
+                st.caption(f"仅改写后的 claim：{r['rewrite_claim']}")
+            st.caption("CE 替换按构造选择 BERT 最高分候选，引用精确率 0.917 不是公平对比；引用增补 0.661 才是。")
+            with st.expander("看聚合数字"):
+                st.json(stats)
 
     with tab_bench:
         st.subheader("ASAP 基准（公开人工标注，n=4,940）")

@@ -38,6 +38,14 @@
 - 唯一两种 judge 都不伤的引用动作是**增补**：LLM 74.6%（+1.8pp，p=0.375），引用精确率 0.597→0.661；
 - 两个 judge 一致性仅 κ≈0.10，详见 `docs/FAITHFUL_REPAIR.md`。
 
+## 课程答辩材料（最终版）
+- 最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式）
+- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`
+- 主讲人讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`
+- 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
+- 备份演示：`docs/demo_backup.gif`
+- 说明：`docs/report.pdf` 为旧版备份；最终以 `report_ccf.pdf` 为准。
+
 ## 目录
 ```
 src/absa/       taxonomy、抽取、验证（宽松/严格）、修复流水线
