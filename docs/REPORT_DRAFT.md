@@ -418,6 +418,20 @@ C 的 strict κ 只有 **0.1519**（最好 C lenient BERT），远低于 Qwen �
 
 **更强但更不稳定的信号来自简单的 Qwen+3C 融合（非预注册主模型，作为预定义消融）。** 它在 B 外部达到 QWK 0.7275、partial recall 77.3%、strict κ 0.5596、lenient κ 0.7917、exact acc 0.732，是表中 B 上最好的模型：对 Qwen ΔQWK = +0.121 [+0.001, +0.222]、Δexact acc = +0.156 [+0.020, +0.264]、Δlenient κ = +0.399 [+0.159, +0.584]（均不含 0），Δstrict κ = -0.042 [-0.165, +0.069]（不显著）；对 3C ΔQWK = +0.193 [+0.075, +0.307]、Δstrict κ = +0.256 [+0.042, +0.446]（均不含 0）。但它在 A OOF 上只有 QWK 0.4683、lenient κ 0.2835，ECE 为 0.143（偏过度自信）。结合 B 的标签分布偏移（B 的 yes 114/250，A 为 89/250），这个融合对 batch / 标签分布敏感，**不能宣称稳定 SOTA**；它是有希望、需要更大随机人审复验的信号。
 
+**表 15 Checklist / 融合校准按扰动版本拆解（B 外部，n=50/版本）**
+
+| 版本 | 人审 no/partial/yes | Qwen bin. | 3C RoBERTa | Qwen+3C | Q+3C+Chk（主） |
+|---|---|---|---|---|---|
+| original | 4/18/28 | 0.560 | 0.560 | 0.700 | 0.660 |
+| P1_remove | 20/15/15 | 0.680 | 0.700 | 0.780 | 0.740 |
+| P2_replace | 16/15/19 | 0.620 | 0.600 | 0.760 | 0.660 |
+| P3_paraphrase | 4/18/28 | 0.540 | 0.560 | 0.740 | 0.560 |
+| P4_weaken | 4/22/24 | 0.480 | 0.580 | 0.680 | 0.560 |
+
+注：表中为 3-class exact accuracy；Qwen 二分类没有 partial，因此 exact acc 低估 Qwen；完整 strict/lenient agreement、fix/break 与配对 bootstrap CI 见 `CHECKLIST_STACK_PER_VERSION.md`。
+
+**Per-version 诊断：融合收益不是只来自 P1。** 简单 Qwen+3C 在 P1_remove（无引用/少引用，较容易）上的 exact acc 从 0.680 到 0.780（+0.100，95% CI [-0.060, +0.280]，不显著），而在非 P1 上从 0.550 到 0.720（+0.170，CI [+0.025, +0.295]，不含 0）；P2+P4 硬扰动为 0.550→0.720（+0.170，CI [+0.040, +0.290]）。各版本的 fix/break（vs Qwen）净收益分别为 original +7、P1 +5、P2 +7、P3 +10、P4 +10。但 strict agreement 相对 Qwen 没有显著提升（非 P1 Δ -0.020，CI [-0.090, +0.040]）；提升主要来自 lenient/partial（P4 lenient：Qwen 0.74 vs 融合 0.96；P3：0.64 vs 0.96）。预注册主模型在各版本的 fix/break 净收益只有 +1~+5，说明它的 mixed 结论不是某个版本单独造成的。
+
 **Checklist 单独并不好，自一致性增益也很小。** Checklist Qwen（rule）在 B 上 QWK 0.5187、partial recall 14.8%、strict κ 0.3504、lenient κ 0.5341、ECE 0.366；模型自报 verdict 更弱（B QWK 0.5055，partial recall 3.4%）。两者都严重高报 yes（人类 partial 占 88/250，但 checklist rule 多数票只预测 25 个 partial）。N=5 自一致性只把 exact acc 从 A 0.590 提到 0.604，B 从 0.579 提到 0.584；rule 与 verdict 的样本级一致率为 A 0.850、B 0.890。Checklist 的价值主要是为融合提供软信号，而不是单独作为 judge。
 
 **校准与选择性审计。** 主模型在 B 上校准最好（ECE 0.039）：若自动接受置信度最高的 50% 行，exact acc 为 0.720、strict agreement 为 0.864，其余 50% 升级人审；80% 覆盖时 exact acc 0.655（全量 0.636）、strict agreement 0.790（全量 0.744），但 claim-level bootstrap 置信区间很宽。若使用简单的 Qwen+3C 融合，准确率更高但 ECE 更差（0.143），高置信并不更可靠；这说明“最准的融合”与“最可审计的融合”是不同目标。

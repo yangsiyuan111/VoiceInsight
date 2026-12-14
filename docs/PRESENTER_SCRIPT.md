@@ -159,7 +159,7 @@ C 用 A 的 50 条人审真实 pairs 训练二分类 CE，B 外部测试：stric
 
 ## 备用（不讲）：如果老师问 checklist / 多视图校准
 
-我们在 100 条人审上做了 A 开发 / B 外部测试：Qwen 对每行做 4 项二元 checklist（aspect / polarity / strength / scope）× N=5 采样，再与 Qwen binary、3C RoBERTa 做 stacking。预注册主模型 `Qwen+3C+checklist` 在 B 外部：**QWK 0.641、partial 58.0%、strict κ 0.480**；QWK 与 Qwen 0.607 差异不显著，strict 显著低于 Qwen 0.601。**简单 Qwen+3C 融合**在 B 上更强：**QWK 0.728、lenient 0.792、partial 77.3%、strict 0.560**，但 A OOF 只有 QWK 0.468、ECE 0.143，说明对 batch/标签分布敏感，不是稳定 SOTA。Checklist 单独 B QWK 0.519、partial 14.8%；N=5 自一致性只提升 0.5–1.4pp。主模型校准最好（ECE 0.039）：80% 自动覆盖 exact 0.655（全量 0.636），20% 升级人审。一句话：**checklist 没解决 strict；Qwen+3C 融合是有希望但 batch 敏感的信号。**
+我们在 100 条人审上做了 A 开发 / B 外部测试：Qwen 对每行做 4 项二元 checklist（aspect / polarity / strength / scope）× N=5 采样，再与 Qwen binary、3C RoBERTa 做 stacking。预注册主模型 `Qwen+3C+checklist` 在 B 外部：**QWK 0.641、partial 58.0%、strict κ 0.480**；QWK 与 Qwen 0.607 差异不显著，strict 显著低于 Qwen 0.601。**简单 Qwen+3C 融合**在 B 上更强：**QWK 0.728、lenient 0.792、partial 77.3%、strict 0.560**，但 A OOF 只有 QWK 0.468、ECE 0.143，说明对 batch/标签分布敏感，不是稳定 SOTA。Checklist 单独 B QWK 0.519、partial 14.8%；N=5 自一致性只提升 0.5–1.4pp。主模型校准最好（ECE 0.039）：80% 自动覆盖 exact 0.655（全量 0.636），20% 升级人审。按扰动版本拆解，融合收益不是只来自 P1：P1 +10.0%（CI [-6.0%, +28.0%]），非 P1 +17.0%、P2+P4 +17.0%（均不含 0），但 strict 相对 Qwen 未显著提升，提升主要在 lenient/partial。一句话：**checklist 没解决 strict；Qwen+3C 融合是有希望但 batch 敏感的信号。**
 
 ## 如果紧张，只记住三句话
 

@@ -77,3 +77,7 @@
 - 自一致性：A 单次采样 exact acc=0.5896 → 5 次多数 0.604；B 0.5792 → 0.584，提升很小。
 
 **局限**：B 只有 50 claims / 250 rows，且是按 Qwen 分层抽取（29 支持 / 21 不支持），不是随机样本；A 上的 stacker OOF 使用的是已有 3C OOF 特征，严格意义上仍不是完全独立的 meta-CV；所有结论只针对这批人工审计，不外推到总体。
+
+## Per-version 诊断
+
+B 外部按 original/P1–P4 拆解：融合收益不是只来自 P1（非 P1 / P2+P4 exact +17pp），但 strict 未显著超过 Qwen，提升主要在 lenient/partial；详见 `research/gpu_upgrade/docs/CHECKLIST_STACK_PER_VERSION.md`。

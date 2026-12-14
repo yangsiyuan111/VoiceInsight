@@ -126,7 +126,9 @@
 - 配对 bootstrap（B，400 次）：主模型 vs Qwen ΔQWK +0.034 [-0.058, +0.115]、Δstrict -0.121 [-0.251, -0.007]；Qwen+3C vs Qwen ΔQWK +0.121 [+0.001, +0.222]、Δacc +0.156 [+0.020, +0.264]；Qwen+3C vs 3C ΔQWK +0.193 [+0.075, +0.307]、Δstrict +0.256 [+0.042, +0.446]。
 - 自一致性：A 单次 0.590 → 5 次多数 0.604；B 0.579 → 0.584。
 - 选择性审计（主模型 B）：50% 覆盖 exact 0.720 / strict agreement 0.864；80% 覆盖 exact 0.655（全量 0.636）/ strict 0.790（全量 0.744）。
-- 来源：`results/gpu_upgrade/checklist_stack/checklist_stack_eval.json`；脚本 `scripts/97–101`。
+- Per-version（B，n=50/版本）：Qwen+3C 的 exact acc 在 P1_remove 为 0.780 vs Qwen 0.680（+0.100，CI [-0.060, +0.280]）；非 P1 +0.170 [+0.025, +0.295]；P2+P4 +0.170 [+0.040, +0.290]。收益不是只来自 P1。
+- Per-version strict：Qwen+3C 相对 Qwen 的 strict agreement 在非 P1 为 -0.020 [-0.090, +0.040]（不显著）；提升主要来自 lenient/partial（P4 lenient 0.96 vs Qwen 0.74）。主模型各版本净收益 +1~+5。
+- 来源：`results/gpu_upgrade/checklist_stack/checklist_stack_eval.json`、`checklist_stack_per_version.json`；脚本 `scripts/97–102`。
 - **禁止表述**：不要说预注册 checklist 融合显著超过 Qwen strict（它显著更差）；不要把简单 Qwen+3C 融合的 B QWK 0.728 说成稳定 SOTA（A OOF 0.468、ECE 0.143、B 只有 50 个分层 claim）；不要说 checklist 单独解决了 partial（B partial recall 14.8%）。
 
 ## 5. 成本

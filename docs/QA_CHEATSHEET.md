@@ -93,7 +93,7 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 ## 18. Checklist + 自一致性 + 多视图校准有效吗？
 
-预注册主模型 `Qwen+3C+checklist` 在 B 外部 QWK **0.641**、partial **58.0%**、strict κ **0.480**；QWK 与 Qwen 0.607 差异不显著（ΔQWK +0.034，95% CI [−0.058, 0.115]），strict 显著低于 Qwen 0.601（Δstrict −0.121，CI [−0.251, −0.007]）。**简单 Qwen+3C 融合**在 B 上更强：QWK **0.728**、lenient 0.792、partial 77.3%、strict 0.560，但 A OOF 只有 QWK **0.468**、ECE 0.143，说明对 batch/标签分布敏感，不是稳定 SOTA。Checklist 单独在 B 上 QWK 0.519、partial 14.8%（严重高报 yes）；N=5 自一致性只提升约 +0.5–1.4pp。主模型校准最好（ECE **0.039**）：80% 覆盖 exact 0.655 vs 全量 0.636，20% 升级人审；50% 覆盖 exact 0.720、strict agreement 0.864。结论：checklist 校准只在 partial/选择性审计有部分收益，**没解决 strict**；Qwen+3C 融合是有希望但 batch 敏感的信号。
+预注册主模型 `Qwen+3C+checklist` 在 B 外部 QWK **0.641**、partial **58.0%**、strict κ **0.480**；QWK 与 Qwen 0.607 差异不显著（ΔQWK +0.034，95% CI [−0.058, 0.115]），strict 显著低于 Qwen 0.601（Δstrict −0.121，CI [−0.251, −0.007]）。**简单 Qwen+3C 融合**在 B 上更强：QWK **0.728**、lenient 0.792、partial 77.3%、strict 0.560，但 A OOF 只有 QWK **0.468**、ECE 0.143，说明对 batch/标签分布敏感，不是稳定 SOTA。Checklist 单独在 B 上 QWK 0.519、partial 14.8%（严重高报 yes）；N=5 自一致性只提升约 +0.5–1.4pp。主模型校准最好（ECE **0.039**）：80% 覆盖 exact 0.655 vs 全量 0.636，20% 升级人审；50% 覆盖 exact 0.720、strict agreement 0.864。结论：checklist 校准只在 partial/选择性审计有部分收益，**没解决 strict**；Qwen+3C 融合是有希望但 batch 敏感的信号。 B 的 per-version 拆解（表 15）显示融合收益不在 P1：P1 +10.0%（CI [-6.0%, +28.0%]）、非 P1 +17.0%（[+2.5%, +29.5%]）、P2+P4 +17.0%（[+4.0%, +29.0%]）；但 strict 相对 Qwen 未显著提升（非 P1 Δ -2.0%），提升主要在 lenient/partial；主模型各版本净收益仅 +1~+5。
 
 ---
 
