@@ -488,12 +488,14 @@ def main() -> None:
             r_range = f"{min(r):.2f}–{max(r):.2f}"
         if "roberta_large_seed42" in d:
             large_s = f"{d['roberta_large_seed42']['human']['all']['strict']['kappa']:.2f}"
-        if "ensemble_full" in d:
-            ens_s = f"{d['ensemble_full']['human']['all']['strict']['kappa']:.2f}"
+        ens_vals = [d[n]["human"]["all"]["strict"]["kappa"] for n in
+                    ["ensemble_base_seed", "ensemble_full"] if n in d]
+        if ens_vals:
+            ens_s = f"{min(ens_vals):.2f}–{max(ens_vals):.2f}"
     items = [
         ("10 个 cross-encoder", "BERT/RoBERTa 各 3 seeds + RoBERTa-large 2 seeds + hard-neg 2"),
         ("种子噪声", f"人审 strict κ 极差：BERT {b_range}；RoBERTa {r_range}"),
-        ("规模 / 集成", f"large {large_s}；full ensemble {ens_s}；Qwen 0.42"),
+        ("规模 / 集成", f"large {large_s}；ensemble {ens_s}；Qwen 0.42"),
         ("结论", "种子噪声不可忽略；集成未消除 strict/partial 错配"),
     ]
     for i, (head, body) in enumerate(items):

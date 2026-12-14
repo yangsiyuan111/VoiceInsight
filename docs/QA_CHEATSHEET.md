@@ -77,7 +77,7 @@ ASAP 本身是人工标注的；报告层我们补了 **50 条、250 个判断**
 
 ## 14. 你们的 judge 只有几个，怎么证明 κ 低不是模型偶然？
 
-我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；RoBERTa-large 0.256；full ensemble 0.268（Qwen 0.423）。**结论：种子噪声不可忽略，但即使多 seed 集成也未超过 Qwen strict；因此 judge 依赖不能全部归因于随机种子，strict/partial 的目标错配仍是重要来源。** 集成能降低方差，但不能替代人审。
+我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；RoBERTa-large 0.256；ensemble 0.268–0.294（Qwen 0.423）。**结论：种子噪声不可忽略，但即使多 seed 集成也未超过 Qwen strict；因此 judge 依赖不能全部归因于随机种子，strict/partial 的目标错配仍是重要来源。** 集成能降低方差，但不能替代人审。
 
 ---
 

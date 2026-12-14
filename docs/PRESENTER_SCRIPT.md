@@ -147,7 +147,7 @@
 
 ## 备用（不讲）：如果老师问 judge 稳健性
 
-我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；large 0.256；full ensemble 0.268（Qwen 0.423）。一句话：**种子噪声不可忽略，但换更大模型/集成也没有超过 Qwen strict；strict/partial 的目标错配仍是重要来源。**
+我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；large 0.256；ensemble 0.268–0.294（Qwen 0.423）。一句话：**种子噪声不可忽略，但换更大模型/集成也没有超过 Qwen strict；strict/partial 的目标错配仍是重要来源。**
 
 ## 如果紧张，只记住三句话
 
