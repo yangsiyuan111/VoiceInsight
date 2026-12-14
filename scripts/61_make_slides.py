@@ -441,6 +441,34 @@ def main() -> None:
              "组员 B 负责需求和展示材料，我负责数据、方法、实验、系统和报告。"
              "谢谢大家，欢迎提问。")
 
+    # 15 — backup: 50-claim human audit (not presented)
+    s = blank(prs)
+    title(s, "Backup：50 条人审校准（不讲）", kicker="Q&A backup")
+    items = [
+        ("250 个判断", "50 claims × 5 versions；yes 89 / partial 112 / no 49"),
+        ("方向确认", "证据移除 break 68%（strict） vs 同义改写 0%"),
+        ("目标错配", "Qwen-strict κ=0.42；RoBERTa-lenient κ=0.36"),
+        ("弱化未确认", "P4 对人审 strict-no 修复 0/5（样本小）"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.0, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.0, 0.50, size=13, color=GRAY)
+    box(s, 8.7, 1.85, 3.9, 2.45, fill=LIGHT)
+    text(s, "一句话", 8.95, 2.00, 3.4, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "人审让我们更敢说\njudge-dependent，\n更不敢说“弱化修好了 claim”。",
+         8.95, 2.45, 3.4, 1.6, size=15, color=NAVY, bold=True, spacing=1.2)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 68% vs 0%，再给 κ=0.42 vs 0.36，最后说 P4 0/5。",
+         1.0, 6.45, 11.4, 0.40, size=13, color=WHITE, bold=True)
+    footer(s, 15)
+    notes(s, "这是备用页，不讲。如果老师问人审：我们做了 50 条 claim × 5 个版本、"
+             "250 个判断。证据移除让人审从支持翻到不支持 68%，同义改写 0%；"
+             "Qwen 与 strict 人审 κ=0.42，RoBERTa 与 lenient 人审 κ=0.36，"
+             "说明 κ≈0.10 部分是 strict vs partial 的目标错配。"
+             "P4 弱化没有把人审 strict-no 修成 yes，0/5，样本小，所以我们不声称人审验证了 weakening。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

@@ -1,7 +1,7 @@
 # 数字真源（Canonical Numbers）
 
 > 报告、PPT、README、答辩包、Demo 中出现的数字，以本表为准。
-> 最后更新：2026-12-13。来源：`results/` 下的 JSON/JSONL。
+> 最后更新：2026-12-14。来源：`results/` 与 `research/cra_pilot/results/` 下的 JSON/JSONL。
 
 ## 1. 文档级情感（测试集 9,403；2k 子集）
 
@@ -65,6 +65,18 @@
 - * CE 替换按构造选择最高分候选，0.917 不是公平对比；引用增补 0.661 才是。
 - 反馈改写：长度比 0.98，方面 Jaccard 0.866，43.5% 文本完全不变；样例存在 weakening。
 - GPU：BERT/RoBERTa 各 87.1s；vLLM 停机约 4 分钟。
+
+## 4b. 人审校准（50 条 pilot，2026-12-14）
+
+- 50 claims × 5 versions = 250 judgments；yes 89 / partial 112 / no 49。
+- Human support strict/lenient：原始 50.0/90.0；P1 16.0/64.0；P2 16.0/66.0；P3 50.0/90.0；P4 46.0/92.0。
+- Human conditional break（strict/lenient）：P1 68.0/28.9；P2 68.0/28.9；P3 0.0/0.0；P4 12.0/0.0。
+- Human P4 fix：strict 1/25=4.0%（原始 strict 不支持口径）；strict-no **0/5**；lenient 1/5。
+- Judge-human κ/acc（all 250）：strict Qwen 0.423/72.4%、BERT 0.303/62.4%、RoBERTa 0.268/60.0%；lenient Qwen 0.290/61.2%、BERT 0.291/70.4%、RoBERTa 0.364/74.4%。
+- Qwen 原始不支持 25 条：人审 8 yes / 12 partial / 5 no。
+- 人审 no 的 49 行：Qwen 判支持 2.0%、BERT 32.6%、RoBERTa 28.6%。
+- 来源：`research/cra_pilot/results/human_audit_results.json`。
+- **禁止表述**：不要把 P4 说成“人审验证了弱化修复”；strict-no 只有 5 条，CI 很宽。
 
 ## 5. 成本
 

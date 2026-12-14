@@ -11,3 +11,9 @@ results/models/
 .ipynb_checkpoints/
 data/gold/absa_annotation_tool.html
 data/gold/annotation_instruction.md
+# CRA pilot: raw review texts / generated annotation page stay on the server
+research/cra_pilot/data/claims.jsonl
+research/cra_pilot/data/audit_sample.json
+research/cra_pilot/audit_tool.html
+research/cra_pilot/audit_public/
+research/cra_pilot/http.log

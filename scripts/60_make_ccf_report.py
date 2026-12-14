@@ -46,7 +46,11 @@ EN_ABSTRACT = (
     "78.8% (p=0.375); pooled 169 cited claims show 11 fixes and 1 regression (p=0.0063). "
     "A causal decomposition with GPU-trained BERT/RoBERTa cross-model judges shows that "
     "the apparent gain mainly comes from feedback-driven claim rewriting rather than "
-    "citation replacement; the two judges agree at only kappa ~ 0.10. We therefore "
+    "citation replacement; the two judges agree at only kappa ~ 0.10. A 50-claim human "
+    "audit (250 judgments) further shows that Qwen aligns better with strict human labels "
+    "(kappa=0.423) while RoBERTa aligns better with lenient labels (kappa=0.364), so part "
+    "of the disagreement is a strict-vs-partial target mismatch; weakening-based repair "
+    "does not turn human strict-no claims into yes (0/5, small sample). We therefore "
     "recommend a two-judge protocol, citation augmentation instead of replacement, and "
     "claim-drift monitoring."
 )
@@ -144,9 +148,9 @@ def caption(doc, text, size=9):
     return p
 
 
-def add_table(doc, html_table: Tag, num: int, section: str):
+def add_table(doc, html_table: Tag, num: int, section: str, cap_text: str | None = None):
     clean = re.sub(r"^\d+(\.\d+)*\s*", "", section).strip()
-    cap = caption(doc, f"表 {num}  {clean}")
+    cap = caption(doc, cap_text or f"表 {num}  {clean}")
     cap.paragraph_format.keep_with_next = True
     rows = []
     for tr in html_table.find_all("tr"):
@@ -295,6 +299,7 @@ def main() -> None:
     section = "方法"
     in_abstract = False
     skip_first_h1 = True
+    pending_caption = None
 
     for child in soup.children:
         if not isinstance(child, Tag):
@@ -340,6 +345,13 @@ def main() -> None:
                     run = p.add_run(EN_KEYWORDS)
                     set_cn_font(run, ABSTRACT_PT)
             else:
+                # A bold paragraph starting with "表 " is a table caption; hold it
+                # until the next table so the table gets a specific caption instead
+                # of the generic section heading.
+                strong = child.find("strong")
+                if strong and txt.startswith("表 ") and len(txt) < 120:
+                    pending_caption = txt
+                    continue
                 body_p(doc, child)
         elif name in ("ul", "ol"):
             add_list(doc, child, ordered=(name == "ol"))
@@ -350,7 +362,8 @@ def main() -> None:
             set_cn_font(run, 9, italic=True, color=RGBColor(0x66, 0x66, 0x66))
         elif name == "table":
             table_no += 1
-            add_table(doc, child, table_no, section)
+            add_table(doc, child, table_no, section, pending_caption)
+            pending_caption = None
         elif name == "pre":
             p = doc.add_paragraph()
             run = p.add_run(child.get_text())

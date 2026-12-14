@@ -36,7 +36,7 @@
 - 原修复的 +7–8pp **主要来自带反馈的 claim 改写**：46 条原始不支持 claim 修复 8 条（17.4%，p=0.0078），而非换引用；
 - 只换引用在 LLM judge 下不提升（10/10，p=1.0）；CE 替换在 LLM judge 下 43.8%、在 CE judge 下 91.7%——**judge 结论相反**；
 - 唯一两种 judge 都不伤的引用动作是**增补**：LLM 74.6%（+1.8pp，p=0.375），引用精确率 0.597→0.661；
-- 两个 judge 一致性仅 κ≈0.10，详见 `docs/FAITHFUL_REPAIR.md`。
+- 两个 judge 一致性仅 κ≈0.10；50 条人审 pilot 显示 Qwen 与 strict、CE 与 lenient 各自更一致，κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化未在人审 strict-no 上确认（0/5，样本小），详见 `docs/FAITHFUL_REPAIR.md` 与 `research/cra_pilot/docs/HUMAN_AUDIT.md`。
 
 ## 课程答辩材料（最终版）
 - 最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式）
