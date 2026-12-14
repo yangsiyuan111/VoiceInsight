@@ -89,6 +89,15 @@
 - 来源：`results/gpu_upgrade/judge_eval.json`；模型在 `results/models/gpu_upgrade/`。
 - **禁止表述**：不要说“换了模型/集成后 judge 依赖消失”；如果集成未超过 Qwen，要明确说“只降低种子方差，没有解决 strict/partial 目标错配”。
 
+## 4d. 部分感知 judge（3-class，50 条人审，2026-12-14）
+
+- 250 行、50 claims、5-fold GroupKFold OOF；最佳模型：3C RoBERTa。
+- 最佳 3-class：QWK=0.5007，partial recall=46.4%，strict κ=0.3954，lenient κ=0.4044。
+- 二分类最好：Qwen bin.，QWK=0.4502。
+- Bootstrap：QWK 95% CI [0.313, 0.6436]；partial recall CI [0.3032, 0.6221]。
+- 来源：`results/gpu_upgrade/partial_judge.json`；脚本 `scripts/88_train_partial_judge.py`。
+- **禁止表述**：不要说“三分类解决了 partial”；50 条 pilot、单人标注，只能说“在这个小样本上 QWK/partial recall 有/没有改善”。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

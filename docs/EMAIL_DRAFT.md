@@ -26,6 +26,6 @@ David Zhu
 
 - [ ] 把 `[组员 A]`、`[组员 B]` 替换为真实姓名。
 - [ ] 附件用 `report_ccf.pdf` 和 `report_ccf.docx`；不要发旧版 `report.pdf`。
-- [ ] 确认 PDF 能打开、20 页、图表正常。
+- [ ] 确认 PDF 能打开、21 页、图表正常。
 - [ ] 确认 GitHub 仓库是 public，commit 存在。
 - [ ] 发送时间早于 1/8 24:00。

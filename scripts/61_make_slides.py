@@ -518,6 +518,34 @@ def main() -> None:
              "所以 judge 依赖不能全部归因于 seed noise，也不能靠换更大模型解决；"
              "目标错配仍是主因。")
 
+    # 17 — backup: 3-class partial-aware judge (not presented)
+    s = blank(prs)
+    title(s, "Backup：3-class partial-aware judge（不讲）", kicker="Q&A backup")
+    items = [
+        ("250 行", "50 claims × 5 versions；claim-level 5-fold OOF"),
+        ("QWK 0.501", "binary 最好 0.450；partial recall 46.4%"),
+        ("strict / lenient", "strict κ 0.395（Qwen 0.423）；lenient κ 0.404（Qwen 0.290）"),
+        ("结论", "partial 可部分恢复；做校准层，不替代双 judge"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.2, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.4, 0.50, size=12.5, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "partial 不是二元的；\n三分类保留中间态，\n但 50 条仍是 pilot。",
+         9.15, 2.45, 3.2, 1.6, size=15, color=NAVY, bold=True, spacing=1.2)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 QWK 0.501 vs 0.450，再给 partial 46.4%，最后说 strict 0.395 / lenient 0.404。",
+         1.0, 6.45, 11.4, 0.40, size=13, color=WHITE, bold=True)
+    footer(s, 17)
+    notes(s, "这是备用页，不讲。如果老师问 partial：我们把二分类编码器接上 3-class 头，"
+             "在 50 条人审上做 claim-level 5-fold OOF。最佳 3C RoBERTa 的 QWK 是 0.501，"
+             "binary 最好是 0.450；partial recall 46.4%；strict κ 0.395，接近 Qwen 的 0.423；"
+             "lenient κ 0.404，高于 Qwen 的 0.290。所以 partial 可以部分恢复，"
+             "但它只是 50 条 pilot 的校准层，不能替代双 judge。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

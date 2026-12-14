@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（14 题）
+# 答辩 Q&A Cheat Sheet（15 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -79,6 +79,10 @@ ASAP 本身是人工标注的；报告层我们补了 **50 条、250 个判断**
 
 我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；RoBERTa-large 0.256；ensemble 0.268–0.294（Qwen 0.423）。**结论：种子噪声不可忽略，但即使多 seed 集成也未超过 Qwen strict；因此 judge 依赖不能全部归因于随机种子，strict/partial 的目标错配仍是重要来源。** 集成能降低方差，但不能替代人审。
 
+## 15. 你们怎么处理 partial（部分支持）？
+
+我们把二分类 BERT/RoBERTa 的编码器接上 **3-class 头**（no/partial/yes），在 50 条人审上做 **claim-level 5-fold OOF**。最好的 3C RoBERTa：**QWK 0.501**（binary 最好 0.450），**partial recall 46.4%**，strict κ **0.395**（Qwen 0.423），lenient κ **0.404**（Qwen 0.290）。结论：partial 信息可以部分恢复；三分类适合做“人审校准层”，但不能替代双 judge，n=50 仍是 pilot。
+
 ---
 
 ## 不要说的话
@@ -89,3 +93,4 @@ ASAP 本身是人工标注的；报告层我们补了 **50 条、250 个判断**
 - “两个 judge 谁对谁错”——我们只能说它们测的不是同一个“归因”，不能说谁是 ground truth。
 - “人审证明弱化修复有效”——50 条 pilot 不支持：P4 对 strict-no 是 0/5，样本太小。
 - “CE judge 是 ground truth”——人审显示 Qwen 与 strict、CE 与 lenient 各自更一致，CE 不是绝对金标。
+- “三分类解决了 partial”——50 条 pilot、单人标注，只能说 QWK/partial recall 在这个小样本上有改善。

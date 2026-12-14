@@ -38,6 +38,7 @@
 - 唯一两种 judge 都不伤的引用动作是**增补**：LLM 74.6%（+1.8pp，p=0.375），引用精确率 0.597→0.661；
 - 两个 judge 一致性仅 κ≈0.10；50 条人审 pilot 显示 Qwen 与 strict、CE 与 lenient 各自更一致，κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化未在人审 strict-no 上确认（0/5，样本小），详见 `docs/FAITHFUL_REPAIR.md` 与 `research/cra_pilot/docs/HUMAN_AUDIT.md`。
 - **GPU judge 稳健性**：训练 10 个 cross-encoder（BERT/RoBERTa 各 3 seeds、RoBERTa-large 2 seeds、hard-neg 2）+ 3 种集成；种子 strict κ 极差 BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288，large 0.256，ensemble 0.268–0.294（Qwen 0.423）。结论：种子噪声不可忽略；多 seed 集成降低方差但未超过 Qwen strict；strict/partial 仍是重要来源。详见 `research/gpu_upgrade/docs/GPU_JUDGE_ROBUSTNESS.md`。
+- **3-class partial-aware judge**：把二分类 BERT/RoBERTa 编码器接上 no/partial/yes 三分类头，在 50 条人审上做 claim-level 5-fold OOF；最佳 3C RoBERTa 的 **QWK 0.501**（binary 最好 0.450）、**partial recall 46.4%**、strict κ 0.395、lenient κ 0.404。partial 信息可以部分恢复，但 50 条仍是 pilot，详见 `research/gpu_upgrade/docs/PARTIAL_JUDGE.md`。
 
 ## 课程答辩材料（最终版）
 - 最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式）

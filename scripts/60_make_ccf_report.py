@@ -56,8 +56,12 @@ EN_ABSTRACT = (
     "three ensembles. Seed variance is non-negligible (BERT strict kappa range "
     "0.250-0.332), and the best ensemble reaches strict kappa 0.294 / lenient 0.370, "
     "still below Qwen's strict 0.423 but above its lenient 0.290, confirming the "
-    "strict-vs-partial target mismatch. We therefore recommend a two-judge protocol, "
-    "citation augmentation instead of replacement, and claim-drift monitoring."
+    "strict-vs-partial target mismatch. A 3-class partial-aware judge trained with "
+    "claim-level cross-validation reaches QWK 0.501 (vs. 0.450 for the best binary "
+    "judge) and partial recall 46.4%, with strict kappa 0.395 and lenient kappa 0.404, "
+    "offering a calibration path for partial judgments. We therefore recommend a "
+    "two-judge protocol, citation augmentation instead of replacement, and claim-drift "
+    "monitoring."
 )
 EN_KEYWORDS = ("Trustworthy VoC; Aspect-based sentiment analysis; Claim attribution; "
                "Evidence grounding; Large language models")

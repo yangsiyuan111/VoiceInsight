@@ -149,6 +149,10 @@
 
 我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；large 0.256；ensemble 0.268–0.294（Qwen 0.423）。一句话：**种子噪声不可忽略，但换更大模型/集成也没有超过 Qwen strict；strict/partial 的目标错配仍是重要来源。**
 
+## 备用（不讲）：如果老师问 partial 怎么处理
+
+我们把二分类 BERT/RoBERTa 的编码器接上 **3-class 头**（no/partial/yes），在 50 条人审上做 **claim-level 5-fold OOF**。最好的 3C RoBERTa：**QWK 0.501**（binary 最好 0.450），**partial recall 46.4%**，strict κ **0.395**（Qwen 0.423），lenient κ **0.404**（Qwen 0.290）。一句话：**partial 信息可以部分恢复；三分类适合做“人审校准层”，但不能替代双 judge，n=50 仍是 pilot。**
+
 ## 如果紧张，只记住三句话
 
 1. **我们做的是可信分析，不是情感分类。**

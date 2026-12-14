@@ -9,7 +9,7 @@
 
 方法上，抽取智能体输出（方面，极性，证据子串）三元组；验证智能体先用程序检查证据是否为原文连续子串，再用 LLM 判断证据是否支持该方面与极性；修复智能体依据反馈做最多两轮修订。报告阶段要求每条结论引用 1–3 个 review_id，并对 claim 做 groundedness 与 attribution 两级核验，对未通过者进行修订或删除。
 
-数据上，我们在公开人工标注基准 **ASAP**（4,940 条中文餐厅评论、18 个方面类别、28,362 条方面-极性标签）上做定量评测，并在清洗后的电商评论数据集 online_shopping_10_cats（62,774 条）上做系统演示与文档级情感实验。实验表明：（1）在文档级情感任务上，BERT-base 微调 macro-F1 为 0.9420，优于 TF-IDF 基线的 0.9336；本地 Qwen3-8B 零样本为 0.8847，few-shot 未带来提升；（2）ASAP 方面级结果见第 7 节；（3）在报告层面，即使强制引用，仍有约 25%–30% 的引用不能直接支撑结论；claim 级核验+修复把未验证报告的引用支持率从 70.2% 提升到 78.6%（7 条修复、0 条退化，p=0.016），验证报告从 75.3% 提升到 78.8%（4 条修复、1 条退化，p=0.375）；合并 169 条有引用 claim 的配对检验 p=0.0063，groundedness 不降反升。但我们进一步用合成报告训练 BERT/RoBERTa 跨模型归因验证器、把修复拆成“只换引用/只改 claim/丢弃”后发现：这一收益主要来自**带反馈的 claim 改写**（46 条不支持 claim 修复 8 条，p=0.0078），而不是换引用；只换引用在原 LLM judge 下不提升（10/10，p=1.0），且跨模型 judge 与原 judge 的一致性仅 κ≈0.10。进一步对 50 条 claim、250 个判断做人工三态审计后发现：Qwen 与 strict 人审更一致（κ=0.423），CE 与 lenient 人审更一致（RoBERTa κ=0.364），说明 κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化没有把人审 strict-no 修成 yes（0/5，样本小）。我们据此提出**双 judge 协议**与“**增补而非替换**”的忠实修复建议，并把“改写修复”限定为 judge-dependent。为排除“judge 分歧只是随机种子或模型容量”的解释，我们进一步训练了 10 个 cross-encoder：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、硬负样本 2 个，并做 3 种集成。种子间 strict κ 极差为 BERT 0.250–0.332、RoBERTa 0.247–0.288；full ensemble 的 strict κ 为 0.268，Qwen 为 0.423。种子噪声不可忽略，但即使集成也未达到 Qwen 的 strict κ；规模/集成的影响见表 9，strict/partial 的目标错配仍是重要来源。
+数据上，我们在公开人工标注基准 **ASAP**（4,940 条中文餐厅评论、18 个方面类别、28,362 条方面-极性标签）上做定量评测，并在清洗后的电商评论数据集 online_shopping_10_cats（62,774 条）上做系统演示与文档级情感实验。实验表明：（1）在文档级情感任务上，BERT-base 微调 macro-F1 为 0.9420，优于 TF-IDF 基线的 0.9336；本地 Qwen3-8B 零样本为 0.8847，few-shot 未带来提升；（2）ASAP 方面级结果见第 7 节；（3）在报告层面，即使强制引用，仍有约 25%–30% 的引用不能直接支撑结论；claim 级核验+修复把未验证报告的引用支持率从 70.2% 提升到 78.6%（7 条修复、0 条退化，p=0.016），验证报告从 75.3% 提升到 78.8%（4 条修复、1 条退化，p=0.375）；合并 169 条有引用 claim 的配对检验 p=0.0063，groundedness 不降反升。但我们进一步用合成报告训练 BERT/RoBERTa 跨模型归因验证器、把修复拆成“只换引用/只改 claim/丢弃”后发现：这一收益主要来自**带反馈的 claim 改写**（46 条不支持 claim 修复 8 条，p=0.0078），而不是换引用；只换引用在原 LLM judge 下不提升（10/10，p=1.0），且跨模型 judge 与原 judge 的一致性仅 κ≈0.10。进一步对 50 条 claim、250 个判断做人工三态审计后发现：Qwen 与 strict 人审更一致（κ=0.423），CE 与 lenient 人审更一致（RoBERTa κ=0.364），说明 κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化没有把人审 strict-no 修成 yes（0/5，样本小）。我们据此提出**双 judge 协议**与“**增补而非替换**”的忠实修复建议，并把“改写修复”限定为 judge-dependent。为排除“judge 分歧只是随机种子或模型容量”的解释，我们进一步训练了 10 个 cross-encoder：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、硬负样本 2 个，并做 3 种集成。种子间 strict κ 极差为 BERT 0.250–0.332、RoBERTa 0.247–0.288；full ensemble 的 strict κ 为 0.268，Qwen 为 0.423。种子噪声不可忽略，但即使集成也未达到 Qwen 的 strict κ；规模/集成的影响见表 9，strict/partial 的目标错配仍是重要来源。进一步用 250 条人审训练 3-class partial-aware judge（claim-level 5-fold OOF），QWK 从 binary 最好的 0.450 提升到 0.501，partial recall 46.4%；strict κ 0.395 接近 Qwen 0.423，lenient κ 0.404 高于 Qwen 0.290，说明 partial 信息可以部分恢复。
 
 **关键词**：方面级情感分析；大语言模型；验证智能体；证据归因；客户之声
 
@@ -312,7 +312,32 @@ CRA 方面，所有 cross-encoder 都保持“证据 break 高、措辞 break �
 
 因此，7.4/7.5 的结论仍成立，但需要加一个限定：单 seed CE 的 strict κ 有不可忽略的种子波动，应报告多 seed 均值/集成；模型规模没有消除分歧；即便最好的 CE 仍低于 Qwen strict，strict/partial 的目标错配仍是重要来源。实践上，我们建议把 **Qwen（strict 口径）+ 多 seed CE 集成（lenient 口径）** 作为双 judge 协议，并报告两个口径；任何单一 judge 的 +7–8pp 都应注明口径。
 
-### 7.7 错误分析（单次抽取，ASAP）
+### 7.7 部分感知 judge：三分类与 strict/lenient 投影
+
+50 条 claim × 5 个版本 = 250 行；按 `claim_id` 做 5-fold GroupKFold，同一 claim 的 5 个版本不跨折。我们把二分类 BERT/RoBERTa 的编码器接上 3-class 头，并对比“全量微调”和“冻结编码器 + 3-class logistic 头”两种做法；所有指标都是 out-of-fold（OOF）。`partial R` 是人审判 partial 的行中被判 partial 的比例；`QWK` 是二次加权 Cohen's κ。
+
+**表 10 部分感知 judge（50 条 claim，claim-level 5-fold OOF）**
+
+| Judge | 3-class acc | QWK | partial R | strict κ | lenient κ |
+|---|---|---|---|---|---|
+| Qwen bin. | 0.444 | 0.4502 | 0.0% | 0.4227 | 0.2896 |
+| BERT bin. | 0.440 | 0.3884 | 0.0% | 0.3026 | 0.2907 |
+| RoBERTa bin. | 0.448 | 0.4040 | 0.0% | 0.2675 | 0.3643 |
+| 3C BERT | 0.516 | 0.3890 | 62.5% | 0.1716 | 0.4673 |
+| 3C RoBERTa | 0.552 | 0.5007 | 46.4% | 0.3954 | 0.4044 |
+| 3C full ens. | 0.532 | 0.4534 | 52.7% | 0.3092 | 0.4109 |
+| 3C BERT LR | 0.508 | 0.3239 | 54.5% | 0.3479 | 0.1562 |
+| 3C RoBERTa LR | 0.468 | 0.4278 | 43.8% | 0.2640 | 0.3003 |
+| 3C LR ens. | 0.460 | 0.3180 | 50.0% | 0.2522 | 0.1750 |
+| 3C all ens. | 0.536 | 0.4618 | 52.7% | 0.3623 | 0.3523 |
+
+注：bin. = binary；LR = frozen encoder + logistic head；ens. = ensemble。
+
+最佳 3-class 模型 **3C RoBERTa** 把 QWK 从二分类最好的 0.4502 提到 **0.5007**，partial recall 为 **46.4%**；说明 partial 信息不是完全不可恢复，三分类头比二元 hard label 更适合保留中间态。
+在 strict 口径下，最佳 3-class 的 κ 为 0.3954（Qwen 为 0.4227）；lenient 口径下为 0.4044（Qwen 为 0.2896）。Bootstrap（按 claim 重采样 1000 次）：QWK 0.313–0.644，partial recall 0.303–0.622。
+**局限**：50 条 claim、单人标注，OOF 仍是在同一批 claim 上；这是 calibration pilot，不是外部测试集。三分类模型应作为**人审校准层**，不能替代双 judge，也不能声称已经解决 partial。
+
+### 7.8 错误分析（单次抽取，ASAP）
 
 - 假阳性 6,021 个（多抽），假阴性 11,243 个（漏抽）。
 - FP 最多的方面：Food#Recommend（1,127）、Service#Timely（944）、Food#Appearance（675）、Food#Portion（594）。
@@ -321,7 +346,7 @@ CRA 方面，所有 cross-encoder 都保持“证据 break 高、措辞 break �
 - 证据子串合法率 98.97%，说明该模型复制原文证据的能力较强；语义验证的必要性高于字面检查。
 - 典型案例见 docs/ASAP_ERROR_ANALYSIS.md。
 
-### 7.8 成本
+### 7.9 成本
 
 | 运行 | n | 三元组 | 模型调用次数 | 每项调用 | 墙钟时间 |
 |---|---|---|---|---|---|
@@ -344,7 +369,7 @@ CRA 方面，所有 cross-encoder 都保持“证据 break 高、措辞 break �
 
 ## 9 结论与未来工作
 
-本文把客户之声分析从“生成洞察”推进到“可核验、可追溯的洞察”：通过抽取—验证—修复流水线和 claim 级归因核验，提升引用支持率；但进一步的因果分解表明，原 +7–8pp 的收益主要来自带反馈的 claim 改写（其中包含一定 weakening），而不是换引用；纯引用修复在原 judge 下不提升。50 条人审进一步显示，Qwen 与 strict 人审更一致、CE 与 lenient 人审更一致，κ≈0.10 部分是目标错配；P4 弱化未把人审 strict-no 修成 yes（0/5，样本小），因此“改写修复”应限定为 judge-dependent，不能声称人审验证了 weakening。我们据此提出“双 judge 报告 + 增补而非替换 + 监控 claim drift”的可信修复建议，并诚实报告 LLM 在结构化情感任务上的局限。进一步用 10 个 cross-encoder 做种子、规模与集成稳健性检查后，种子 strict κ 极差仅 0.082（BERT）/ 0.041（RoBERTa），full ensemble 为 0.268；judge 依赖不能全部归因于随机初始化；多 seed 集成缩小方差，但没有消除 strict/partial 分歧。未来工作包括：人工归因金标、跨模型风险控制、更多品类与领域、以及把 taxonomy 作为可学习对象。
+本文把客户之声分析从“生成洞察”推进到“可核验、可追溯的洞察”：通过抽取—验证—修复流水线和 claim 级归因核验，提升引用支持率；但进一步的因果分解表明，原 +7–8pp 的收益主要来自带反馈的 claim 改写（其中包含一定 weakening），而不是换引用；纯引用修复在原 judge 下不提升。50 条人审进一步显示，Qwen 与 strict 人审更一致、CE 与 lenient 人审更一致，κ≈0.10 部分是目标错配；P4 弱化未把人审 strict-no 修成 yes（0/5，样本小），因此“改写修复”应限定为 judge-dependent，不能声称人审验证了 weakening。我们据此提出“双 judge 报告 + 增补而非替换 + 监控 claim drift”的可信修复建议，并诚实报告 LLM 在结构化情感任务上的局限。进一步用 10 个 cross-encoder 做种子、规模与集成稳健性检查后，种子 strict κ 极差仅 0.082（BERT）/ 0.041（RoBERTa），full ensemble 为 0.268；judge 依赖不能全部归因于随机初始化；多 seed 集成缩小方差，但没有消除 strict/partial 分歧。进一步的三分类 partial-aware judge 在 claim-level OOF 上把 QWK 从 0.450 提到 0.501、partial recall 提到 46.4%，strict κ 0.395 接近 Qwen 0.423、lenient κ 0.404 高于 Qwen 0.290；这提供了一条保留 partial 的校准路径，但仍是 50 条 pilot，不能声称解决 partial。未来工作包括：人工归因金标、跨模型风险控制、更多品类与领域、以及把 taxonomy 作为可学习对象。
 
 ## 10 小组分工
 

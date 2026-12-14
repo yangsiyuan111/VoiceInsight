@@ -10,8 +10,8 @@
 
 ## 提交前 5 项检查
 
-- [ ] `report_ccf.pdf` 20 页，图/表正常；`report_ccf.docx` 可编辑。
-- [ ] `slides.pptx` 16 页（第 15 页 50 条人审 backup、第 16 页 10 judge 稳健性 backup，均不讲），备注完整；`slides.pdf` 能全屏。
+- [ ] `report_ccf.pdf` 21 页，图/表正常；`report_ccf.docx` 可编辑。
+- [ ] `slides.pptx` 17 页（第 15 页 50 条人审 backup、第 16 页 10 judge 稳健性 backup、第 17 页 3-class partial judge backup，均不讲），备注完整；`slides.pdf` 能全屏。
 - [ ] 6 个 Streamlit tab 正常，Faithful Repair 能展示 judge 分歧。
 - [ ] GitHub `https://github.com/yangsiyuan111/VoiceInsight` 是 public，`main` 最新 commit 可见。
 - [ ] 1/8 24:00 前发邮件到 202610421452@uibe.edu.cn。
