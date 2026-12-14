@@ -1,7 +1,7 @@
 # 数字真源（Canonical Numbers）
 
 > 报告、PPT、README、答辩包、Demo 中出现的数字，以本表为准。
-> 最后更新：2026-12-14。来源：`results/` 与 `research/cra_pilot/results/` 下的 JSON/JSONL。
+> 最后更新：2026-12-14。来源：`results/`、`research/cra_pilot/results/` 与 `results/gpu_upgrade/judge_eval.json`。
 
 ## 1. 文档级情感（测试集 9,403；2k 子集）
 
