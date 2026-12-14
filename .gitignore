@@ -17,3 +17,6 @@ research/cra_pilot/data/audit_sample.json
 research/cra_pilot/audit_tool.html
 research/cra_pilot/audit_public/
 research/cra_pilot/http.log
+
+# transfer artifact
+*.bundle
