@@ -39,6 +39,7 @@
 - 两个 judge 一致性仅 κ≈0.10；100 条人审（A 50 + B 50，500 判断）显示合并口径 Qwen 与 strict 更一致（κ=0.519）、RoBERTa 与 lenient 更一致（κ=0.399），κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化未在人审 strict-no 上确认（0/9，lenient 1/9），详见 `docs/FAITHFUL_REPAIR.md`、`research/cra_pilot/docs/HUMAN_AUDIT.md` 与 `AUDIT_B.md`。
 - **GPU judge 稳健性**：训练 10 个 cross-encoder（BERT/RoBERTa 各 3 seeds、RoBERTa-large 2 seeds、hard-neg 2）+ 3 种集成；种子 strict κ 极差 BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288，large 0.256，ensemble 0.268–0.294（Qwen 0.423）。结论：种子噪声不可忽略；多 seed 集成降低方差但未超过 Qwen strict；strict/partial 仍是重要来源。详见 `research/gpu_upgrade/docs/GPU_JUDGE_ROBUSTNESS.md`。
 - **3-class partial-aware judge**：把二分类 BERT/RoBERTa 编码器接上 no/partial/yes 三分类头，在 A 的 50 条人审上做 claim-level 5-fold OOF；最佳 3C RoBERTa 的 **QWK 0.501**（binary 最好 0.450）、**partial recall 46.4%**。B 外部测试：QWK 0.534（Qwen B 0.607）、partial 60.2%、strict κ 0.304、lenient κ 0.671（Qwen B strict 0.601 / lenient 0.393）。3C 是 partial/lenient 校准层，不是 Qwen strict 的替代；详见 `research/gpu_upgrade/docs/PARTIAL_JUDGE.md` 与 `PARTIAL_JUDGE_B.md`。
+- **C 真实硬负样本 verifier**：用 A 的 50 条人审真实 pairs 训练二分类 CE（human no 权重 2.5），B 外部测试 strict κ 0.127–0.152、lenient 最好 0.508（base CE 0.437、Qwen 0.393、3C 0.671）；C 对 lenient 有一点帮助，但没有解决 strict，是 mixed/negative result，详见 `research/gpu_upgrade/docs/C_HARDNEG.md`。
 
 ## 课程答辩材料（最终版）
 - 最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式）

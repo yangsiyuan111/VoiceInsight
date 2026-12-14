@@ -23,6 +23,8 @@ research/cra_pilot/http.log
 
 # GPU upgrade: derived hard-negative pairs and model weights stay on the server
 results/gpu_upgrade/claim_pairs_hardneg.jsonl
+results/gpu_upgrade/c_pairs_strict.jsonl
+results/gpu_upgrade/c_pairs_lenient.jsonl
 
 # transfer artifact
 *.bundle

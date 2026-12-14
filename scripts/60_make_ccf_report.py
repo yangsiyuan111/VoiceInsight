@@ -62,7 +62,7 @@ EN_ABSTRACT = (
     "offering a calibration path for partial judgments. On the held-out second 50 claims "
     "it reaches QWK 0.534, partial recall 60.2%, strict kappa 0.304 and lenient kappa 0.671, "
     "while Qwen reaches QWK 0.607 and strict kappa 0.601, so it is a calibration layer rather "
-    "than a replacement. We therefore recommend a "
+    "than a replacement. A binary hard-negative verifier trained on A's real pairs reaches strict kappa 0.127-0.152 and lenient kappa 0.508 on B, below 3C and Qwen strict, so real hard negatives are not a free lunch. We therefore recommend a "
     "two-judge protocol, citation augmentation instead of replacement, and claim-drift "
     "monitoring."
 )

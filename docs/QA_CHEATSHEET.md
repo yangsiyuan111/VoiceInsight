@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（16 题）
+# 答辩 Q&A Cheat Sheet（17 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -87,6 +87,10 @@ ASAP 本身是人工标注的；报告层我们补了 **100 条、500 个判断*
 
 B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A 零重叠），补了 **250 个判断**。合并 100 条后：Qwen strict κ **0.519**、RoBERTa lenient κ **0.399**；P4 对 strict-no 仍是 **0/9**（lenient 1/9）。B 还暴露了 **batch 漂移**：B 的 yes 114 / partial 88 / no 48，比 A 更松。结论不变，但 100 条让 “judge-dependent” 更硬，也让“3C 只是校准层”更清楚（B 上 Qwen QWK 0.607 > 3C 0.534）。
 
+## 17. C 真实硬负样本有效吗？
+
+没有达到预期。C 用 A 的 50 条人审真实 pairs 训练二分类 CE（human no 权重 2.5），B 外部测试：**strict κ 0.127–0.152**（Qwen 0.601、3C 0.304），**lenient 最好 0.508**（base CE 0.437、Qwen 0.393、3C 0.671）。结论：真实硬负样本对 lenient 有一点帮助，但没有解决 strict；3C 仍是更好的 partial/lenient 校准层，Qwen strict 仍最好。这是负面/mixed result，不是 SOTA。
+
 ---
 
 ## 不要说的话
@@ -98,3 +102,4 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 - “人审证明弱化修复有效”——100 条人审不支持：P4 对 strict-no 是 0/9，样本仍小。
 - “CE judge 是 ground truth”——人审显示 Qwen 与 strict、CE 与 lenient 各自更一致，CE 不是绝对金标。
 - “三分类解决了 partial”——A 50 条 OOF + B 外部测试仍不足；B 上 Qwen QWK 0.607 > 3C 0.534，3C 只是 partial/lenient 校准层。
+- “C 真实硬负样本超过 Qwen/3C”——C strict κ 只有 0.13–0.15，没有解决 strict；只是 lenient 略好于 base CE。

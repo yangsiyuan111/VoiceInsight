@@ -153,6 +153,10 @@
 
 我们把二分类 BERT/RoBERTa 的编码器接上 **3-class 头**（no/partial/yes），在 A 的 50 条人审上做 **claim-level 5-fold OOF**。最好的 3C RoBERTa：**QWK 0.501**（binary 最好 0.450），partial recall 46.4%。B 外部测试：**QWK 0.534**（Qwen B 0.607）、partial 60.2%、strict κ 0.304、lenient κ 0.671（Qwen B strict 0.601 / lenient 0.393）。一句话：**3C 是 partial/lenient 校准层，不能替代 Qwen strict，也不能说全面超过。**
 
+## 备用（不讲）：如果老师问 C 真实硬负样本
+
+C 用 A 的 50 条人审真实 pairs 训练二分类 CE，B 外部测试：strict κ 只有 **0.127–0.152**（Qwen 0.601、3C 0.304）；lenient 最好 **0.508**（C lenient RoBERTa；base CE 0.437、Qwen 0.393、3C 0.671）。一句话：**真实硬负样本对 lenient 有一点帮助，但没有解决 strict；3C 仍是更好的校准层。**
+
 ## 如果紧张，只记住三句话
 
 1. **我们做的是可信分析，不是情感分类。**

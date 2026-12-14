@@ -546,6 +546,33 @@ def main() -> None:
              "Qwen B strict κ 0.601 / lenient 0.393。所以 3C 是 partial/lenient 校准层，"
              "不能替代 Qwen strict，也不能说全面超过。")
 
+    # 18 — backup: C hard-negative verifier (mixed/negative result)
+    s = blank(prs)
+    title(s, "Backup：C 真实硬负样本 verifier（不讲）", kicker="Q&A backup")
+    items = [
+        ("训练", "合成 12,799 + A 50 真实 pairs（strict 245 / lenient 460）"),
+        ("B external strict", "C κ 0.13–0.15；Qwen 0.601；3C 0.304"),
+        ("B external lenient", "C 最好 0.508；3C 0.671；Qwen 0.393"),
+        ("结论", "lenient 略有帮助；没解决 strict；3C 仍是校准层"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.6, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.4, 0.50, size=12.5, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "真实硬负样本\n不是免费提升；\nC 是负面结果。",
+         9.15, 2.45, 3.2, 1.6, size=15, color=NAVY, bold=True, spacing=1.2)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 strict 0.13–0.15 vs Qwen 0.60，再给 lenient 0.508 vs 3C 0.671。",
+         1.0, 6.45, 11.4, 0.40, size=13, color=WHITE, bold=True)
+    footer(s, 18)
+    notes(s, "这是备用页，不讲。如果老师问 C：我们用 A 的 50 条真实 pairs 训练二分类 CE，"
+             "B 外部测试 strict κ 只有 0.13–0.15，Qwen 0.601、3C 0.304；lenient 最好 0.508，"
+             "高于 base CE 0.437 和 Qwen 0.393，但低于 3C 0.671。所以 C 是负面/mixed result："
+             "对 lenient 有一点帮助，没有解决 strict；3C 仍是更好的校准层。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

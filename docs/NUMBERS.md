@@ -108,6 +108,15 @@
 - 来源：`results/gpu_upgrade/audit_b_results.json`、`partial_judge_external_b.json`。
 - **禁止表述**：不要说“3C 在 B 上超过 Qwen”（B 上 Qwen QWK 0.607 > 3C 0.534）；不要说“100 条人审是随机样本”（B 是按 Qwen 分层，29/21）。
 
+## 4f. C 真实硬负样本 verifier（B 外部测试，2026-12-14）
+
+- 训练：合成 train 12,799 + A 50 条人审真实 pairs（strict 245 / lenient 460；human no 权重 2.5）。
+- 测试：B 50 条（250 行，零重叠）。
+- C strict 最好：C lenient BERT，strict κ 0.1519、acc 0.564。
+- C lenient 最好：C lenient RoBERTa，lenient κ 0.5075、acc 0.812。
+- 对照（B）：Qwen strict 0.601 / lenient 0.393；3C strict 0.304 / lenient 0.671；base CE lenient 0.346/0.437。
+- **禁止表述**：不要说 C 超过 3C 或 Qwen strict；C 没有解决 strict，只是 lenient 略好于 base CE。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |
