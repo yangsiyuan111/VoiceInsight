@@ -137,13 +137,13 @@
 
 ---
 
-## 备用（不讲）：如果老师问 50 条人审
+## 备用（不讲）：如果老师问 100 条人审
 
-我们补了 **50 条 claim × 5 个版本 = 250 个判断**的人审 pilot。三个数字：
+我们补了 **100 条 claim × 5 个版本 = 500 个判断**的人审（A 50 + B 50，两批零重叠）。三个数字：
 
-- 删除/替换引用让人审从“支持”翻到“不支持”的比例是 **68%**；同义改写是 **0%**。
-- Qwen 与 **strict** 人审 κ=0.42；RoBERTa 与 **lenient** 人审 κ=0.36。所以 κ≈0.10 部分是 **strict vs partial 的目标错配**，不只是噪声。
-- P4 弱化没有把人审 strict-no 修成 yes（**0/5**，样本小）。所以“改写修复”只能说是 **judge-dependent**，不能说人审验证了 weakening。
+- 合并 100 条后，删除/替换引用让人审从“支持”翻到“不支持”的比例是 **56.6% / 50.9%**；同义改写是 **0%**。
+- 合并口径下 Qwen 与 **strict** 人审 κ=0.52；RoBERTa 与 **lenient** 人审 κ=0.40。所以 κ≈0.10 部分是 **strict vs partial 的目标错配**，不只是噪声。
+- P4 弱化没有把人审 strict-no 修成 yes（**0/9**，lenient 1/9，样本仍小）。所以“改写修复”只能说是 **judge-dependent**，不能说人审验证了 weakening。
 
 ## 备用（不讲）：如果老师问 judge 稳健性
 
@@ -151,7 +151,7 @@
 
 ## 备用（不讲）：如果老师问 partial 怎么处理
 
-我们把二分类 BERT/RoBERTa 的编码器接上 **3-class 头**（no/partial/yes），在 50 条人审上做 **claim-level 5-fold OOF**。最好的 3C RoBERTa：**QWK 0.501**（binary 最好 0.450），**partial recall 46.4%**，strict κ **0.395**（Qwen 0.423），lenient κ **0.404**（Qwen 0.290）。一句话：**partial 信息可以部分恢复；三分类适合做“人审校准层”，但不能替代双 judge，n=50 仍是 pilot。**
+我们把二分类 BERT/RoBERTa 的编码器接上 **3-class 头**（no/partial/yes），在 A 的 50 条人审上做 **claim-level 5-fold OOF**。最好的 3C RoBERTa：**QWK 0.501**（binary 最好 0.450），partial recall 46.4%。B 外部测试：**QWK 0.534**（Qwen B 0.607）、partial 60.2%、strict κ 0.304、lenient κ 0.671（Qwen B strict 0.601 / lenient 0.393）。一句话：**3C 是 partial/lenient 校准层，不能替代 Qwen strict，也不能说全面超过。**
 
 ## 如果紧张，只记住三句话
 

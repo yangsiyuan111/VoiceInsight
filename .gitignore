@@ -15,6 +15,9 @@ data/gold/annotation_instruction.md
 research/cra_pilot/data/claims.jsonl
 research/cra_pilot/data/audit_sample.json
 research/cra_pilot/audit_tool.html
+research/cra_pilot/data/audit_sample_b.json
+research/cra_pilot/data/audit_sample_b.csv
+research/cra_pilot/audit_tool_b.html
 research/cra_pilot/audit_public/
 research/cra_pilot/http.log
 

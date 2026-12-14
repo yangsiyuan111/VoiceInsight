@@ -1,0 +1,157 @@
+{
+  "train": "audit_A_50_claims",
+  "test": "audit_B_50_claims",
+  "n_test": 250,
+  "model": "3C RoBERTa full (2 seeds)",
+  "metrics": {
+    "n": 250,
+    "accuracy": 0.6,
+    "macro_f1": 0.6186,
+    "qwk": 0.5342,
+    "mae": 0.456,
+    "confusion": [
+      [
+        44,
+        3,
+        1
+      ],
+      [
+        13,
+        53,
+        22
+      ],
+      [
+        13,
+        48,
+        53
+      ]
+    ],
+    "strict": {
+      "kappa": 0.304,
+      "accuracy": 0.664
+    },
+    "lenient": {
+      "kappa": 0.6708,
+      "accuracy": 0.88
+    },
+    "no_recall": 0.9167,
+    "partial_recall": 0.6023,
+    "yes_recall": 0.4649
+  },
+  "bootstrap": {
+    "n_boot": 1000,
+    "qwk_ci": [
+      0.3729,
+      0.6795
+    ],
+    "partial_recall_ci": [
+      0.434,
+      0.7813
+    ]
+  },
+  "binary_qwen": {
+    "n": 250,
+    "accuracy": 0.576,
+    "macro_f1": 0.4515,
+    "qwk": 0.6066,
+    "mae": 0.496,
+    "confusion": [
+      [
+        47,
+        0,
+        1
+      ],
+      [
+        56,
+        0,
+        32
+      ],
+      [
+        17,
+        0,
+        97
+      ]
+    ],
+    "strict": {
+      "kappa": 0.6014,
+      "accuracy": 0.8
+    },
+    "lenient": {
+      "kappa": 0.393,
+      "accuracy": 0.704
+    },
+    "no_recall": 0.9792,
+    "partial_recall": 0.0,
+    "yes_recall": 0.8509
+  },
+  "binary_bert": {
+    "n": 250,
+    "accuracy": 0.46,
+    "macro_f1": 0.3634,
+    "qwk": 0.2557,
+    "mae": 0.728,
+    "confusion": [
+      [
+        34,
+        0,
+        14
+      ],
+      [
+        19,
+        0,
+        69
+      ],
+      [
+        33,
+        0,
+        81
+      ]
+    ],
+    "strict": {
+      "kappa": 0.0968,
+      "accuracy": 0.536
+    },
+    "lenient": {
+      "kappa": 0.3464,
+      "accuracy": 0.736
+    },
+    "no_recall": 0.7083,
+    "partial_recall": 0.0,
+    "yes_recall": 0.7105
+  },
+  "binary_roberta": {
+    "n": 250,
+    "accuracy": 0.484,
+    "macro_f1": 0.3875,
+    "qwk": 0.2922,
+    "mae": 0.68,
+    "confusion": [
+      [
+        34,
+        0,
+        14
+      ],
+      [
+        11,
+        0,
+        77
+      ],
+      [
+        27,
+        0,
+        87
+      ]
+    ],
+    "strict": {
+      "kappa": 0.09,
+      "accuracy": 0.528
+    },
+    "lenient": {
+      "kappa": 0.4369,
+      "accuracy": 0.792
+    },
+    "no_recall": 0.7083,
+    "partial_recall": 0.0,
+    "yes_recall": 0.7632
+  }
+}

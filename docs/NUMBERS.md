@@ -98,6 +98,16 @@
 - 来源：`results/gpu_upgrade/partial_judge.json`；脚本 `scripts/88_train_partial_judge.py`。
 - **禁止表述**：不要说“三分类解决了 partial”；50 条 pilot、单人标注，只能说“在这个小样本上 QWK/partial recall 有/没有改善”。
 
+## 4e. 第二批人审 B 与合并 100 条（2026-12-14）
+
+- A=50 claims / B=50 claims / merged=100 claims；500 judgments；B labels yes 114 / partial 88 / no 48。
+- Merged human support strict/lenient：original 53.0/91.0；P1 23.0/62.0；P2 27.0/67.0；P3 53.0/91.0；P4 47.0/92.0。
+- Merged judge-human κ：Qwen strict 0.519 / lenient 0.339；BERT 0.204 / 0.318；RoBERTa 0.185 / 0.399。
+- Merged P4 strict-no 0/9、lenient 1/9；Qwen 1/9；BERT/RoBERTa 4/9。
+- External 3C A→B：QWK 0.5342、partial 60.2%、strict 0.3040、lenient 0.6708；B 上 Qwen QWK 0.6066、strict 0.6014、lenient 0.3930。
+- 来源：`results/gpu_upgrade/audit_b_results.json`、`partial_judge_external_b.json`。
+- **禁止表述**：不要说“3C 在 B 上超过 Qwen”（B 上 Qwen QWK 0.607 > 3C 0.534）；不要说“100 条人审是随机样本”（B 是按 Qwen 分层，29/21）。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

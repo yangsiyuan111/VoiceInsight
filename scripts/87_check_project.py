@@ -24,9 +24,12 @@ def main() -> None:
     print("has figure 8 ref:", "图 8" in md)
     print("numbers 4c:", "## 4c." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4d:", "## 4d." in NUMBERS.read_text(encoding="utf-8"))
-    print("QA 15:", "（15 题）" in QA.read_text(encoding="utf-8"))
+    print("numbers 4e:", "## 4e." in NUMBERS.read_text(encoding="utf-8"))
+    print("QA 16:", "（16 题）" in QA.read_text(encoding="utf-8"))
     print("has 7.7:", "### 7.7 部分感知" in md)
     print("has table 10:", "**表 10 部分感知" in md)
+    print("has 7.8:", "### 7.8 第二批人审" in md)
+    print("has table 11:", "**表 11 人审支持率" in md)
     print("figure exists:", FIG.exists())
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]

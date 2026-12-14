@@ -21,7 +21,7 @@
 | 第 11 页 | 9:40 | 第 11 页只讲“8/46 + 增补而非替换” |
 | 第 14 页 | 11:40 | 第 14 页 15 秒结束 |
 
-> 第 15 页是 **Q&A backup（50 条人审）**，不讲；如果老师问人审，按第 15 页回答：68% vs 0%、κ=0.42 vs 0.36、P4 0/5。第 16 页是 **10 judge 稳健性 backup**，不讲；如果老师问“judge 是不是模型偶然”，按第 16 页回答：种子波动 0.04–0.08、large/ensemble 未消除 strict/partial 错配。第 17 页是 **3-class partial-aware judge backup**，不讲；如果老师问 partial，按第 17 页回答：QWK 0.501 vs 0.450、partial 46.4%、strict 0.395 / lenient 0.404。
+> 第 15 页是 **Q&A backup（100 条人审，50+50）**，不讲；如果老师问人审，按第 15 页回答：56.6% vs 0%、κ=0.52 vs 0.40、P4 0/9。第 16 页是 **10 judge 稳健性 backup**，不讲；如果老师问“judge 是不是模型偶然”，按第 16 页回答：种子波动 0.04–0.08、large/ensemble 未消除 strict/partial 错配。第 17 页是 **3-class partial-aware judge backup**，不讲；如果老师问 partial，按第 17 页回答：A OOF QWK 0.501 vs 0.450、B external 0.534 vs 0.607、partial 60.2%、strict 0.304 / lenient 0.671。
 
 ## 三、排练记录表
 

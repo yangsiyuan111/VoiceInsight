@@ -444,12 +444,12 @@ def main() -> None:
 
     # 15 — backup: 50-claim human audit (not presented)
     s = blank(prs)
-    title(s, "Backup：50 条人审校准（不讲）", kicker="Q&A backup")
+    title(s, "Backup：100 条人审校准（50+50，不讲）", kicker="Q&A backup")
     items = [
-        ("250 个判断", "50 claims × 5 versions；yes 89 / partial 112 / no 49"),
-        ("方向确认", "证据移除 break 68%（strict） vs 同义改写 0%"),
-        ("目标错配", "Qwen-strict κ=0.42；RoBERTa-lenient κ=0.36"),
-        ("弱化未确认", "P4 对人审 strict-no 修复 0/5（样本小）"),
+        ("500 个判断", "100 claims × 5；A 50 + B 50，零重叠；yes 203 / partial 200 / no 97"),
+        ("方向确认", "合并 strict break：P1 56.6%、P2 50.9%、P3 0%"),
+        ("目标错配", "Qwen-strict κ=0.52；RoBERTa-lenient κ=0.40"),
+        ("弱化未确认", "P4 对人审 strict-no 修复 0/9；lenient 1/9"),
     ]
     for i, (head, body) in enumerate(items):
         y = 1.80 + i * 1.15
@@ -458,17 +458,17 @@ def main() -> None:
         text(s, body, 1.15, y + 0.38, 7.0, 0.50, size=13, color=GRAY)
     box(s, 8.7, 1.85, 3.9, 2.45, fill=LIGHT)
     text(s, "一句话", 8.95, 2.00, 3.4, 0.40, size=14, color=BLUE, bold=True)
-    text(s, "人审让我们更敢说\njudge-dependent，\n更不敢说“弱化修好了 claim”。",
+    text(s, "100 条人审让\njudge-dependent 更硬，\n也让 weakening 更不敢说。",
          8.95, 2.45, 3.4, 1.6, size=15, color=NAVY, bold=True, spacing=1.2)
     box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
-    text(s, "Q&A 用：先给 68% vs 0%，再给 κ=0.42 vs 0.36，最后说 P4 0/5。",
+    text(s, "Q&A 用：先给 56.6% vs 0%，再给 κ=0.52 vs 0.40，最后说 P4 0/9。",
          1.0, 6.45, 11.4, 0.40, size=13, color=WHITE, bold=True)
     footer(s, 15)
-    notes(s, "这是备用页，不讲。如果老师问人审：我们做了 50 条 claim × 5 个版本、"
-             "250 个判断。证据移除让人审从支持翻到不支持 68%，同义改写 0%；"
-             "Qwen 与 strict 人审 κ=0.42，RoBERTa 与 lenient 人审 κ=0.36，"
-             "说明 κ≈0.10 部分是 strict vs partial 的目标错配。"
-             "P4 弱化没有把人审 strict-no 修成 yes，0/5，样本小，所以我们不声称人审验证了 weakening。")
+    notes(s, "这是备用页，不讲。如果老师问人审：我们做了 100 条 claim × 5 个版本、"
+             "500 个判断（A 50 + B 50，零重叠）。合并后证据移除让人审从支持翻到不支持 "
+             "56.6% / 50.9%，同义改写 0%；Qwen 与 strict 人审 κ=0.52，RoBERTa 与 lenient "
+             "人审 κ=0.40，说明 κ≈0.10 部分是 strict vs partial 的目标错配。P4 弱化没有"
+             "把人审 strict-no 修成 yes，0/9（lenient 1/9），样本仍小，所以我们不声称人审验证了 weakening。")
 
     # 16 — backup: 10-judge robustness (not presented)
     s = blank(prs)
@@ -522,10 +522,10 @@ def main() -> None:
     s = blank(prs)
     title(s, "Backup：3-class partial-aware judge（不讲）", kicker="Q&A backup")
     items = [
-        ("250 行", "50 claims × 5 versions；claim-level 5-fold OOF"),
-        ("QWK 0.501", "binary 最好 0.450；partial recall 46.4%"),
-        ("strict / lenient", "strict κ 0.395（Qwen 0.423）；lenient κ 0.404（Qwen 0.290）"),
-        ("结论", "partial 可部分恢复；做校准层，不替代双 judge"),
+        ("A OOF", "QWK 0.501 vs binary 0.450；partial recall 46.4%"),
+        ("B external", "QWK 0.534 vs Qwen 0.607；partial recall 60.2%"),
+        ("strict / lenient (B)", "3C 0.304 / 0.671；Qwen 0.601 / 0.393"),
+        ("结论", "partial/lenient 校准层，不替代 Qwen strict"),
     ]
     for i, (head, body) in enumerate(items):
         y = 1.80 + i * 1.15
@@ -534,17 +534,17 @@ def main() -> None:
         text(s, body, 1.15, y + 0.38, 7.4, 0.50, size=12.5, color=GRAY)
     box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
     text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
-    text(s, "partial 不是二元的；\n三分类保留中间态，\n但 50 条仍是 pilot。",
+    text(s, "partial 不是二元的；\n3C 在 B 上 partial 60.2%，\n但 QWK 仍低于 Qwen。",
          9.15, 2.45, 3.2, 1.6, size=15, color=NAVY, bold=True, spacing=1.2)
     box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
-    text(s, "Q&A 用：先给 QWK 0.501 vs 0.450，再给 partial 46.4%，最后说 strict 0.395 / lenient 0.404。",
+    text(s, "Q&A 用：先给 A OOF 0.501 vs 0.450，再给 B 0.534 vs 0.607，最后说 partial 60.2%。",
          1.0, 6.45, 11.4, 0.40, size=13, color=WHITE, bold=True)
     footer(s, 17)
-    notes(s, "这是备用页，不讲。如果老师问 partial：我们把二分类编码器接上 3-class 头，"
-             "在 50 条人审上做 claim-level 5-fold OOF。最佳 3C RoBERTa 的 QWK 是 0.501，"
-             "binary 最好是 0.450；partial recall 46.4%；strict κ 0.395，接近 Qwen 的 0.423；"
-             "lenient κ 0.404，高于 Qwen 的 0.290。所以 partial 可以部分恢复，"
-             "但它只是 50 条 pilot 的校准层，不能替代双 judge。")
+    notes(s, "这是备用页，不讲。如果老师问 partial：我们把二分类编码器接上 3-class 头。"
+             "A 的 50 条 OOF：QWK 0.501 vs binary 0.450，partial 46.4%。B 外部测试："
+             "QWK 0.534 vs Qwen 0.607，partial 60.2%，strict κ 0.304，lenient κ 0.671；"
+             "Qwen B strict κ 0.601 / lenient 0.393。所以 3C 是 partial/lenient 校准层，"
+             "不能替代 Qwen strict，也不能说全面超过。")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
