@@ -1,0 +1,40 @@
+{
+  "n_candidates": 1081,
+  "n_qwen_errors": 0,
+  "qwen_supported_rate": 0.7234,
+  "qwen_supported_by_action": {
+    "original": {
+      "n": 169,
+      "supported": 123
+    },
+    "add_cite": {
+      "n": 137,
+      "supported": 86
+    },
+    "evidence_first": {
+      "n": 270,
+      "supported": 206
+    },
+    "minimal_edit": {
+      "n": 138,
+      "supported": 103
+    },
+    "atom_preserving": {
+      "n": 83,
+      "supported": 62
+    },
+    "ce_add": {
+      "n": 138,
+      "supported": 99
+    },
+    "existing_recite": {
+      "n": 79,
+      "supported": 57
+    },
+    "existing_rewrite": {
+      "n": 67,
+      "supported": 46
+    }
+  },
+  "elapsed_s": 44.2
+}

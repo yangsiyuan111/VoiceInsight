@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（18 题）
+# 答辩 Q&A Cheat Sheet（19 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -95,6 +95,10 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 预注册主模型 `Qwen+3C+checklist` 在 B 外部 QWK **0.641**、partial **58.0%**、strict κ **0.480**；QWK 与 Qwen 0.607 差异不显著（ΔQWK +0.034，95% CI [−0.058, 0.115]），strict 显著低于 Qwen 0.601（Δstrict −0.121，CI [−0.251, −0.007]）。**简单 Qwen+3C 融合**在 B 上更强：QWK **0.728**、lenient 0.792、partial 77.3%、strict 0.560，但 A OOF 只有 QWK **0.468**、ECE 0.143，说明对 batch/标签分布敏感，不是稳定 SOTA。Checklist 单独在 B 上 QWK 0.519、partial 14.8%（严重高报 yes）；N=5 自一致性只提升约 +0.5–1.4pp。主模型校准最好（ECE **0.039**）：80% 覆盖 exact 0.655 vs 全量 0.636，20% 升级人审；50% 覆盖 exact 0.720、strict agreement 0.864。结论：checklist 校准只在 partial/选择性审计有部分收益，**没解决 strict**；Qwen+3C 融合是有希望但 batch 敏感的信号。 B 的 per-version 拆解（表 15）显示融合收益不在 P1：P1 +10.0%（CI [-6.0%, +28.0%]）、非 P1 +17.0%（[+2.5%, +29.5%]）、P2+P4 +17.0%（[+4.0%, +29.0%]）；但 strict 相对 Qwen 未显著提升（非 P1 Δ -2.0%），提升主要在 lenient/partial；主模型各版本净收益仅 +1~+5。
 
+## 19. Rerank-Repair 有效吗？
+
+在 B 的 50 条 claim 上盲审了 85 个改动候选。预注册主选择器 `primary_rerank` 把 human strict 从 56.0%（28/50）提到 64.0%（32/50），+8.0pp（4 修复/0 退化；bootstrap 95% CI [+2,+16]pp；exact McNemar p=0.125）。strict yes & preserved 60.0%（30/50；3 修复/1 退化，p=0.625）；preserved 率 89.7%；原 human yes 28 条 strict 全部保持 yes。目标子集原 strict-not-yes（n=22）：primary strict 4/22 = 18.2%，single-shot 1/22 = 4.5%，CE-only 3/22 = 13.6%；4 个修复全部来自 human partial，human no 0/4。single-shot 反而退化到 52.0%（1/3），CE-only 无净收益（3/3）。结论：**首个正面人审修复 pilot，但样本小、同批 claim/同一标注者、无新随机复验，不宣称 SOTA**。
+
 ---
 
 ## 不要说的话
@@ -110,3 +114,5 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 - “checklist/校准融合显著超过 Qwen strict”——预注册主模型 strict 显著更差（Δ −0.121，CI [−0.251, −0.007]）。
 - “Qwen+3C 融合 0.728 是稳定 SOTA”——A OOF 只有 0.468、ECE 0.143、B 只有 50 个分层 claim，只是 batch 敏感信号。
 - “Checklist 单独解决了 partial”——B partial recall 只有 14.8%，模型严重高报 yes。
+- “Rerank-Repair 显著超过原 claim / 是 SOTA”——strict 4 修复/0 退化但 McNemar p=0.125；50 条同批 B claim、同一标注者、无新随机复验。
+- “Rerank-Repair 修好了 human no”——原 human no 4 条是 0/4；修复只来自原 human partial。

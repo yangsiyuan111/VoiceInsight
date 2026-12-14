@@ -1,0 +1,58 @@
+{
+  "n_B_claims": 50,
+  "original_human_support_counts": {
+    "yes": 28,
+    "partial": 18,
+    "no": 4
+  },
+  "selection_counts": {
+    "primary_rerank": {
+      "n_claims": 50,
+      "n_changed": 29,
+      "changed_actions": {
+        "ce_add": 8,
+        "existing_rewrite": 1,
+        "atom_preserving": 2,
+        "add_cite": 7,
+        "minimal_edit": 2,
+        "evidence_first": 7,
+        "existing_recite": 2
+      },
+      "changed_guard_violations": 0,
+      "changed_weakening": 0
+    },
+    "single_shot": {
+      "n_claims": 50,
+      "n_changed": 31,
+      "changed_actions": {
+        "existing_recite": 17,
+        "existing_rewrite": 14
+      },
+      "changed_guard_violations": 5,
+      "changed_weakening": 3
+    },
+    "ce_argmax": {
+      "n_claims": 50,
+      "n_changed": 38,
+      "changed_actions": {
+        "add_cite": 5,
+        "ce_add": 18,
+        "evidence_first": 6,
+        "minimal_edit": 4,
+        "existing_rewrite": 1,
+        "existing_recite": 3,
+        "atom_preserving": 1
+      },
+      "changed_guard_violations": 0,
+      "changed_weakening": 0
+    }
+  },
+  "n_claims_with_any_change": 46,
+  "n_audit_judgments_changed": 85,
+  "conditions_per_changed_item": {
+    "1": 73,
+    "2": 11,
+    "3": 1
+  },
+  "note": "Human labels in b_audit_sample.csv are blank; fill via audit_tool_rerank.html and export."
+}

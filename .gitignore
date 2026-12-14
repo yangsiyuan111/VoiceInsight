@@ -30,5 +30,12 @@ results/gpu_upgrade/c_pairs_lenient.jsonl
 results/gpu_upgrade/checklist_stack/raw/
 results/gpu_upgrade/checklist_stack/pilot_*
 
+# Rerank-Repair: raw outputs, audit UI/sample with review texts, pilots stay on server
+results/gpu_upgrade/rerank_repair/raw/
+results/gpu_upgrade/rerank_repair/audit_tool_rerank.html
+results/gpu_upgrade/rerank_repair/b_audit_sample.json
+results/gpu_upgrade/rerank_repair/b_audit_sample.csv
+results/gpu_upgrade/rerank_repair/pilot*
+
 # transfer artifact
 *.bundle

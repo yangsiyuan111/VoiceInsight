@@ -9,7 +9,7 @@
 
 方法上，抽取智能体输出（方面，极性，证据子串）三元组；验证智能体先用程序检查证据是否为原文连续子串，再用 LLM 判断证据是否支持该方面与极性；修复智能体依据反馈做最多两轮修订。报告阶段要求每条结论引用 1–3 个 review_id，并对 claim 做 groundedness 与 attribution 两级核验，对未通过者进行修订或删除。
 
-数据上，我们在公开人工标注基准 **ASAP**（4,940 条中文餐厅评论、18 个方面类别、28,362 条方面-极性标签）上做定量评测，并在清洗后的电商评论数据集 online_shopping_10_cats（62,774 条）上做系统演示与文档级情感实验。实验表明：（1）在文档级情感任务上，BERT-base 微调 macro-F1 为 0.9420，优于 TF-IDF 基线的 0.9336；本地 Qwen3-8B 零样本为 0.8847，few-shot 未带来提升；（2）ASAP 方面级结果见第 7 节；（3）在报告层面，即使强制引用，仍有约 25%–30% 的引用不能直接支撑结论；claim 级核验+修复把未验证报告的引用支持率从 70.2% 提升到 78.6%（7 条修复、0 条退化，p=0.016），验证报告从 75.3% 提升到 78.8%（4 条修复、1 条退化，p=0.375）；合并 169 条有引用 claim 的配对检验 p=0.0063，groundedness 不降反升。但我们进一步用合成报告训练 BERT/RoBERTa 跨模型归因验证器、把修复拆成“只换引用/只改 claim/丢弃”后发现：这一收益主要来自**带反馈的 claim 改写**（46 条不支持 claim 修复 8 条，p=0.0078），而不是换引用；只换引用在原 LLM judge 下不提升（10/10，p=1.0），且跨模型 judge 与原 judge 的一致性仅 κ≈0.10。进一步做 100 条 claim、500 个判断的人工三态审计（A 50 + B 50）后发现：合并口径下 Qwen 与 strict 人审更一致（κ=0.519），CE 与 lenient 人审更一致（RoBERTa κ=0.399），说明 κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化没有把人审 strict-no 修成 yes（0/9，lenient 1/9）。我们据此提出**双 judge 协议**与“**增补而非替换**”的忠实修复建议，并把“改写修复”限定为 judge-dependent。为排除“judge 分歧只是随机种子或模型容量”的解释，我们进一步训练了 10 个 cross-encoder：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、硬负样本 2 个，并做 3 种集成。种子间 strict κ 极差为 BERT 0.250–0.332、RoBERTa 0.247–0.288；full ensemble 的 strict κ 为 0.268，Qwen 为 0.423。种子噪声不可忽略，但即使集成也未达到 Qwen 的 strict κ；规模/集成的影响见表 9，strict/partial 的目标错配仍是重要来源。进一步用 A 的 250 条人审训练 3-class partial-aware judge（claim-level 5-fold OOF），QWK 从 binary 最好的 0.450 提升到 0.501，partial recall 46.4%；strict κ 0.395 接近 Qwen 0.423，lenient κ 0.404 高于 Qwen 0.290。但在外部 B 测试中 3C 的 QWK 为 0.534（Qwen B 0.607）、partial recall 60.2%、strict κ 0.304、lenient κ 0.671；3C 更适合作为 partial/lenient 校准层，而不是替代 Qwen strict。进一步用 A 的真实硬负样本训练二分类 CE（C），B 外部测试 strict κ 仅 0.127–0.152、lenient 最好 0.508，未超过 3C/Qwen；真实硬负样本不是免费提升。进一步用 100 条人审做 checklist + 自一致性 + 多视图校准（7.10）：预注册的 Qwen+3C+checklist 融合在 B 外部 QWK 0.641、partial recall 58.0%、strict κ 0.480，QWK 与 Qwen 0.607 差异不显著、strict 显著低于 Qwen 0.601；简单 Qwen+3C 融合在 B 外部达到 QWK 0.728、lenient κ 0.792、partial recall 77.3%，但 A OOF 仅 QWK 0.468，说明该融合对 batch 敏感、不能宣称稳定 SOTA；checklist 单独在 B 上 QWK 0.519、partial recall 14.8%，N=5 自一致性只带来约 +0.5–1.4pp。
+数据上，我们在公开人工标注基准 **ASAP**（4,940 条中文餐厅评论、18 个方面类别、28,362 条方面-极性标签）上做定量评测，并在清洗后的电商评论数据集 online_shopping_10_cats（62,774 条）上做系统演示与文档级情感实验。实验表明：（1）在文档级情感任务上，BERT-base 微调 macro-F1 为 0.9420，优于 TF-IDF 基线的 0.9336；本地 Qwen3-8B 零样本为 0.8847，few-shot 未带来提升；（2）ASAP 方面级结果见第 7 节；（3）在报告层面，即使强制引用，仍有约 25%–30% 的引用不能直接支撑结论；claim 级核验+修复把未验证报告的引用支持率从 70.2% 提升到 78.6%（7 条修复、0 条退化，p=0.016），验证报告从 75.3% 提升到 78.8%（4 条修复、1 条退化，p=0.375）；合并 169 条有引用 claim 的配对检验 p=0.0063，groundedness 不降反升。但我们进一步用合成报告训练 BERT/RoBERTa 跨模型归因验证器、把修复拆成“只换引用/只改 claim/丢弃”后发现：这一收益主要来自**带反馈的 claim 改写**（46 条不支持 claim 修复 8 条，p=0.0078），而不是换引用；只换引用在原 LLM judge 下不提升（10/10，p=1.0），且跨模型 judge 与原 judge 的一致性仅 κ≈0.10。进一步做 100 条 claim、500 个判断的人工三态审计（A 50 + B 50）后发现：合并口径下 Qwen 与 strict 人审更一致（κ=0.519），CE 与 lenient 人审更一致（RoBERTa κ=0.399），说明 κ≈0.10 部分是 strict vs partial 的目标错配；P4 弱化没有把人审 strict-no 修成 yes（0/9，lenient 1/9）。我们据此提出**双 judge 协议**与“**增补而非替换**”的忠实修复建议，并把“改写修复”限定为 judge-dependent。为排除“judge 分歧只是随机种子或模型容量”的解释，我们进一步训练了 10 个 cross-encoder：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、硬负样本 2 个，并做 3 种集成。种子间 strict κ 极差为 BERT 0.250–0.332、RoBERTa 0.247–0.288；full ensemble 的 strict κ 为 0.268，Qwen 为 0.423。种子噪声不可忽略，但即使集成也未达到 Qwen 的 strict κ；规模/集成的影响见表 9，strict/partial 的目标错配仍是重要来源。进一步用 A 的 250 条人审训练 3-class partial-aware judge（claim-level 5-fold OOF），QWK 从 binary 最好的 0.450 提升到 0.501，partial recall 46.4%；strict κ 0.395 接近 Qwen 0.423，lenient κ 0.404 高于 Qwen 0.290。但在外部 B 测试中 3C 的 QWK 为 0.534（Qwen B 0.607）、partial recall 60.2%、strict κ 0.304、lenient κ 0.671；3C 更适合作为 partial/lenient 校准层，而不是替代 Qwen strict。进一步用 A 的真实硬负样本训练二分类 CE（C），B 外部测试 strict κ 仅 0.127–0.152、lenient 最好 0.508，未超过 3C/Qwen；真实硬负样本不是免费提升。进一步用 100 条人审做 checklist + 自一致性 + 多视图校准（7.10）：预注册的 Qwen+3C+checklist 融合在 B 外部 QWK 0.641、partial recall 58.0%、strict κ 0.480，QWK 与 Qwen 0.607 差异不显著、strict 显著低于 Qwen 0.601；简单 Qwen+3C 融合在 B 外部达到 QWK 0.728、lenient κ 0.792、partial recall 77.3%，但 A OOF 仅 QWK 0.468，说明该融合对 batch 敏感、不能宣称稳定 SOTA；checklist 单独在 B 上 QWK 0.519、partial recall 14.8%，N=5 自一致性只带来约 +0.5–1.4pp。进一步做 Rerank-Repair（生成—重排—盲人审，7.11）：在 B 的 50 条人审 claim 上盲审 85 个改动候选；预注册主选择器把 human strict 支持率从 56.0% 提到 64.0%（+8.0pp；4 修复/0 退化，McNemar p=0.125；claim bootstrap 95% CI [+2.0,+16.0]pp），strict yes & preserved 从 56.0% 到 60.0%（3/1，p=0.625）；single-shot 52.0%（1/3），CE-only 56.0%（3/3）；仍是 50 条同批 claim 的小样本 pilot，不宣称 SOTA。
 
 **关键词**：方面级情感分析；大语言模型；验证智能体；证据归因；客户之声
 
@@ -438,7 +438,32 @@ C 的 strict κ 只有 **0.1519**（最好 C lenient BERT），远低于 Qwen �
 
 **结论**：预注册的 checklist + 自一致性 + 多视图校准只在“校准 / partial recall / 选择性审计”上有部分收益，**没有解决 strict**；简单 Qwen+3C late-fusion 在 B 外部给出最强的整体数字，但在 A OOF 上不稳定，且 B 只有 50 个分层 claim、存在 batch 漂移。因此我们把它报告为**有希望但未稳定的双 judge 融合信号**，不写成 SOTA；下一步需要 169 条全量/更大随机人审与独立复核。
 
-### 7.11 错误分析（单次抽取，ASAP）
+### 7.11 Rerank-Repair：生成—重排—盲人审
+
+为把 7.4 的“修复收益主要来自改写、judge-dependent”转成可验证的正面方法，我们提出 **Rerank-Repair**：先生成候选、再用独立 verifier 保守重排、最后盲人审。对 169 条真实 cited claim，用 Qwen3-8B 按 4 种策略（add_cite / minimal_edit / evidence_first / atom_preserving）各采样 2 次，共 1,352 次调用；加上原 claim，共 815 条候选（646 条生成、18 条 abstain，706 条重复去重）；再自动加入 ce_add（138 条）和旧 single-shot 修复基线（146 条），得到 **1,081 条候选 / 2,117 个 (claim, cited review) 对**。每条候选由 **10 个 cross-encoder + 3C RoBERTa + Qwen verify_attribution** 打分；硬约束要求保持原 claim 的方面集合、数字/实体、强度（禁止 weakening/strengthening）且引用 1–3 条、长度比 0.70–1.35。预注册主选择器 `primary_rerank` 取 `min(Qwen 支持, CE 十模型均值, 3C p_yes)` 最大、原 claim 始终在池中并优先兜底。为保持 B 外部干净，本实验的 3C 特征只在 **A 的 250 行**上训练（B 未参与选择器训练）。
+
+我们在 B 的 50 条 claim 上做盲审：只盲评被选择器改动过的候选（primary/single_shot/ce_argmax 共 85 个候选判断，覆盖 46 条 claim），未改动条件复用已有 B 人审标签；候选槽位随机打乱、界面不显示方法名。
+
+**表 16 Rerank-Repair 盲人审（B 外部 50 claims，85 个改动候选判断）**
+
+| 方法 | 改动 claims | 人审 strict（yes） | 人审 lenient（yes+partial） | strict yes & preserved | strict fix/broken（McNemar p） | 改动中 preserved 率 |
+|---|---|---|---|---|---|---|
+| original | 0 | 28/50 = 56.0% | 46/50 = 92.0% | 28/50 = 56.0% | 0/0 (p=1.000) | — |
+| primary（主） | 29 | 32/50 = 64.0% | 46/50 = 92.0% | 30/50 = 60.0% | 4/0 (p=0.125) | 89.7% |
+| single_shot | 31 | 26/50 = 52.0% | 46/50 = 92.0% | 24/50 = 48.0% | 1/3 (p=0.625) | 90.3% |
+| ce_argmax | 38 | 28/50 = 56.0% | 45/50 = 90.0% | 27/50 = 54.0% | 3/3 (p=1.000) | 97.4% |
+
+注：primary = primary_rerank；B 的 50 条 claim 原标签复用已有 B 人审；改动过的候选由标注者盲审（85 个判断，46 条 claim，候选槽位打乱、方法名隐藏），未改动条件复用原标签。strict = 人审 yes；lenient = yes+partial；“preserved” 为候选是否保留原 claim 的方面/极性/强度。McNemar 为 exact two-sided；fix = 原非 strict → strict，broken = 原 strict → 非 strict。
+
+**主结果**：预注册主选择器 `primary_rerank` 把 human strict 支持率从 56.0%（28/50）提到 **64.0%**（32/50），**+8.0pp**（claim-level paired bootstrap 95% CI [+2.0, +16.0]pp；4 修复 / 0 退化；exact McNemar p=0.125，受 4 条 discordant 限制为 borderline）。strict yes & preserved 从 56.0% 到 **60.0%**（3 修复 / 1 退化，p=0.625，ΔCI [-4.0, +12.0]pp）。改动过的 29 条中 preserved 26 条（89.7%）；原 human yes 的 28 条在 strict 上全部保持 yes，其中 1 条被标为 preserved=no（仍支持但改变了一个原子）。预注册目标子集（原 human strict-not-yes，n=22）：primary 得到 4/22 = 18.2% strict、3/22 = 13.6% strict & preserved；single-shot 只有 1/22 = 4.5%，CE-only 3/22 = 13.6%（preserved 2/22 = 9.1%）。4 个 primary 修复全部来自原 human partial，原 human no 的 4 条没有修成 strict yes。
+
+**对照基线**：旧 single-shot（rewrite/recite）在盲审中退化到 strict 52.0%（26/50），strict fix/broken = 1/3，p=0.625；纯 CE 的 `ce_argmax` 没有净收益（strict 56.0%，3/3，p=1.000，lenient 90.0%）。这说明“只信 CE”或“直接生成一次”都不够；**跨家族保守聚合（Qwen + 10 CE + 3C）与漂移守卫**是避免退化的关键。`ce_argmax` 的 preserved 率更高（97.4%）但 strict 没有净提升，`primary` 的 preserved 率略低（89.7%）却拿到 4 个 strict 修复且 0 个 strict 退化。
+
+**按动作拆解（primary 的 29 个改动）**：ce_add 8 条（strict yes 7/8）、add_cite 7 条（6/7）、evidence_first 7 条（6/7，但 2 条 preserved=no）、atom_preserving 2 条（2/2）、minimal_edit 2 条（1/2，1 条 preserved=no）、existing rewrite/recite 3 条（2/3）。收益主要来自**增补引用和最小编辑**；`evidence_first` 虽然 strict 高，但有 2 条改变原 claim 原子，说明需要保留性约束/人审。
+
+**结论与定位**：这是项目里第一个**正面的人审修复结果**：主选择器 4 修复 / 0 退化，strict 56.0%→64.0%，同时控制 preserved 率 89.7%，并明显优于 single-shot（52.0%）和 CE-only（56.0% 无净收益）。但必须限定：只有 50 条同批 B claim、同一名标注者、85 个改动候选判断；strict 的 exact McNemar p=0.125（bootstrap CI 不含 0，两种检验不一致），样本小；未在新的随机 claim 上复验；因此只能称为 **promising pilot，不宣称 SOTA**。
+
+### 7.12 错误分析（单次抽取，ASAP）
 
 - 假阳性 6,021 个（多抽），假阴性 11,243 个（漏抽）。
 - FP 最多的方面：Food#Recommend（1,127）、Service#Timely（944）、Food#Appearance（675）、Food#Portion（594）。
@@ -447,7 +472,7 @@ C 的 strict κ 只有 **0.1519**（最好 C lenient BERT），远低于 Qwen �
 - 证据子串合法率 98.97%，说明该模型复制原文证据的能力较强；语义验证的必要性高于字面检查。
 - 典型案例见 docs/ASAP_ERROR_ANALYSIS.md。
 
-### 7.12 成本
+### 7.13 成本
 
 | 运行 | n | 三元组 | 模型调用次数 | 每项调用 | 墙钟时间 |
 |---|---|---|---|---|---|
@@ -464,13 +489,14 @@ C 的 strict κ 只有 **0.1519**（最好 C lenient BERT），远低于 Qwen �
 - ASAP 无人工证据跨度：证据质量只能程序化校验，无法与人工跨度比对。
 - claim 核验使用 LLM judge，存在判官偏差；我们新增了 BERT/RoBERTa 跨模型 judge，但两者与原 judge 的一致性仅 κ≈0.10。100 条人审（A 50 + B 50，500 判断）显示 Qwen 与 strict 人审更一致（κ=0.519）、CE 与 lenient 人审更一致（RoBERTa κ=0.399），κ≈0.10 部分是 strict vs partial 的目标错配；但 100 条、单人标注，B 是按 Qwen 分层抽取，P4 strict-no 仅 9 条，仍不是全量金标。
 - 合成归因验证器只覆盖 8 个电商方面；品牌/促销等 out-of-taxonomy claim（14/169）上不可靠；没有 169 条全量人工金标，100 条人审（A 50 + B 50）只用于校准 judge 的 strict/lenient 口径；7.10 的融合校准只在 100 条上做，简单 Qwen+3C 融合 A OOF 仅 QWK 0.468、B 为 0.728，提示 batch/标签分布敏感。
+- Rerank-Repair（7.11）的盲审在 B 已有 50 条 claim 上做，原 claim 标签复用 B 人审，85 个改动候选由同一标注者盲评；strict 提升 4 修复/0 退化但 McNemar p=0.125、样本小；未在新随机 claim 上复验，3C 选择器只用 A 训练；原 human no 的 4 条没有修成 strict yes。
 - 验证器与抽取器同源（Qwen3-8B），可能存在同源偏好；跨模型 judge 是对此的补充，但不能完全替代人判。
 - "验证"≠"事实核查"：我们的验证针对评论内部一致性，不检验外部事实。
 - 负面结果：LLM 零样本弱于 TF-IDF；few-shot 无增益；三元组验证对报告 groundedness 的提升有限；原 claim 修复的 +7–8pp 主要来自带反馈的 claim 改写（含一定 weakening），纯引用修复在原 judge 下不提升。
 
 ## 9 结论与未来工作
 
-本文把客户之声分析从“生成洞察”推进到“可核验、可追溯的洞察”：通过抽取—验证—修复流水线和 claim 级归因核验，提升引用支持率；但进一步的因果分解表明，原 +7–8pp 的收益主要来自带反馈的 claim 改写（其中包含一定 weakening），而不是换引用；纯引用修复在原 judge 下不提升。100 条人审（A 50 + B 50，500 个判断）进一步显示：合并口径下 Qwen 与 strict 人审更一致（κ=0.519）、RoBERTa 与 lenient 人审更一致（κ=0.399），κ≈0.10 部分是目标错配；P4 弱化未把人审 strict-no 修成 yes（0/9，lenient 1/9），因此“改写修复”应限定为 judge-dependent，不能声称人审验证了 weakening。我们据此提出“双 judge 报告 + 增补而非替换 + 监控 claim drift”的可信修复建议，并诚实报告 LLM 在结构化情感任务上的局限。进一步用 10 个 cross-encoder 做种子、规模与集成稳健性检查后，种子 strict κ 极差仅 0.082（BERT）/ 0.041（RoBERTa），full ensemble 为 0.268；judge 依赖不能全部归因于随机初始化；多 seed 集成缩小方差，但没有消除 strict/partial 分歧。进一步的三分类 partial-aware judge 在 A 的 claim-level OOF 上把 QWK 从 0.450 提到 0.501、partial recall 提到 46.4%；但在 B 外部测试中 QWK 0.534（Qwen 0.607）、partial 60.2%、strict κ 0.304、lenient κ 0.671，说明它更适合作为 partial/lenient 校准层，不能声称全面超过 Qwen 或解决 partial。C 的真实硬负样本 verifier 在 B 上 strict κ 仅 0.127–0.152、lenient 最好 0.508，未超过 3C/Qwen；这说明真实硬负样本不是免费提升。进一步做 checklist + 多视图校准（7.10）发现：预注册主模型 Qwen+3C+checklist 在 B 外部 QWK 0.641、partial recall 58.0%、strict κ 0.480（strict 显著低于 Qwen 的 0.601，QWK 差异不显著）；简单 Qwen+3C 融合在 B 外部 QWK 0.728、lenient κ 0.792、partial recall 77.3%，但 A OOF 仅 QWK 0.468，说明它对 batch 敏感；因此“双 judge 融合”是有希望但尚未稳定的信号，需要更大随机人审复验。未来工作包括：人工归因金标、跨模型风险控制、更多品类与领域、以及把 taxonomy 作为可学习对象。
+本文把客户之声分析从“生成洞察”推进到“可核验、可追溯的洞察”：通过抽取—验证—修复流水线和 claim 级归因核验，提升引用支持率；但进一步的因果分解表明，原 +7–8pp 的收益主要来自带反馈的 claim 改写（其中包含一定 weakening），而不是换引用；纯引用修复在原 judge 下不提升。100 条人审（A 50 + B 50，500 个判断）进一步显示：合并口径下 Qwen 与 strict 人审更一致（κ=0.519）、RoBERTa 与 lenient 人审更一致（κ=0.399），κ≈0.10 部分是目标错配；P4 弱化未把人审 strict-no 修成 yes（0/9，lenient 1/9），因此“改写修复”应限定为 judge-dependent，不能声称人审验证了 weakening。我们据此提出“双 judge 报告 + 增补而非替换 + 监控 claim drift”的可信修复建议，并诚实报告 LLM 在结构化情感任务上的局限。进一步用 10 个 cross-encoder 做种子、规模与集成稳健性检查后，种子 strict κ 极差仅 0.082（BERT）/ 0.041（RoBERTa），full ensemble 为 0.268；judge 依赖不能全部归因于随机初始化；多 seed 集成缩小方差，但没有消除 strict/partial 分歧。进一步的三分类 partial-aware judge 在 A 的 claim-level OOF 上把 QWK 从 0.450 提到 0.501、partial recall 提到 46.4%；但在 B 外部测试中 QWK 0.534（Qwen 0.607）、partial 60.2%、strict κ 0.304、lenient κ 0.671，说明它更适合作为 partial/lenient 校准层，不能声称全面超过 Qwen 或解决 partial。C 的真实硬负样本 verifier 在 B 上 strict κ 仅 0.127–0.152、lenient 最好 0.508，未超过 3C/Qwen；这说明真实硬负样本不是免费提升。进一步做 checklist + 多视图校准（7.10）发现：预注册主模型 Qwen+3C+checklist 在 B 外部 QWK 0.641、partial recall 58.0%、strict κ 0.480（strict 显著低于 Qwen 的 0.601，QWK 差异不显著）；简单 Qwen+3C 融合在 B 外部 QWK 0.728、lenient κ 0.792、partial recall 77.3%，但 A OOF 仅 QWK 0.468，说明它对 batch 敏感；因此“双 judge 融合”是有希望但尚未稳定的信号，需要更大随机人审复验。进一步做 Rerank-Repair（7.11）：预注册主选择器在 B 50 条盲审候选上把 human strict 从 56.0% 提到 64.0%（4 修复/0 退化，McNemar p=0.125，bootstrap CI [+2,+16]pp），strict yes & preserved 56.0%→60.0%（3/1，p=0.625）；single-shot 退化到 52.0%、CE-only 无净收益；这是首个正面的人审修复 pilot，但样本小、同批 claim/同一标注者，仍需随机新 claim 复验。未来工作包括：人工归因金标、跨模型风险控制、更多品类与领域、以及把 taxonomy 作为可学习对象。
 
 ## 10 小组分工
 

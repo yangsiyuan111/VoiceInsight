@@ -131,6 +131,18 @@
 - 来源：`results/gpu_upgrade/checklist_stack/checklist_stack_eval.json`、`checklist_stack_per_version.json`；脚本 `scripts/97–102`。
 - **禁止表述**：不要说预注册 checklist 融合显著超过 Qwen strict（它显著更差）；不要把简单 Qwen+3C 融合的 B QWK 0.728 说成稳定 SOTA（A OOF 0.468、ECE 0.143、B 只有 50 个分层 claim）；不要说 checklist 单独解决了 partial（B partial recall 14.8%）。
 
+## 4h. Rerank-Repair 盲审（B 50 claims，2026-12-14）
+
+- 生成：169 claims；4 策略 ×2 采样 = 1,352 次 Qwen3-8B 调用；815 条候选含 original；去重 706；abstain 18；加 ce_add 138、旧基线 146 后 1,081 条候选 / 2,117 pair。
+- 打分：10 CE + 3C RoBERTa（B 盲审用的 3C 只在 A 250 行训练）+ Qwen verify_attribution。
+- 选择器：`primary_rerank = argmax min(Qwen, CE 10-model mean, 3C p_yes)`，硬 guard（aspect/数字/强度保持、引用 1–3、长度比 0.70–1.35），原 claim 兜底。
+- 主结果（B 50）：original strict 28/50 = 56.0%；primary 32/50 = 64.0%（+8.0pp，CI [+2.0, +16.0]pp，fix/break 4/0，p=0.125）；strict yes & preserved 30/50 = 60.0%（fix/break 3/1，p=0.625）；preserved 率 89.7%。
+- 对照：single_shot strict 26/50 = 52.0%（fix/break 1/3）；ce_argmax strict 28/50 = 56.0%（fix/break 3/3）。
+- 目标子集（原 human strict-not-yes n=22）：primary strict 4/22 = 18.2%、strict&preserved 3/22 = 13.6%；single_shot 1/22 = 4.5%；CE-only 3/22 = 13.6%。
+- 按动作（primary）：ce_add 7/8 strict，add_cite 6/7，evidence_first 6/7（2 preserved=no），atom 2/2，minimal 1/2，existing 2/3。
+- 来源：`results/gpu_upgrade/rerank_repair/rerank_audit_results.json`、`human_audit_rerank_b.csv`；脚本 `scripts/104–110`。
+- **禁止表述**：不要说 Rerank-Repair 显著超过原 claim（McNemar p=0.125，4 修复/0 退化，样本 50 条）；不要说它是 SOTA（同批 B claim、同一标注者、无新随机复验）；不要说 4 条 human no 被修复（是 0/4）。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

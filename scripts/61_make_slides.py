@@ -601,6 +601,35 @@ def main() -> None:
              "QWK 0.728、lenient 0.792、partial 77.3%，但 A OOF 只有 0.468，说明对 batch 敏感、不是稳定 SOTA。"
              "Checklist 单独 B QWK 0.519、partial 14.8%；自一致性只有 +0.5–1.4pp。")
 
+    # 20 — backup: Rerank-Repair blind human audit (not presented)
+    s = blank(prs)
+    title(s, "Backup：Rerank-Repair 人审（不讲）", kicker="Q&A backup")
+    items = [
+        ("设置", "169 claims；4 策略 ×2 候选；10 CE + 3C(A-only) + Qwen；B 50 条盲审 85 改动候选"),
+        ("human strict", "primary 56.0%→64.0%（+8pp；4 修复/0 退化；p=0.125；CI [+2,+16]pp）"),
+        ("preserved", "strict yes & preserved 56.0%→60.0%（3/1）；改动 preserved 89.7%；原 yes 全保 strict"),
+        ("对照", "single-shot 52.0%（1/3）；CE-only 56.0%（3/3）；human no 0/4"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.2, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.6, 0.50, size=11.5, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "首个正面人审修复 pilot；\n50 条同批 claim、同一标注者，\n不宣称 SOTA。",
+         9.15, 2.45, 3.2, 1.7, size=14.5, color=NAVY, bold=True, spacing=1.15)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 56→64%（4/0），再给 strict&preserved 30/50，最后说 single-shot 52%、CE-only 无净收益。",
+         1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
+    footer(s, 20)
+    notes(s, "这是备用页，不讲。如果老师问 Rerank-Repair：169 条 claim 生成 4 策略候选，10 个 CE + 3C（只用 A 训练）"
+             "+ Qwen 多视图保守排序，硬漂移守卫。B 50 条盲审 85 个改动候选：预注册主选择器 human strict 56.0%→64.0%"
+             "（+8pp，4 修复/0 退化，bootstrap CI [+2,+16]pp，McNemar p=0.125），strict yes & preserved 56.0%→60.0%"
+             "（3/1，p=0.625），preserved 率 89.7%，原 human yes 28 条 strict 全部保持 yes；single-shot 退化到 52.0%"
+             "（1/3），CE-only 56.0% 无净收益（3/3）；4 个修复都来自原 human partial，human no 0/4。"
+             "所以这是首个正面人审修复 pilot，但样本小、同批 claim/同一标注者，不宣称 SOTA。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

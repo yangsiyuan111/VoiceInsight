@@ -1,0 +1,37 @@
+{
+  "n_claims": 169,
+  "n_raw_candidates": 815,
+  "n_valid_nonabstain_input": 797,
+  "n_ce_add": 138,
+  "n_existing_baselines": 146,
+  "n_scored_candidates": 1081,
+  "n_flat_pairs": 2117,
+  "judge_models": [
+    "bert_seed42",
+    "bert_seed43",
+    "bert_seed44",
+    "roberta_seed42",
+    "roberta_seed43",
+    "roberta_seed44",
+    "roberta_large_seed42",
+    "roberta_large_seed43",
+    "bert_hardneg_seed42",
+    "roberta_hardneg_seed42"
+  ],
+  "has_3c": true,
+  "action_counts": {
+    "original": 169,
+    "add_cite": 137,
+    "evidence_first": 270,
+    "minimal_edit": 138,
+    "atom_preserving": 83,
+    "ce_add": 138,
+    "existing_recite": 79,
+    "existing_rewrite": 67
+  },
+  "elapsed_s": 68.1,
+  "meta": {
+    "max_len": 384,
+    "batch": 64
+  }
+}

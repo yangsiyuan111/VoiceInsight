@@ -1,0 +1,38 @@
+{
+  "n_claims": 169,
+  "n_calls": 1352,
+  "n_valid_parse": 1352,
+  "n_parse_fail": 0,
+  "parse_errors": {},
+  "action_counts": {
+    "add_cite": 334,
+    "minimal_edit": 335,
+    "evidence_first": 336,
+    "atom_preserving": 329,
+    "abstain": 18
+  },
+  "requested_counts": {
+    "add_cite": 338,
+    "minimal_edit": 338,
+    "evidence_first": 338,
+    "atom_preserving": 338
+  },
+  "n_abstain": 18,
+  "n_candidates_including_invalid": 815,
+  "n_candidates_valid": 815,
+  "n_duplicates": 706,
+  "n_dropped_invalid_ids": 1,
+  "n_claims_with_candidate": 169,
+  "elapsed_s": 277.5,
+  "meta": {
+    "temperature": 0.9,
+    "samples_per_action": 2,
+    "actions": [
+      "add_cite",
+      "minimal_edit",
+      "evidence_first",
+      "atom_preserving"
+    ],
+    "model": "qwen3-8b"
+  }
+}
