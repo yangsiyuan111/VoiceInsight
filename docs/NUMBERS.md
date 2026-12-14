@@ -117,6 +117,18 @@
 - 对照（B）：Qwen strict 0.601 / lenient 0.393；3C strict 0.304 / lenient 0.671；base CE lenient 0.346/0.437。
 - **禁止表述**：不要说 C 超过 3C 或 Qwen strict；C 没有解决 strict，只是 lenient 略好于 base CE。
 
+## 4g. Checklist + 自一致性 + 多视图校准（A 开发 / B 外部，2026-12-14）
+
+- 100 条人审（A 50 + B 50，500 行）；checklist 4 项二元检查，Qwen3-8B N=5、T=0.7；stacking 在 A 用 claim-level 5-fold GroupKFold OOF，B 只测一次。
+- 预注册主模型 `stack_qwen3c_check`：B QWK 0.6407、partial 58.0%、strict κ 0.4803、lenient κ 0.6006、ECE 0.039。
+- 对照 B：Qwen QWK 0.6066 / strict 0.6014 / lenient 0.3930；3C QWK 0.5342 / strict 0.3040 / lenient 0.6708；Checklist 单独 QWK 0.5187 / partial 14.8% / ECE 0.366。
+- 简单 Qwen+3C 融合（非主模型）B：QWK 0.7275、partial 77.3%、strict 0.5596、lenient 0.7917、acc 0.732；但 A OOF QWK 0.4683、strict 0.3843、lenient 0.2835；ECE 0.143。
+- 配对 bootstrap（B，400 次）：主模型 vs Qwen ΔQWK +0.034 [-0.058, +0.115]、Δstrict -0.121 [-0.251, -0.007]；Qwen+3C vs Qwen ΔQWK +0.121 [+0.001, +0.222]、Δacc +0.156 [+0.020, +0.264]；Qwen+3C vs 3C ΔQWK +0.193 [+0.075, +0.307]、Δstrict +0.256 [+0.042, +0.446]。
+- 自一致性：A 单次 0.590 → 5 次多数 0.604；B 0.579 → 0.584。
+- 选择性审计（主模型 B）：50% 覆盖 exact 0.720 / strict agreement 0.864；80% 覆盖 exact 0.655（全量 0.636）/ strict 0.790（全量 0.744）。
+- 来源：`results/gpu_upgrade/checklist_stack/checklist_stack_eval.json`；脚本 `scripts/97–101`。
+- **禁止表述**：不要说预注册 checklist 融合显著超过 Qwen strict（它显著更差）；不要把简单 Qwen+3C 融合的 B QWK 0.728 说成稳定 SOTA（A OOF 0.468、ECE 0.143、B 只有 50 个分层 claim）；不要说 checklist 单独解决了 partial（B partial recall 14.8%）。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

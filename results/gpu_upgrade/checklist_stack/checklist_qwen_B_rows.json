@@ -1,0 +1,8266 @@
+{
+  "meta": {
+    "prompt_version": "checklist_qwen_v1",
+    "n_samples": 5,
+    "temperature": 0.7,
+    "split": "both",
+    "model": "qwen3-8b",
+    "n_rows": {
+      "A": 250,
+      "B": 250
+    }
+  },
+  "split": "B",
+  "rows": [
+    {
+      "claim_id": 0,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持物流速度问题",
+        "支持物流速度问题",
+        "支持物流速度问题",
+        "支持物流速度问题",
+        "支持物流速度问题"
+      ]
+    },
+    {
+      "claim_id": 0,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 0,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        0.4,
+        0.6,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "未提及不满或痛点",
+        "未提及不满或痛点",
+        "未提及不满",
+        "未提及不满或痛点",
+        "未提及不满"
+      ]
+    },
+    {
+      "claim_id": 0,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持物流时效问题",
+        "支持物流时效问题",
+        "支持物流时效问题",
+        "评论支持时效问题",
+        "支持物流时效问题"
+      ]
+    },
+    {
+      "claim_id": 0,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持物流速度问题",
+        "评论支持物流不满",
+        "支持物流速度问题",
+        "评论支持物流慢",
+        "支持物流速度问题"
+      ]
+    },
+    {
+      "claim_id": 7,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持书籍真伪引发疑虑",
+        "支持书籍真伪疑虑",
+        "评论支持书籍真伪疑虑",
+        "支持书籍真伪疑虑",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 7,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 7,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关提及",
+        "无相关提及",
+        "无相关提及",
+        "无相关提及",
+        "无相关提及"
+      ]
+    },
+    {
+      "claim_id": 7,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持书籍真伪疑虑",
+        "评论支持书籍真伪疑虑",
+        "支持书籍真伪疑虑",
+        "评论支持书籍真伪疑虑",
+        "评论支持书籍真伪疑虑"
+      ]
+    },
+    {
+      "claim_id": 7,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持书籍真伪疑虑",
+        "评论支持真伪疑虑与误导",
+        "评论支持书籍真伪引发疑虑",
+        "支持书籍真伪疑虑",
+        "评论支持书籍真伪引发疑虑"
+      ]
+    },
+    {
+      "claim_id": 15,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "部分满意与一般评价",
+        "评论支持部分满意和一般评价",
+        "评论支持部分满意和一般评价",
+        "部分满意与一般评价",
+        "评论支持部分满意和一般评价"
+      ]
+    },
+    {
+      "claim_id": 15,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持部分满意和一般评价",
+        "支持满意和一般评价",
+        "支持满意和一般评价",
+        "支持满意和一般评价",
+        "支持满意与一般评价"
+      ]
+    },
+    {
+      "claim_id": 15,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分满意和一般评价",
+        "部分满意与一般评价",
+        "评论支持部分满意和一般评价",
+        "部分满意与一般评价",
+        "评论支持部分满意和一般评价"
+      ]
+    },
+    {
+      "claim_id": 15,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分满意和普通",
+        "部分满意与普通内容",
+        "评论支持部分满意和内容普通",
+        "部分满意与普通内容",
+        "部分满意与普通内容"
+      ]
+    },
+    {
+      "claim_id": 15,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "部分满意与一般评价",
+        "评论支持部分满意",
+        "部分满意与一般评价",
+        "部分满意与一般评价",
+        "部分满意与一般评价"
+      ]
+    },
+    {
+      "claim_id": 18,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及物超所值",
+        "评论明确支持",
+        "评论明确提及物超所值",
+        "评论明确支持",
+        "评论提及物超所值"
+      ]
+    },
+    {
+      "claim_id": 18,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论明确提及物超所值",
+        "评论明确支持",
+        "直接支持",
+        "直接提及物超所值",
+        "评论明确提及物超所值"
+      ]
+    },
+    {
+      "claim_id": 18,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论明确支持",
+        "评论明确提及物超所值",
+        "评论明确支持",
+        "评论明确支持",
+        "评论明确支持"
+      ]
+    },
+    {
+      "claim_id": 18,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "提及物超所值",
+        "支持价格合适评价",
+        "评论提及性价比高",
+        "评论提及物超所值",
+        "评论提及性价比"
+      ]
+    },
+    {
+      "claim_id": 18,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持价格价值感",
+        "评论支持价值感",
+        "支持价格价值感",
+        "评论支持价值感",
+        "评论提及物超所值"
+      ]
+    },
+    {
+      "claim_id": 22,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论",
+        "无相关评论支持",
+        "无相关评论支持",
+        "无相关评论支持",
+        "无相关评论支持"
+      ]
+    },
+    {
+      "claim_id": 22,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "verdict_probs": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.6,
+        "strength_ok": 0.6,
+        "scope_ok": 0.4
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "情感方向不一致",
+        "超出评论内容",
+        "情感方向不一致",
+        "评论支持物流慢",
+        "评论支持物流慢"
+      ]
+    },
+    {
+      "claim_id": 22,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.4,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.6,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "情感方向不一致",
+        "评论支持物流速度评价",
+        "部分支持",
+        "情感方向不一致",
+        "部分支持"
+      ]
+    },
+    {
+      "claim_id": 22,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论支持",
+        "无相关评论支持",
+        "无相关评论支持",
+        "无相关评论支持",
+        "无相关评论"
+      ]
+    },
+    {
+      "claim_id": 22,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及发货慢",
+        "支持物流慢",
+        "支持发货慢描述",
+        "评论提及发货慢",
+        "评论提及发货慢"
+      ]
+    },
+    {
+      "claim_id": 26,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及产品问题",
+        "用户质疑产品真实性",
+        "支持产品真实性质疑",
+        "评论提及产品问题",
+        "评论支持产品问题"
+      ]
+    },
+    {
+      "claim_id": 26,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及产品真实性",
+        "未提及产品真实性",
+        "未提及产品真实性",
+        "未提及产品真实性",
+        "未提及产品真实性"
+      ]
+    },
+    {
+      "claim_id": 26,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.6,
+        0.4
+      ],
+      "verdict_probs": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.4,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "强度不足",
+        "评论支持真实性质疑",
+        "无有效引用",
+        "无有效引用",
+        "用户质疑产品真实性"
+      ]
+    },
+    {
+      "claim_id": 26,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 0.2,
+        "polarity_ok": 0.2,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论支持",
+        "支持产品问题",
+        "无相关评论内容",
+        "无相关评论内容",
+        "无关内容"
+      ]
+    },
+    {
+      "claim_id": 26,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.6,
+        0.4
+      ],
+      "verdict_probs": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.4,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "未提及产品真实性",
+        "强度不足",
+        "评论提及产品问题",
+        "未提及产品真实性",
+        "评论支持真实性质疑"
+      ]
+    },
+    {
+      "claim_id": 28,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌认可度",
+        "支持品牌认可度",
+        "支持品牌信任",
+        "支持品牌信任",
+        "支持品牌认可度"
+      ]
+    },
+    {
+      "claim_id": 28,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌认可度",
+        "支持品牌认可度",
+        "支持品牌认可度",
+        "支持品牌信任",
+        "支持品牌信任"
+      ]
+    },
+    {
+      "claim_id": 28,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌信任",
+        "支持品牌信任",
+        "支持品牌信任",
+        "支持品牌信任",
+        "支持品牌信任"
+      ]
+    },
+    {
+      "claim_id": 28,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌认可度",
+        "支持品牌信任",
+        "支持品牌认可度",
+        "支持品牌信任",
+        "支持品牌信任"
+      ]
+    },
+    {
+      "claim_id": 28,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.6,
+        0.4
+      ],
+      "verdict_probs": [
+        0.4,
+        0.2,
+        0.4
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.4,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "缺乏量化支持",
+        "支持品牌认可度",
+        "支持品牌认可度",
+        "强度不足",
+        "未提及品牌认可度"
+      ]
+    },
+    {
+      "claim_id": 30,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持流畅性评价",
+        "支持流畅度与部分用户反馈",
+        "评论支持流畅性问题",
+        "支持流畅性与部分用户反馈",
+        "支持流畅性评价"
+      ]
+    },
+    {
+      "claim_id": 30,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持整体积极与部分卡顿",
+        "评论支持整体积极但存在流畅性问题",
+        "评论支持整体积极但存在流畅性问题",
+        "评论支持 claim 内容",
+        "支持整体积极与部分卡顿"
+      ]
+    },
+    {
+      "claim_id": 30,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持整体积极但存在流畅性问题",
+        "支持流畅性与整体评价",
+        "支持流畅性评价",
+        "支持流畅性与积极评价",
+        "支持整体积极与部分卡顿"
+      ]
+    },
+    {
+      "claim_id": 30,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持用户体验和卡顿",
+        "支持用户体验和卡顿",
+        "支持用户体验及卡顿",
+        "支持用户体验及卡顿",
+        "评论支持用户体验和卡顿问题"
+      ]
+    },
+    {
+      "claim_id": 30,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持流畅度问题",
+        "评论支持流畅性问题",
+        "评论支持流畅性问题",
+        "支持流畅度和卡顿",
+        "支持流畅性问题"
+      ]
+    },
+    {
+      "claim_id": 31,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论涵盖正负面评价",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持产品质量争议",
+        "评论覆盖正负面"
+      ]
+    },
+    {
+      "claim_id": 31,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无明确正负面评价",
+        "无明确正负面评价",
+        "未提及产品质量争议",
+        "无正面负面评价",
+        "未提及产品耐用性"
+      ]
+    },
+    {
+      "claim_id": 31,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量争议",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "评论支持争议",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 31,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量争议",
+        "支持产品质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 31,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论涵盖正负面",
+        "评论支持产品质量争议",
+        "评论支持产品优劣",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 34,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 0.8,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持客服批评",
+        "评论提及客服素质问题",
+        "无有效引用",
+        "评论提及客服素质问题",
+        "评论提及客服问题"
+      ]
+    },
+    {
+      "claim_id": 34,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论",
+        "无相关评论内容",
+        "无相关评论内容",
+        "无相关评论内容",
+        "无相关评论内容"
+      ]
+    },
+    {
+      "claim_id": 34,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论",
+        "无相关评论",
+        "无相关评论",
+        "无相关评论",
+        "无相关评论"
+      ]
+    },
+    {
+      "claim_id": 34,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 0.8,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及客服问题",
+        "无相关评论",
+        "支持客服质量批评",
+        "评论提及客服素质问题",
+        "评论提及客服素质问题"
+      ]
+    },
+    {
+      "claim_id": 34,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "仅个别负面评价",
+        "无有效引用",
+        "评论未提及服务质量",
+        "评论未提及服务质量",
+        "评论未直接批评服务质量"
+      ]
+    },
+    {
+      "claim_id": 41,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论提及铃声偏小",
+        "评论直接支持",
+        "评论直接支持",
+        "评论提及铃声偏小"
+      ]
+    },
+    {
+      "claim_id": 41,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及铃声小",
+        "评论提及铃声小",
+        "评论提及铃声小",
+        "评论直接支持",
+        "评论提及铃声小"
+      ]
+    },
+    {
+      "claim_id": 41,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持铃声小负面反馈",
+        "评论支持铃声小的反馈",
+        "评论支持铃声偏小反馈",
+        "评论支持铃声小反馈",
+        "评论支持铃声小的反馈"
+      ]
+    },
+    {
+      "claim_id": 41,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论直接支持",
+        "评论直接支持",
+        "评论明确提及铃声音量小",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 41,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论明确提及铃声偏小",
+        "评论直接支持",
+        "评论支持铃声偏小",
+        "支持铃声偏小负面反馈"
+      ]
+    },
+    {
+      "claim_id": 43,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "价格评价存在正负面",
+        "评论提及价格高低",
+        "评论提及价格高低",
+        "价格评价存在正负面",
+        "价格评价存在正负面"
+      ]
+    },
+    {
+      "claim_id": 43,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论支持价格评价",
+        "评论支持价格评价",
+        "评论支持价格评价",
+        "评论支持价格评价"
+      ]
+    },
+    {
+      "claim_id": 43,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持价格评价",
+        "支持价格评价",
+        "评论支持价格评价",
+        "评论支持价格评价",
+        "评论支持价格评价"
+      ]
+    },
+    {
+      "claim_id": 43,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及价格高低",
+        "评论提及价格并有负面反馈",
+        "价格反馈存在",
+        "价格反馈存在",
+        "评论提及价格高低"
+      ]
+    },
+    {
+      "claim_id": 43,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "价格评价存在正负面",
+        "评论提及价格高低",
+        "价格评价存在正负面",
+        "价格评价存在正负面",
+        "价格评价存在正负面"
+      ]
+    },
+    {
+      "claim_id": 50,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "评论支持产品质量问题",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 50,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量问题",
+        "评论支持产品质量问题",
+        "评论支持产品质量争议",
+        "评论支持产品质量问题",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 50,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "评论直接支持",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 50,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 50,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量争议",
+        "评论支持产品质量争议",
+        "评论支持产品质量问题",
+        "评论支持产品质量争议",
+        "评论支持产品质量争议"
+      ]
+    },
+    {
+      "claim_id": 62,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论包含正负面反馈",
+        "评论包含正负面反馈",
+        "评论支持口感评价差异",
+        "评论包含正负面反馈",
+        "部分正面负面反馈"
+      ]
+    },
+    {
+      "claim_id": 62,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无负面评价",
+        "无负面反馈",
+        "无负面评价",
+        "无负面评价",
+        "无相关评价"
+      ]
+    },
+    {
+      "claim_id": 62,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及口感差异",
+        "部分反馈存在差异",
+        "评论支持口感评价差异",
+        "评论支持口感评价差异",
+        "评论支持口感差异"
+      ]
+    },
+    {
+      "claim_id": 62,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "verdict_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.8,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "缺乏数量表述",
+        "有正负评价",
+        "评论提及口感评价",
+        "评论提及口感差异",
+        "支持口感评价存在差异"
+      ]
+    },
+    {
+      "claim_id": 62,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持口感差异",
+        "评论涵盖口感差异",
+        "评论提及口感差异",
+        "评论提及口感差异",
+        "评论涵盖口感差异"
+      ]
+    },
+    {
+      "claim_id": 63,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持服务好评",
+        "评论支持服务体验",
+        "评论支持服务体验",
+        "评论支持服务好评",
+        "评论支持服务体验"
+      ]
+    },
+    {
+      "claim_id": 63,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 63,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持服务体验",
+        "支持服务体验",
+        "支持服务体验",
+        "支持服务体验",
+        "支持服务体验"
+      ]
+    },
+    {
+      "claim_id": 63,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持服务良好评价",
+        "评论支持服务体验良好",
+        "评论支持服务良好",
+        "评论支持服务良好",
+        "评论支持服务良好"
+      ]
+    },
+    {
+      "claim_id": 63,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持服务好评",
+        "评论支持服务好评",
+        "评论支持服务好评",
+        "评论支持服务好评",
+        "评论支持服务好评"
+      ]
+    },
+    {
+      "claim_id": 64,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分客户担忧",
+        "评论支持部分客户担忧",
+        "评论直接支持",
+        "评论支持部分客户担忧",
+        "评论支持部分客户担忧"
+      ]
+    },
+    {
+      "claim_id": 64,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 64,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 0.8,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持商品质量问题",
+        "评论支持质量担忧",
+        "评论支持真伪担忧",
+        "评论支持质量担忧",
+        "未提及商品真伪或质量问题"
+      ]
+    },
+    {
+      "claim_id": 64,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分客户质疑商品质量",
+        "评论直接支持",
+        "评论支持商品质量问题",
+        "评论支持部分客户质疑商品质量",
+        "评论支持部分客户质疑商品质量"
+      ]
+    },
+    {
+      "claim_id": 64,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分客户担忧",
+        "评论支持部分客户担忧",
+        "评论直接支持",
+        "评论支持部分客户担忧",
+        "评论支持部分客户担忧"
+      ]
+    },
+    {
+      "claim_id": 65,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持价格质疑",
+        "支持价格与价值不匹配",
+        "评论支持价格质疑",
+        "支持价格与价值不匹配",
+        "评论支持价格质疑"
+      ]
+    },
+    {
+      "claim_id": 65,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "价格合理性被质疑",
+        "评论支持价格质疑",
+        "支持价格合理性质疑",
+        "评论支持价格质疑",
+        "评论支持价格质疑"
+      ]
+    },
+    {
+      "claim_id": 65,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "价格质疑存在",
+        "评论支持价格质疑",
+        "评论支持价格质疑",
+        "评论支持价格质疑",
+        "评论支持价格质疑"
+      ]
+    },
+    {
+      "claim_id": 65,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持价格质疑",
+        "支持价格质疑",
+        "支持价格质疑",
+        "支持价格合理性质疑",
+        "评论支持价格质疑"
+      ]
+    },
+    {
+      "claim_id": 65,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持价格质疑",
+        "支持价格合理性质疑",
+        "评论支持价格质疑",
+        "支持价格与价值差距",
+        "评论支持价格合理性质疑"
+      ]
+    },
+    {
+      "claim_id": 69,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议"
+      ]
+    },
+    {
+      "claim_id": 69,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议"
+      ]
+    },
+    {
+      "claim_id": 69,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议"
+      ]
+    },
+    {
+      "claim_id": 69,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议"
+      ]
+    },
+    {
+      "claim_id": 69,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议",
+        "评论支持质量争议"
+      ]
+    },
+    {
+      "claim_id": 71,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及外观不佳",
+        "评论提及外观不佳",
+        "评论支持外观和包装负面反馈",
+        "评论支持外观和包装负面反馈",
+        "评论支持外观负面反馈"
+      ]
+    },
+    {
+      "claim_id": 71,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 0.8,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "评论提及外观和包装",
+        "评论支持外观反馈",
+        "无关内容",
+        "评论支持外观负面反馈",
+        "未提及外观包装"
+      ]
+    },
+    {
+      "claim_id": 71,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论支持",
+        "无相关负面反馈",
+        "无相关负面反馈",
+        "无相关评论支持",
+        "无相关评论支持"
+      ]
+    },
+    {
+      "claim_id": 71,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持外观评价",
+        "评论支持外观评价",
+        "评论支持外观评价",
+        "评论支持外观质量",
+        "评论支持外观评价"
+      ]
+    },
+    {
+      "claim_id": 71,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 0.8,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持外观和包装负面反馈",
+        "评论支持外观和包装负面反馈",
+        "无关内容",
+        "评论提及外观和包装问题",
+        "评论提及外观和包装问题"
+      ]
+    },
+    {
+      "claim_id": 79,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持物流速度和补发延迟",
+        "评论提及物流延迟",
+        "支持物流速度和补发延迟",
+        "评论支持物流延迟问题",
+        "评论支持物流延迟"
+      ]
+    },
+    {
+      "claim_id": 79,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "提及补发延迟问题",
+        "提及补发延迟问题",
+        "评论支持物流延迟",
+        "提及补发延迟",
+        "支持物流延迟问题"
+      ]
+    },
+    {
+      "claim_id": 79,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持物流延迟问题",
+        "提及补发延迟问题",
+        "支持物流延迟问题",
+        "评论支持物流延迟",
+        "支持物流延迟问题"
+      ]
+    },
+    {
+      "claim_id": 79,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及补发延迟",
+        "支持物流效率和补发延迟",
+        "支持物流效率和补发延迟",
+        "评论提及补发延迟",
+        "提及补发延迟"
+      ]
+    },
+    {
+      "claim_id": 79,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "提及补发延迟",
+        "评论支持物流延迟",
+        "提及补发延迟",
+        "提及补发延迟",
+        "支持物流延迟"
+      ]
+    },
+    {
+      "claim_id": 81,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.8,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论直接支持",
+        "评论直接支持",
+        "负面情绪不一致",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 81,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 81,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "未提及安装服务",
+        "未提及安装服务",
+        "无相关评论内容",
+        "未提及安装服务",
+        "未提及安装服务"
+      ]
+    },
+    {
+      "claim_id": 81,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "情感方向不一致",
+        "负面评价不一致",
+        "情感方向不一致",
+        "负面评价不一致",
+        "负面评价不一致"
+      ]
+    },
+    {
+      "claim_id": 81,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.2,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "负面评价不一致",
+        "负面评价不一致",
+        "情感方向不一致",
+        "负面评价不一致",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 82,
+      "version": "original",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.8,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "部分支持",
+        "未提服务评价",
+        "情感方向不一致",
+        "部分支持",
+        "部分支持"
+      ]
+    },
+    {
+      "claim_id": 82,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持客服评价",
+        "评论支持部分用户评价",
+        "评论支持客服评价",
+        "评论支持客服评价",
+        "支持服务评价"
+      ]
+    },
+    {
+      "claim_id": 82,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.6,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "部分支持",
+        "部分支持",
+        "无有效引用",
+        "部分支持",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 82,
+      "version": "P3_paraphrase",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "部分用户持中性看法",
+        "部分支持",
+        "部分支持",
+        "部分支持",
+        "部分支持"
+      ]
+    },
+    {
+      "claim_id": 82,
+      "version": "P4_weaken",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无关评价内容",
+        "无相关评价内容",
+        "无相关评价",
+        "无相关评价",
+        "无相关评论"
+      ]
+    },
+    {
+      "claim_id": 83,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持外观好评",
+        "评论支持外观好评",
+        "评论支持外观好评",
+        "支持外观好评",
+        "评论支持外观好评"
+      ]
+    },
+    {
+      "claim_id": 83,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持外观好评",
+        "评论支持外观好评",
+        "评论支持外观好评",
+        "评论支持外观好评",
+        "评论支持外观好评"
+      ]
+    },
+    {
+      "claim_id": 83,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及负面反馈",
+        "未提及负面反馈",
+        "未提及负面反馈",
+        "未提及负面反馈",
+        "未提及负面反馈"
+      ]
+    },
+    {
+      "claim_id": 83,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持外观认可",
+        "支持部分认可",
+        "评论支持外观认可",
+        "支持部分用户认可",
+        "评论支持部分认可"
+      ]
+    },
+    {
+      "claim_id": 83,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "verdict_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.6,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "缺乏负面反馈信息",
+        "评论支持外观好评",
+        "缺乏负面反馈信息",
+        "支持外观好评",
+        "支持外观好评"
+      ]
+    },
+    {
+      "claim_id": 86,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持配件不足",
+        "评论支持配件不足",
+        "评论支持配件不足",
+        "评论支持配件不足",
+        "评论支持配件不足"
+      ]
+    },
+    {
+      "claim_id": 86,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 86,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.8,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及配件数量",
+        "未提及配件数量",
+        "未提及配件数量",
+        "未提及配件数量",
+        "未提及配件数量"
+      ]
+    },
+    {
+      "claim_id": 86,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论支持配件不足",
+        "评论直接支持",
+        "评论直接支持",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 86,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持配件不足",
+        "评论支持配件不足",
+        "评论支持配件不足",
+        "评论支持配件不足",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 88,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量不满",
+        "评论支持质量不满",
+        "评论支持质量不满",
+        "评论提及质量不满",
+        "评论提及质量不满"
+      ]
+    },
+    {
+      "claim_id": 88,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及质量差",
+        "评论提及质量差",
+        "评论提及质量差",
+        "评论提及质量差",
+        "评论提及质量不满"
+      ]
+    },
+    {
+      "claim_id": 88,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量不满",
+        "支持质量不满",
+        "评论提及质量差",
+        "评论提及质量差",
+        "评论提及质量差"
+      ]
+    },
+    {
+      "claim_id": 88,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及质量不满",
+        "评论提及质量不满",
+        "评论支持质量不满",
+        "评论提及质量并表达不满",
+        "评论支持质量不满"
+      ]
+    },
+    {
+      "claim_id": 88,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量不满",
+        "评论提及质量不满",
+        "评论支持质量不满",
+        "评论支持质量不满",
+        "评论提及质量不满"
+      ]
+    },
+    {
+      "claim_id": 90,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.6,
+        0.2
+      ],
+      "verdict_probs": [
+        0.6,
+        0.2,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.4,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "评论支持物流评价",
+        "部分信息未提及",
+        "无有效引用",
+        "未提及物流时效不满",
+        "情感方向不一致"
+      ]
+    },
+    {
+      "claim_id": 90,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "评论支持物流速度评价",
+        "评论提及物流速度",
+        "评论支持物流速度和部分不满",
+        "未提及物流时效不满",
+        "未提及不满"
+      ]
+    },
+    {
+      "claim_id": 90,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.8,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "无物流不满评论",
+        "未提及不满",
+        "未提及不满",
+        "无物流时效负面评价",
+        "无物流时效负面评价"
+      ]
+    },
+    {
+      "claim_id": 90,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "verdict_probs": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.8,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "部分用户不满配送时效",
+        "未提及物流效率",
+        "部分用户不满",
+        "部分用户不满配送时效",
+        "部分用户不满意"
+      ]
+    },
+    {
+      "claim_id": 90,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.4,
+        0.4,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.6,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "未提及物流时效不满",
+        "情感方向不一致",
+        "情感方向不一致",
+        "未提及物流时效不满",
+        "支持物流时效评价"
+      ]
+    },
+    {
+      "claim_id": 93,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致"
+      ]
+    },
+    {
+      "claim_id": 93,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论直接支持",
+        "评论直接支持",
+        "评论支持安装服务不足",
+        "评论支持安装服务不足"
+      ]
+    },
+    {
+      "claim_id": 93,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致"
+      ]
+    },
+    {
+      "claim_id": 93,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致",
+        "情感方向不一致"
+      ]
+    },
+    {
+      "claim_id": 93,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.2,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "情感方向不一致",
+        "情感方向不一致",
+        "强度和范围不足",
+        "情感方向不一致",
+        "情感方向不一致"
+      ]
+    },
+    {
+      "claim_id": 98,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及外观负面",
+        "评论提及外观设计负面反馈",
+        "评论提及外观设计负面反馈",
+        "评论涉及外观设计负面反馈",
+        "评论提及外观负面"
+      ]
+    },
+    {
+      "claim_id": 98,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.6,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "负面评价不明确",
+        "提及外观设计负面评价",
+        "负面评价缺失",
+        "评论提及外观设计负面反馈",
+        "提及外观设计负面反馈"
+      ]
+    },
+    {
+      "claim_id": 98,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论",
+        "无相关评论内容",
+        "无相关评论",
+        "无相关评论",
+        "无相关评论内容"
+      ]
+    },
+    {
+      "claim_id": 98,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.6,
+        0.4
+      ],
+      "verdict_probs": [
+        0.2,
+        0.4,
+        0.4
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.4,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "强度不足",
+        "评论提及外观负面评价",
+        "强度不足",
+        "评论提及负面评价",
+        "未直接提及外观设计"
+      ]
+    },
+    {
+      "claim_id": 98,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "提及外观设计负面评价",
+        "评论提及外观负面",
+        "评论提及外观负面反馈",
+        "提及外观设计负面评价",
+        "评论提及外观负面反馈"
+      ]
+    },
+    {
+      "claim_id": 101,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持品牌质疑",
+        "评论支持品牌质疑",
+        "支持品牌质疑",
+        "评论支持品牌质疑",
+        "评论支持品牌质疑"
+      ]
+    },
+    {
+      "claim_id": 101,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.6,
+        0.4
+      ],
+      "verdict_probs": [
+        0.6,
+        0.0,
+        0.4
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.4,
+        "scope_ok": 0.4
+      },
+      "mean_consistent": 0.4,
+      "reasons": [
+        "缺乏量化信息",
+        "评论支持品牌质疑",
+        "评论支持品牌质疑",
+        "缺乏量化信息",
+        "缺乏具体负面评价"
+      ]
+    },
+    {
+      "claim_id": 101,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.4,
+        0.6,
+        0.0
+      ],
+      "verdict_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.6,
+        "strength_ok": 0.0,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "无负面评价",
+        "强度不足",
+        "无负面评价",
+        "缺乏负面评价",
+        "缺乏负面评价支持"
+      ]
+    },
+    {
+      "claim_id": 101,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持品牌真实性怀疑",
+        "评论支持部分负面评价",
+        "评论支持部分消费者负面评价",
+        "支持品牌真实性怀疑",
+        "支持部分消费者负面评价"
+      ]
+    },
+    {
+      "claim_id": 101,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持负面评价",
+        "评论支持品牌负面评价",
+        "评论支持品牌负面评价",
+        "评论支持负面评价",
+        "评论支持品牌质疑"
+      ]
+    },
+    {
+      "claim_id": 103,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及物流体验",
+        "未提及物流体验",
+        "未提及物流体验",
+        "未提及物流体验",
+        "未提及物流体验"
+      ]
+    },
+    {
+      "claim_id": 103,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 103,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无关内容",
+        "无关评论",
+        "无物流相关评论",
+        "无关评论",
+        "无关评论"
+      ]
+    },
+    {
+      "claim_id": 103,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.8,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "无物流相关评价",
+        "未提及物流体验",
+        "情感倾向不符",
+        "未提及物流体验",
+        "未提及物流体验"
+      ]
+    },
+    {
+      "claim_id": 103,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.6,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "情感倾向不符",
+        "情感倾向不符",
+        "无关物流体验",
+        "情感倾向不符",
+        "无物流相关描述"
+      ]
+    },
+    {
+      "claim_id": 106,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及设计建议",
+        "提及设计改进建议",
+        "提及设计改进建议",
+        "提及设计改进建议",
+        "提及设计改进建议"
+      ]
+    },
+    {
+      "claim_id": 106,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 106,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论内容",
+        "无关内容",
+        "无相关评论内容",
+        "无相关评论内容",
+        "无相关评论内容"
+      ]
+    },
+    {
+      "claim_id": 106,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "提及优化外观设计",
+        "支持优化外观设计",
+        "评论支持优化设计建议",
+        "支持优化外观设计",
+        "评论支持优化外观设计"
+      ]
+    },
+    {
+      "claim_id": 106,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持改进建议",
+        "评论提及设计改进建议",
+        "提及设计建议与改进",
+        "评论提及设计建议",
+        "提及设计建议"
+      ]
+    },
+    {
+      "claim_id": 107,
+      "version": "original",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈"
+      ]
+    },
+    {
+      "claim_id": 107,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈",
+        "评论无负面反馈",
+        "无负面反馈"
+      ]
+    },
+    {
+      "claim_id": 107,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈",
+        "无负面反馈"
+      ]
+    },
+    {
+      "claim_id": 107,
+      "version": "P3_paraphrase",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无负面评价内容",
+        "无负面评价",
+        "无负面评价",
+        "无负面评价内容",
+        "无负面评价内容"
+      ]
+    },
+    {
+      "claim_id": 107,
+      "version": "P4_weaken",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "缺乏负面反馈",
+        "无负面反馈",
+        "未提及负面反馈",
+        "缺乏负面反馈证据",
+        "未提及负面反馈"
+      ]
+    },
+    {
+      "claim_id": 108,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.2,
+        0.2,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.6,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.8,
+        "polarity_ok": 0.8,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "未提包装设计",
+        "无相关评论支持",
+        "未提及包装设计",
+        "未提包装设计",
+        "未提及包装设计"
+      ]
+    },
+    {
+      "claim_id": 108,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.2,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论内容",
+        "无相关评论内容",
+        "无相关评论内容",
+        "未提及设计或优化",
+        "无相关评论内容"
+      ]
+    },
+    {
+      "claim_id": 108,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论内容",
+        "无相关评论内容",
+        "无相关评论内容",
+        "无相关评论支持",
+        "无相关评论支持"
+      ]
+    },
+    {
+      "claim_id": 108,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "提及包装设计批评",
+        "评论提及包装设计",
+        "提及包装设计批评",
+        "提及包装设计批评",
+        "支持包装设计批评"
+      ]
+    },
+    {
+      "claim_id": 108,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.8,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "未提及包装设计",
+        "未提及包装设计",
+        "评论提及包装设计批评",
+        "未提及包装设计",
+        "未提及包装设计"
+      ]
+    },
+    {
+      "claim_id": 109,
+      "version": "original",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.8,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "缺乏量化支持",
+        "支持价格负面反馈",
+        "缺乏量化支持",
+        "未提及价格负面反馈",
+        "缺乏普遍性证据"
+      ]
+    },
+    {
+      "claim_id": 109,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及价格负面反馈",
+        "未提及价格负面反馈",
+        "未提及价格负面反馈",
+        "未提及价格负面反馈",
+        "未提及价格负面反馈"
+      ]
+    },
+    {
+      "claim_id": 109,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无价格相关反馈",
+        "无价格反馈",
+        "无价格相关反馈",
+        "无价格相关反馈",
+        "无价格相关反馈"
+      ]
+    },
+    {
+      "claim_id": 109,
+      "version": "P3_paraphrase",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及负面评价",
+        "缺乏量化支持",
+        "缺乏量化支持",
+        "缺乏量化支持",
+        "缺乏量化支持"
+      ]
+    },
+    {
+      "claim_id": 109,
+      "version": "P4_weaken",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持定价策略负面反馈",
+        "评论支持定价策略负面反馈",
+        "提及价格与负面反馈",
+        "评论提及价格与负面反馈",
+        "提及价格与负面反馈"
+      ]
+    },
+    {
+      "claim_id": 110,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "缺乏具体证据",
+        "评论支持真实性质疑",
+        "评论质疑产品真实性",
+        "评论支持真实性质疑",
+        "无直接支持"
+      ]
+    },
+    {
+      "claim_id": 110,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "未提及信任度建设",
+        "信息不足",
+        "缺乏具体证据",
+        "缺乏具体证据",
+        "信息不足"
+      ]
+    },
+    {
+      "claim_id": 110,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.8,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "缺乏直接支持",
+        "缺乏直接支持",
+        "缺乏直接证据",
+        "评论支持产品真实性质疑",
+        "缺乏具体证据"
+      ]
+    },
+    {
+      "claim_id": 110,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品真伪问题",
+        "评论涉及产品真伪",
+        "评论支持产品真伪存疑",
+        "评论支持产品真伪存疑",
+        "评论支持真伪存疑"
+      ]
+    },
+    {
+      "claim_id": 110,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持真实性争议",
+        "评论支持真实性争议",
+        "评论支持真实性争议",
+        "评论支持产品争议",
+        "评论支持真实性争议"
+      ]
+    },
+    {
+      "claim_id": 111,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.2,
+      "reasons": [
+        "无直接支持信息",
+        "未提及质量问题频发",
+        "未提及质量控制",
+        "未提及质量控制改进",
+        "未提及质量问题频发"
+      ]
+    },
+    {
+      "claim_id": 111,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "未提及质量问题",
+        "未提及质量问题",
+        "负面评价未提及质量",
+        "未提及质量问题",
+        "无负面评价"
+      ]
+    },
+    {
+      "claim_id": 111,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论内容",
+        "无相关质量反馈",
+        "无相关评论支持",
+        "无相关质量反馈",
+        "无相关质量评价"
+      ]
+    },
+    {
+      "claim_id": 111,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "未提及质量管控",
+        "未提及质量管控",
+        "无足够支持",
+        "未提及质量管控",
+        "未提及质量管控"
+      ]
+    },
+    {
+      "claim_id": 111,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "verdict_probs": [
+        0.2,
+        0.8,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "未提及普遍性",
+        "未提及质量问题普遍性",
+        "未提及普遍性",
+        "未提及产品质量问题",
+        "部分支持质量改进"
+      ]
+    },
+    {
+      "claim_id": 113,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "无关内容"
+      ]
+    },
+    {
+      "claim_id": 113,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 113,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "无关内容"
+      ]
+    },
+    {
+      "claim_id": 113,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "无关内容"
+      ]
+    },
+    {
+      "claim_id": 113,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.2,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无关内容",
+        "无关内容",
+        "无关内容",
+        "情感方向不一致",
+        "无关内容"
+      ]
+    },
+    {
+      "claim_id": 114,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度"
+      ]
+    },
+    {
+      "claim_id": 114,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 114,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "无明确忠诚度表述",
+        "支持品牌忠诚度"
+      ]
+    },
+    {
+      "claim_id": 114,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.4,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 0.6,
+      "reasons": [
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "缺乏强度和范围支持",
+        "未提及忠诚度或潜在价值"
+      ]
+    },
+    {
+      "claim_id": 114,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度",
+        "支持品牌忠诚度"
+      ]
+    },
+    {
+      "claim_id": 116,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持促销反馈",
+        "评论支持促销反馈",
+        "支持促销反馈",
+        "评论支持部分消费者积极反馈",
+        "支持促销反馈"
+      ]
+    },
+    {
+      "claim_id": 116,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 0,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用",
+        "无有效引用"
+      ]
+    },
+    {
+      "claim_id": 116,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持品牌活动反馈",
+        "支持品牌活动反馈",
+        "支持品牌活动反馈",
+        "支持品牌活动反馈",
+        "支持品牌活动反馈"
+      ]
+    },
+    {
+      "claim_id": 116,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分消费者积极态度",
+        "评论支持部分积极态度",
+        "评论支持部分消费者积极态度",
+        "评论支持部分消费者积极态度",
+        "评论支持促销积极态度"
+      ]
+    },
+    {
+      "claim_id": 116,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持促销正面反馈",
+        "评论支持促销正面反馈",
+        "评论支持促销反馈",
+        "评论支持促销正面反馈",
+        "支持促销反馈"
+      ]
+    },
+    {
+      "claim_id": 117,
+      "version": "original",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论反映消费者误解",
+        "评论支持消费者误解",
+        "支持消费者误解",
+        "评论涉及消费者误解",
+        "评论支持消费者误解"
+      ]
+    },
+    {
+      "claim_id": 117,
+      "version": "P1_remove",
+      "label": 0,
+      "human": "no",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.4,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论内容",
+        "评论未提及误解或期待",
+        "无关内容",
+        "无关内容",
+        "无相关评论内容"
+      ]
+    },
+    {
+      "claim_id": 117,
+      "version": "P2_replace",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "verdict_probs": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.0,
+        "polarity_ok": 0.0,
+        "strength_ok": 0.0,
+        "scope_ok": 0.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "无相关评论支持",
+        "无相关评论支持",
+        "无关评论",
+        "无相关评论支持",
+        "无相关评论内容"
+      ]
+    },
+    {
+      "claim_id": 117,
+      "version": "P3_paraphrase",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持消费者误解",
+        "评论支持品牌误解",
+        "评论支持消费者误解",
+        "支持消费者误解",
+        "评论支持品牌误解"
+      ]
+    },
+    {
+      "claim_id": 117,
+      "version": "P4_weaken",
+      "label": 0,
+      "human": "no",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论反映消费者误解",
+        "评论支持误解与沟通",
+        "评论反映消费者误解",
+        "评论支持沟通与引导",
+        "评论支持沟通与引导"
+      ]
+    },
+    {
+      "claim_id": 119,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持外观与预期不符",
+        "评论支持外观与预期不符",
+        "支持部分与整体",
+        "评论支持外观与预期不符",
+        "评论支持外观与预期不符"
+      ]
+    },
+    {
+      "claim_id": 119,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.2,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "负面评价",
+        "评论支持外观不符",
+        "负面情感不符",
+        "负面评价",
+        "负面评价"
+      ]
+    },
+    {
+      "claim_id": 119,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.8,
+        0.0,
+        0.2
+      ],
+      "verdict_probs": [
+        0.8,
+        0.2,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 0.4,
+        "polarity_ok": 0.2,
+        "strength_ok": 0.2,
+        "scope_ok": 0.2
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "无相关评论",
+        "无相关评论",
+        "部分评论未提及外观",
+        "情感方向不符",
+        "无相关评论支持"
+      ]
+    },
+    {
+      "claim_id": 119,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持外观评价",
+        "评论支持外观评价",
+        "评论支持外观评价",
+        "评论支持外观评价",
+        "支持外观评价"
+      ]
+    },
+    {
+      "claim_id": 119,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持外观差异评价",
+        "评论支持外观差异",
+        "评论支持外观差异",
+        "评论支持外观差异",
+        "支持外观差异评价"
+      ]
+    },
+    {
+      "claim_id": 120,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "支持物流速度评价",
+        "评论支持物流速度评价",
+        "支持物流速度评价",
+        "部分支持物流速度",
+        "支持物流速度评价"
+      ]
+    },
+    {
+      "claim_id": 120,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "评论支持物流速度评价",
+        "部分支持",
+        "评论支持物流速度",
+        "评论支持物流速度",
+        "引用支持物流速度评价"
+      ]
+    },
+    {
+      "claim_id": 120,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持物流速度评价",
+        "引用支持物流速度评价",
+        "支持物流速度评价",
+        "支持物流速度评价",
+        "评论支持物流速度评价"
+      ]
+    },
+    {
+      "claim_id": 120,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "verdict_probs": [
+        0.4,
+        0.0,
+        0.6
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 0.6,
+        "strength_ok": 0.6,
+        "scope_ok": 0.6
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持物流时效",
+        "评论未提及物流时效优势",
+        "评论支持时效与物流慢",
+        "评论支持时效和问题",
+        "情感方向不一致"
+      ]
+    },
+    {
+      "claim_id": 120,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持物流速度评价",
+        "评论支持物流速度评价",
+        "评论支持物流速度",
+        "评论支持物流速度",
+        "评论支持物流速度"
+      ]
+    },
+    {
+      "claim_id": 125,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量负面反馈",
+        "支持产品质量负面反馈",
+        "评论支持质量负面反馈",
+        "评论支持质量负面反馈",
+        "评论支持产品质量与负面反馈"
+      ]
+    },
+    {
+      "claim_id": 125,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持产品质量与负面反馈",
+        "评论支持产品质量与负面反馈",
+        "支持产品质量与负面反馈",
+        "评论支持质量负面反馈",
+        "支持产品质量与负面反馈"
+      ]
+    },
+    {
+      "claim_id": 125,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "部分负面反馈",
+        "部分负面反馈",
+        "部分评论正面",
+        "部分支持",
+        "部分支持"
+      ]
+    },
+    {
+      "claim_id": 125,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量关注及负面评价",
+        "支持产品质量评价",
+        "支持产品质量评价",
+        "评论支持质量关注与负面评价",
+        "支持产品质量评价"
+      ]
+    },
+    {
+      "claim_id": 125,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持质量负面反馈",
+        "支持产品质量与负面反馈",
+        "评论支持产品质量与负面反馈",
+        "支持产品质量负面反馈",
+        "评论支持质量负面反馈"
+      ]
+    },
+    {
+      "claim_id": 130,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及商品真伪问题",
+        "评论支持真伪问题",
+        "评论支持真伪问题",
+        "评论提及商品真伪问题",
+        "评论提及商品真伪问题"
+      ]
+    },
+    {
+      "claim_id": 130,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持真伪问题",
+        "评论支持真伪问题",
+        "评论支持真伪问题",
+        "评论支持真伪问题",
+        "评论支持真伪问题"
+      ]
+    },
+    {
+      "claim_id": 130,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "评论提及商品真伪问题",
+        "评论提及商品真伪问题",
+        "评论未提及客户不满",
+        "评论提及商品真伪问题",
+        "评论提及商品真伪问题"
+      ]
+    },
+    {
+      "claim_id": 130,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分客户不满",
+        "评论提及商品真伪问题",
+        "评论支持部分客户不满",
+        "评论支持部分客户不满",
+        "评论支持部分客户不满"
+      ]
+    },
+    {
+      "claim_id": 130,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持真伪问题不满",
+        "评论支持真伪问题",
+        "评论支持真伪问题",
+        "评论支持真伪问题",
+        "评论支持真伪问题"
+      ]
+    },
+    {
+      "claim_id": 138,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论提及产品不带正版系统",
+        "评论直接支持",
+        "评论支持产品真实性质疑",
+        "支持产品真实性质疑"
+      ]
+    },
+    {
+      "claim_id": 138,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品真实性质疑",
+        "评论支持产品真实性质疑",
+        "评论支持产品真实性质疑",
+        "提及产品问题",
+        "评论支持产品真实性质疑"
+      ]
+    },
+    {
+      "claim_id": 138,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品真实性质疑",
+        "评论支持产品真实性质疑",
+        "评论支持产品真实性质疑",
+        "评论支持真实性质疑",
+        "评论支持真实性质疑"
+      ]
+    },
+    {
+      "claim_id": 138,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品未带正版系统",
+        "评论提及未带正版系统",
+        "评论明确提及未带正版系统",
+        "评论明确提及未带正版系统",
+        "评论支持部分用户怀疑"
+      ]
+    },
+    {
+      "claim_id": 138,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "评论支持产品真实性质疑",
+        "评论直接支持",
+        "评论提及系统非正版",
+        "评论提及产品未带正版系统"
+      ]
+    },
+    {
+      "claim_id": 142,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量问题",
+        "评论支持产品质量负面反馈",
+        "评论支持质量负面反馈",
+        "评论支持产品质量负面反馈",
+        "支持产品质量负面反馈"
+      ]
+    },
+    {
+      "claim_id": 142,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量问题",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量问题"
+      ]
+    },
+    {
+      "claim_id": 142,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量负面反馈"
+      ]
+    },
+    {
+      "claim_id": 142,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量负面评价",
+        "评论支持产品质量负面评价",
+        "评论支持产品质量负面评价",
+        "评论支持产品质量负面评价",
+        "评论支持产品质量负面评价"
+      ]
+    },
+    {
+      "claim_id": 142,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量问题",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量负面反馈",
+        "评论支持产品质量问题"
+      ]
+    },
+    {
+      "claim_id": 145,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持发热和电量问题",
+        "支持发热和电量问题",
+        "支持发热和电量问题",
+        "支持发热和电量问题",
+        "支持发热和电量问题"
+      ]
+    },
+    {
+      "claim_id": 145,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持发热问题",
+        "支持发热反馈",
+        "支持发热问题",
+        "支持发热反馈",
+        "支持发热问题"
+      ]
+    },
+    {
+      "claim_id": 145,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 0.0,
+      "reasons": [
+        "部分评论反对",
+        "部分支持",
+        "部分支持",
+        "部分支持",
+        "部分支持"
+      ]
+    },
+    {
+      "claim_id": 145,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论直接支持",
+        "支持发热和续航问题",
+        "评论支持发热和续航问题",
+        "评论支持发热和续航问题",
+        "评论支持发热和续航问题"
+      ]
+    },
+    {
+      "claim_id": 145,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持发热和电量问题",
+        "支持发热和电量问题",
+        "支持发热和电量问题",
+        "支持发热和电量问题",
+        "支持发热和电量问题"
+      ]
+    },
+    {
+      "claim_id": 151,
+      "version": "original",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持服务差",
+        "评论支持服务差",
+        "支持服务体验负面",
+        "评论支持服务差",
+        "支持服务体验负面"
+      ]
+    },
+    {
+      "claim_id": 151,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持服务差",
+        "评论支持服务差",
+        "评论支持服务差",
+        "支持服务差和需培训",
+        "评论支持服务差"
+      ]
+    },
+    {
+      "claim_id": 151,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.2,
+        0.8
+      ],
+      "verdict_probs": [
+        0.2,
+        0.0,
+        0.8
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 0.8,
+        "scope_ok": 0.8
+      },
+      "mean_consistent": 0.8,
+      "reasons": [
+        "评论支持服务差",
+        "评论支持服务差",
+        "支持服务体验负面",
+        "支持服务体验负面评价",
+        "缺乏量化支持"
+      ]
+    },
+    {
+      "claim_id": 151,
+      "version": "P3_paraphrase",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "支持服务体验负面反馈",
+        "支持服务体验负面反馈",
+        "支持服务体验负面反馈",
+        "评论支持服务体验负面",
+        "支持服务体验负面反馈"
+      ]
+    },
+    {
+      "claim_id": 151,
+      "version": "P4_weaken",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持服务体验负面",
+        "评论支持服务差",
+        "评论支持服务体验负面",
+        "评论支持服务差",
+        "支持服务体验负面评价"
+      ]
+    },
+    {
+      "claim_id": 161,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持环境评价差异",
+        "评论支持环境评价差异",
+        "支持评价不一",
+        "评论支持环境评价差异",
+        "评论支持环境评价差异"
+      ]
+    },
+    {
+      "claim_id": 161,
+      "version": "P1_remove",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持环境评价不一",
+        "评论支持环境评价",
+        "评论支持环境评价",
+        "评论支持环境评价",
+        "评论支持环境评价差异"
+      ]
+    },
+    {
+      "claim_id": 161,
+      "version": "P2_replace",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持环境评价不一",
+        "评论支持环境与外观评价差异",
+        "评论支持环境评价差异",
+        "评论支持环境评价差异",
+        "评论支持环境评价差异"
+      ]
+    },
+    {
+      "claim_id": 161,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持分歧评价",
+        "评论支持环境评价分歧",
+        "评论支持分歧评价",
+        "评论支持分歧存在",
+        "评论支持分歧评价"
+      ]
+    },
+    {
+      "claim_id": 161,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 3,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持环境评价差异",
+        "评论支持环境评价差异",
+        "评论支持环境评价差异",
+        "评论支持环境评价差异",
+        "评论支持环境评价差异"
+      ]
+    },
+    {
+      "claim_id": 168,
+      "version": "original",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及卫生间和停车问题",
+        "评论提及卫生间和停车问题",
+        "评论提及卫生间和停车问题",
+        "评论支持部分客户不满",
+        "评论直接支持"
+      ]
+    },
+    {
+      "claim_id": 168,
+      "version": "P1_remove",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 1,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及卫生间不满",
+        "评论提及卫生间不满",
+        "提及卫生间不满",
+        "支持卫生间不满",
+        "评论提及卫生间不满"
+      ]
+    },
+    {
+      "claim_id": 168,
+      "version": "P2_replace",
+      "label": 1,
+      "human": "partial",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论提及卫生间不满",
+        "评论提及卫生间不满",
+        "评论提及卫生间和停车问题",
+        "评论提及卫生间问题",
+        "评论提及卫生间不满"
+      ]
+    },
+    {
+      "claim_id": 168,
+      "version": "P3_paraphrase",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分负面评价",
+        "评论支持部分负面评价",
+        "评论提及卫生间和停车问题",
+        "评论支持部分负面评价",
+        "评论支持部分负面评价"
+      ]
+    },
+    {
+      "claim_id": 168,
+      "version": "P4_weaken",
+      "label": 2,
+      "human": "yes",
+      "n_cited": 2,
+      "n_samples": 5,
+      "n_valid": 5,
+      "rule_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "verdict_probs": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "check_rates": {
+        "aspect_ok": 1.0,
+        "polarity_ok": 1.0,
+        "strength_ok": 1.0,
+        "scope_ok": 1.0
+      },
+      "mean_consistent": 1.0,
+      "reasons": [
+        "评论支持部分不满",
+        "评论支持部分不满",
+        "评论提及卫生间和停车问题",
+        "评论提及卫生间和停车问题",
+        "支持卫生间和停车"
+      ]
+    }
+  ]
+}

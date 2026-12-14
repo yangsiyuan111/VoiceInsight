@@ -62,7 +62,7 @@ EN_ABSTRACT = (
     "offering a calibration path for partial judgments. On the held-out second 50 claims "
     "it reaches QWK 0.534, partial recall 60.2%, strict kappa 0.304 and lenient kappa 0.671, "
     "while Qwen reaches QWK 0.607 and strict kappa 0.601, so it is a calibration layer rather "
-    "than a replacement. A binary hard-negative verifier trained on A's real pairs reaches strict kappa 0.127-0.152 and lenient kappa 0.508 on B, below 3C and Qwen strict, so real hard negatives are not a free lunch. We therefore recommend a "
+    "than a replacement. A binary hard-negative verifier trained on A's real pairs reaches strict kappa 0.127-0.152 and lenient kappa 0.508 on B, below 3C and Qwen strict, so real hard negatives are not a free lunch. A checklist/self-consistency + multi-view calibration experiment on the 100-claim audit (A development, B external) gives a mixed result: the pre-registered Qwen+3C+checklist stack reaches B QWK 0.641, partial recall 58.0% and strict kappa 0.480 (not significantly better than Qwen's QWK 0.607 and significantly worse than Qwen's strict 0.601), while a simpler Qwen+3C late fusion reaches B QWK 0.728, lenient kappa 0.792 and partial recall 77.3% but only A OOF QWK 0.468, indicating batch sensitivity rather than a robust SOTA result; checklist alone reaches B QWK 0.519 and partial recall 14.8%, and N=5 self-consistency adds only 0.5-1.4pp. We therefore recommend a "
     "two-judge protocol, citation augmentation instead of replacement, and claim-drift "
     "monitoring."
 )
@@ -407,6 +407,7 @@ def main() -> None:
         ("fig5_operating_points.png", "图 5 验证器操作点"),
         ("fig7_faithful_repair.png", "图 7 claim 修复的因果分解"),
         ("fig_gpu_judge_robustness.png", "图 8 GPU judge 稳健性：人审一致性与 CRA 敏感性"),
+        ("fig_checklist_stack.png", "图 9 Checklist / 多视图校准：B 外部 judge 对比与选择性审计"),
     ]
     for idx, (fname, cap) in enumerate(figs):
         path = FIG_DIR / fname

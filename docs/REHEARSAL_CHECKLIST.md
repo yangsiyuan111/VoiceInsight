@@ -21,7 +21,7 @@
 | 第 11 页 | 9:40 | 第 11 页只讲“8/46 + 增补而非替换” |
 | 第 14 页 | 11:40 | 第 14 页 15 秒结束 |
 
-> 第 15 页是 **Q&A backup（100 条人审，50+50）**，不讲；如果老师问人审，按第 15 页回答：56.6% vs 0%、κ=0.52 vs 0.40、P4 0/9。第 16 页是 **10 judge 稳健性 backup**，不讲；如果老师问“judge 是不是模型偶然”，按第 16 页回答：种子波动 0.04–0.08、large/ensemble 未消除 strict/partial 错配。第 17 页是 **3-class partial-aware judge backup**，不讲；如果老师问 partial，按第 17 页回答：A OOF QWK 0.501 vs 0.450、B external 0.534 vs 0.607、partial 60.2%、strict 0.304 / lenient 0.671。第 18 页是 **C 真实硬负样本 backup**，不讲；如果老师问 C，按第 18 页回答：strict κ 0.13–0.15 vs Qwen 0.60、lenient 0.508 vs 3C 0.671，负面/mixed result。
+> 第 15 页是 **Q&A backup（100 条人审，50+50）**，不讲；如果老师问人审，按第 15 页回答：56.6% vs 0%、κ=0.52 vs 0.40、P4 0/9。第 16 页是 **10 judge 稳健性 backup**，不讲；如果老师问“judge 是不是模型偶然”，按第 16 页回答：种子波动 0.04–0.08、large/ensemble 未消除 strict/partial 错配。第 17 页是 **3-class partial-aware judge backup**，不讲；如果老师问 partial，按第 17 页回答：A OOF QWK 0.501 vs 0.450、B external 0.534 vs 0.607、partial 60.2%、strict 0.304 / lenient 0.671。第 18 页是 **C 真实硬负样本 backup**，不讲；如果老师问 C，按第 18 页回答：strict κ 0.13–0.15 vs Qwen 0.60、lenient 0.508 vs 3C 0.671，负面/mixed result。第 19 页是 **Checklist + 多视图校准 backup**，不讲；如果老师问融合校准，按第 19 页回答：主模型 B QWK 0.641 / partial 58.0% / strict 0.480（strict 低于 Qwen 0.601）；简单 Qwen+3C 融合 B QWK 0.728 / lenient 0.792，但 A OOF 仅 0.468、batch 敏感。
 
 ## 三、排练记录表
 

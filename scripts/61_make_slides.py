@@ -573,6 +573,34 @@ def main() -> None:
              "高于 base CE 0.437 和 Qwen 0.393，但低于 3C 0.671。所以 C 是负面/mixed result："
              "对 lenient 有一点帮助，没有解决 strict；3C 仍是更好的校准层。")
 
+    # 19 — backup: checklist + self-consistency + multi-view calibration (not presented)
+    s = blank(prs)
+    title(s, "Backup：Checklist + 多视图校准（不讲）", kicker="Q&A backup")
+    items = [
+        ("设置", "100 条人审（A 50 + B 50）；Qwen 4 项 checklist × N=5；A 拟合 / B 外部"),
+        ("预注册主模型", "Qwen+3C+Chk：B QWK 0.641、partial 58.0%、strict 0.480（< Qwen 0.601）"),
+        ("简单 Qwen+3C 融合", "B QWK 0.728、lenient 0.792、partial 77.3%；但 A OOF 仅 0.468"),
+        ("选择性审计", "主模型 ECE 0.039；80% 覆盖 exact 0.655 vs 全量 0.636；20% 升级人审"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.4, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.6, 0.50, size=12.0, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "Checklist 没解决 strict；\n简单 Qwen+3C 融合在 B 最强，\n但 batch 敏感，不是稳定 SOTA。",
+         9.15, 2.45, 3.2, 1.7, size=14.5, color=NAVY, bold=True, spacing=1.15)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给主模型 B 0.641/0.480，再给 Qwen+3C B 0.728/0.792，最后说 A OOF 只有 0.468。",
+         1.0, 6.45, 11.4, 0.40, size=12.5, color=WHITE, bold=True)
+    footer(s, 19)
+    notes(s, "这是备用页，不讲。如果老师问 checklist / 融合校准：我们在 100 条人审上做了 A 开发 / B 外部测试。"
+             "预注册主模型 Qwen+3C+checklist 在 B 上 QWK 0.641、partial 58.0%、strict κ 0.480，"
+             "QWK 与 Qwen 0.607 差异不显著，strict 显著低于 Qwen 0.601。简单 Qwen+3C 融合在 B 上更强："
+             "QWK 0.728、lenient 0.792、partial 77.3%，但 A OOF 只有 0.468，说明对 batch 敏感、不是稳定 SOTA。"
+             "Checklist 单独 B QWK 0.519、partial 14.8%；自一致性只有 +0.5–1.4pp。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（17 题）
+# 答辩 Q&A Cheat Sheet（18 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -91,6 +91,10 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 没有达到预期。C 用 A 的 50 条人审真实 pairs 训练二分类 CE（human no 权重 2.5），B 外部测试：**strict κ 0.127–0.152**（Qwen 0.601、3C 0.304），**lenient 最好 0.508**（base CE 0.437、Qwen 0.393、3C 0.671）。结论：真实硬负样本对 lenient 有一点帮助，但没有解决 strict；3C 仍是更好的 partial/lenient 校准层，Qwen strict 仍最好。这是负面/mixed result，不是 SOTA。
 
+## 18. Checklist + 自一致性 + 多视图校准有效吗？
+
+预注册主模型 `Qwen+3C+checklist` 在 B 外部 QWK **0.641**、partial **58.0%**、strict κ **0.480**；QWK 与 Qwen 0.607 差异不显著（ΔQWK +0.034，95% CI [−0.058, 0.115]），strict 显著低于 Qwen 0.601（Δstrict −0.121，CI [−0.251, −0.007]）。**简单 Qwen+3C 融合**在 B 上更强：QWK **0.728**、lenient 0.792、partial 77.3%、strict 0.560，但 A OOF 只有 QWK **0.468**、ECE 0.143，说明对 batch/标签分布敏感，不是稳定 SOTA。Checklist 单独在 B 上 QWK 0.519、partial 14.8%（严重高报 yes）；N=5 自一致性只提升约 +0.5–1.4pp。主模型校准最好（ECE **0.039**）：80% 覆盖 exact 0.655 vs 全量 0.636，20% 升级人审；50% 覆盖 exact 0.720、strict agreement 0.864。结论：checklist 校准只在 partial/选择性审计有部分收益，**没解决 strict**；Qwen+3C 融合是有希望但 batch 敏感的信号。
+
 ---
 
 ## 不要说的话
@@ -103,3 +107,6 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 - “CE judge 是 ground truth”——人审显示 Qwen 与 strict、CE 与 lenient 各自更一致，CE 不是绝对金标。
 - “三分类解决了 partial”——A 50 条 OOF + B 外部测试仍不足；B 上 Qwen QWK 0.607 > 3C 0.534，3C 只是 partial/lenient 校准层。
 - “C 真实硬负样本超过 Qwen/3C”——C strict κ 只有 0.13–0.15，没有解决 strict；只是 lenient 略好于 base CE。
+- “checklist/校准融合显著超过 Qwen strict”——预注册主模型 strict 显著更差（Δ −0.121，CI [−0.251, −0.007]）。
+- “Qwen+3C 融合 0.728 是稳定 SOTA”——A OOF 只有 0.468、ECE 0.143、B 只有 50 个分层 claim，只是 batch 敏感信号。
+- “Checklist 单独解决了 partial”——B partial recall 只有 14.8%，模型严重高报 yes。

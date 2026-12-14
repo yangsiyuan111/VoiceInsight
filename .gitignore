@@ -26,5 +26,9 @@ results/gpu_upgrade/claim_pairs_hardneg.jsonl
 results/gpu_upgrade/c_pairs_strict.jsonl
 results/gpu_upgrade/c_pairs_lenient.jsonl
 
+# GPU upgrade: checklist raw outputs and pilot stay on the server
+results/gpu_upgrade/checklist_stack/raw/
+results/gpu_upgrade/checklist_stack/pilot_*
+
 # transfer artifact
 *.bundle

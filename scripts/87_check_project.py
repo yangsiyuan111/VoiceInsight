@@ -10,6 +10,7 @@ REPORT_MD = ROOT / "docs/REPORT_DRAFT.md"
 REPORT_PDF = ROOT / "docs/report_ccf.pdf"
 SLIDES = ROOT / "docs/slides.pptx"
 FIG = ROOT / "docs/figures/fig_gpu_judge_robustness.png"
+FIG2 = ROOT / "docs/figures/fig_checklist_stack.png"
 NUMBERS = ROOT / "docs/NUMBERS.md"
 QA = ROOT / "docs/QA_CHEATSHEET.md"
 EVAL = ROOT / "results/gpu_upgrade/judge_eval.json"
@@ -26,14 +27,19 @@ def main() -> None:
     print("numbers 4d:", "## 4d." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4e:", "## 4e." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4f:", "## 4f." in NUMBERS.read_text(encoding="utf-8"))
-    print("QA 17:", "（17 题）" in QA.read_text(encoding="utf-8"))
+    print("numbers 4g:", "## 4g." in NUMBERS.read_text(encoding="utf-8"))
+    print("QA 18:", "（18 题）" in QA.read_text(encoding="utf-8"))
     print("has 7.7:", "### 7.7 部分感知" in md)
     print("has table 10:", "**表 10 部分感知" in md)
     print("has 7.8:", "### 7.8 第二批人审" in md)
     print("has table 11:", "**表 11 人审支持率" in md)
     print("has 7.9:", "### 7.9 C" in md)
     print("has table 13:", "**表 13 C" in md)
-    print("figure exists:", FIG.exists())
+    print("has 7.10 checklist:", "### 7.10 Checklist" in md)
+    print("has table 14:", "**表 14 Checklist" in md)
+    print("has 7.11 error:", "### 7.11 错误分析" in md)
+    print("has 7.12 cost:", "### 7.12 成本" in md)
+    print("figure exists:", FIG.exists(), "checklist fig:", FIG2.exists())
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
         print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))
