@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import sys
 import time
@@ -19,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -43,6 +45,9 @@ class PairDataset(Dataset):
             return_tensors="pt",
         )
         self.labels = torch.tensor([int(r["label"]) for r in rows], dtype=torch.long)
+        # Optional per-example weight for hard-negative mining. Default 1.0.
+        self.weights = torch.tensor([float(r.get("weight", 1.0)) for r in rows],
+                                    dtype=torch.float)
 
     def __len__(self):
         return len(self.labels)
@@ -50,6 +55,7 @@ class PairDataset(Dataset):
     def __getitem__(self, i):
         item = {k: v[i] for k, v in self.enc.items()}
         item["labels"] = self.labels[i]
+        item["weights"] = self.weights[i]
         return item
 
 
@@ -59,11 +65,13 @@ def evaluate(model, loader, device):
     probs, preds, ys = [], [], []
     for batch in loader:
         batch = {k: v.to(device) for k, v in batch.items()}
+        batch.pop("weights", None)
+        labels = batch["labels"]
         logits = model(**batch).logits
         p = torch.softmax(logits.float(), dim=-1)[:, 1]
         probs.extend(p.cpu().tolist())
         preds.extend(logits.argmax(dim=-1).cpu().tolist())
-        ys.extend(batch["labels"].cpu().tolist())
+        ys.extend(labels.cpu().tolist())
     return {
         "accuracy": float(accuracy_score(ys, preds)),
         "f1": float(f1_score(ys, preds, zero_division=0)),
@@ -81,12 +89,18 @@ def main() -> None:
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--max-len", type=int, default=384)
     ap.add_argument("--max-train", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--grad-accum", type=int, default=1)
+    ap.add_argument("--grad-checkpoint", action="store_true")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    random.seed(SEED); np.random.seed(SEED); torch.manual_seed(SEED)
+    random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"device={device} model={args.model}", flush=True)
+    print(f"device={device} model={args.model} seed={args.seed} "
+          f"grad_accum={args.grad_accum}", flush=True)
 
     rows = []
     with open(args.pairs, encoding="utf-8") as f:
@@ -105,6 +119,10 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = AutoModelForSequenceClassification.from_pretrained(
         args.model, num_labels=2).to(device)
+    if args.grad_checkpoint:
+        model.gradient_checkpointing_enable()
+        if hasattr(model.config, "use_cache"):
+            model.config.use_cache = False
 
     train_ds = PairDataset(train, tokenizer, args.max_len)
     val_ds = PairDataset(val, tokenizer, args.max_len)
@@ -114,7 +132,8 @@ def main() -> None:
     test_loader = DataLoader(test_ds, batch_size=64) if test_ds else None
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-    total_steps = max(args.epochs * len(train_loader), 1)
+    steps_per_epoch = math.ceil(len(train_loader) / args.grad_accum)
+    total_steps = max(args.epochs * steps_per_epoch, 1)
     sched = torch.optim.lr_scheduler.LinearLR(
         opt, start_factor=1.0, end_factor=0.1, total_iters=total_steps)
 
@@ -125,24 +144,36 @@ def main() -> None:
     for epoch in range(1, args.epochs + 1):
         model.train()
         running = 0.0
+        opt.zero_grad()
         for step, batch in enumerate(train_loader, 1):
             batch = {k: v.to(device) for k, v in batch.items()}
+            labels = batch.pop("labels")
+            weights = batch.pop("weights", None)
             if device.type == "cuda":
                 with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-                    out = model(**batch)
-                    loss = out.loss
+                    logits = model(**batch).logits
+                    losses = F.cross_entropy(logits.float(), labels, reduction="none")
             else:
-                out = model(**batch)
-                loss = out.loss
-            opt.zero_grad()
+                logits = model(**batch).logits
+                losses = F.cross_entropy(logits.float(), labels, reduction="none")
+            if weights is not None:
+                loss = (losses * weights).sum() / weights.sum().clamp_min(1e-6)
+            else:
+                loss = losses.mean()
+            loss = loss / args.grad_accum
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step(); sched.step()
-            running += float(loss.item())
-            if step % 100 == 0:
+            running += float(loss.item()) * args.grad_accum
+            if step % args.grad_accum == 0:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                opt.step(); sched.step(); opt.zero_grad()
+            if step % (100 * args.grad_accum) == 0:
                 print(f"epoch {epoch} step {step}/{len(train_loader)} "
-                      f"loss {running/100:.4f} elapsed {time.time()-t0:.0f}s", flush=True)
+                      f"loss {running/(100*args.grad_accum):.4f} "
+                      f"elapsed {time.time()-t0:.0f}s", flush=True)
                 running = 0.0
+        if len(train_loader) % args.grad_accum != 0:
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step(); sched.step(); opt.zero_grad()
         vm = evaluate(model, val_loader, device)
         vm["epoch"] = epoch
         history.append(vm)
@@ -158,10 +189,15 @@ def main() -> None:
     model.save_pretrained(out)
     tokenizer.save_pretrained(out)
 
+    weights_all = train_ds.weights
     metrics = {
         "model": args.model, "device": str(device),
         "n_train": len(train), "n_val": len(val), "n_test": len(test),
         "epochs": args.epochs, "batch": args.batch, "max_len": args.max_len,
+        "seed": args.seed, "grad_accum": args.grad_accum,
+        "grad_checkpoint": bool(args.grad_checkpoint),
+        "n_weighted": int((weights_all != 1.0).sum().item()),
+        "mean_weight": float(weights_all.mean().item()),
         "train_seconds": round(time.time() - t0, 1),
         "history": history,
         "best_val_f1": best_val,

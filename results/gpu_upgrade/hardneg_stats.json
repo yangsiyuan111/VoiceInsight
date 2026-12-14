@@ -1,0 +1,18 @@
+{
+  "source_pairs": "/home/jsjb/data/nlp_final/trustvoc/results/claim_pairs.jsonl",
+  "base_model": "/home/jsjb/data/nlp_final/trustvoc/results/models/claim_verifier_bert",
+  "n_train": 12799,
+  "n_neg": 7324,
+  "n_pos": 5475,
+  "neg_score_mean": 0.0061889683233205895,
+  "pos_score_mean": 0.9898003289497717,
+  "hard_neg_frac": 0.2,
+  "hard_neg_weight": 3.0,
+  "hard_neg_threshold": 0.000737,
+  "n_hard_neg": 1468,
+  "hard_pos_frac": 0.0,
+  "hard_pos_weight": 2.0,
+  "hard_pos_threshold": null,
+  "n_hard_pos": 0,
+  "n_weighted": 1468
+}

@@ -145,6 +145,10 @@
 - Qwen 与 **strict** 人审 κ=0.42；RoBERTa 与 **lenient** 人审 κ=0.36。所以 κ≈0.10 部分是 **strict vs partial 的目标错配**，不只是噪声。
 - P4 弱化没有把人审 strict-no 修成 yes（**0/5**，样本小）。所以“改写修复”只能说是 **judge-dependent**，不能说人审验证了 weakening。
 
+## 备用（不讲）：如果老师问 judge 稳健性
+
+我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；large 0.256；full ensemble 0.268（Qwen 0.423）。一句话：**种子噪声不可忽略，但换更大模型/集成也没有超过 Qwen strict；strict/partial 的目标错配仍是重要来源。**
+
 ## 如果紧张，只记住三句话
 
 1. **我们做的是可信分析，不是情感分类。**

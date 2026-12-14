@@ -78,6 +78,17 @@
 - 来源：`research/cra_pilot/results/human_audit_results.json`。
 - **禁止表述**：不要把 P4 说成“人审验证了弱化修复”；strict-no 只有 5 条，CI 很宽。
 
+## 4c. Judge 稳健性（GPU，2026-12-14）
+
+- 10 个 cross-encoder：BERT-base 3 seeds、RoBERTa-base 3 seeds、RoBERTa-large 2 seeds、BERT/RoBERTa hard-neg 各 1；3 种 late-fusion 集成。
+- 种子 strict κ：BERT 0.250–0.332（均值 0.296）；RoBERTa 0.247–0.288（均值 0.267）。
+- RoBERTa-large strict/lenient κ：0.256 / 0.357
+- Ensemble（full）strict/lenient κ：0.268 / 0.364
+- Qwen 参考：strict κ=0.423，lenient κ=0.290。
+- CRA evidence/wording break（单模型范围）：30.4%–32.1% / 0.8%–1.8%。
+- 来源：`results/gpu_upgrade/judge_eval.json`；模型在 `results/models/gpu_upgrade/`。
+- **禁止表述**：不要说“换了模型/集成后 judge 依赖消失”；如果集成未超过 Qwen，要明确说“只降低种子方差，没有解决 strict/partial 目标错配”。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

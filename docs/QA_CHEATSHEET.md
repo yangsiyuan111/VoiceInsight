@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（13 题）
+# 答辩 Q&A Cheat Sheet（14 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -74,6 +74,10 @@ ASAP 本身是人工标注的；报告层我们补了 **50 条、250 个判断**
 3. **弱化修复没有被确认**：P4 弱化没有把人审 strict-no 修成 yes（**0/5**，样本太小）；二元 judge 还会把 44.8% 的 partial 压成 0/1。所以我们把“改写修复”限定为 **judge-dependent**，不声称人审验证了 weakening。
 
 一句话：**人审让我们更敢说“judge-dependent”，但更不敢说“弱化修好了 claim”。**
+
+## 14. 你们的 judge 只有几个，怎么证明 κ 低不是模型偶然？
+
+我们训练了 **10 个 cross-encoder**：BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个种子、BERT/RoBERTa 硬负样本各 1 个，再加 3 种集成。种子间 strict κ 极差：BERT 0.250–0.332（极差 0.082）、RoBERTa 0.247–0.288（极差 0.041）；RoBERTa-large 0.256；full ensemble 0.268（Qwen 0.423）。**结论：种子噪声不可忽略，但即使多 seed 集成也未超过 Qwen strict；因此 judge 依赖不能全部归因于随机种子，strict/partial 的目标错配仍是重要来源。** 集成能降低方差，但不能替代人审。
 
 ---
 

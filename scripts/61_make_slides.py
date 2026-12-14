@@ -1,6 +1,7 @@
 """Build the 14-slide final presentation (16:9) with python-pptx."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from pptx import Presentation
@@ -468,6 +469,52 @@ def main() -> None:
              "Qwen 与 strict 人审 κ=0.42，RoBERTa 与 lenient 人审 κ=0.36，"
              "说明 κ≈0.10 部分是 strict vs partial 的目标错配。"
              "P4 弱化没有把人审 strict-no 修成 yes，0/5，样本小，所以我们不声称人审验证了 weakening。")
+
+    # 16 — backup: 10-judge robustness (not presented)
+    s = blank(prs)
+    title(s, "Backup：10 个 judge 的稳健性（不讲）", kicker="Q&A backup")
+    je = ROOT / "results/gpu_upgrade/judge_eval.json"
+    b_range = r_range = "—"
+    large_s = ens_s = "—"
+    if je.exists():
+        d = json.loads(je.read_text(encoding="utf-8"))["models"]
+        b = [d[n]["human"]["all"]["strict"]["kappa"] for n in
+             ["bert_seed42", "bert_seed43", "bert_seed44"] if n in d]
+        r = [d[n]["human"]["all"]["strict"]["kappa"] for n in
+             ["roberta_seed42", "roberta_seed43", "roberta_seed44"] if n in d]
+        if b:
+            b_range = f"{min(b):.2f}–{max(b):.2f}"
+        if r:
+            r_range = f"{min(r):.2f}–{max(r):.2f}"
+        if "roberta_large_seed42" in d:
+            large_s = f"{d['roberta_large_seed42']['human']['all']['strict']['kappa']:.2f}"
+        if "ensemble_full" in d:
+            ens_s = f"{d['ensemble_full']['human']['all']['strict']['kappa']:.2f}"
+    items = [
+        ("10 个 cross-encoder", "BERT/RoBERTa 各 3 seeds + RoBERTa-large 2 seeds + hard-neg 2"),
+        ("种子噪声", f"人审 strict κ 极差：BERT {b_range}；RoBERTa {r_range}"),
+        ("规模 / 集成", f"large {large_s}；full ensemble {ens_s}；Qwen 0.42"),
+        ("结论", "种子噪声不可忽略；集成未消除 strict/partial 错配"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.2, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.4, 0.50, size=12.5, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "换模型不解决\n目标错配；\n集成只降低方差。",
+         9.15, 2.45, 3.2, 1.6, size=15, color=NAVY, bold=True, spacing=1.2)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给种子极差，再给 ensemble vs Qwen，最后说 strict/partial。",
+         1.0, 6.45, 11.4, 0.40, size=13, color=WHITE, bold=True)
+    footer(s, 16)
+    notes(s, "这是备用页，不讲。如果老师问“你们的 judge 只有几个，怎么证明 κ 低不是模型偶然”："
+             "我们训练了 10 个 cross-encoder，BERT/RoBERTa 各 3 个种子、RoBERTa-large 2 个、"
+             "硬负样本 2 个，再加 3 种集成。种子间 strict κ 有 0.04–0.08 的波动，不能忽略；"
+             "large 和 full ensemble 也没有消除 strict/partial 的分歧。"
+             "所以 judge 依赖不能全部归因于 seed noise，也不能靠换更大模型解决；"
+             "目标错配仍是主因。")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)

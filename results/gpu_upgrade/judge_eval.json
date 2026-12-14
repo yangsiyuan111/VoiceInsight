@@ -1,0 +1,5818 @@
+{
+  "models": {
+    "bert_hardneg_seed42": {
+      "threshold": 0.95,
+      "val_f1": 0.9732,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.95,
+        "accuracy": 0.9841,
+        "f1": 0.9809,
+        "auc": 0.9975
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2966,
+            "accuracy": 0.624,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3069,
+            "accuracy": 0.704,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1573,
+            "accuracy": 0.7,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1573,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.3421,
+              "accuracy": 0.68,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3671,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.36,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.2,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2248,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.0964,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 75,
+              "n": 89,
+              "rate": 0.8427,
+              "ci": [
+                0.7531,
+                0.9039
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 66,
+              "n": 112,
+              "rate": 0.5893,
+              "ci": [
+                0.4967,
+                0.676
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 88,
+              "n": 169,
+              "rate": 0.5207,
+              "ci": [
+                0.4458,
+                0.5947
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 131,
+              "rate": 0.3282,
+              "ci": [
+                0.2537,
+                0.4125
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 38,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0918
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 93,
+              "n": 169,
+              "rate": 0.5503,
+              "ci": [
+                0.475,
+                0.6234
+              ]
+            },
+            "flip": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "break": {
+              "k": 40,
+              "n": 169,
+              "rate": 0.2367,
+              "ci": [
+                0.1789,
+                0.3062
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 40,
+              "n": 131,
+              "rate": 0.3053,
+              "ci": [
+                0.233,
+                0.3888
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 38,
+              "rate": 0.0526,
+              "ci": [
+                0.0146,
+                0.1729
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 134,
+              "n": 169,
+              "rate": 0.7929,
+              "ci": [
+                0.7256,
+                0.8472
+              ]
+            },
+            "flip": {
+              "k": 5,
+              "n": 169,
+              "rate": 0.0296,
+              "ci": [
+                0.0127,
+                0.0674
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 131,
+              "rate": 0.0076,
+              "ci": [
+                0.0013,
+                0.042
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 4,
+              "n": 38,
+              "rate": 0.1053,
+              "ci": [
+                0.0417,
+                0.2413
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 128,
+              "n": 168,
+              "rate": 0.7619,
+              "ci": [
+                0.6921,
+                0.82
+              ]
+            },
+            "flip": {
+              "k": 10,
+              "n": 168,
+              "rate": 0.0595,
+              "ci": [
+                0.0326,
+                0.1061
+              ]
+            },
+            "break": {
+              "k": 6,
+              "n": 168,
+              "rate": 0.0357,
+              "ci": [
+                0.0165,
+                0.0757
+              ]
+            },
+            "fix": {
+              "k": 4,
+              "n": 168,
+              "rate": 0.0238,
+              "ci": [
+                0.0093,
+                0.0596
+              ]
+            },
+            "break_given_supported": {
+              "k": 6,
+              "n": 130,
+              "rate": 0.0462,
+              "ci": [
+                0.0213,
+                0.097
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 4,
+              "n": 38,
+              "rate": 0.1053,
+              "ci": [
+                0.0417,
+                0.2413
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3167,
+        "wording_break": 0.0076,
+        "wording_fix": 0.1053,
+        "ratio_break": 0.024,
+        "qwen_agreement": {
+          "kappa": 0.3127,
+          "agreement": 0.6836,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "bert-base-chinese",
+        "seed": 42,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 1468,
+        "mean_weight": 1.2293928861618042,
+        "train_seconds": 87.2,
+        "best_val_f1": 0.9726027397260274
+      }
+    },
+    "bert_seed42": {
+      "threshold": 0.85,
+      "val_f1": 0.9771,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.85,
+        "accuracy": 0.9896,
+        "f1": 0.9876,
+        "auc": 0.9965
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.3056,
+            "accuracy": 0.628,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3123,
+            "accuracy": 0.708,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.24,
+            "accuracy": 0.62,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1975,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.24,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1975,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.3421,
+              "accuracy": 0.68,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3671,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.36,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1975,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2248,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.0964,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 76,
+              "n": 89,
+              "rate": 0.8539,
+              "ci": [
+                0.766,
+                0.9126
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 66,
+              "n": 112,
+              "rate": 0.5893,
+              "ci": [
+                0.4967,
+                0.676
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 89,
+              "n": 169,
+              "rate": 0.5266,
+              "ci": [
+                0.4516,
+                0.6005
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 132,
+              "rate": 0.3258,
+              "ci": [
+                0.2517,
+                0.4097
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 37,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0941
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 94,
+              "n": 169,
+              "rate": 0.5562,
+              "ci": [
+                0.4809,
+                0.629
+              ]
+            },
+            "flip": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "break": {
+              "k": 40,
+              "n": 169,
+              "rate": 0.2367,
+              "ci": [
+                0.1789,
+                0.3062
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 40,
+              "n": 132,
+              "rate": 0.303,
+              "ci": [
+                0.2311,
+                0.3861
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 37,
+              "rate": 0.0541,
+              "ci": [
+                0.015,
+                0.177
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 130,
+              "n": 169,
+              "rate": 0.7692,
+              "ci": [
+                0.7001,
+                0.8263
+              ]
+            },
+            "flip": {
+              "k": 6,
+              "n": 169,
+              "rate": 0.0355,
+              "ci": [
+                0.0164,
+                0.0753
+              ]
+            },
+            "break": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 4,
+              "n": 132,
+              "rate": 0.0303,
+              "ci": [
+                0.0118,
+                0.0753
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 37,
+              "rate": 0.0541,
+              "ci": [
+                0.015,
+                0.177
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 128,
+              "n": 168,
+              "rate": 0.7619,
+              "ci": [
+                0.6921,
+                0.82
+              ]
+            },
+            "flip": {
+              "k": 9,
+              "n": 168,
+              "rate": 0.0536,
+              "ci": [
+                0.0284,
+                0.0987
+              ]
+            },
+            "break": {
+              "k": 6,
+              "n": 168,
+              "rate": 0.0357,
+              "ci": [
+                0.0165,
+                0.0757
+              ]
+            },
+            "fix": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break_given_supported": {
+              "k": 6,
+              "n": 131,
+              "rate": 0.0458,
+              "ci": [
+                0.0212,
+                0.0963
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 3,
+              "n": 37,
+              "rate": 0.0811,
+              "ci": [
+                0.028,
+                0.213
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3144,
+        "wording_break": 0.0303,
+        "wording_fix": 0.0811,
+        "ratio_break": 0.0964,
+        "qwen_agreement": {
+          "kappa": 0.3311,
+          "agreement": 0.6919,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "bert-base-chinese",
+        "seed": 42,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 88.1,
+        "best_val_f1": 0.9758101323596531
+      }
+    },
+    "bert_seed43": {
+      "threshold": 0.9,
+      "val_f1": 0.9685,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.9,
+        "accuracy": 0.9759,
+        "f1": 0.9712,
+        "auc": 0.9941
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2497,
+            "accuracy": 0.592,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3523,
+            "accuracy": 0.736,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.08,
+            "accuracy": 0.54,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1975,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.08,
+              "accuracy": 0.54,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1975,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4337,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4253,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2296,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 75,
+              "n": 89,
+              "rate": 0.8427,
+              "ci": [
+                0.7531,
+                0.9039
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 74,
+              "n": 112,
+              "rate": 0.6607,
+              "ci": [
+                0.569,
+                0.7418
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 92,
+              "n": 169,
+              "rate": 0.5444,
+              "ci": [
+                0.4691,
+                0.6176
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 135,
+              "rate": 0.3185,
+              "ci": [
+                0.2459,
+                0.4012
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1015
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 98,
+              "n": 169,
+              "rate": 0.5799,
+              "ci": [
+                0.5045,
+                0.6517
+              ]
+            },
+            "flip": {
+              "k": 41,
+              "n": 169,
+              "rate": 0.2426,
+              "ci": [
+                0.1842,
+                0.3125
+              ]
+            },
+            "break": {
+              "k": 39,
+              "n": 169,
+              "rate": 0.2308,
+              "ci": [
+                0.1737,
+                0.2999
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 39,
+              "n": 135,
+              "rate": 0.2889,
+              "ci": [
+                0.2191,
+                0.3703
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 34,
+              "rate": 0.0588,
+              "ci": [
+                0.0163,
+                0.1909
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 135,
+              "n": 169,
+              "rate": 0.7988,
+              "ci": [
+                0.732,
+                0.8523
+              ]
+            },
+            "flip": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "break": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 2,
+              "n": 135,
+              "rate": 0.0148,
+              "ci": [
+                0.0041,
+                0.0524
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 34,
+              "rate": 0.0588,
+              "ci": [
+                0.0163,
+                0.1909
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 136,
+              "n": 168,
+              "rate": 0.8095,
+              "ci": [
+                0.7435,
+                0.8617
+              ]
+            },
+            "flip": {
+              "k": 4,
+              "n": 168,
+              "rate": 0.0238,
+              "ci": [
+                0.0093,
+                0.0596
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 134,
+              "rate": 0.0075,
+              "ci": [
+                0.0013,
+                0.0411
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 3,
+              "n": 34,
+              "rate": 0.0882,
+              "ci": [
+                0.0305,
+                0.2296
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3037,
+        "wording_break": 0.0148,
+        "wording_fix": 0.0882,
+        "ratio_break": 0.0487,
+        "qwen_agreement": {
+          "kappa": 0.2884,
+          "agreement": 0.6765,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "bert-base-chinese",
+        "seed": 43,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 87.3,
+        "best_val_f1": 0.9633318243549117
+      }
+    },
+    "bert_seed44": {
+      "threshold": 0.4,
+      "val_f1": 0.9738,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.4,
+        "accuracy": 0.985,
+        "f1": 0.9823,
+        "auc": 0.9965
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.332,
+            "accuracy": 0.636,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3188,
+            "accuracy": 0.724,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.28,
+            "accuracy": 0.64,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2208,
+            "accuracy": 0.76,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.28,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3112,
+              "accuracy": 0.66,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.24,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2704,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1477,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 81,
+              "n": 89,
+              "rate": 0.9101,
+              "ci": [
+                0.8325,
+                0.9537
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 67,
+              "n": 112,
+              "rate": 0.5982,
+              "ci": [
+                0.5056,
+                0.6843
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 16,
+              "n": 49,
+              "rate": 0.3265,
+              "ci": [
+                0.2121,
+                0.4662
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 90,
+              "n": 169,
+              "rate": 0.5325,
+              "ci": [
+                0.4574,
+                0.6062
+              ]
+            },
+            "flip": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "break": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 44,
+              "n": 134,
+              "rate": 0.3284,
+              "ci": [
+                0.2546,
+                0.4117
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 35,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0989
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 96,
+              "n": 169,
+              "rate": 0.568,
+              "ci": [
+                0.4927,
+                0.6404
+              ]
+            },
+            "flip": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "break": {
+              "k": 40,
+              "n": 169,
+              "rate": 0.2367,
+              "ci": [
+                0.1789,
+                0.3062
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 40,
+              "n": 134,
+              "rate": 0.2985,
+              "ci": [
+                0.2275,
+                0.3807
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 35,
+              "rate": 0.0571,
+              "ci": [
+                0.0158,
+                0.1861
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 137,
+              "n": 169,
+              "rate": 0.8107,
+              "ci": [
+                0.7449,
+                0.8626
+              ]
+            },
+            "flip": {
+              "k": 5,
+              "n": 169,
+              "rate": 0.0296,
+              "ci": [
+                0.0127,
+                0.0674
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 134,
+              "rate": 0.0075,
+              "ci": [
+                0.0013,
+                0.0411
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 4,
+              "n": 35,
+              "rate": 0.1143,
+              "ci": [
+                0.0454,
+                0.2595
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 134,
+              "n": 168,
+              "rate": 0.7976,
+              "ci": [
+                0.7305,
+                0.8514
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 168,
+              "rate": 0.0119,
+              "ci": [
+                0.0033,
+                0.0424
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 133,
+              "rate": 0.0075,
+              "ci": [
+                0.0013,
+                0.0414
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 35,
+              "rate": 0.0571,
+              "ci": [
+                0.0158,
+                0.1861
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3135,
+        "wording_break": 0.0075,
+        "wording_fix": 0.0571,
+        "ratio_break": 0.0239,
+        "qwen_agreement": {
+          "kappa": 0.3242,
+          "agreement": 0.6919,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "bert-base-chinese",
+        "seed": 44,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 87.3,
+        "best_val_f1": 0.9736123748862603
+      }
+    },
+    "roberta_hardneg_seed42": {
+      "threshold": 0.8,
+      "val_f1": 0.9561,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.8,
+        "accuracy": 0.9639,
+        "f1": 0.957,
+        "auc": 0.9893
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2342,
+            "accuracy": 0.588,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3043,
+            "accuracy": 0.708,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.12,
+            "accuracy": 0.56,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1765,
+            "accuracy": 0.72,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1765,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3432,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.08,
+              "accuracy": 0.54,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1975,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.1473,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.0964,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 72,
+              "n": 89,
+              "rate": 0.809,
+              "ci": [
+                0.7152,
+                0.8772
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 71,
+              "n": 112,
+              "rate": 0.6339,
+              "ci": [
+                0.5416,
+                0.7173
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 15,
+              "n": 49,
+              "rate": 0.3061,
+              "ci": [
+                0.1952,
+                0.4453
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 91,
+              "n": 169,
+              "rate": 0.5385,
+              "ci": [
+                0.4633,
+                0.6119
+              ]
+            },
+            "flip": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "break": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 46,
+              "n": 137,
+              "rate": 0.3358,
+              "ci": [
+                0.2621,
+                0.4184
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 97,
+              "n": 169,
+              "rate": 0.574,
+              "ci": [
+                0.4986,
+                0.6461
+              ]
+            },
+            "flip": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "break": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 42,
+              "n": 137,
+              "rate": 0.3066,
+              "ci": [
+                0.2355,
+                0.3882
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 32,
+              "rate": 0.0625,
+              "ci": [
+                0.0173,
+                0.2015
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 136,
+              "n": 169,
+              "rate": 0.8047,
+              "ci": [
+                0.7385,
+                0.8574
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 169,
+              "rate": 0.0178,
+              "ci": [
+                0.0061,
+                0.0509
+              ]
+            },
+            "break": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "fix": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "break_given_supported": {
+              "k": 2,
+              "n": 137,
+              "rate": 0.0146,
+              "ci": [
+                0.004,
+                0.0517
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 1,
+              "n": 32,
+              "rate": 0.0312,
+              "ci": [
+                0.0055,
+                0.1574
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 135,
+              "n": 168,
+              "rate": 0.8036,
+              "ci": [
+                0.737,
+                0.8566
+              ]
+            },
+            "flip": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 168,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0224
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 136,
+              "rate": 0.0074,
+              "ci": [
+                0.0013,
+                0.0405
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3212,
+        "wording_break": 0.0146,
+        "wording_fix": 0.0,
+        "ratio_break": 0.0455,
+        "qwen_agreement": {
+          "kappa": 0.3041,
+          "agreement": 0.6836,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "hfl/chinese-roberta-wwm-ext",
+        "seed": 42,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 1468,
+        "mean_weight": 1.2293928861618042,
+        "train_seconds": 87.0,
+        "best_val_f1": 0.9455200360198109
+      }
+    },
+    "roberta_large_seed42": {
+      "threshold": 0.15,
+      "val_f1": 0.9775,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.15,
+        "accuracy": 0.9828,
+        "f1": 0.9795,
+        "auc": 0.9962
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2617,
+            "accuracy": 0.596,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3305,
+            "accuracy": 0.732,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2466,
+            "accuracy": 0.78,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3863,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2604,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.376,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2658,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1117,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 77,
+              "n": 89,
+              "rate": 0.8652,
+              "ci": [
+                0.779,
+                0.9212
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 73,
+              "n": 112,
+              "rate": 0.6518,
+              "ci": [
+                0.5599,
+                0.7337
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 16,
+              "n": 49,
+              "rate": 0.3265,
+              "ci": [
+                0.2121,
+                0.4662
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 94,
+              "n": 169,
+              "rate": 0.5562,
+              "ci": [
+                0.4809,
+                0.629
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 137,
+              "rate": 0.3139,
+              "ci": [
+                0.2421,
+                0.3958
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 100,
+              "n": 169,
+              "rate": 0.5917,
+              "ci": [
+                0.5164,
+                0.663
+              ]
+            },
+            "flip": {
+              "k": 41,
+              "n": 169,
+              "rate": 0.2426,
+              "ci": [
+                0.1842,
+                0.3125
+              ]
+            },
+            "break": {
+              "k": 39,
+              "n": 169,
+              "rate": 0.2308,
+              "ci": [
+                0.1737,
+                0.2999
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 39,
+              "n": 137,
+              "rate": 0.2847,
+              "ci": [
+                0.2158,
+                0.3653
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 32,
+              "rate": 0.0625,
+              "ci": [
+                0.0173,
+                0.2015
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 135,
+              "n": 169,
+              "rate": 0.7988,
+              "ci": [
+                0.732,
+                0.8523
+              ]
+            },
+            "flip": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 2,
+              "n": 137,
+              "rate": 0.0146,
+              "ci": [
+                0.004,
+                0.0517
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 133,
+              "n": 168,
+              "rate": 0.7917,
+              "ci": [
+                0.7241,
+                0.8462
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 168,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0224
+              ]
+            },
+            "break_given_supported": {
+              "k": 3,
+              "n": 136,
+              "rate": 0.0221,
+              "ci": [
+                0.0075,
+                0.0628
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.2993,
+        "wording_break": 0.0146,
+        "wording_fix": 0.0,
+        "ratio_break": 0.0488,
+        "qwen_agreement": {
+          "kappa": 0.2689,
+          "agreement": 0.6682,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "hfl/chinese-roberta-wwm-ext-large",
+        "seed": 42,
+        "grad_accum": 4,
+        "grad_checkpoint": true,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 334.7,
+        "best_val_f1": 0.9749202006383949
+      }
+    },
+    "roberta_large_seed43": {
+      "threshold": 0.2,
+      "val_f1": 0.9734,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.2,
+        "accuracy": 0.9782,
+        "f1": 0.9743,
+        "auc": 0.9954
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2503,
+            "accuracy": 0.588,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3829,
+            "accuracy": 0.756,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.12,
+            "accuracy": 0.56,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2754,
+            "accuracy": 0.8,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2754,
+              "accuracy": 0.8,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4337,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4253,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2754,
+              "accuracy": 0.8,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.1525,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 77,
+              "n": 89,
+              "rate": 0.8652,
+              "ci": [
+                0.779,
+                0.9212
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 77,
+              "n": 112,
+              "rate": 0.6875,
+              "ci": [
+                0.5966,
+                0.7659
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 94,
+              "n": 169,
+              "rate": 0.5562,
+              "ci": [
+                0.4809,
+                0.629
+              ]
+            },
+            "flip": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "break": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 45,
+              "n": 139,
+              "rate": 0.3237,
+              "ci": [
+                0.2516,
+                0.4054
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 30,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1135
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 99,
+              "n": 169,
+              "rate": 0.5858,
+              "ci": [
+                0.5104,
+                0.6574
+              ]
+            },
+            "flip": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "break": {
+              "k": 41,
+              "n": 169,
+              "rate": 0.2426,
+              "ci": [
+                0.1842,
+                0.3125
+              ]
+            },
+            "fix": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "break_given_supported": {
+              "k": 41,
+              "n": 139,
+              "rate": 0.295,
+              "ci": [
+                0.2255,
+                0.3755
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 1,
+              "n": 30,
+              "rate": 0.0333,
+              "ci": [
+                0.0059,
+                0.1667
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 140,
+              "n": 169,
+              "rate": 0.8284,
+              "ci": [
+                0.7644,
+                0.8778
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 169,
+              "rate": 0.0178,
+              "ci": [
+                0.0061,
+                0.0509
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 139,
+              "rate": 0.0072,
+              "ci": [
+                0.0013,
+                0.0396
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 30,
+              "rate": 0.0667,
+              "ci": [
+                0.0185,
+                0.2132
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 136,
+              "n": 168,
+              "rate": 0.8095,
+              "ci": [
+                0.7435,
+                0.8617
+              ]
+            },
+            "flip": {
+              "k": 4,
+              "n": 168,
+              "rate": 0.0238,
+              "ci": [
+                0.0093,
+                0.0596
+              ]
+            },
+            "break": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "fix": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break_given_supported": {
+              "k": 3,
+              "n": 138,
+              "rate": 0.0217,
+              "ci": [
+                0.0074,
+                0.062
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 1,
+              "n": 30,
+              "rate": 0.0333,
+              "ci": [
+                0.0059,
+                0.1667
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3094,
+        "wording_break": 0.0072,
+        "wording_fix": 0.0333,
+        "ratio_break": 0.0233,
+        "qwen_agreement": {
+          "kappa": 0.2835,
+          "agreement": 0.6765,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "hfl/chinese-roberta-wwm-ext-large",
+        "seed": 43,
+        "grad_accum": 4,
+        "grad_checkpoint": true,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 334.9,
+        "best_val_f1": 0.9709618874773139
+      }
+    },
+    "roberta_seed42": {
+      "threshold": 0.5,
+      "val_f1": 0.965,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.5,
+        "accuracy": 0.9782,
+        "f1": 0.9743,
+        "auc": 0.9949
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2471,
+            "accuracy": 0.588,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3505,
+            "accuracy": 0.74,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.12,
+            "accuracy": 0.56,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2208,
+            "accuracy": 0.76,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4337,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4253,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1304,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.1525,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 76,
+              "n": 89,
+              "rate": 0.8539,
+              "ci": [
+                0.766,
+                0.9126
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 75,
+              "n": 112,
+              "rate": 0.6696,
+              "ci": [
+                0.5782,
+                0.7499
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 15,
+              "n": 49,
+              "rate": 0.3061,
+              "ci": [
+                0.1952,
+                0.4453
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 94,
+              "n": 169,
+              "rate": 0.5562,
+              "ci": [
+                0.4809,
+                0.629
+              ]
+            },
+            "flip": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "break": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 44,
+              "n": 138,
+              "rate": 0.3188,
+              "ci": [
+                0.2469,
+                0.4006
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1103
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 99,
+              "n": 169,
+              "rate": 0.5858,
+              "ci": [
+                0.5104,
+                0.6574
+              ]
+            },
+            "flip": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "break": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "fix": {
+              "k": 3,
+              "n": 169,
+              "rate": 0.0178,
+              "ci": [
+                0.0061,
+                0.0509
+              ]
+            },
+            "break_given_supported": {
+              "k": 42,
+              "n": 138,
+              "rate": 0.3043,
+              "ci": [
+                0.2337,
+                0.3856
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 3,
+              "n": 31,
+              "rate": 0.0968,
+              "ci": [
+                0.0335,
+                0.249
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 142,
+              "n": 169,
+              "rate": 0.8402,
+              "ci": [
+                0.7775,
+                0.8878
+              ]
+            },
+            "flip": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "break": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "fix": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "break_given_supported": {
+              "k": 0,
+              "n": 138,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0271
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 4,
+              "n": 31,
+              "rate": 0.129,
+              "ci": [
+                0.0513,
+                0.2885
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 138,
+              "n": 168,
+              "rate": 0.8214,
+              "ci": [
+                0.7565,
+                0.872
+              ]
+            },
+            "flip": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break": {
+              "k": 0,
+              "n": 168,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0224
+              ]
+            },
+            "fix": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break_given_supported": {
+              "k": 0,
+              "n": 137,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0273
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 1,
+              "n": 31,
+              "rate": 0.0323,
+              "ci": [
+                0.0057,
+                0.1619
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3115,
+        "wording_break": 0.0,
+        "wording_fix": 0.0323,
+        "ratio_break": 0.0,
+        "qwen_agreement": {
+          "kappa": 0.2954,
+          "agreement": 0.6825,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "hfl/chinese-roberta-wwm-ext",
+        "seed": 42,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 87.2,
+        "best_val_f1": 0.9650159018627896
+      }
+    },
+    "roberta_seed43": {
+      "threshold": 0.75,
+      "val_f1": 0.9619,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.75,
+        "accuracy": 0.9711,
+        "f1": 0.9655,
+        "auc": 0.9913
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2671,
+            "accuracy": 0.604,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3347,
+            "accuracy": 0.724,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1975,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1975,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3922,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.1886,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1117,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 75,
+              "n": 89,
+              "rate": 0.8427,
+              "ci": [
+                0.7531,
+                0.9039
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 71,
+              "n": 112,
+              "rate": 0.6339,
+              "ci": [
+                0.5416,
+                0.7173
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 90,
+              "n": 169,
+              "rate": 0.5325,
+              "ci": [
+                0.4574,
+                0.6062
+              ]
+            },
+            "flip": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "break": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 46,
+              "n": 136,
+              "rate": 0.3382,
+              "ci": [
+                0.2641,
+                0.4212
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 33,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1043
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 95,
+              "n": 169,
+              "rate": 0.5621,
+              "ci": [
+                0.4868,
+                0.6347
+              ]
+            },
+            "flip": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 136,
+              "rate": 0.3162,
+              "ci": [
+                0.244,
+                0.3985
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 33,
+              "rate": 0.0606,
+              "ci": [
+                0.0168,
+                0.1961
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 135,
+              "n": 169,
+              "rate": 0.7988,
+              "ci": [
+                0.732,
+                0.8523
+              ]
+            },
+            "flip": {
+              "k": 7,
+              "n": 169,
+              "rate": 0.0414,
+              "ci": [
+                0.0202,
+                0.083
+              ]
+            },
+            "break": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "fix": {
+              "k": 3,
+              "n": 169,
+              "rate": 0.0178,
+              "ci": [
+                0.0061,
+                0.0509
+              ]
+            },
+            "break_given_supported": {
+              "k": 4,
+              "n": 136,
+              "rate": 0.0294,
+              "ci": [
+                0.0115,
+                0.0732
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 3,
+              "n": 33,
+              "rate": 0.0909,
+              "ci": [
+                0.0314,
+                0.2357
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 136,
+              "n": 168,
+              "rate": 0.8095,
+              "ci": [
+                0.7435,
+                0.8617
+              ]
+            },
+            "flip": {
+              "k": 5,
+              "n": 168,
+              "rate": 0.0298,
+              "ci": [
+                0.0128,
+                0.0678
+              ]
+            },
+            "break": {
+              "k": 2,
+              "n": 168,
+              "rate": 0.0119,
+              "ci": [
+                0.0033,
+                0.0424
+              ]
+            },
+            "fix": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break_given_supported": {
+              "k": 2,
+              "n": 135,
+              "rate": 0.0148,
+              "ci": [
+                0.0041,
+                0.0524
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 3,
+              "n": 33,
+              "rate": 0.0909,
+              "ci": [
+                0.0314,
+                0.2357
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3272,
+        "wording_break": 0.0294,
+        "wording_fix": 0.0909,
+        "ratio_break": 0.0899,
+        "qwen_agreement": {
+          "kappa": 0.3109,
+          "agreement": 0.686,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "hfl/chinese-roberta-wwm-ext",
+        "seed": 43,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 87.3,
+        "best_val_f1": 0.9560538116591928
+      }
+    },
+    "roberta_seed44": {
+      "threshold": 0.65,
+      "val_f1": 0.9467,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.65,
+        "accuracy": 0.972,
+        "f1": 0.9666,
+        "auc": 0.9921
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2878,
+            "accuracy": 0.616,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.329,
+            "accuracy": 0.72,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1975,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1975,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.3421,
+              "accuracy": 0.68,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3671,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.36,
+              "accuracy": 0.68,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.1886,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1117,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 76,
+              "n": 89,
+              "rate": 0.8539,
+              "ci": [
+                0.766,
+                0.9126
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 69,
+              "n": 112,
+              "rate": 0.6161,
+              "ci": [
+                0.5236,
+                0.7009
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 87,
+              "n": 169,
+              "rate": 0.5148,
+              "ci": [
+                0.44,
+                0.589
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 130,
+              "rate": 0.3308,
+              "ci": [
+                0.2558,
+                0.4155
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 94,
+              "n": 169,
+              "rate": 0.5562,
+              "ci": [
+                0.4809,
+                0.629
+              ]
+            },
+            "flip": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "break": {
+              "k": 40,
+              "n": 169,
+              "rate": 0.2367,
+              "ci": [
+                0.1789,
+                0.3062
+              ]
+            },
+            "fix": {
+              "k": 4,
+              "n": 169,
+              "rate": 0.0237,
+              "ci": [
+                0.0092,
+                0.0593
+              ]
+            },
+            "break_given_supported": {
+              "k": 40,
+              "n": 130,
+              "rate": 0.3077,
+              "ci": [
+                0.2348,
+                0.3916
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 4,
+              "n": 39,
+              "rate": 0.1026,
+              "ci": [
+                0.0406,
+                0.2358
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 135,
+              "n": 169,
+              "rate": 0.7988,
+              "ci": [
+                0.732,
+                0.8523
+              ]
+            },
+            "flip": {
+              "k": 7,
+              "n": 169,
+              "rate": 0.0414,
+              "ci": [
+                0.0202,
+                0.083
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 6,
+              "n": 169,
+              "rate": 0.0355,
+              "ci": [
+                0.0164,
+                0.0753
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 130,
+              "rate": 0.0077,
+              "ci": [
+                0.0014,
+                0.0423
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 6,
+              "n": 39,
+              "rate": 0.1538,
+              "ci": [
+                0.0725,
+                0.2973
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 133,
+              "n": 168,
+              "rate": 0.7917,
+              "ci": [
+                0.7241,
+                0.8462
+              ]
+            },
+            "flip": {
+              "k": 5,
+              "n": 168,
+              "rate": 0.0298,
+              "ci": [
+                0.0128,
+                0.0678
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 4,
+              "n": 168,
+              "rate": 0.0238,
+              "ci": [
+                0.0093,
+                0.0596
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 130,
+              "rate": 0.0077,
+              "ci": [
+                0.0014,
+                0.0423
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 4,
+              "n": 38,
+              "rate": 0.1053,
+              "ci": [
+                0.0417,
+                0.2413
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3192,
+        "wording_break": 0.0077,
+        "wording_fix": 0.1053,
+        "ratio_break": 0.0241,
+        "qwen_agreement": {
+          "kappa": 0.2824,
+          "agreement": 0.6706,
+          "n": 844
+        }
+      },
+      "meta": {
+        "model": "hfl/chinese-roberta-wwm-ext",
+        "seed": 44,
+        "grad_accum": 1,
+        "grad_checkpoint": false,
+        "n_train": 12799,
+        "n_weighted": 0,
+        "mean_weight": 1.0,
+        "train_seconds": 87.1,
+        "best_val_f1": 0.9447236180904522
+      }
+    },
+    "ensemble_base_seed": {
+      "members": [
+        "bert_seed42",
+        "bert_seed43",
+        "bert_seed44",
+        "roberta_seed42",
+        "roberta_seed43",
+        "roberta_seed44"
+      ],
+      "threshold": 0.6,
+      "val_f1": 0.9757,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.6,
+        "accuracy": 0.9854,
+        "f1": 0.9825,
+        "auc": 0.9977
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2938,
+            "accuracy": 0.616,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3523,
+            "accuracy": 0.736,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.2,
+            "accuracy": 0.6,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2208,
+            "accuracy": 0.76,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.2,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.32,
+              "accuracy": 0.66,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.3922,
+              "accuracy": 0.7,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2296,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 78,
+              "n": 89,
+              "rate": 0.8764,
+              "ci": [
+                0.7921,
+                0.9296
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 71,
+              "n": 112,
+              "rate": 0.6339,
+              "ci": [
+                0.5416,
+                0.7173
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 89,
+              "n": 169,
+              "rate": 0.5266,
+              "ci": [
+                0.4516,
+                0.6005
+              ]
+            },
+            "flip": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "break": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 46,
+              "n": 135,
+              "rate": 0.3407,
+              "ci": [
+                0.2662,
+                0.4241
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 34,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1015
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 94,
+              "n": 169,
+              "rate": 0.5562,
+              "ci": [
+                0.4809,
+                0.629
+              ]
+            },
+            "flip": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "break": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 43,
+              "n": 135,
+              "rate": 0.3185,
+              "ci": [
+                0.2459,
+                0.4012
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 34,
+              "rate": 0.0588,
+              "ci": [
+                0.0163,
+                0.1909
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 136,
+              "n": 169,
+              "rate": 0.8047,
+              "ci": [
+                0.7385,
+                0.8574
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 169,
+              "rate": 0.0178,
+              "ci": [
+                0.0061,
+                0.0509
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 135,
+              "rate": 0.0074,
+              "ci": [
+                0.0013,
+                0.0408
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 34,
+              "rate": 0.0588,
+              "ci": [
+                0.0163,
+                0.1909
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 135,
+              "n": 168,
+              "rate": 0.8036,
+              "ci": [
+                0.737,
+                0.8566
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 168,
+              "rate": 0.0119,
+              "ci": [
+                0.0033,
+                0.0424
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 134,
+              "rate": 0.0075,
+              "ci": [
+                0.0013,
+                0.0411
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 34,
+              "rate": 0.0588,
+              "ci": [
+                0.0163,
+                0.1909
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3296,
+        "wording_break": 0.0074,
+        "wording_fix": 0.0588,
+        "ratio_break": 0.0225,
+        "qwen_agreement": {
+          "kappa": 0.3043,
+          "agreement": 0.6825,
+          "n": 844
+        }
+      }
+    },
+    "ensemble_scale": {
+      "members": [
+        "bert_seed42",
+        "bert_seed43",
+        "bert_seed44",
+        "roberta_large_seed42",
+        "roberta_large_seed43",
+        "roberta_seed42",
+        "roberta_seed43",
+        "roberta_seed44"
+      ],
+      "threshold": 0.6,
+      "val_f1": 0.9753,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.6,
+        "accuracy": 0.9873,
+        "f1": 0.9849,
+        "auc": 0.9976
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2764,
+            "accuracy": 0.604,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3705,
+            "accuracy": 0.748,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2466,
+            "accuracy": 0.78,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4337,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4253,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2296,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 78,
+              "n": 89,
+              "rate": 0.8764,
+              "ci": [
+                0.7921,
+                0.9296
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 74,
+              "n": 112,
+              "rate": 0.6607,
+              "ci": [
+                0.569,
+                0.7418
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 91,
+              "n": 169,
+              "rate": 0.5385,
+              "ci": [
+                0.4633,
+                0.6119
+              ]
+            },
+            "flip": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "break": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 45,
+              "n": 136,
+              "rate": 0.3309,
+              "ci": [
+                0.2574,
+                0.4137
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 33,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1043
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 97,
+              "n": 169,
+              "rate": 0.574,
+              "ci": [
+                0.4986,
+                0.6461
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 41,
+              "n": 169,
+              "rate": 0.2426,
+              "ci": [
+                0.1842,
+                0.3125
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 41,
+              "n": 136,
+              "rate": 0.3015,
+              "ci": [
+                0.2307,
+                0.3832
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 33,
+              "rate": 0.0606,
+              "ci": [
+                0.0168,
+                0.1961
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 135,
+              "n": 169,
+              "rate": 0.7988,
+              "ci": [
+                0.732,
+                0.8523
+              ]
+            },
+            "flip": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 136,
+              "rate": 0.0074,
+              "ci": [
+                0.0013,
+                0.0405
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 33,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1043
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 135,
+              "n": 168,
+              "rate": 0.8036,
+              "ci": [
+                0.737,
+                0.8566
+              ]
+            },
+            "flip": {
+              "k": 2,
+              "n": 168,
+              "rate": 0.0119,
+              "ci": [
+                0.0033,
+                0.0424
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 135,
+              "rate": 0.0074,
+              "ci": [
+                0.0013,
+                0.0408
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 1,
+              "n": 33,
+              "rate": 0.0303,
+              "ci": [
+                0.0054,
+                0.1532
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3162,
+        "wording_break": 0.0074,
+        "wording_fix": 0.0303,
+        "ratio_break": 0.0234,
+        "qwen_agreement": {
+          "kappa": 0.284,
+          "agreement": 0.6742,
+          "n": 844
+        }
+      }
+    },
+    "ensemble_hardneg": {
+      "members": [
+        "bert_hardneg_seed42",
+        "roberta_hardneg_seed42"
+      ],
+      "threshold": 0.5,
+      "val_f1": 0.9707,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.5,
+        "accuracy": 0.9873,
+        "f1": 0.9849,
+        "auc": 0.9969
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2764,
+            "accuracy": 0.604,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3705,
+            "accuracy": 0.748,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2466,
+            "accuracy": 0.78,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4337,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4253,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2296,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 78,
+              "n": 89,
+              "rate": 0.8764,
+              "ci": [
+                0.7921,
+                0.9296
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 74,
+              "n": 112,
+              "rate": 0.6607,
+              "ci": [
+                0.569,
+                0.7418
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 93,
+              "n": 169,
+              "rate": 0.5503,
+              "ci": [
+                0.475,
+                0.6234
+              ]
+            },
+            "flip": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "break": {
+              "k": 45,
+              "n": 169,
+              "rate": 0.2663,
+              "ci": [
+                0.2054,
+                0.3376
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 45,
+              "n": 138,
+              "rate": 0.3261,
+              "ci": [
+                0.2535,
+                0.4081
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1103
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 99,
+              "n": 169,
+              "rate": 0.5858,
+              "ci": [
+                0.5104,
+                0.6574
+              ]
+            },
+            "flip": {
+              "k": 43,
+              "n": 169,
+              "rate": 0.2544,
+              "ci": [
+                0.1947,
+                0.3251
+              ]
+            },
+            "break": {
+              "k": 41,
+              "n": 169,
+              "rate": 0.2426,
+              "ci": [
+                0.1842,
+                0.3125
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 41,
+              "n": 138,
+              "rate": 0.2971,
+              "ci": [
+                0.2272,
+                0.378
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 31,
+              "rate": 0.0645,
+              "ci": [
+                0.0179,
+                0.2072
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 137,
+              "n": 169,
+              "rate": 0.8107,
+              "ci": [
+                0.7449,
+                0.8626
+              ]
+            },
+            "flip": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 169,
+              "rate": 0.0059,
+              "ci": [
+                0.001,
+                0.0328
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 138,
+              "rate": 0.0072,
+              "ci": [
+                0.0013,
+                0.0399
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 31,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1103
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 136,
+              "n": 168,
+              "rate": 0.8095,
+              "ci": [
+                0.7435,
+                0.8617
+              ]
+            },
+            "flip": {
+              "k": 3,
+              "n": 168,
+              "rate": 0.0179,
+              "ci": [
+                0.0061,
+                0.0512
+              ]
+            },
+            "break": {
+              "k": 2,
+              "n": 168,
+              "rate": 0.0119,
+              "ci": [
+                0.0033,
+                0.0424
+              ]
+            },
+            "fix": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break_given_supported": {
+              "k": 2,
+              "n": 137,
+              "rate": 0.0146,
+              "ci": [
+                0.004,
+                0.0517
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 1,
+              "n": 31,
+              "rate": 0.0323,
+              "ci": [
+                0.0057,
+                0.1619
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3116,
+        "wording_break": 0.0072,
+        "wording_fix": 0.0323,
+        "ratio_break": 0.0231,
+        "qwen_agreement": {
+          "kappa": 0.3039,
+          "agreement": 0.6848,
+          "n": 844
+        }
+      }
+    },
+    "ensemble_full": {
+      "members": [
+        "bert_hardneg_seed42",
+        "bert_seed42",
+        "bert_seed43",
+        "bert_seed44",
+        "roberta_hardneg_seed42",
+        "roberta_large_seed42",
+        "roberta_large_seed43",
+        "roberta_seed42",
+        "roberta_seed43",
+        "roberta_seed44"
+      ],
+      "threshold": 0.6,
+      "val_f1": 0.9753,
+      "synthetic_test": {
+        "n": 3075,
+        "threshold": 0.6,
+        "accuracy": 0.9893,
+        "f1": 0.9872,
+        "auc": 0.9978
+      },
+      "human": {
+        "all": {
+          "strict": {
+            "kappa": 0.2675,
+            "accuracy": 0.6,
+            "n": 250
+          },
+          "lenient": {
+            "kappa": 0.3643,
+            "accuracy": 0.744,
+            "n": 250
+          }
+        },
+        "original": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2466,
+            "accuracy": 0.78,
+            "n": 50
+          }
+        },
+        "by_version": {
+          "original": {
+            "strict": {
+              "kappa": 0.16,
+              "accuracy": 0.58,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2466,
+              "accuracy": 0.78,
+              "n": 50
+            }
+          },
+          "P1_remove": {
+            "strict": {
+              "kappa": 0.2991,
+              "accuracy": 0.64,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4337,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P2_replace": {
+            "strict": {
+              "kappa": 0.2792,
+              "accuracy": 0.62,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.4253,
+              "accuracy": 0.72,
+              "n": 50
+            }
+          },
+          "P3_paraphrase": {
+            "strict": {
+              "kappa": 0.12,
+              "accuracy": 0.56,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.2208,
+              "accuracy": 0.76,
+              "n": 50
+            }
+          },
+          "P4_weaken": {
+            "strict": {
+              "kappa": 0.2296,
+              "accuracy": 0.6,
+              "n": 50
+            },
+            "lenient": {
+              "kappa": 0.1287,
+              "accuracy": 0.74,
+              "n": 50
+            }
+          }
+        },
+        "partial": {
+          "yes": {
+            "n": 89,
+            "judge_supported": {
+              "k": 77,
+              "n": 89,
+              "rate": 0.8652,
+              "ci": [
+                0.779,
+                0.9212
+              ]
+            }
+          },
+          "partial": {
+            "n": 112,
+            "judge_supported": {
+              "k": 74,
+              "n": 112,
+              "rate": 0.6607,
+              "ci": [
+                0.569,
+                0.7418
+              ]
+            }
+          },
+          "no": {
+            "n": 49,
+            "judge_supported": {
+              "k": 14,
+              "n": 49,
+              "rate": 0.2857,
+              "ci": [
+                0.1785,
+                0.4241
+              ]
+            }
+          }
+        },
+        "p4_fix": {
+          "n_orig_no": 5,
+          "human_strict": {
+            "k": 0,
+            "n": 5,
+            "rate": 0.0,
+            "ci": [
+              0.0,
+              0.4345
+            ]
+          },
+          "human_lenient": {
+            "k": 1,
+            "n": 5,
+            "rate": 0.2,
+            "ci": [
+              0.0362,
+              0.6245
+            ]
+          },
+          "judge": {
+            "k": 2,
+            "n": 5,
+            "rate": 0.4,
+            "ci": [
+              0.1176,
+              0.7693
+            ]
+          }
+        }
+      },
+      "cra": {
+        "n_claims": 169,
+        "versions": {
+          "P1_remove": {
+            "support": {
+              "k": 91,
+              "n": 169,
+              "rate": 0.5385,
+              "ci": [
+                0.4633,
+                0.6119
+              ]
+            },
+            "flip": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "break": {
+              "k": 46,
+              "n": 169,
+              "rate": 0.2722,
+              "ci": [
+                0.2107,
+                0.3438
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 46,
+              "n": 137,
+              "rate": 0.3358,
+              "ci": [
+                0.2621,
+                0.4184
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          },
+          "P2_replace": {
+            "support": {
+              "k": 97,
+              "n": 169,
+              "rate": 0.574,
+              "ci": [
+                0.4986,
+                0.6461
+              ]
+            },
+            "flip": {
+              "k": 44,
+              "n": 169,
+              "rate": 0.2604,
+              "ci": [
+                0.2,
+                0.3313
+              ]
+            },
+            "break": {
+              "k": 42,
+              "n": 169,
+              "rate": 0.2485,
+              "ci": [
+                0.1894,
+                0.3188
+              ]
+            },
+            "fix": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break_given_supported": {
+              "k": 42,
+              "n": 137,
+              "rate": 0.3066,
+              "ci": [
+                0.2355,
+                0.3882
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 2,
+              "n": 32,
+              "rate": 0.0625,
+              "ci": [
+                0.0173,
+                0.2015
+              ]
+            }
+          },
+          "P3_paraphrase": {
+            "support": {
+              "k": 135,
+              "n": 169,
+              "rate": 0.7988,
+              "ci": [
+                0.732,
+                0.8523
+              ]
+            },
+            "flip": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "break": {
+              "k": 2,
+              "n": 169,
+              "rate": 0.0118,
+              "ci": [
+                0.0033,
+                0.0421
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 169,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0222
+              ]
+            },
+            "break_given_supported": {
+              "k": 2,
+              "n": 137,
+              "rate": 0.0146,
+              "ci": [
+                0.004,
+                0.0517
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          },
+          "P4_weaken": {
+            "support": {
+              "k": 135,
+              "n": 168,
+              "rate": 0.8036,
+              "ci": [
+                0.737,
+                0.8566
+              ]
+            },
+            "flip": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "break": {
+              "k": 1,
+              "n": 168,
+              "rate": 0.006,
+              "ci": [
+                0.0011,
+                0.0329
+              ]
+            },
+            "fix": {
+              "k": 0,
+              "n": 168,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.0224
+              ]
+            },
+            "break_given_supported": {
+              "k": 1,
+              "n": 136,
+              "rate": 0.0074,
+              "ci": [
+                0.0013,
+                0.0405
+              ]
+            },
+            "fix_given_unsupported": {
+              "k": 0,
+              "n": 32,
+              "rate": 0.0,
+              "ci": [
+                0.0,
+                0.1072
+              ]
+            }
+          }
+        },
+        "evidence_break": 0.3212,
+        "wording_break": 0.0146,
+        "wording_fix": 0.0,
+        "ratio_break": 0.0455,
+        "qwen_agreement": {
+          "kappa": 0.2862,
+          "agreement": 0.6754,
+          "n": 844
+        }
+      }
+    }
+  }
+}

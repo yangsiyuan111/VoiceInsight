@@ -18,5 +18,8 @@ research/cra_pilot/audit_tool.html
 research/cra_pilot/audit_public/
 research/cra_pilot/http.log
 
+# GPU upgrade: derived hard-negative pairs and model weights stay on the server
+results/gpu_upgrade/claim_pairs_hardneg.jsonl
+
 # transfer artifact
 *.bundle

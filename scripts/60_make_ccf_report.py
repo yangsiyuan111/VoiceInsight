@@ -50,9 +50,14 @@ EN_ABSTRACT = (
     "audit (250 judgments) further shows that Qwen aligns better with strict human labels "
     "(kappa=0.423) while RoBERTa aligns better with lenient labels (kappa=0.364), so part "
     "of the disagreement is a strict-vs-partial target mismatch; weakening-based repair "
-    "does not turn human strict-no claims into yes (0/5, small sample). We therefore "
-    "recommend a two-judge protocol, citation augmentation instead of replacement, and "
-    "claim-drift monitoring."
+    "does not turn human strict-no claims into yes (0/5, small sample). To test whether "
+    "the disagreement is seed noise or model capacity, we train ten cross-encoders "
+    "(three BERT seeds, three RoBERTa seeds, two RoBERTa-large, two hard-negative) and "
+    "three ensembles. Seed variance is non-negligible (BERT strict kappa range "
+    "0.250-0.332), and the best ensemble reaches strict kappa 0.294 / lenient 0.370, "
+    "still below Qwen's strict 0.423 but above its lenient 0.290, confirming the "
+    "strict-vs-partial target mismatch. We therefore recommend a two-judge protocol, "
+    "citation augmentation instead of replacement, and claim-drift monitoring."
 )
 EN_KEYWORDS = ("Trustworthy VoC; Aspect-based sentiment analysis; Claim attribution; "
                "Evidence grounding; Large language models")
@@ -394,6 +399,7 @@ def main() -> None:
         ("fig4_polarity_confusion.png", "图 4 极性混淆矩阵"),
         ("fig5_operating_points.png", "图 5 验证器操作点"),
         ("fig7_faithful_repair.png", "图 7 claim 修复的因果分解"),
+        ("fig_gpu_judge_robustness.png", "图 8 GPU judge 稳健性：人审一致性与 CRA 敏感性"),
     ]
     for idx, (fname, cap) in enumerate(figs):
         path = FIG_DIR / fname

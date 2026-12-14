@@ -1,0 +1,45 @@
+"""Quick post-build consistency check for the GPU-upgraded deliverables."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT_MD = ROOT / "docs/REPORT_DRAFT.md"
+REPORT_PDF = ROOT / "docs/report_ccf.pdf"
+SLIDES = ROOT / "docs/slides.pptx"
+FIG = ROOT / "docs/figures/fig_gpu_judge_robustness.png"
+NUMBERS = ROOT / "docs/NUMBERS.md"
+QA = ROOT / "docs/QA_CHEATSHEET.md"
+EVAL = ROOT / "results/gpu_upgrade/judge_eval.json"
+
+
+def main() -> None:
+    md = REPORT_MD.read_text(encoding="utf-8")
+    placeholders = re.findall(r"\{\{[^}]+\}\}", md)
+    print("report placeholders left:", placeholders)
+    print("has 7.6:", "### 7.6 Judge 稳健性" in md)
+    print("has table 9:", "**表 9 Judge 稳健性" in md)
+    print("has figure 8 ref:", "图 8" in md)
+    print("numbers 4c:", "## 4c." in NUMBERS.read_text(encoding="utf-8"))
+    print("QA 14:", "（14 题）" in QA.read_text(encoding="utf-8"))
+    print("figure exists:", FIG.exists())
+    if EVAL.exists():
+        d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
+        print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))
+        print("ensembles:", [k for k in d if k.startswith("ensemble")])
+    try:
+        import fitz
+        print("report pages:", fitz.open(REPORT_PDF).page_count)
+    except Exception as e:  # noqa: BLE001
+        print("report pages: error", e)
+    try:
+        from pptx import Presentation
+        print("slides:", len(Presentation(SLIDES).slides))
+    except Exception as e:  # noqa: BLE001
+        print("slides: error", e)
+
+
+if __name__ == "__main__":
+    main()
