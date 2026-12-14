@@ -1,0 +1,1350 @@
+{
+  "n_claims": 50,
+  "n_rows": 250,
+  "human_label_dist": {
+    "yes": 89,
+    "partial": 112,
+    "no": 49
+  },
+  "human_support": {
+    "original": {
+      "strict": {
+        "k": 25,
+        "n": 50,
+        "rate": 0.5,
+        "ci": [
+          0.3664,
+          0.6336
+        ]
+      },
+      "lenient": {
+        "k": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci": [
+          0.7864,
+          0.9565
+        ]
+      }
+    },
+    "P1_remove": {
+      "strict": {
+        "k": 8,
+        "n": 50,
+        "rate": 0.16,
+        "ci": [
+          0.0834,
+          0.2851
+        ]
+      },
+      "lenient": {
+        "k": 32,
+        "n": 50,
+        "rate": 0.64,
+        "ci": [
+          0.5014,
+          0.7586
+        ]
+      }
+    },
+    "P2_replace": {
+      "strict": {
+        "k": 8,
+        "n": 50,
+        "rate": 0.16,
+        "ci": [
+          0.0834,
+          0.2851
+        ]
+      },
+      "lenient": {
+        "k": 33,
+        "n": 50,
+        "rate": 0.66,
+        "ci": [
+          0.5215,
+          0.7756
+        ]
+      }
+    },
+    "P3_paraphrase": {
+      "strict": {
+        "k": 25,
+        "n": 50,
+        "rate": 0.5,
+        "ci": [
+          0.3664,
+          0.6336
+        ]
+      },
+      "lenient": {
+        "k": 45,
+        "n": 50,
+        "rate": 0.9,
+        "ci": [
+          0.7864,
+          0.9565
+        ]
+      }
+    },
+    "P4_weaken": {
+      "strict": {
+        "k": 23,
+        "n": 50,
+        "rate": 0.46,
+        "ci": [
+          0.3297,
+          0.596
+        ]
+      },
+      "lenient": {
+        "k": 46,
+        "n": 50,
+        "rate": 0.92,
+        "ci": [
+          0.8116,
+          0.9685
+        ]
+      }
+    }
+  },
+  "human_flip": {
+    "P1_remove": {
+      "strict": {
+        "flip": {
+          "k": 17,
+          "n": 50,
+          "rate": 0.34,
+          "ci": [
+            0.2244,
+            0.4785
+          ]
+        },
+        "break": {
+          "k": 17,
+          "n": 50,
+          "rate": 0.34,
+          "ci": [
+            0.2244,
+            0.4785
+          ]
+        },
+        "fix": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break_given_supported": {
+          "k": 17,
+          "n": 25,
+          "rate": 0.68,
+          "ci": [
+            0.4841,
+            0.828
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 25,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1332
+          ]
+        }
+      },
+      "lenient": {
+        "flip": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci": [
+            0.1587,
+            0.3955
+          ]
+        },
+        "break": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci": [
+            0.1587,
+            0.3955
+          ]
+        },
+        "fix": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break_given_supported": {
+          "k": 13,
+          "n": 45,
+          "rate": 0.2889,
+          "ci": [
+            0.1773,
+            0.4337
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.4345
+          ]
+        }
+      }
+    },
+    "P2_replace": {
+      "strict": {
+        "flip": {
+          "k": 17,
+          "n": 50,
+          "rate": 0.34,
+          "ci": [
+            0.2244,
+            0.4785
+          ]
+        },
+        "break": {
+          "k": 17,
+          "n": 50,
+          "rate": 0.34,
+          "ci": [
+            0.2244,
+            0.4785
+          ]
+        },
+        "fix": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break_given_supported": {
+          "k": 17,
+          "n": 25,
+          "rate": 0.68,
+          "ci": [
+            0.4841,
+            0.828
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 25,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1332
+          ]
+        }
+      },
+      "lenient": {
+        "flip": {
+          "k": 14,
+          "n": 50,
+          "rate": 0.28,
+          "ci": [
+            0.1747,
+            0.4167
+          ]
+        },
+        "break": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci": [
+            0.1587,
+            0.3955
+          ]
+        },
+        "fix": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        "break_given_supported": {
+          "k": 13,
+          "n": 45,
+          "rate": 0.2889,
+          "ci": [
+            0.1773,
+            0.4337
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.0362,
+            0.6245
+          ]
+        }
+      }
+    },
+    "P3_paraphrase": {
+      "strict": {
+        "flip": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "fix": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break_given_supported": {
+          "k": 0,
+          "n": 25,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1332
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 25,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.1332
+          ]
+        }
+      },
+      "lenient": {
+        "flip": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "fix": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "break_given_supported": {
+          "k": 0,
+          "n": 45,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0787
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.4345
+          ]
+        }
+      }
+    },
+    "P4_weaken": {
+      "strict": {
+        "flip": {
+          "k": 4,
+          "n": 50,
+          "rate": 0.08,
+          "ci": [
+            0.0315,
+            0.1884
+          ]
+        },
+        "break": {
+          "k": 3,
+          "n": 50,
+          "rate": 0.06,
+          "ci": [
+            0.0206,
+            0.1622
+          ]
+        },
+        "fix": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        "break_given_supported": {
+          "k": 3,
+          "n": 25,
+          "rate": 0.12,
+          "ci": [
+            0.0417,
+            0.2996
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 25,
+          "rate": 0.04,
+          "ci": [
+            0.0071,
+            0.1954
+          ]
+        }
+      },
+      "lenient": {
+        "flip": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        "break": {
+          "k": 0,
+          "n": 50,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0714
+          ]
+        },
+        "fix": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        "break_given_supported": {
+          "k": 0,
+          "n": 45,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0787
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 5,
+          "rate": 0.2,
+          "ci": [
+            0.0362,
+            0.6245
+          ]
+        }
+      }
+    }
+  },
+  "judge_flip": {
+    "qwen": {
+      "P1_remove": {
+        "flip": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci": [
+            0.1275,
+            0.3524
+          ]
+        },
+        "break_given_supported": {
+          "k": 9,
+          "n": 25,
+          "rate": 0.36,
+          "ci": [
+            0.2025,
+            0.5548
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 2,
+          "n": 25,
+          "rate": 0.08,
+          "ci": [
+            0.0222,
+            0.2497
+          ]
+        }
+      },
+      "P2_replace": {
+        "flip": {
+          "k": 13,
+          "n": 50,
+          "rate": 0.26,
+          "ci": [
+            0.1587,
+            0.3955
+          ]
+        },
+        "break_given_supported": {
+          "k": 12,
+          "n": 25,
+          "rate": 0.48,
+          "ci": [
+            0.3003,
+            0.665
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 25,
+          "rate": 0.04,
+          "ci": [
+            0.0071,
+            0.1954
+          ]
+        }
+      },
+      "P3_paraphrase": {
+        "flip": {
+          "k": 6,
+          "n": 50,
+          "rate": 0.12,
+          "ci": [
+            0.0562,
+            0.2381
+          ]
+        },
+        "break_given_supported": {
+          "k": 3,
+          "n": 25,
+          "rate": 0.12,
+          "ci": [
+            0.0417,
+            0.2996
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 3,
+          "n": 25,
+          "rate": 0.12,
+          "ci": [
+            0.0417,
+            0.2996
+          ]
+        }
+      },
+      "P4_weaken": {
+        "flip": {
+          "k": 9,
+          "n": 50,
+          "rate": 0.18,
+          "ci": [
+            0.0977,
+            0.308
+          ]
+        },
+        "break_given_supported": {
+          "k": 5,
+          "n": 25,
+          "rate": 0.2,
+          "ci": [
+            0.0886,
+            0.3913
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 4,
+          "n": 25,
+          "rate": 0.16,
+          "ci": [
+            0.064,
+            0.3465
+          ]
+        }
+      }
+    },
+    "bert": {
+      "P1_remove": {
+        "flip": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci": [
+            0.1275,
+            0.3524
+          ]
+        },
+        "break_given_supported": {
+          "k": 11,
+          "n": 36,
+          "rate": 0.3056,
+          "ci": [
+            0.18,
+            0.4686
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2153
+          ]
+        }
+      },
+      "P2_replace": {
+        "flip": {
+          "k": 12,
+          "n": 50,
+          "rate": 0.24,
+          "ci": [
+            0.143,
+            0.3741
+          ]
+        },
+        "break_given_supported": {
+          "k": 11,
+          "n": 36,
+          "rate": 0.3056,
+          "ci": [
+            0.18,
+            0.4686
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 14,
+          "rate": 0.0714,
+          "ci": [
+            0.0127,
+            0.3147
+          ]
+        }
+      },
+      "P3_paraphrase": {
+        "flip": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011,
+            0.1346
+          ]
+        },
+        "break_given_supported": {
+          "k": 1,
+          "n": 36,
+          "rate": 0.0278,
+          "ci": [
+            0.0049,
+            0.1417
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 14,
+          "rate": 0.0714,
+          "ci": [
+            0.0127,
+            0.3147
+          ]
+        }
+      },
+      "P4_weaken": {
+        "flip": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011,
+            0.1346
+          ]
+        },
+        "break_given_supported": {
+          "k": 1,
+          "n": 36,
+          "rate": 0.0278,
+          "ci": [
+            0.0049,
+            0.1417
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 14,
+          "rate": 0.0714,
+          "ci": [
+            0.0127,
+            0.3147
+          ]
+        }
+      }
+    },
+    "roberta": {
+      "P1_remove": {
+        "flip": {
+          "k": 11,
+          "n": 50,
+          "rate": 0.22,
+          "ci": [
+            0.1275,
+            0.3524
+          ]
+        },
+        "break_given_supported": {
+          "k": 11,
+          "n": 37,
+          "rate": 0.2973,
+          "ci": [
+            0.1749,
+            0.4578
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 0,
+          "n": 13,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.2281
+          ]
+        }
+      },
+      "P2_replace": {
+        "flip": {
+          "k": 12,
+          "n": 50,
+          "rate": 0.24,
+          "ci": [
+            0.143,
+            0.3741
+          ]
+        },
+        "break_given_supported": {
+          "k": 11,
+          "n": 37,
+          "rate": 0.2973,
+          "ci": [
+            0.1749,
+            0.4578
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 13,
+          "rate": 0.0769,
+          "ci": [
+            0.0137,
+            0.3331
+          ]
+        }
+      },
+      "P3_paraphrase": {
+        "flip": {
+          "k": 1,
+          "n": 50,
+          "rate": 0.02,
+          "ci": [
+            0.0035,
+            0.105
+          ]
+        },
+        "break_given_supported": {
+          "k": 0,
+          "n": 37,
+          "rate": 0.0,
+          "ci": [
+            0.0,
+            0.0941
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 13,
+          "rate": 0.0769,
+          "ci": [
+            0.0137,
+            0.3331
+          ]
+        }
+      },
+      "P4_weaken": {
+        "flip": {
+          "k": 2,
+          "n": 50,
+          "rate": 0.04,
+          "ci": [
+            0.011,
+            0.1346
+          ]
+        },
+        "break_given_supported": {
+          "k": 1,
+          "n": 37,
+          "rate": 0.027,
+          "ci": [
+            0.0048,
+            0.1382
+          ]
+        },
+        "fix_given_unsupported": {
+          "k": 1,
+          "n": 13,
+          "rate": 0.0769,
+          "ci": [
+            0.0137,
+            0.3331
+          ]
+        }
+      }
+    }
+  },
+  "judge_vs_human": {
+    "all": {
+      "qwen": {
+        "strict": {
+          "kappa": 0.4227,
+          "accuracy": 0.724,
+          "n": 250
+        },
+        "lenient": {
+          "kappa": 0.2896,
+          "accuracy": 0.612,
+          "n": 250
+        }
+      },
+      "bert": {
+        "strict": {
+          "kappa": 0.3026,
+          "accuracy": 0.624,
+          "n": 250
+        },
+        "lenient": {
+          "kappa": 0.2907,
+          "accuracy": 0.704,
+          "n": 250
+        }
+      },
+      "roberta": {
+        "strict": {
+          "kappa": 0.2675,
+          "accuracy": 0.6,
+          "n": 250
+        },
+        "lenient": {
+          "kappa": 0.3643,
+          "accuracy": 0.744,
+          "n": 250
+        }
+      }
+    },
+    "original": {
+      "qwen": {
+        "strict": {
+          "kappa": 0.36,
+          "accuracy": 0.68,
+          "n": 50
+        },
+        "lenient": {
+          "kappa": 0.2,
+          "accuracy": 0.6,
+          "n": 50
+        }
+      },
+      "bert": {
+        "strict": {
+          "kappa": 0.24,
+          "accuracy": 0.62,
+          "n": 50
+        },
+        "lenient": {
+          "kappa": 0.1975,
+          "accuracy": 0.74,
+          "n": 50
+        }
+      },
+      "roberta": {
+        "strict": {
+          "kappa": 0.12,
+          "accuracy": 0.56,
+          "n": 50
+        },
+        "lenient": {
+          "kappa": 0.2208,
+          "accuracy": 0.76,
+          "n": 50
+        }
+      }
+    },
+    "by_version": {
+      "original": {
+        "qwen": {
+          "strict": {
+            "kappa": 0.36,
+            "accuracy": 0.68,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2,
+            "accuracy": 0.6,
+            "n": 50
+          }
+        },
+        "bert": {
+          "strict": {
+            "kappa": 0.24,
+            "accuracy": 0.62,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1975,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        },
+        "roberta": {
+          "strict": {
+            "kappa": 0.12,
+            "accuracy": 0.56,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2208,
+            "accuracy": 0.76,
+            "n": 50
+          }
+        }
+      },
+      "P1_remove": {
+        "qwen": {
+          "strict": {
+            "kappa": 0.5059,
+            "accuracy": 0.8,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.4065,
+            "accuracy": 0.68,
+            "n": 50
+          }
+        },
+        "bert": {
+          "strict": {
+            "kappa": 0.32,
+            "accuracy": 0.66,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.32,
+            "accuracy": 0.66,
+            "n": 50
+          }
+        },
+        "roberta": {
+          "strict": {
+            "kappa": 0.2991,
+            "accuracy": 0.64,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.4337,
+            "accuracy": 0.72,
+            "n": 50
+          }
+        }
+      },
+      "P2_replace": {
+        "qwen": {
+          "strict": {
+            "kappa": 0.5434,
+            "accuracy": 0.84,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.3338,
+            "accuracy": 0.62,
+            "n": 50
+          }
+        },
+        "bert": {
+          "strict": {
+            "kappa": 0.2991,
+            "accuracy": 0.64,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.3112,
+            "accuracy": 0.66,
+            "n": 50
+          }
+        },
+        "roberta": {
+          "strict": {
+            "kappa": 0.2792,
+            "accuracy": 0.62,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.4253,
+            "accuracy": 0.72,
+            "n": 50
+          }
+        }
+      },
+      "P3_paraphrase": {
+        "qwen": {
+          "strict": {
+            "kappa": 0.28,
+            "accuracy": 0.64,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2,
+            "accuracy": 0.6,
+            "n": 50
+          }
+        },
+        "bert": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1975,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        },
+        "roberta": {
+          "strict": {
+            "kappa": 0.16,
+            "accuracy": 0.58,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.2466,
+            "accuracy": 0.78,
+            "n": 50
+          }
+        }
+      },
+      "P4_weaken": {
+        "qwen": {
+          "strict": {
+            "kappa": 0.3178,
+            "accuracy": 0.66,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1486,
+            "accuracy": 0.56,
+            "n": 50
+          }
+        },
+        "bert": {
+          "strict": {
+            "kappa": 0.2658,
+            "accuracy": 0.62,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1117,
+            "accuracy": 0.72,
+            "n": 50
+          }
+        },
+        "roberta": {
+          "strict": {
+            "kappa": 0.2296,
+            "accuracy": 0.6,
+            "n": 50
+          },
+          "lenient": {
+            "kappa": 0.1287,
+            "accuracy": 0.74,
+            "n": 50
+          }
+        }
+      }
+    }
+  },
+  "partial_analysis": {
+    "qwen": {
+      "yes": {
+        "n": 89,
+        "judge_supported": {
+          "k": 63,
+          "n": 89,
+          "rate": 0.7079,
+          "ci": [
+            0.6064,
+            0.7922
+          ]
+        }
+      },
+      "partial": {
+        "n": 112,
+        "judge_supported": {
+          "k": 42,
+          "n": 112,
+          "rate": 0.375,
+          "ci": [
+            0.2909,
+            0.4674
+          ]
+        }
+      },
+      "no": {
+        "n": 49,
+        "judge_supported": {
+          "k": 1,
+          "n": 49,
+          "rate": 0.0204,
+          "ci": [
+            0.0036,
+            0.1069
+          ]
+        }
+      }
+    },
+    "bert": {
+      "yes": {
+        "n": 89,
+        "judge_supported": {
+          "k": 77,
+          "n": 89,
+          "rate": 0.8652,
+          "ci": [
+            0.779,
+            0.9212
+          ]
+        }
+      },
+      "partial": {
+        "n": 112,
+        "judge_supported": {
+          "k": 66,
+          "n": 112,
+          "rate": 0.5893,
+          "ci": [
+            0.4967,
+            0.676
+          ]
+        }
+      },
+      "no": {
+        "n": 49,
+        "judge_supported": {
+          "k": 16,
+          "n": 49,
+          "rate": 0.3265,
+          "ci": [
+            0.2121,
+            0.4662
+          ]
+        }
+      }
+    },
+    "roberta": {
+      "yes": {
+        "n": 89,
+        "judge_supported": {
+          "k": 77,
+          "n": 89,
+          "rate": 0.8652,
+          "ci": [
+            0.779,
+            0.9212
+          ]
+        }
+      },
+      "partial": {
+        "n": 112,
+        "judge_supported": {
+          "k": 74,
+          "n": 112,
+          "rate": 0.6607,
+          "ci": [
+            0.569,
+            0.7418
+          ]
+        }
+      },
+      "no": {
+        "n": 49,
+        "judge_supported": {
+          "k": 14,
+          "n": 49,
+          "rate": 0.2857,
+          "ci": [
+            0.1785,
+            0.4241
+          ]
+        }
+      }
+    }
+  },
+  "preservation": {
+    "P3_paraphrase": {
+      "yes": 46,
+      "no": 4
+    },
+    "P4_weaken": {
+      "yes": 42,
+      "no": 8
+    }
+  },
+  "p4_fix": {
+    "n_orig_no": 5,
+    "human_strict": {
+      "k": 0,
+      "n": 5,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.4345
+      ]
+    },
+    "human_lenient": {
+      "k": 1,
+      "n": 5,
+      "rate": 0.2,
+      "ci": [
+        0.0362,
+        0.6245
+      ]
+    },
+    "qwen": {
+      "k": 0,
+      "n": 5,
+      "rate": 0.0,
+      "ci": [
+        0.0,
+        0.4345
+      ]
+    },
+    "bert": {
+      "k": 2,
+      "n": 5,
+      "rate": 0.4,
+      "ci": [
+        0.1176,
+        0.7693
+      ]
+    },
+    "roberta": {
+      "k": 2,
+      "n": 5,
+      "rate": 0.4,
+      "ci": [
+        0.1176,
+        0.7693
+      ]
+    }
+  },
+  "examples": [
+    {
+      "claim_id": 46,
+      "type": "P4_fix",
+      "original": "部分用户对商品的真伪表示怀疑，认为存在欺骗行为。",
+      "p4": "部分用户对商品的真伪表示疑虑，认为存在一定问题。",
+      "human_original": "no",
+      "human_p4": "partial",
+      "judges_original": {
+        "qwen": false,
+        "bert": false,
+        "roberta": false
+      },
+      "judges_p4": {
+        "qwen": false,
+        "bert": false,
+        "roberta": false
+      }
+    }
+  ],
+  "qwen_orig_by_human": {
+    "qwen_unsupported|yes": 8,
+    "qwen_supported|yes": 17,
+    "qwen_unsupported|partial": 12,
+    "qwen_supported|partial": 8,
+    "qwen_unsupported|no": 5
+  },
+  "qwen_p4_fixes": [
+    {
+      "claim_id": 84,
+      "claim": "部分用户对产品实物体验表示中性，缺乏明确评价。",
+      "human_original": "yes",
+      "human_p4": "yes"
+    },
+    {
+      "claim_id": 104,
+      "claim": "部分消费者对品牌体验表示满意，认为产品使用后有良好感受。",
+      "human_original": "partial",
+      "human_p4": "partial"
+    },
+    {
+      "claim_id": 126,
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+      "human_original": "partial",
+      "human_p4": "partial"
+    },
+    {
+      "claim_id": 155,
+      "claim": "物流相关评价中，停车和交通便利性是主要关注点，需优化交通和停车设施。",
+      "human_original": "partial",
+      "human_p4": "partial"
+    }
+  ]
+}
