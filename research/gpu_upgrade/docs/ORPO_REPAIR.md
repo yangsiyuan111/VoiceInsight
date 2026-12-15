@@ -57,7 +57,7 @@
 ## 结论与定位（negative / proof-of-concept）
 
 - **能完成什么**：ORPO 可以把 Rerank-Repair 偏好蒸馏成一个单次生成策略；v2 解决贪心重复，严格单 JSON 50/50；输出几乎保持原 claim 措辞（preserved 97%）。
-- **不能宣称什么**：新盲人审没有支持 "ORPO 修复有效"：human strict **56.0%→46.0%**（−10pp，1 修复/6 退化），strict&preserved 同步下降；4 个远程 judge 也无提升；因此 **ORPO 单次策略不能替代 Rerank-Repair**，本轮 P0 结论是负结果。
+- **不能宣称什么**：新盲人审没有支持 "ORPO 修复有效"：human strict **56.0%→46.0%**（−10pp，1 修复/6 退化），strict&preserved 同步下降；4 个远程 judge 也无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；因此 **ORPO 单次策略不能替代 Rerank-Repair**，本轮 P0 结论是负结果。
 - 原因推测：用 verifier 构造的 chosen 偏好没有教会模型"何时不改"；单次生成无法像 Rerank-Repair 那样拒答/保留原 claim；chosen 中 ce_add/add_cite 动作占 46/83，模型倾向新增引用，反而引入冲突证据。
 - 局限：33 条新判断、同一标注者、同批 B claim；远程 judge 是自动代理；248 偏好对/1 epoch；chosen 与自动评估存在同源风险。
 - 后续可选：在推理时加"不改/拒答" guard、把原 claim 作为默认候选重排序、或仅把 ORPO 当候选生成器（不直接输出）；下一条主线应转向 Rerank-Repair 的新鲜 69 条 claim 复验与选择性审计。

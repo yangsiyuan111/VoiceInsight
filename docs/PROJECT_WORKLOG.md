@@ -269,8 +269,8 @@
   - 按原始标签：原 yes 100%→78.6%（−21.4pp，0/6，p=0.031）；原 partial 0→5.6%（1 修复）；原 no 0→0%。
   - 失败模式：格式/措辞几乎不变（preserved 97%），但新增/替换引用引入冲突或无关评论。
 - 自动代理（v2）：10 CE 0.7944→0.8195（Δ +0.0251；12/12/26）；Qwen verify_attribution 58.0%→56.0%（3/4）。
-- **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成，非人审）**：strict acc/κ：DeepSeek-v4.1-flash 85.0%/.701、qwen-plus 72.0%/.435、Kimi-k3.1-pro 84.0%/.681、qwen3.8-flash 86.0%/.719；支持率原→生成 38→38、70→72、46→44、58→56；四个模型均无支持率提升（flip p=1.0）。
-- 定位：**negative / proof-of-concept**。严格 JSON 格式问题已修，但新盲审 strict 下降、4 个远程 judge 无提升；仅 10 CE 自动代理略正且与选择器同源；单次 ORPO 策略不能替代 Rerank-Repair。
+- **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成，非人审）**：strict acc/κ：DeepSeek-v4.1-flash 85.0%/.701、qwen-plus 72.0%/.435、Kimi-k3.1-pro 84.0%/.681、qwen3.8-flash 86.0%/.719；支持率原→生成 38→38、70→72、46→44、58→56；四个模型均无显著支持率提升（仅 qwen-plus +2pp、2/1；其余持平或略降）（flip p=1.0）。
+- 定位：**negative / proof-of-concept**。严格 JSON 格式问题已修，但新盲审 strict 下降、4 个远程 judge 无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理略正且与选择器同源；单次 ORPO 策略不能替代 Rerank-Repair。
 
 ---
 

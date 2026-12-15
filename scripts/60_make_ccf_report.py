@@ -76,7 +76,7 @@ EN_ABSTRACT = (
     "50/50 B claims and changes 33 claims (2 drift-guard violations). A new blind audit of the 33 changed outputs shows "
     "human strict support dropping from 56.0% to 46.0% (-10.0pp; 1 fix, 6 breaks; McNemar p=0.125), with strict-yes-and-"
     "preserved also 46.0% (changed-output preservation 97.0%); a four-model Bailian judge panel (DeepSeek-v4.1-flash, "
-    "qwen-plus, Kimi-k3.1-pro, qwen3.8-flash) also finds no support-rate gain. Only the 10-CE automatic proxy is "
+    "qwen-plus, Kimi-k3.1-pro, qwen3.8-flash) also finds no significant support-rate gain (qwen-plus +2pp, 2 gains/1 loss; all paired p=1.0). Only the 10-CE automatic proxy is "
     "slightly positive (+0.025), and it shares the selector's source; the single-pass ORPO policy is therefore a "
     "negative result and does not supersede Rerank-Repair. We therefore recommend a "
     "two-judge protocol, citation augmentation instead of replacement, and claim-drift "

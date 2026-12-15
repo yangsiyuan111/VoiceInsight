@@ -164,7 +164,7 @@
 - B 生成：relaxed JSON 50/50（100%）；严格单 JSON 34/50（68.0%）；改动 34；guard 通过 32 / 违规 2。
 - 已有 B 人审 135 候选偏好排序 21/31=67.7%（strict yes & preserved vs 其他）、16/27=59.3%（strict yes vs 其他）。
 - 自动代理：10 CE 0.7944→0.8123（Δ +0.018，11/12/27）；Qwen supported 58.0%→56.0%（3/4）。
-- **后续 v2 + 盲审更新（2026-12-15）**：v2 加 stop@first JSON 后严格单 JSON 50/50，改动 33、guard 违规 2；新增 33 条改动候选盲审：overall strict 56.0%→46.0%（−10.0pp；1 修复/6 退化；McNemar p=0.125），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）均无支持率提升；仅 10 CE v2 +0.025 且与选择器同源。结论：格式成功但内容为负，不能替代 Rerank-Repair。详见 `ORPO_REPAIR.md`。
+- **后续 v2 + 盲审更新（2026-12-15）**：v2 加 stop@first JSON 后严格单 JSON 50/50，改动 33、guard 违规 2；新增 33 条改动候选盲审：overall strict 56.0%→46.0%（−10.0pp；1 修复/6 退化；McNemar p=0.125），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）均无显著支持率提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE v2 +0.025 且与选择器同源。结论：格式成功但内容为负，不能替代 Rerank-Repair。详见 `ORPO_REPAIR.md`。
 
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。

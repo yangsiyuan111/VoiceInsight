@@ -181,9 +181,9 @@
   - 按原始人审：原 yes（n=28）100%→78.6%（−21.4pp，0/6，p=0.03125，CI [−35.7, −7.1]pp）；原 partial（n=18）0%→5.6%（1 修复）；原 no（n=4）0%→0%。
 - 已有 B 人审 135 个候选上的偏好排序：strict yes & preserved vs 其他 21/31 = 67.7%；strict yes vs 其他 16/27 = 59.3%（无新标注）。
 - 自动代理（v2，非人审）：10 CE mean 原 0.7944 → 生成 0.8195（Δ +0.0251；改善/变差/持平 12/12/26）；Qwen supported 原 58.0% → 生成 56.0%（3 提升/4 下降，n=50）。
-- **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成；非人审）**：strict acc / κ / 支持率原→生成 / gain-loss：DeepSeek-v4.1-flash 85.0% / .701 / 38→38 / 5-5；qwen-plus 72.0% / .435 / 70→72 / 2-1；Kimi-k3.1-pro 84.0% / .681 / 46→44 / 2-3；qwen3.8-flash 86.0% / .719 / 58→56 / 1-2；四个模型 flip McNemar p=1.0，均无支持率提升。
+- **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成；非人审）**：strict acc / κ / 支持率原→生成 / gain-loss：DeepSeek-v4.1-flash 85.0% / .701 / 38→38 / 5-5；qwen-plus 72.0% / .435 / 70→72 / 2-1；Kimi-k3.1-pro 84.0% / .681 / 46→44 / 2-3；qwen3.8-flash 86.0% / .719 / 58→56 / 1-2；四个模型 flip McNemar p=1.0，均无显著支持率提升（qwen-plus +2pp、2/1；其余持平或略降）。
 - 来源：`results/gpu_upgrade/dpo_repair/dpo_orpo_eval_v2.json`、`dpo_auto_scores_v2.json`、`qwen_dpo_scores_v2.json`、`orpo_audit_results.json`、`orpo_bailian_panel.json`、`orpo_v2_analysis.json`；脚本 `scripts/126–130`。
-- **禁止表述**：不要说 ORPO 单次修复超过 Rerank-Repair 或“人审验证有效”——新盲审 strict 下降（56→46%，1 修复/6 退化）；4 个远程 judge 也无提升；仅 10 CE 自动代理 +0.025 且与选择器同源，不能采信；这是格式可行性 + 内容负结果。
+- **禁止表述**：不要说 ORPO 单次修复超过 Rerank-Repair 或“人审验证有效”——新盲审 strict 下降（56→46%，1 修复/6 退化）；4 个远程 judge 也无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理 +0.025 且与选择器同源，不能采信；这是格式可行性 + 内容负结果。
 
 ## 5. 成本
 

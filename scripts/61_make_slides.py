@@ -691,7 +691,7 @@ def main() -> None:
         ("设置", "119 claims（A 50 + remaining 69）/ 248 偏好对；B 50 全留出；Qwen3-8B QLoRA r=8；ORPO 1 epoch 8.3min"),
         ("v2 生成", "stop@first JSON：严格单 JSON 50/50；改动 33，guard 通过 31 / 违规 2（weakening 0、strengthening 1）"),
         ("新盲人审", "33 改动：strict 57.6%→42.4%（−15.2pp，1修复/6退化，p=0.125）；总体 56.0%→46.0%；preserved 97.0%"),
-        ("百炼 panel", "4 模型 strict acc 72–86%；支持率 38→38、70→72、46→44、58→56；均无提升；仅 10 CE +0.025"),
+        ("百炼 panel", "4 模型 strict acc 72–86%；支持率 38→38、70→72、46→44、58→56；无显著提升（qwen-plus +2pp）；仅 10 CE +0.025"),
     ]
     for i, (head, body) in enumerate(items):
         y = 1.80 + i * 1.15
@@ -703,13 +703,13 @@ def main() -> None:
     text(s, "格式修好了（50/50），\n但人审 strict 下降\n（56→46%，1修6退）；\n单次修复不能替代 Rerank。",
          9.15, 2.45, 3.2, 1.7, size=13.5, color=NAVY, bold=True, spacing=1.12)
     box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
-    text(s, "Q&A 用：先给 v2 严格单 JSON 50/50 与新盲审 56→46%（1/6，p=0.125），再给 4 个远程 judge 无提升、仅 CE 代理 +0.025。",
+    text(s, "Q&A 用：先给 v2 严格单 JSON 50/50 与新盲审 56→46%（1/6，p=0.125），再给 4 个远程 judge 无显著提升（qwen-plus +2pp、2/1；其余持平或略降）、仅 CE 代理 +0.025。",
          1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
     footer(s, 23)
     notes(s, "这是备用页，不讲。ORPO 单次修复：119 claims（A 50 + remaining 69）/ 248 偏好对，B 50 全留出；Qwen3-8B 4-bit QLoRA + ORPO，"
              "1 epoch 训练约 8.3 分钟。v2 加第一个完整 JSON 即停止后，B 50 条严格单 JSON 50/50；改动 33、guard 违规 2。"
              "新盲人审 33 条改动候选：strict 57.6%→42.4%（−15.2pp；1 修复/6 退化，p=0.125），overall 56.0%→46.0%；preserved 97.0%。"
-             "百炼 4 模型远程 judge 面板均无支持率提升（38→38、70→72、46→44、58→56）；仅 10 CE 自动代理 +0.025 且与选择器同源。"
+             "百炼 4 模型远程 judge 面板无显著支持率提升（qwen-plus 70→72，2/1；其余 38→38、46→44、58→56；p=1.0）；仅 10 CE 自动代理 +0.025 且与选择器同源。"
              "结论：格式可行但内容负结果，不能替代 Rerank-Repair。")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
