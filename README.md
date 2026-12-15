@@ -7,6 +7,7 @@
 **claim 级证据归因核验与修复**。
 
 > 完整工作台账（含全部实验、数字、文件索引与局限）：[`docs/PROJECT_WORKLOG.md`](docs/PROJECT_WORKLOG.md)
+> 开源范围与复现说明：[`docs/OPEN_SOURCE_MANIFEST.md`](docs/OPEN_SOURCE_MANIFEST.md)；许可证：[`LICENSE`](LICENSE)
 > 项目持续开发中，未冻结；规范数字以 [`docs/NUMBERS.md`](docs/NUMBERS.md) 为准。
 
 ## 核心结果（真实运行）
@@ -56,7 +57,7 @@
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
 - 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，34 页）
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（24 页，含 backup 21–24）
-- 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）
+- 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
 - 说明：`docs/report.pdf` 为旧版备份；当前以 `report_ccf.pdf` 为准。
@@ -67,11 +68,13 @@ src/absa/       taxonomy、抽取、验证（宽松/严格）、修复流水线
 src/report/     聚合、报告生成、claim 核验与修复
 src/eval/       分类/BASA 指标、bootstrap、McNemar
 src/llm/        本地 vLLM 客户端（SQLite 缓存、并发）
-scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表
+scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–135）
 app/            Streamlit 演示系统
-docs/           研究设计、报告草稿、相关工作、验证器分析、答辩数据包、图表
-results/        实验输出（json/jsonl）
-data/           原始/中间数据（大文件已 gitignore；ASAP 派生 gold 保留）
+docs/           报告/PPT、工作台账、数字真源、Q&A、专题文档、图表
+research/       CRA 人审与 GPU 升级专题结果/文档（原始评论除外）
+results/        实验输出（json/jsonl 汇总与人审标签；权重/原始文本仅服务器）
+data/           可公开的派生小文件（原始/中间数据已 gitignore）
+legacy/         早期规划与前端脚手架（不参与主流水线）
 ```
 
 ## 快速开始
@@ -91,6 +94,7 @@ python scripts/12_eval_faithfulness.py
 python scripts/13_repair_reports.py --condition verified_cited --out results/report_repair_eval.json
 python scripts/14_compile_results.py
 python scripts/18_make_figures.py
+python scripts/87_check_project.py          # 交付物/数字/页面一致性检查
 python -m streamlit run app/streamlit_app.py --server.port 8501 --server.address 127.0.0.1
 ```
 
@@ -103,3 +107,9 @@ python -m streamlit run app/streamlit_app.py --server.port 8501 --server.address
 - 本地 vLLM 服务：Qwen3-8B，OpenAI 兼容接口，关闭 thinking；所有调用走 SQLite 缓存，无外部 API 费用。
 - 所有随机过程 seed=42；数据划分固定于 `data/interim/splits_seed42.csv`。
 - 详细实验记录见 `docs/EXPERIMENT_LOG.md`；完整台账见 `docs/PROJECT_WORKLOG.md`；规范数字见 `docs/NUMBERS.md`。
+
+## 开源与许可
+- 代码、文档与自产结果采用 **MIT License**（见 [`LICENSE`](LICENSE)）；第三方数据集（ASAP 等）与预训练模型遵循各自原始许可/条款，见 [`docs/DATA_PROVENANCE.md`](docs/DATA_PROVENANCE.md)。
+- **完整开源范围、服务器端权重/原始评论排除清单与复现路径**见 [`docs/OPEN_SOURCE_MANIFEST.md`](docs/OPEN_SOURCE_MANIFEST.md)。
+- 外部服务凭据只通过环境变量提供（模板见 [`.env.example`](.env.example)），仓库不包含任何 API key、登录信息或私有服务地址。
+- 仓库 URL：https://github.com/yangsiyuan111/VoiceInsight

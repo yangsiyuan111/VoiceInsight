@@ -316,7 +316,7 @@
 - 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**34 页**；7.12 三个 GPU 深度实验，表 17–19）
 - 报告源：`docs/REPORT_DRAFT.md`；生成脚本：`scripts/60_make_ccf_report.py`
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**；backup 21–24 对应三个深度实验）；生成脚本：`scripts/61_make_slides.py`
-- 答辩材料：`docs/QA_CHEATSHEET.md`（22 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
+- 答辩材料：`docs/QA_CHEATSHEET.md`（23 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
 - 图表：`docs/figures/`（11 个 PNG，含 report/PPT/demo 图）
 
@@ -388,7 +388,7 @@
 
 > 以下仅为可选路线，当前没有自动启动任何任务；按需要再排优先级。
 
-1. **ORPO 新输出盲人审已完成（2026-12-15）**：v2 严格单 JSON 50/50；33 条改动候选新盲审 strict 56→46%（负结果）；4 个百炼远程 judge 无提升。下一步转向 **Rerank-Repair 剩余 69 条新鲜 claim 复验**。
+1. **ORPO 新输出盲人审已完成（2026-12-15）**：v2 严格单 JSON 50/50；33 条改动候选新盲审 strict 56→46%（负结果）；4 个百炼远程 judge 无提升。P1 fresh 复验亦已完成：B 的 +8pp 未复现（fresh +2pp，p=1.0），下一步需要全新 corpus/第二标注者或聚焦 ce_add。
 2. **注入鲁棒性扩展**：多引用攻击位置、非模板化/隐蔽攻击、攻击成功率与误拒 trade-off；或把 `<evidence>` 隔离作为标准评测协议。
 3. **部署校准层而非替换 judge（P2 已做，2026-12-15）**：p2_stack 风险–覆盖 B 50% 覆盖 exact 0.840 / fresh 0.978；可作为低置信转人审路由；下一步需更大随机样本与第二标注者复验，避免再追单一 SOTA 数字。
 4. **Rerank-Repair 独立复验（已做，2026-12-15）**：fresh 50/69 仅 +2pp（3/2，p=1.0），B 的 +8pp 未复现；下一步需要全新 corpus/第二标注者，或聚焦 ce_add 单动作。

@@ -7,7 +7,7 @@
 - `src/report/`：聚合、报告生成、claim 核验、claim 修复
 - `src/eval/`：分类指标、bootstrap、McNemar、ABSA 指标
 - `src/llm/`：本地 vLLM 客户端（SQLite 缓存、并发、JSON 解析）
-- `scripts/01–125`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查
+- `scripts/01–135`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查
 - `app/streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准）
 - `README.md`、`requirements.txt`、`.gitignore`
 
@@ -39,10 +39,10 @@
 - 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`（含 `selective_audit/`）；汇总：`docs/NUMBERS.md`
 
 ## 4. 文档
-- 完整工作总览：`docs/PROJECT_WORKLOG.md`
+- 完整工作总览：`docs/PROJECT_WORKLOG.md`；开源清单：`docs/OPEN_SOURCE_MANIFEST.md`；许可证：`LICENSE`
 - 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**34 页**，CCF 单栏）
 - 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**，含 backup 21–24）
-- 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
+- 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
 - 研究设计：`docs/PROJECT_DESIGN.md`；相关工作：`docs/RELATED_WORK.md` + `docs/references.bib`
 - 基础分析：`docs/VERIFIER_ANALYSIS.md`、`docs/ASAP_ERROR_ANALYSIS.md`、`docs/REPORT_STATS.md`、`docs/RESULTS.md`、`docs/FAITHFUL_REPAIR.md`
 - GPU 专题：`research/gpu_upgrade/docs/`（11 个主题文档，含 `SELECTIVE_AUDIT.md`）

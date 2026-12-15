@@ -1,9 +1,32 @@
-datasets
+# Core data / evaluation
+numpy
+pandas
 scikit-learn
+scipy
+datasets
 openai
+requests
 plotly
 jieba
-scipy
 pyyaml
 python-dotenv
 tqdm
+
+# Report / slides / consistency check
+markdown
+beautifulsoup4
+python-docx
+python-pptx
+pymupdf
+matplotlib
+Pillow
+
+# Deep-learning / GPU experiments (CE judges, 3C, LoRA, ORPO)
+torch
+transformers
+peft
+bitsandbytes
+accelerate
+
+# Demo
+streamlit

@@ -179,6 +179,6 @@
 
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
-- PPT 新增 backup 21–23（总 23 页）；QA 增至 22 题；NUMBERS 新增 4i–4k；README/讲稿/排练清单同步。
-- 最终报告页数见 docs/FINAL_DELIVERABLES.md；`slides.pptx` 23 页；`scripts/87_check_project.py` 检查通过。
+- PPT 新增 backup 21–24（总 24 页）；QA 增至 23 题；NUMBERS 新增 4i–4m；README/讲稿/排练清单同步。
+- 最终报告 34 页（docs/report_ccf.pdf）；`slides.pptx` 24 页；`scripts/87_check_project.py` 检查通过。
 - 所有 GPU 任务结束后已恢复并验证 vLLM（active / HTTP 200 / 显存约 22.5GB / jiesujiban 端口 302）。

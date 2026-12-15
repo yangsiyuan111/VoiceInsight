@@ -1,6 +1,6 @@
 {
   "meta": {
-    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "base_url": "via DASHSCOPE_BASE_URL (redacted)",
     "models": [
       "deepseek-v4.1-flash-1214",
       "qwen-plus",
