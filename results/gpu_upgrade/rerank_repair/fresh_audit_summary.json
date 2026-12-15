@@ -1,0 +1,18 @@
+{
+  "n_remaining": 69,
+  "n_sampled": 50,
+  "n_changed": 42,
+  "n_unchanged": 8,
+  "sampled_category_counts": {
+    "书籍": 7,
+    "平板": 7,
+    "手机": 7,
+    "水果": 6,
+    "热水器": 6,
+    "蒙牛": 1,
+    "衣服": 4,
+    "计算机": 6,
+    "酒店": 6
+  },
+  "note": "Only 50 of 69 remaining claims; same annotator; not a new corpus, but a held-out split not used in prior human audits."
+}
