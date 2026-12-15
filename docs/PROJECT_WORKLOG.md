@@ -11,8 +11,8 @@
 | 数据与评测 | ASAP 4,940 条人工标注；电商 9 品类 882 条 / 36 份报告 / 317 条 claims（其中 169 条有引用）；合成 18,446 条 claim-review 对 |
 | 人工审计 | A 50 claims / 250 判断 + B 50 claims / 250 判断（合并 100 / 500）；Rerank-Repair 盲审 85 个改动候选 |
 | Judge 资产 | 10 个 cross-encoder（3 集成）+ 3C partial-aware RoBERTa + 3C-Qwen3-LoRA；`claim_verifier_bert/roberta` 基础验证器 |
-| 最新三大 GPU 实验 | 3C-Qwen3-LoRA 序数 judge；评论注入鲁棒性 + 对抗微调；ORPO 单次修复蒸馏 |
-| 主交付物 | `docs/report_ccf.pdf` / `.docx`（31 页）；`docs/slides.pptx` / `.pdf`（23 页，含 backup 21–23） |
+| 最新三大 GPU 实验 | 3C-Qwen3-LoRA 序数 judge；评论注入鲁棒性 + 对抗微调；ORPO 单次修复蒸馏（v2 + 33 条盲审 + 4 模型百炼 panel，负结果） |
+| 主交付物 | `docs/report_ccf.pdf` / `.docx`（32 页）；`docs/slides.pptx` / `.pdf`（23 页，含 backup 21–23） |
 | 原始结果 | `results/`（75 个文件）、`research/cra_pilot/`、`results/gpu_upgrade/` |
 | 服务/算力 | 本地 vLLM Qwen3-8B（8000）+ RTX 4090 24GB；GPU 训练窗口结束后均已恢复 vLLM |
 
@@ -258,16 +258,19 @@
 - 对抗验证器合成 test acc 0.9915 / AUC 0.998。
 - 结论：LLM judge 会被评论文本里的指令劫持；hardened prompt 有防御但不充分；跨编码器/对抗微调更稳。注意 CE 对多引用取 max 也会稀释攻击，低 flip 并非“单条评论完全免疫”；这是受控 stress test，不代表真实攻击 prevalence，不宣称攻击/防御 SOTA。
 
-#### 实验 3：ORPO 单次修复策略蒸馏
+#### 实验 3：ORPO 单次修复策略蒸馏（v2 + 新盲人审 + 百炼 panel）
 
 - 数据：119 训练 claims（A 50 + remaining 69），**B 50 全留出**；248 个偏好对（83 条有修复 claim）。chosen = A-only 主选择器修复；rejected = 原 claim / 低分 / guard fail。
-- chosen 动作分布：evidence_first 17、ce_add 17、existing_recite 13、add_cite 12、minimal_edit 9、existing_rewrite 8、atom_preserving 7。
-- 方法：Qwen3-8B 4-bit QLoRA + reference-free ORPO：`NLL(chosen) + 0.2 * log_sigmoid(log_odds(chosen) − log_odds(rejected))`；λ=0.2，lr=1e-4，1 epoch，max_len=2048，seed=42；输入原 claim + 原引用 + 紧凑证据池，输出 JSON `claim` + `review_ids`。
-- 耗时：训练 498.7s（8.3 min）；B 生成 + 偏好排序评估总 731.5s（含训练，约 12.2 min）。
-- B 生成自动指标：relaxed JSON **50/50（100%）**；严格单 JSON **34/50（68.0%）**（16/50 贪心重复 JSON；按第一个对象解析）；改动 34；guard 通过 32 / 违规 2（weakening 0、strengthening 1）。
-- 已有 B 人审 135 个候选上的偏好排序：strict yes & preserved vs 其他 **21/31 = 67.7%**；strict yes vs 其他 **16/27 = 59.3%**（仅旁证，无新标注）。
-- 自动代理：10 CE mean 原 0.7944 → 生成 0.8123（Δ +0.018；改善/变差/持平 11/12/27）；Qwen verify_attribution supported 原 58.0% → 生成 56.0%（3 提升 / 4 下降，n=50）。
-- 定位：**proof-of-concept**。证明可把 Rerank-Repair 偏好蒸馏进单次 LoRA 策略；但未对新输出做人审、自动代理 mixed、存在同源/循环风险，不能宣称超过 Rerank-Repair 或替代它。
+- 方法：Qwen3-8B 4-bit QLoRA + reference-free ORPO：`NLL(chosen) + 0.2 * log_sigmoid(log_odds(chosen) − log_odds(rejected))`；λ=0.2，lr=1e-4，1 epoch，max_len=2048，seed=42；训练 498.7s（8.3 min），含生成+排序评估总 731.5s。
+- **v2 约束解码**：v1 有 16/50 贪心重复 JSON（严格单 JSON 34/50）；v2 加“第一个完整 JSON 对象即停止”，严格单 JSON **50/50（100%）**；改动 33（17 未改动）；guard 通过 31 / 违规 2（weakening 0、strengthening 1）；v2 与 v1 有 7/50 候选不同（KV cache/bf16 非确定性），后续全部使用 v2。
+- **新盲人审**（33 条改动候选；17 条未改动复用 B 原标签；原 claim 复用 B 人审；同一批 B claim、同一标注者）：
+  - overall strict 28/50=56.0% → 23/50=**46.0%**（−10.0pp；1 修复/6 退化；McNemar p=0.125；CI [−20.0,0.0]pp）；strict&preserved 同为 46.0%；lenient 92.0→94.0%。
+  - changed only：strict 57.6%→42.4%（−15.2pp；1/6）；preserved 32/33=97.0%。
+  - 按原始标签：原 yes 100%→78.6%（−21.4pp，0/6，p=0.031）；原 partial 0→5.6%（1 修复）；原 no 0→0%。
+  - 失败模式：格式/措辞几乎不变（preserved 97%），但新增/替换引用引入冲突或无关评论。
+- 自动代理（v2）：10 CE 0.7944→0.8195（Δ +0.0251；12/12/26）；Qwen verify_attribution 58.0%→56.0%（3/4）。
+- **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成，非人审）**：strict acc/κ：DeepSeek-v4.1-flash 85.0%/.701、qwen-plus 72.0%/.435、Kimi-k3.1-pro 84.0%/.681、qwen3.8-flash 86.0%/.719；支持率原→生成 38→38、70→72、46→44、58→56；四个模型均无支持率提升（flip p=1.0）。
+- 定位：**negative / proof-of-concept**。严格 JSON 格式问题已修，但新盲审 strict 下降、4 个远程 judge 无提升；仅 10 CE 自动代理略正且与选择器同源；单次 ORPO 策略不能替代 Rerank-Repair。
 
 ---
 
@@ -284,7 +287,7 @@
 | Rerank-Repair 方向为正 | B 盲审 strict 56%→64%（+8pp，4/0，p=0.125，CI +2~+16pp） | 同批 claim、同一标注者、不显著；原 no 0/4 未修复 |
 | 8B 序数 LoRA judge 有 partial 召回但无全面优势 | A OOF QWK 0.546；B partial 67.0%；B QWK 0.524、strict 显著低于 Qwen | 不宣称超过 Qwen/3C；mixed/negative |
 | 评论内注入可劫持 LLM judge，CE/对抗微调更稳 | Qwen base 84.0%→direct 12.5%；hardened 54.4%；CE flip 0.5%；adv flip 0% | 281 行模板攻击的受控实验；不宣称真实攻击率/防御 SOTA |
-| ORPO 可蒸馏单次修复策略 | B 50/50 relaxed JSON，34 改动，2 guard 违规；偏好排序 67.7% | 无新输出人审、自动代理 mixed；不能替代 Rerank-Repair |
+| ORPO 单次修复 v2：格式修复但内容为负 | 严格单 JSON 50/50；新盲审 strict 56%→46%（1 修复/6 退化，p=0.125）；4 远程 judge 无提升 | 同一批 B claim/同一标注者；preserved 97% 但引用冲突；不能替代 Rerank-Repair |
 
 完整“禁止表述”见 [`NUMBERS.md`](NUMBERS.md) 各节与 [`QA_CHEATSHEET.md`](QA_CHEATSHEET.md)。
 
@@ -293,7 +296,7 @@
 ## 6. 交付物与文件索引
 
 ### 6.1 报告与演示
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**31 页**；7.12 三个 GPU 深度实验，表 17–19）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**32 页**；7.12 三个 GPU 深度实验，表 17–19）
 - 报告源：`docs/REPORT_DRAFT.md`；生成脚本：`scripts/60_make_ccf_report.py`
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（**23 页**；backup 21–23 对应三个深度实验）；生成脚本：`scripts/61_make_slides.py`
 - 答辩材料：`docs/QA_CHEATSHEET.md`（22 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
@@ -309,7 +312,7 @@
   - `C_HARDNEG.md`
   - `CHECKLIST_STACK.md`、`CHECKLIST_STACK_PER_VERSION.md`
   - `RERANK_REPAIR_AUDIT.md`
-- 三个深度实验：`research/gpu_upgrade/docs/LORA_JUDGE.md`、`INJECTION_ROBUST.md`、`ORPO_REPAIR.md`
+- 三个深度实验：`research/gpu_upgrade/docs/LORA_JUDGE.md`、`INJECTION_ROBUST.md`、`ORPO_REPAIR.md`（含 v2 盲审与百炼 panel）
 
 ### 6.3 结果目录（`results/` 与 `research/`）
 - 基础：`results/exp_*.json`、`results/eval_*.json`、`results/absa_*.json`、`results/report_*.json`、`results/faithful_repair_*.json`、`results/repair_yield.json`、`results/operating_points.*`
@@ -359,7 +362,7 @@
 3. **合成标签**：18,446 对由“方面关键词 + 极性方向”程序化生成，高 F1 只说明学会匹配规则，不代表真实聚合 claim 的语义质量。
 4. **strict / lenient 目标错配**：Qwen 偏向 strict，3C 偏向 lenient/partial；目前没有单一 judge 同时做好两者。
 5. **修复不是单调收益**：ASAP 修复净丢 27 个正确三元组；claim 修复有人审确认但 judge-dependent；Rerank-Repair +8pp 不显著。
-6. **三个深度实验的证据等级**：LoRA judge 是 mixed/negative；注入是受控 pilot；ORPO 无新输出人审。它们适合写进报告作为“诚实的探索与边界”，不适合包装成 SOTA。
+6. **三个深度实验的证据等级**：LoRA judge 是 mixed/negative；注入是受控 pilot；ORPO 已补新盲审与 4 模型百炼面板，结论为格式成功但 human strict 下降（56→46%）的负结果。它们适合写进报告作为“诚实的探索与边界”，不适合包装成 SOTA。
 7. **可复现性**：部分 GPU 结果依赖服务器本地模型/缓存；随机种子固定（seed=42/43/44），但在小样本上仍有明显方差。
 
 ---
@@ -368,7 +371,7 @@
 
 > 以下仅为可选路线，当前没有自动启动任何任务；按需要再排优先级。
 
-1. **ORPO 新输出盲人审**：对 ORPO 新生成的 B 50 条做一次盲审（与 Rerank 盲审同协议），把 PoC 变成可比较人审证据；这是补齐实验 3 最短的一步。
+1. **ORPO 新输出盲人审已完成（2026-12-15）**：v2 严格单 JSON 50/50；33 条改动候选新盲审 strict 56→46%（负结果）；4 个百炼远程 judge 无提升。下一步转向 **Rerank-Repair 剩余 69 条新鲜 claim 复验**。
 2. **注入鲁棒性扩展**：多引用攻击位置、非模板化/隐蔽攻击、攻击成功率与误拒 trade-off；或把 `<evidence>` 隔离作为标准评测协议。
 3. **部署校准层而非替换 judge**：把 3C/融合用作“升级人审”的路由（选择性审计），在 80–90% 覆盖下量化风险；避免再追单一 SOTA 数字。
 4. **Rerank-Repair 独立复验**：在未参与设计的新 claim 或第二标注者上复验 +8pp；同时固定选择器配置，减少事后分析。

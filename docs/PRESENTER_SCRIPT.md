@@ -175,7 +175,7 @@ Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class（no/partial/yes）：4k 合成对�
 
 ## 备用（不讲）：如果老师问 ORPO 单次修复
 
-119 claims（B 50 留出）/ 248 偏好对，Qwen3-8B QLoRA+ORPO 1 epoch 8.3 分钟。B 50 条 relaxed JSON 50/50（严格单 JSON 34/50），改动 34、guard 违规 2；已有 B 人审候选偏好排序 21/31=67.7%；10 CE 自动代理 0.794→0.812（+0.018；11/12/27），Qwen 自动代理 58.0%→56.0%（3 提升/4 下降）。没有新的人审。一句话：**能蒸馏出单次生成，但自动代理 mixed，不能宣称超过 Rerank-Repair。**
+119 claims（B 50 留出）/ 248 偏好对，Qwen3-8B QLoRA+ORPO 1 epoch 8.3 分钟。v2 加 stop@first JSON 后严格单 JSON 50/50；改动 33、guard 违规 2。新盲人审 33 条改动候选：overall strict 56.0%→46.0%（−10.0pp；1 修复/6 退化，p=0.125），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）也无提升；仅 10 CE 自动代理 +0.025 且与选择器同源。一句话：**格式修好了，但盲审为负，不能替代 Rerank-Repair。**
 
 ## 如果紧张，只记住三句话
 

@@ -1,5 +1,11 @@
 """Integrate the three GPU deep experiments (LoRA judge, prompt injection,
 ORPO repair) into report, NUMBERS, Q&A, README, presenter notes, and checklist.
+
+NOTE (2026-12-15): ORPO v2 + blind human audit + Bailian panel supersede the
+original ORPO numbers in this script.  The current report/doc text was updated
+in place by scripts/130_analyze_orpo_v2.py and targeted patches; do NOT rerun
+this integration script without updating its ORPO block, or it will overwrite
+the v2 results.  Kept as the original integration record.
 """
 from __future__ import annotations
 

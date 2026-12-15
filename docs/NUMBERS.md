@@ -169,15 +169,21 @@
 - 来源：`results/gpu_upgrade/injection_robust/injection_analysis.json`、`qwen_injection_summary.json`、`injection_ce_summary.json`、`adv_verifier_eval.json`；脚本 `scripts/114–116,121`。
 - **禁止表述**：不要说 LLM judge 在注入下可靠或 hardened 已解决（direct 仍 54.4%）；不要把这 281 行模板攻击当成真实攻击 prevalence；不宣称攻击/防御 SOTA。
 
-## 4k. ORPO 单次修复策略蒸馏（2026-12-15）
+## 4k. ORPO 单次修复策略蒸馏 + v2 盲人审 + 百炼 panel（2026-12-15）
 
 - 数据：119 训练 claims（A 50 + remaining 69），B 50 全留出；248 偏好对（83 条有修复 claim；chosen = A-only 主选择器修复，rejected = 原 claim / 低分 / guard fail）；chosen actions：evidence_first 17, ce_add 17, existing_recite 13, add_cite 12, minimal_edit 9, existing_rewrite 8, atom 7。
 - 模型/训练：Qwen3-8B 4-bit QLoRA r=8 + ORPO（λ=0.2, lr 1e-4, 1 epoch, max_len 2048）；训练 498.7s；含生成+排序评估总 731.5s。
-- B 生成：relaxed JSON 解析 50/50（100%）；严格单 JSON 34/50（68.0%），16/50 贪心重复；改动 34；guard 通过 32 / 违规 2（weakening 0、strengthening 1）。
+- v1 生成：严格单 JSON 34/50（68.0%），16/50 贪心重复；改动 34。
+- **v2（约束单 JSON：第一个完整 JSON 即停止）**：严格单 JSON **50/50（100%）**；有效 JSON 50/50；改动 **33**（17 未改动）；guard 通过 31 / 违规 2（weakening 0、strengthening 1）；v2 与 v1 有 7/50 条候选不同（bf16 + KV cache 非确定性），后续指标全部用 v2。
+- **新盲人审**：只盲审 33 条改动输出（隐藏方法名）；17 条未改动复用 B 原标签；原 claim 标签复用 B 人审（同一批 B claim、同一标注者，不是新随机 claim）。33 条标签：yes 14 / partial 16 / no 3；preserved yes 32 / no 1。
+  - overall（n=50）：human strict **28/50 = 56.0% → 23/50 = 46.0%（−10.0pp）**；1 修复 / 6 退化；McNemar p=0.125；claim bootstrap 95% CI [−20.0, 0.0]pp；strict&preserved 56.0%→46.0%；lenient 92.0%→94.0%。
+  - 改动子集（n=33）：strict 19/33 = 57.6% → 14/33 = **42.4%（−15.2pp）**；1 修复 / 6 退化；p=0.125；CI [−30.3, 0.0]pp；preserved 32/33 = **97.0%**。
+  - 按原始人审：原 yes（n=28）100%→78.6%（−21.4pp，0/6，p=0.03125，CI [−35.7, −7.1]pp）；原 partial（n=18）0%→5.6%（1 修复）；原 no（n=4）0%→0%。
 - 已有 B 人审 135 个候选上的偏好排序：strict yes & preserved vs 其他 21/31 = 67.7%；strict yes vs 其他 16/27 = 59.3%（无新标注）。
-- 自动代理：10 CE mean 原 0.7944 → 生成 0.8123（Δ +0.018；改善/变差/持平 11/12/27）；Qwen supported 原 58.0% → 生成 56.0%（3 提升/4 下降，n=50）。
-- 来源：`results/gpu_upgrade/dpo_repair/dpo_orpo_eval.json`、`orpo_analysis.json`、`dpo_auto_scores.json`、`qwen_dpo_scores.json`；脚本 `scripts/118–120,123–124`。
-- **禁止表述**：不要说 ORPO 单次修复超过了 Rerank-Repair 或已被人审验证；未做新的人审；自动代理 mixed，不能宣称 SOTA。
+- 自动代理（v2，非人审）：10 CE mean 原 0.7944 → 生成 0.8195（Δ +0.0251；改善/变差/持平 12/12/26）；Qwen supported 原 58.0% → 生成 56.0%（3 提升/4 下降，n=50）。
+- **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成；非人审）**：strict acc / κ / 支持率原→生成 / gain-loss：DeepSeek-v4.1-flash 85.0% / .701 / 38→38 / 5-5；qwen-plus 72.0% / .435 / 70→72 / 2-1；Kimi-k3.1-pro 84.0% / .681 / 46→44 / 2-3；qwen3.8-flash 86.0% / .719 / 58→56 / 1-2；四个模型 flip McNemar p=1.0，均无支持率提升。
+- 来源：`results/gpu_upgrade/dpo_repair/dpo_orpo_eval_v2.json`、`dpo_auto_scores_v2.json`、`qwen_dpo_scores_v2.json`、`orpo_audit_results.json`、`orpo_bailian_panel.json`、`orpo_v2_analysis.json`；脚本 `scripts/126–130`。
+- **禁止表述**：不要说 ORPO 单次修复超过 Rerank-Repair 或“人审验证有效”——新盲审 strict 下降（56→46%，1 修复/6 退化）；4 个远程 judge 也无提升；仅 10 CE 自动代理 +0.025 且与选择器同源，不能采信；这是格式可行性 + 内容负结果。
 
 ## 5. 成本
 

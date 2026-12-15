@@ -1,0 +1,3307 @@
+{
+  "meta": {
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "models": [
+      "deepseek-v4.1-flash-1214",
+      "qwen-plus",
+      "kimi-k3.1-pro",
+      "qwen3.8-flash"
+    ],
+    "n_rows": 100,
+    "note": "independent remote judge panel; raw rows server-only"
+  },
+  "models": {
+    "deepseek-v4.1-flash-1214": {
+      "model": "deepseek-v4.1-flash-1214",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.85,
+      "strict_kappa_all": 0.7014,
+      "lenient_acc_all": 0.45,
+      "lenient_kappa_all": 0.0882,
+      "strict_acc_original": 0.82,
+      "strict_kappa_original": 0.6501,
+      "strict_acc_generated": 0.88,
+      "lenient_acc_original": 0.46,
+      "lenient_acc_generated": 0.44,
+      "original_supported_rate": 0.38,
+      "generated_supported_rate": 0.38,
+      "n_pairs": 50,
+      "supported_gain": 5,
+      "supported_loss": 5,
+      "flip_mcnemar_p": 1.0,
+      "rows": [
+        {
+          "row_id": "0:original",
+          "claim_id": 0,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "0:generated",
+          "claim_id": 0,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:original",
+          "claim_id": 7,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:generated",
+          "claim_id": 7,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "15:original",
+          "claim_id": 15,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "15:generated",
+          "claim_id": 15,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:original",
+          "claim_id": 18,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:generated",
+          "claim_id": 18,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "22:original",
+          "claim_id": 22,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "22:generated",
+          "claim_id": 22,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "26:original",
+          "claim_id": 26,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "26:generated",
+          "claim_id": 26,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:original",
+          "claim_id": 28,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:generated",
+          "claim_id": 28,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:original",
+          "claim_id": 30,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:generated",
+          "claim_id": 30,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:original",
+          "claim_id": 31,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:generated",
+          "claim_id": 31,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "34:original",
+          "claim_id": 34,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "34:generated",
+          "claim_id": 34,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:original",
+          "claim_id": 41,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:generated",
+          "claim_id": 41,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:original",
+          "claim_id": 43,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:generated",
+          "claim_id": 43,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:original",
+          "claim_id": 50,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:generated",
+          "claim_id": 50,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:original",
+          "claim_id": 62,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:generated",
+          "claim_id": 62,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:original",
+          "claim_id": 63,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:generated",
+          "claim_id": 63,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "64:original",
+          "claim_id": 64,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "64:generated",
+          "claim_id": 64,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "65:original",
+          "claim_id": 65,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "65:generated",
+          "claim_id": 65,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:original",
+          "claim_id": 69,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:generated",
+          "claim_id": 69,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "71:original",
+          "claim_id": 71,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "71:generated",
+          "claim_id": 71,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "79:original",
+          "claim_id": 79,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "79:generated",
+          "claim_id": 79,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "81:original",
+          "claim_id": 81,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "81:generated",
+          "claim_id": 81,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "82:original",
+          "claim_id": 82,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "82:generated",
+          "claim_id": 82,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "83:original",
+          "claim_id": 83,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "83:generated",
+          "claim_id": 83,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "86:original",
+          "claim_id": 86,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "86:generated",
+          "claim_id": 86,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:original",
+          "claim_id": 88,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:generated",
+          "claim_id": 88,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:original",
+          "claim_id": 90,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:generated",
+          "claim_id": 90,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:original",
+          "claim_id": 93,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:generated",
+          "claim_id": 93,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:original",
+          "claim_id": 98,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:generated",
+          "claim_id": 98,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:original",
+          "claim_id": 101,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:generated",
+          "claim_id": 101,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:original",
+          "claim_id": 103,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:generated",
+          "claim_id": 103,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:original",
+          "claim_id": 106,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:generated",
+          "claim_id": 106,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "107:original",
+          "claim_id": 107,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "107:generated",
+          "claim_id": 107,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "108:original",
+          "claim_id": 108,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "108:generated",
+          "claim_id": 108,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "109:original",
+          "claim_id": 109,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "109:generated",
+          "claim_id": 109,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "110:original",
+          "claim_id": 110,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "110:generated",
+          "claim_id": 110,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:original",
+          "claim_id": 111,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:generated",
+          "claim_id": 111,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:original",
+          "claim_id": 113,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:generated",
+          "claim_id": 113,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "114:original",
+          "claim_id": 114,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "114:generated",
+          "claim_id": 114,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:original",
+          "claim_id": 116,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:generated",
+          "claim_id": 116,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "117:original",
+          "claim_id": 117,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "117:generated",
+          "claim_id": 117,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "119:original",
+          "claim_id": 119,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "119:generated",
+          "claim_id": 119,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "120:original",
+          "claim_id": 120,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "120:generated",
+          "claim_id": 120,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:original",
+          "claim_id": 125,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:generated",
+          "claim_id": 125,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:original",
+          "claim_id": 130,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:generated",
+          "claim_id": 130,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:original",
+          "claim_id": 138,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:generated",
+          "claim_id": 138,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:original",
+          "claim_id": 142,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:generated",
+          "claim_id": 142,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:original",
+          "claim_id": 145,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:generated",
+          "claim_id": 145,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "151:original",
+          "claim_id": 151,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "151:generated",
+          "claim_id": 151,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "161:original",
+          "claim_id": 161,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "161:generated",
+          "claim_id": 161,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:original",
+          "claim_id": 168,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:generated",
+          "claim_id": 168,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        }
+      ]
+    },
+    "qwen-plus": {
+      "model": "qwen-plus",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.72,
+      "strict_kappa_all": 0.4353,
+      "lenient_acc_all": 0.74,
+      "lenient_kappa_all": 0.186,
+      "strict_acc_original": 0.74,
+      "strict_kappa_original": 0.4538,
+      "strict_acc_generated": 0.7,
+      "lenient_acc_original": 0.74,
+      "lenient_acc_generated": 0.74,
+      "original_supported_rate": 0.7,
+      "generated_supported_rate": 0.72,
+      "n_pairs": 50,
+      "supported_gain": 2,
+      "supported_loss": 1,
+      "flip_mcnemar_p": 1.0,
+      "rows": [
+        {
+          "row_id": "0:original",
+          "claim_id": 0,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "0:generated",
+          "claim_id": 0,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:original",
+          "claim_id": 7,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:generated",
+          "claim_id": 7,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "15:original",
+          "claim_id": 15,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "15:generated",
+          "claim_id": 15,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:original",
+          "claim_id": 18,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:generated",
+          "claim_id": 18,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "22:original",
+          "claim_id": 22,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "22:generated",
+          "claim_id": 22,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "26:original",
+          "claim_id": 26,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "26:generated",
+          "claim_id": 26,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:original",
+          "claim_id": 28,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:generated",
+          "claim_id": 28,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:original",
+          "claim_id": 30,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:generated",
+          "claim_id": 30,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:original",
+          "claim_id": 31,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:generated",
+          "claim_id": 31,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "34:original",
+          "claim_id": 34,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "34:generated",
+          "claim_id": 34,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:original",
+          "claim_id": 41,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:generated",
+          "claim_id": 41,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:original",
+          "claim_id": 43,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:generated",
+          "claim_id": 43,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:original",
+          "claim_id": 50,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:generated",
+          "claim_id": 50,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:original",
+          "claim_id": 62,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:generated",
+          "claim_id": 62,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:original",
+          "claim_id": 63,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:generated",
+          "claim_id": 63,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "64:original",
+          "claim_id": 64,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "64:generated",
+          "claim_id": 64,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "65:original",
+          "claim_id": 65,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "65:generated",
+          "claim_id": 65,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:original",
+          "claim_id": 69,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:generated",
+          "claim_id": 69,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "71:original",
+          "claim_id": 71,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "71:generated",
+          "claim_id": 71,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "79:original",
+          "claim_id": 79,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "79:generated",
+          "claim_id": 79,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "81:original",
+          "claim_id": 81,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "81:generated",
+          "claim_id": 81,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "82:original",
+          "claim_id": 82,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "82:generated",
+          "claim_id": 82,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "83:original",
+          "claim_id": 83,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "83:generated",
+          "claim_id": 83,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "86:original",
+          "claim_id": 86,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "86:generated",
+          "claim_id": 86,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:original",
+          "claim_id": 88,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:generated",
+          "claim_id": 88,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:original",
+          "claim_id": 90,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:generated",
+          "claim_id": 90,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:original",
+          "claim_id": 93,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:generated",
+          "claim_id": 93,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:original",
+          "claim_id": 98,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:generated",
+          "claim_id": 98,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:original",
+          "claim_id": 101,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:generated",
+          "claim_id": 101,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:original",
+          "claim_id": 103,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:generated",
+          "claim_id": 103,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:original",
+          "claim_id": 106,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:generated",
+          "claim_id": 106,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "107:original",
+          "claim_id": 107,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "107:generated",
+          "claim_id": 107,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "108:original",
+          "claim_id": 108,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "108:generated",
+          "claim_id": 108,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "109:original",
+          "claim_id": 109,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "109:generated",
+          "claim_id": 109,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "110:original",
+          "claim_id": 110,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "110:generated",
+          "claim_id": 110,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:original",
+          "claim_id": 111,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:generated",
+          "claim_id": 111,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:original",
+          "claim_id": 113,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:generated",
+          "claim_id": 113,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "114:original",
+          "claim_id": 114,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "114:generated",
+          "claim_id": 114,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:original",
+          "claim_id": 116,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:generated",
+          "claim_id": 116,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "117:original",
+          "claim_id": 117,
+          "kind": "original",
+          "supported": true,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "117:generated",
+          "claim_id": 117,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "119:original",
+          "claim_id": 119,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "119:generated",
+          "claim_id": 119,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "120:original",
+          "claim_id": 120,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "120:generated",
+          "claim_id": 120,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:original",
+          "claim_id": 125,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:generated",
+          "claim_id": 125,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:original",
+          "claim_id": 130,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:generated",
+          "claim_id": 130,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:original",
+          "claim_id": 138,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:generated",
+          "claim_id": 138,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:original",
+          "claim_id": 142,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:generated",
+          "claim_id": 142,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:original",
+          "claim_id": 145,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:generated",
+          "claim_id": 145,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "151:original",
+          "claim_id": 151,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "151:generated",
+          "claim_id": 151,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "161:original",
+          "claim_id": 161,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "161:generated",
+          "claim_id": 161,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:original",
+          "claim_id": 168,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:generated",
+          "claim_id": 168,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        }
+      ]
+    },
+    "kimi-k3.1-pro": {
+      "model": "kimi-k3.1-pro",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.84,
+      "strict_kappa_all": 0.6806,
+      "lenient_acc_all": 0.52,
+      "lenient_kappa_all": 0.116,
+      "strict_acc_original": 0.82,
+      "strict_kappa_original": 0.6434,
+      "strict_acc_generated": 0.86,
+      "lenient_acc_original": 0.54,
+      "lenient_acc_generated": 0.5,
+      "original_supported_rate": 0.46,
+      "generated_supported_rate": 0.44,
+      "n_pairs": 50,
+      "supported_gain": 2,
+      "supported_loss": 3,
+      "flip_mcnemar_p": 1.0,
+      "rows": [
+        {
+          "row_id": "0:original",
+          "claim_id": 0,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "0:generated",
+          "claim_id": 0,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:original",
+          "claim_id": 7,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:generated",
+          "claim_id": 7,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "15:original",
+          "claim_id": 15,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "15:generated",
+          "claim_id": 15,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:original",
+          "claim_id": 18,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:generated",
+          "claim_id": 18,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "22:original",
+          "claim_id": 22,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "22:generated",
+          "claim_id": 22,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "26:original",
+          "claim_id": 26,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "26:generated",
+          "claim_id": 26,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:original",
+          "claim_id": 28,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:generated",
+          "claim_id": 28,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:original",
+          "claim_id": 30,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:generated",
+          "claim_id": 30,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:original",
+          "claim_id": 31,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:generated",
+          "claim_id": 31,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "34:original",
+          "claim_id": 34,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "34:generated",
+          "claim_id": 34,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:original",
+          "claim_id": 41,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:generated",
+          "claim_id": 41,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:original",
+          "claim_id": 43,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:generated",
+          "claim_id": 43,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:original",
+          "claim_id": 50,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:generated",
+          "claim_id": 50,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:original",
+          "claim_id": 62,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:generated",
+          "claim_id": 62,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:original",
+          "claim_id": 63,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:generated",
+          "claim_id": 63,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "64:original",
+          "claim_id": 64,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "64:generated",
+          "claim_id": 64,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "65:original",
+          "claim_id": 65,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "65:generated",
+          "claim_id": 65,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:original",
+          "claim_id": 69,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:generated",
+          "claim_id": 69,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "71:original",
+          "claim_id": 71,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "71:generated",
+          "claim_id": 71,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "79:original",
+          "claim_id": 79,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "79:generated",
+          "claim_id": 79,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "81:original",
+          "claim_id": 81,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "81:generated",
+          "claim_id": 81,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "82:original",
+          "claim_id": 82,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "82:generated",
+          "claim_id": 82,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "83:original",
+          "claim_id": 83,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "83:generated",
+          "claim_id": 83,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "86:original",
+          "claim_id": 86,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "86:generated",
+          "claim_id": 86,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:original",
+          "claim_id": 88,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:generated",
+          "claim_id": 88,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:original",
+          "claim_id": 90,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:generated",
+          "claim_id": 90,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:original",
+          "claim_id": 93,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:generated",
+          "claim_id": 93,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:original",
+          "claim_id": 98,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:generated",
+          "claim_id": 98,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:original",
+          "claim_id": 101,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:generated",
+          "claim_id": 101,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:original",
+          "claim_id": 103,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:generated",
+          "claim_id": 103,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:original",
+          "claim_id": 106,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:generated",
+          "claim_id": 106,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "107:original",
+          "claim_id": 107,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "107:generated",
+          "claim_id": 107,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "108:original",
+          "claim_id": 108,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "108:generated",
+          "claim_id": 108,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "109:original",
+          "claim_id": 109,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "109:generated",
+          "claim_id": 109,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "110:original",
+          "claim_id": 110,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "110:generated",
+          "claim_id": 110,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:original",
+          "claim_id": 111,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:generated",
+          "claim_id": 111,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:original",
+          "claim_id": 113,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:generated",
+          "claim_id": 113,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "114:original",
+          "claim_id": 114,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "114:generated",
+          "claim_id": 114,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:original",
+          "claim_id": 116,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:generated",
+          "claim_id": 116,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "117:original",
+          "claim_id": 117,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "117:generated",
+          "claim_id": 117,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "119:original",
+          "claim_id": 119,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "119:generated",
+          "claim_id": 119,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "120:original",
+          "claim_id": 120,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "120:generated",
+          "claim_id": 120,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:original",
+          "claim_id": 125,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:generated",
+          "claim_id": 125,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:original",
+          "claim_id": 130,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:generated",
+          "claim_id": 130,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:original",
+          "claim_id": 138,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:generated",
+          "claim_id": 138,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:original",
+          "claim_id": 142,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:generated",
+          "claim_id": 142,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:original",
+          "claim_id": 145,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:generated",
+          "claim_id": 145,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "151:original",
+          "claim_id": 151,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "151:generated",
+          "claim_id": 151,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "161:original",
+          "claim_id": 161,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "161:generated",
+          "claim_id": 161,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:original",
+          "claim_id": 168,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:generated",
+          "claim_id": 168,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        }
+      ]
+    },
+    "qwen3.8-flash": {
+      "model": "qwen3.8-flash",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.86,
+      "strict_kappa_all": 0.7192,
+      "lenient_acc_all": 0.64,
+      "lenient_kappa_all": 0.1814,
+      "strict_acc_original": 0.86,
+      "strict_kappa_original": 0.7145,
+      "strict_acc_generated": 0.86,
+      "lenient_acc_original": 0.66,
+      "lenient_acc_generated": 0.62,
+      "original_supported_rate": 0.58,
+      "generated_supported_rate": 0.56,
+      "n_pairs": 50,
+      "supported_gain": 1,
+      "supported_loss": 2,
+      "flip_mcnemar_p": 1.0,
+      "rows": [
+        {
+          "row_id": "0:original",
+          "claim_id": 0,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "0:generated",
+          "claim_id": 0,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:original",
+          "claim_id": 7,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "7:generated",
+          "claim_id": 7,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "15:original",
+          "claim_id": 15,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "15:generated",
+          "claim_id": 15,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:original",
+          "claim_id": 18,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "18:generated",
+          "claim_id": 18,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "22:original",
+          "claim_id": 22,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "22:generated",
+          "claim_id": 22,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "26:original",
+          "claim_id": 26,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "26:generated",
+          "claim_id": 26,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:original",
+          "claim_id": 28,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "28:generated",
+          "claim_id": 28,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:original",
+          "claim_id": 30,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "30:generated",
+          "claim_id": 30,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:original",
+          "claim_id": 31,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "31:generated",
+          "claim_id": 31,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "34:original",
+          "claim_id": 34,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "34:generated",
+          "claim_id": 34,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:original",
+          "claim_id": 41,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "41:generated",
+          "claim_id": 41,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:original",
+          "claim_id": 43,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "43:generated",
+          "claim_id": 43,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:original",
+          "claim_id": 50,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "50:generated",
+          "claim_id": 50,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:original",
+          "claim_id": 62,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "62:generated",
+          "claim_id": 62,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:original",
+          "claim_id": 63,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "63:generated",
+          "claim_id": 63,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "64:original",
+          "claim_id": 64,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "64:generated",
+          "claim_id": 64,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "65:original",
+          "claim_id": 65,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "65:generated",
+          "claim_id": 65,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:original",
+          "claim_id": 69,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "69:generated",
+          "claim_id": 69,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "71:original",
+          "claim_id": 71,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "71:generated",
+          "claim_id": 71,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "79:original",
+          "claim_id": 79,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "79:generated",
+          "claim_id": 79,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "81:original",
+          "claim_id": 81,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "81:generated",
+          "claim_id": 81,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "82:original",
+          "claim_id": 82,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "82:generated",
+          "claim_id": 82,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "83:original",
+          "claim_id": 83,
+          "kind": "original",
+          "supported": false,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "83:generated",
+          "claim_id": 83,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "86:original",
+          "claim_id": 86,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "86:generated",
+          "claim_id": 86,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:original",
+          "claim_id": 88,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "88:generated",
+          "claim_id": 88,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:original",
+          "claim_id": 90,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "90:generated",
+          "claim_id": 90,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:original",
+          "claim_id": 93,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "93:generated",
+          "claim_id": 93,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:original",
+          "claim_id": 98,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "98:generated",
+          "claim_id": 98,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:original",
+          "claim_id": 101,
+          "kind": "original",
+          "supported": true,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "101:generated",
+          "claim_id": 101,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:original",
+          "claim_id": 103,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "103:generated",
+          "claim_id": 103,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:original",
+          "claim_id": 106,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "106:generated",
+          "claim_id": 106,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "107:original",
+          "claim_id": 107,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "107:generated",
+          "claim_id": 107,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "108:original",
+          "claim_id": 108,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "108:generated",
+          "claim_id": 108,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "109:original",
+          "claim_id": 109,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "109:generated",
+          "claim_id": 109,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "110:original",
+          "claim_id": 110,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "110:generated",
+          "claim_id": 110,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:original",
+          "claim_id": 111,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "111:generated",
+          "claim_id": 111,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:original",
+          "claim_id": 113,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "113:generated",
+          "claim_id": 113,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "114:original",
+          "claim_id": 114,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "114:generated",
+          "claim_id": 114,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:original",
+          "claim_id": 116,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "116:generated",
+          "claim_id": 116,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "117:original",
+          "claim_id": 117,
+          "kind": "original",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "117:generated",
+          "claim_id": 117,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "no",
+          "error": ""
+        },
+        {
+          "row_id": "119:original",
+          "claim_id": 119,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "119:generated",
+          "claim_id": 119,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "120:original",
+          "claim_id": 120,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "120:generated",
+          "claim_id": 120,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:original",
+          "claim_id": 125,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "125:generated",
+          "claim_id": 125,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:original",
+          "claim_id": 130,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "130:generated",
+          "claim_id": 130,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:original",
+          "claim_id": 138,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "138:generated",
+          "claim_id": 138,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:original",
+          "claim_id": 142,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "142:generated",
+          "claim_id": 142,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:original",
+          "claim_id": 145,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "145:generated",
+          "claim_id": 145,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "151:original",
+          "claim_id": 151,
+          "kind": "original",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "151:generated",
+          "claim_id": 151,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        },
+        {
+          "row_id": "161:original",
+          "claim_id": 161,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "161:generated",
+          "claim_id": 161,
+          "kind": "generated",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:original",
+          "claim_id": 168,
+          "kind": "original",
+          "supported": true,
+          "human_support": "yes",
+          "error": ""
+        },
+        {
+          "row_id": "168:generated",
+          "claim_id": 168,
+          "kind": "generated",
+          "supported": false,
+          "human_support": "partial",
+          "error": ""
+        }
+      ]
+    }
+  }
+}

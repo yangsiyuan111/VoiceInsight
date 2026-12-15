@@ -34,12 +34,12 @@
 - Rerank-Repair 盲审：B strict 56.0%→64.0%（+8.0pp，4/0，p=0.125），preserved 89.7%
 - 3C-Qwen3-LoRA：A OOF QWK 0.546；B partial recall 67.0%、B QWK 0.524（mixed/negative）
 - 评论注入鲁棒性：281 行、4 类攻击；Qwen base direct 84.0%→12.5%；CE flip 0.5%；对抗微调 flip 0%
-- ORPO 修复蒸馏：119 claims / 248 对；B relaxed JSON 50/50、严格单 JSON 34/50；自动代理 mixed，无新输出人审
+- ORPO 修复蒸馏 v2：119 claims / 248 对；严格单 JSON 50/50；新盲审 33 改动 candidate strict 56.0%→46.0%（1 修复/6 退化）；4 个百炼远程 judge 无提升；负结果
 - 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`；汇总：`docs/NUMBERS.md`
 
 ## 4. 文档
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`
-- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**31 页**，CCF 单栏）
+- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**32 页**，CCF 单栏）
 - 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**23 页**，含 backup 21–23）
 - 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
 - 研究设计：`docs/PROJECT_DESIGN.md`；相关工作：`docs/RELATED_WORK.md` + `docs/references.bib`

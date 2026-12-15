@@ -65,12 +65,24 @@ def main() -> None:
     deliverables = ROOT / "docs/FINAL_DELIVERABLES.md"
     log = ROOT / "docs/EXPERIMENT_LOG.md"
     print("worklog exists:", worklog.exists(), "has ledger:", "## 4. 实验总账" in worklog.read_text(encoding="utf-8") if worklog.exists() else False)
-    print("deliverables current:", "31 页" in deliverables.read_text(encoding="utf-8") and "23 页" in deliverables.read_text(encoding="utf-8"))
+    print("deliverables current:", "32 页" in deliverables.read_text(encoding="utf-8") and "23 页" in deliverables.read_text(encoding="utf-8"))
     print("experiment log 12-15:", "## 2026-12-15" in log.read_text(encoding="utf-8"))
     print("numbers updated:", "最后更新：2026-12-15" in NUMBERS.read_text(encoding="utf-8"))
     text_files = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
     stale = [str(p.relative_to(ROOT)) for p in text_files if "67.1" in p.read_text(encoding="utf-8")]
     print("stale 67.1 in docs:", stale)
+    orpo_doc = (ROOT / "research/gpu_upgrade/docs/ORPO_REPAIR.md").read_text(encoding="utf-8")
+    print("orpo v2 audit json:", (ROOT / "results/gpu_upgrade/dpo_repair/orpo_audit_results.json").exists())
+    print("orpo v2 bailian json:", (ROOT / "results/gpu_upgrade/dpo_repair/orpo_bailian_panel.json").exists())
+    print("orpo v2 analysis:", (ROOT / "results/gpu_upgrade/dpo_repair/orpo_v2_analysis.json").exists())
+    print("orpo doc v2:", "v2：约束单 JSON 解码" in orpo_doc)
+    print("report orpo v2:", "56.0% 降到 46.0%" in md and "百炼独立 judge 面板" in md)
+    stale_orpo = []
+    for p in text_files:
+        t = p.read_text(encoding="utf-8")
+        if any(x in t for x in ["没有对 ORPO 新生成", "无新输出人审", "未做新的人审"]):
+            stale_orpo.append(str(p.relative_to(ROOT)))
+    print("stale ORPO no-audit statements:", stale_orpo)
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
         print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))

@@ -689,9 +689,9 @@ def main() -> None:
     title(s, "Backup：ORPO 单次修复（不讲）", kicker="Q&A backup")
     items = [
         ("设置", "119 claims（A 50 + remaining 69）/ 248 偏好对；B 50 全留出；Qwen3-8B QLoRA r=8；ORPO 1 epoch 8.3min"),
-        ("B 生成", "relaxed JSON 50/50；严格单 JSON 34/50；改动 34，guard 违规 2（weakening 0、strengthening 1）"),
-        ("人审候选排序", "已有 B 135 候选：strict yes & preserved vs 其他 21/31=67.7%；strict yes 16/27=59.3%"),
-        ("自动代理", "10 CE mean 0.794→0.812（Δ +0.018；11/12/27）；Qwen 58.0%→56.0%（3 提升/4 下降）"),
+        ("v2 生成", "stop@first JSON：严格单 JSON 50/50；改动 33，guard 通过 31 / 违规 2（weakening 0、strengthening 1）"),
+        ("新盲人审", "33 改动：strict 57.6%→42.4%（−15.2pp，1修复/6退化，p=0.125）；总体 56.0%→46.0%；preserved 97.0%"),
+        ("百炼 panel", "4 模型 strict acc 72–86%；支持率 38→38、70→72、46→44、58→56；均无提升；仅 10 CE +0.025"),
     ]
     for i, (head, body) in enumerate(items):
         y = 1.80 + i * 1.15
@@ -700,16 +700,17 @@ def main() -> None:
         text(s, body, 1.15, y + 0.38, 7.6, 0.50, size=11.2, color=GRAY)
     box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
     text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
-    text(s, "单次修复可蒸馏，\n但自动代理 mixed；\n没有新的人审，\n不宣称超过 Rerank-Repair。",
+    text(s, "格式修好了（50/50），\n但人审 strict 下降\n（56→46%，1修6退）；\n单次修复不能替代 Rerank。",
          9.15, 2.45, 3.2, 1.7, size=13.5, color=NAVY, bold=True, spacing=1.12)
     box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
-    text(s, "Q&A 用：先给 50/50 relaxed（严格 34/50）与偏好排序 67.7%，再给自动代理 mixed、无新的人审。",
+    text(s, "Q&A 用：先给 v2 严格单 JSON 50/50 与新盲审 56→46%（1/6，p=0.125），再给 4 个远程 judge 无提升、仅 CE 代理 +0.025。",
          1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
     footer(s, 23)
     notes(s, "这是备用页，不讲。ORPO 单次修复：119 claims（A 50 + remaining 69）/ 248 偏好对，B 50 全留出；Qwen3-8B 4-bit QLoRA + ORPO，"
-             "1 epoch 训练约 8.3 分钟。B 50 条 relaxed JSON 解析 50/50（严格单 JSON 34/50），改动 34、guard 违规 2；"
-             "已有 B 人审 135 候选上的偏好排序 strict yes & preserved vs 其他 21/31=67.7%；10 CE 自动代理 0.794→0.812（+0.018），"
-             "Qwen 自动代理 58.0%→56.0%（3 提升/4 下降）。没有新的人审，不能宣称超过 Rerank-Repair。")
+             "1 epoch 训练约 8.3 分钟。v2 加第一个完整 JSON 即停止后，B 50 条严格单 JSON 50/50；改动 33、guard 违规 2。"
+             "新盲人审 33 条改动候选：strict 57.6%→42.4%（−15.2pp；1 修复/6 退化，p=0.125），overall 56.0%→46.0%；preserved 97.0%。"
+             "百炼 4 模型远程 judge 面板均无支持率提升（38→38、70→72、46→44、58→56）；仅 10 CE 自动代理 +0.025 且与选择器同源。"
+             "结论：格式可行但内容负结果，不能替代 Rerank-Repair。")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)

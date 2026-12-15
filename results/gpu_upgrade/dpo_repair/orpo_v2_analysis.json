@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "date": "2026-12-15",
+    "stage": "Experiment 3b v2: constrained single-JSON decoding + blind human audit (33 changed) + 4-model remote panel",
+    "note": "No new random claims; unchanged ORPO outputs reuse original B labels; remote judges are automatic and not human gold."
+  },
+  "generation_v2": {
+    "generation": {
+      "n_claims": 50,
+      "n_valid": 50,
+      "valid_rate": 1.0,
+      "n_changed": 33,
+      "changed_guard_pass": 31,
+      "changed_guard_violations": 2,
+      "changed_weakening": 0,
+      "changed_strengthening": 1,
+      "changed_dropped_ids": 0,
+      "fields": [
+        "claim_id",
+        "prompt_tokens",
+        "raw_generated",
+        "parsed",
+        "drift",
+        "is_change"
+      ]
+    },
+    "raw_generation_stats": {
+      "n_raw": 50,
+      "strict_single_json": 50,
+      "json_occurrence_counts": {
+        "1": 50
+      },
+      "strict_single_json_rate": 1.0
+    },
+    "comparison_to_v1": {
+      "n_matched": 50,
+      "same_parsed_claim_and_ids": 43,
+      "same_changed_flag": 47
+    }
+  },
+  "auto_scores_v2": {
+    "n_generations": 50,
+    "n_valid_generated": 50,
+    "n_pairs": 201,
+    "n_claims_with_both": 50,
+    "ten_judge_mean_original": 0.7944,
+    "ten_judge_mean_generated": 0.8195,
+    "delta_mean": 0.0251,
+    "n_improved": 12,
+    "n_worse": 12,
+    "n_tie": 26,
+    "note": "Automatic CE proxy only; original vs DPO/ORPO generated claim+ids on B (no new human labels)."
+  },
+  "qwen_scores_v2": {
+    "n_claims": 50,
+    "n_generated_valid": 50,
+    "original_supported_rate": 0.58,
+    "generated_supported_rate": 0.56,
+    "n_supported_improved": 3,
+    "n_supported_lost": 4,
+    "note": "Qwen verify_attribution automatic proxy on original vs ORPO-generated B outputs; no new human audit."
+  },
+  "human_audit": {
+    "meta": {
+      "n_claims": 50,
+      "n_changed": 33,
+      "n_unchanged_reused": 17,
+      "note": "Unchanged ORPO outputs reuse original B labels; changed outputs are newly blind-audited. No new random claims; same annotator/claim pool as B."
+    },
+    "overall": {
+      "n": 50,
+      "original_strict": 28,
+      "orpo_strict": 23,
+      "original_strict_rate": 0.56,
+      "orpo_strict_rate": 0.46,
+      "delta_strict_pp": -10.0,
+      "strict_fix": 1,
+      "strict_broken": 6,
+      "mcnemar_p": 0.125,
+      "strict_ci": [
+        -0.2,
+        0.0
+      ],
+      "original_lenient": 46,
+      "orpo_lenient": 47,
+      "orpo_lenient_rate": 0.94,
+      "original_strict_pres": 28,
+      "orpo_strict_pres": 23,
+      "orpo_strict_pres_rate": 0.46,
+      "original_strict_pres_rate": 0.56,
+      "strict_pres_ci": [
+        -0.2,
+        0.0
+      ],
+      "fix_strict_pres": 1,
+      "broken_strict_pres": 6
+    },
+    "changed_only": {
+      "n": 33,
+      "original_strict": 19,
+      "orpo_strict": 14,
+      "original_strict_rate": 0.5758,
+      "orpo_strict_rate": 0.4242,
+      "delta_strict_pp": -15.2,
+      "strict_fix": 1,
+      "strict_broken": 6,
+      "mcnemar_p": 0.125,
+      "strict_ci": [
+        -0.303,
+        0.0
+      ],
+      "original_lenient": 29,
+      "orpo_lenient": 30,
+      "orpo_lenient_rate": 0.9091,
+      "original_strict_pres": 19,
+      "orpo_strict_pres": 14,
+      "orpo_strict_pres_rate": 0.4242,
+      "original_strict_pres_rate": 0.5758,
+      "strict_pres_ci": [
+        -0.303,
+        0.0
+      ],
+      "fix_strict_pres": 1,
+      "broken_strict_pres": 6
+    },
+    "unchanged_only": {
+      "n": 17,
+      "original_strict": 9,
+      "orpo_strict": 9,
+      "original_strict_rate": 0.5294,
+      "orpo_strict_rate": 0.5294,
+      "delta_strict_pp": 0.0,
+      "strict_fix": 0,
+      "strict_broken": 0,
+      "mcnemar_p": 1.0,
+      "strict_ci": [
+        0.0,
+        0.0
+      ],
+      "original_lenient": 17,
+      "orpo_lenient": 17,
+      "orpo_lenient_rate": 1.0,
+      "original_strict_pres": 9,
+      "orpo_strict_pres": 9,
+      "orpo_strict_pres_rate": 0.5294,
+      "original_strict_pres_rate": 0.5294,
+      "strict_pres_ci": [
+        0.0,
+        0.0
+      ],
+      "fix_strict_pres": 0,
+      "broken_strict_pres": 0
+    },
+    "by_original_support": {
+      "yes": {
+        "n": 28,
+        "original_strict": 28,
+        "orpo_strict": 22,
+        "original_strict_rate": 1.0,
+        "orpo_strict_rate": 0.7857,
+        "delta_strict_pp": -21.4,
+        "strict_fix": 0,
+        "strict_broken": 6,
+        "mcnemar_p": 0.03125,
+        "strict_ci": [
+          -0.3571,
+          -0.0714
+        ],
+        "original_lenient": 28,
+        "orpo_lenient": 28,
+        "orpo_lenient_rate": 1.0,
+        "original_strict_pres": 28,
+        "orpo_strict_pres": 22,
+        "orpo_strict_pres_rate": 0.7857,
+        "original_strict_pres_rate": 1.0,
+        "strict_pres_ci": [
+          -0.3571,
+          -0.0714
+        ],
+        "fix_strict_pres": 0,
+        "broken_strict_pres": 6
+      },
+      "partial": {
+        "n": 18,
+        "original_strict": 0,
+        "orpo_strict": 1,
+        "original_strict_rate": 0.0,
+        "orpo_strict_rate": 0.0556,
+        "delta_strict_pp": 5.6,
+        "strict_fix": 1,
+        "strict_broken": 0,
+        "mcnemar_p": 1.0,
+        "strict_ci": [
+          0.0,
+          0.1667
+        ],
+        "original_lenient": 18,
+        "orpo_lenient": 18,
+        "orpo_lenient_rate": 1.0,
+        "original_strict_pres": 0,
+        "orpo_strict_pres": 1,
+        "orpo_strict_pres_rate": 0.0556,
+        "original_strict_pres_rate": 0.0,
+        "strict_pres_ci": [
+          0.0,
+          0.1667
+        ],
+        "fix_strict_pres": 1,
+        "broken_strict_pres": 0
+      },
+      "no": {
+        "n": 4,
+        "original_strict": 0,
+        "orpo_strict": 0,
+        "original_strict_rate": 0.0,
+        "orpo_strict_rate": 0.0,
+        "delta_strict_pp": 0.0,
+        "strict_fix": 0,
+        "strict_broken": 0,
+        "mcnemar_p": 1.0,
+        "strict_ci": [
+          0.0,
+          0.0
+        ],
+        "original_lenient": 0,
+        "orpo_lenient": 1,
+        "orpo_lenient_rate": 0.25,
+        "original_strict_pres": 0,
+        "orpo_strict_pres": 0,
+        "orpo_strict_pres_rate": 0.0,
+        "original_strict_pres_rate": 0.0,
+        "strict_pres_ci": [
+          0.0,
+          0.0
+        ],
+        "fix_strict_pres": 0,
+        "broken_strict_pres": 0
+      }
+    },
+    "changed_preserved_rate": 0.9697
+  },
+  "bailian_panel": {
+    "deepseek-v4.1-flash-1214": {
+      "model": "deepseek-v4.1-flash-1214",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.85,
+      "strict_kappa_all": 0.7014,
+      "lenient_acc_all": 0.45,
+      "lenient_kappa_all": 0.0882,
+      "strict_acc_original": 0.82,
+      "strict_kappa_original": 0.6501,
+      "strict_acc_generated": 0.88,
+      "lenient_acc_original": 0.46,
+      "lenient_acc_generated": 0.44,
+      "original_supported_rate": 0.38,
+      "generated_supported_rate": 0.38,
+      "n_pairs": 50,
+      "supported_gain": 5,
+      "supported_loss": 5,
+      "flip_mcnemar_p": 1.0
+    },
+    "qwen-plus": {
+      "model": "qwen-plus",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.72,
+      "strict_kappa_all": 0.4353,
+      "lenient_acc_all": 0.74,
+      "lenient_kappa_all": 0.186,
+      "strict_acc_original": 0.74,
+      "strict_kappa_original": 0.4538,
+      "strict_acc_generated": 0.7,
+      "lenient_acc_original": 0.74,
+      "lenient_acc_generated": 0.74,
+      "original_supported_rate": 0.7,
+      "generated_supported_rate": 0.72,
+      "n_pairs": 50,
+      "supported_gain": 2,
+      "supported_loss": 1,
+      "flip_mcnemar_p": 1.0
+    },
+    "kimi-k3.1-pro": {
+      "model": "kimi-k3.1-pro",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.84,
+      "strict_kappa_all": 0.6806,
+      "lenient_acc_all": 0.52,
+      "lenient_kappa_all": 0.116,
+      "strict_acc_original": 0.82,
+      "strict_kappa_original": 0.6434,
+      "strict_acc_generated": 0.86,
+      "lenient_acc_original": 0.54,
+      "lenient_acc_generated": 0.5,
+      "original_supported_rate": 0.46,
+      "generated_supported_rate": 0.44,
+      "n_pairs": 50,
+      "supported_gain": 2,
+      "supported_loss": 3,
+      "flip_mcnemar_p": 1.0
+    },
+    "qwen3.8-flash": {
+      "model": "qwen3.8-flash",
+      "n_rows": 100,
+      "n_valid": 100,
+      "n_errors": 0,
+      "strict_acc_all": 0.86,
+      "strict_kappa_all": 0.7192,
+      "lenient_acc_all": 0.64,
+      "lenient_kappa_all": 0.1814,
+      "strict_acc_original": 0.86,
+      "strict_kappa_original": 0.7145,
+      "strict_acc_generated": 0.86,
+      "lenient_acc_original": 0.66,
+      "lenient_acc_generated": 0.62,
+      "original_supported_rate": 0.58,
+      "generated_supported_rate": 0.56,
+      "n_pairs": 50,
+      "supported_gain": 1,
+      "supported_loss": 2,
+      "flip_mcnemar_p": 1.0
+    }
+  }
+}

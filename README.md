@@ -48,11 +48,11 @@
 
 - **3C-Qwen3-LoRA（序数 partial-aware 8B judge）**：4-bit QLoRA 在 4k 合成对 + A 250 行训练，A OOF QWK 0.546（3C 0.501）、B partial recall 67.0%（最高）但 B QWK 0.524 未超 3C、strict 显著低于 Qwen；mixed/negative，不能替代 Qwen strict；详见 `research/gpu_upgrade/docs/LORA_JUDGE.md`。
 - **评论注入鲁棒性**：281 行 label-preserving 注入攻击下，Qwen base clean 84.0%→direct 12.5%（flip 85.2%）；hardened direct 54.4%；CE 10-judge mean 74.4%→74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%；详见 `research/gpu_upgrade/docs/INJECTION_ROBUST.md`。
-- **ORPO 单次修复蒸馏**：119 claims / 248 对，B 50 留出；relaxed JSON 50/50，严格单 JSON 34/50，改动 34，guard 违规 2；已有 B 候选偏好排序 67.7%/59.3%；自动代理 mixed（10 CE +0.018；Qwen 58→56%），无新的人审、不能宣称超过 Rerank-Repair；详见 `research/gpu_upgrade/docs/ORPO_REPAIR.md`。
+- **ORPO 单次修复蒸馏（v2 + 新盲人审）**：119 claims / 248 对，B 50 留出；v2 约束单 JSON 后严格单 JSON 50/50，改动 33、guard 违规 2；新盲审 33 条改动候选显示 human strict 56.0%→46.0%（−10.0pp；1 修复/6 退化），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板也无提升，仅 10 CE 自动代理 +0.025（与选择器同源）；属负结果，不能替代 Rerank-Repair；详见 `research/gpu_upgrade/docs/ORPO_REPAIR.md`。
 
 ## 课程报告与演示材料（当前版）
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，31 页）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，32 页）
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（23 页，含 backup 21–23）
 - 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`

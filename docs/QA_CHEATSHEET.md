@@ -109,7 +109,7 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 ## 22. ORPO 单次修复效果怎么样？
 
-我们用 QLoRA+ORPO 把 Rerank-Repair 的 248 个偏好对（A 50 + remaining 69，B 50 留出）蒸馏成单次生成策略，训练 1 epoch 约 8.3 分钟。B 上 50 条 relaxed JSON 解析 50/50（100%），但严格单 JSON 只有 34/50（贪心重复 16 条）；改动 34，guard 违规 2。已有 B 人审 135 个候选上策略偏好排序 strict yes & preserved vs 其他 21/31=67.7%；10 CE 自动代理原→生成 0.794→0.812（+0.018，11 改善/12 变差/27 持平）；Qwen 自动代理 58.0%→56.0%（3 提升/4 下降）。没有对 ORPO 新生成做新的人审，所以不能声称超过 Rerank-Repair 的 strict 56→64%；这只是 proof-of-concept，自动代理 mixed。
+初版 v1 有 16/50 贪心重复 JSON；v2 加“第一个完整 JSON 即停止”后严格单 JSON 50/50（100%），改动 33、guard 违规 2。我们对 33 条改动候选做了新盲人审（17 条未改动复用 B 原标签）：overall human strict 从 56.0% 降到 46.0%（−10.0pp；1 修复/6 退化；McNemar p=0.125，CI [−20.0,0.0]pp），strict&preserved 同为 46.0%，改动子集 strict 57.6%→42.4%（−15.2pp），preserved 32/33=97.0%；原 strict yes 28 条中 6 条被破坏（p=0.031）。4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）也均无支持率提升；仅 10 CE 自动代理 v2 +0.025，且与选择器同源。结论：**格式修好了，但内容盲审为负，单次 ORPO 不能替代 Rerank-Repair**；盲审是同一批 B claim/同一标注者，仍是小样本。
 
 ---
 
@@ -130,4 +130,4 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 - “Rerank-Repair 修好了 human no”——原 human no 4 条是 0/4；修复只来自原 human partial。
 - “3C-Qwen3-LoRA 全面超过 Qwen/3C / 是 SOTA”——B strict 显著低于 Qwen；vs 3C 全部 CI 跨 0；只是 B partial recall 最高、A OOF QWK 提升，整体 mixed/negative。
 - “Qwen judge 在评论注入下可靠 / hardened 已解决”——base direct 12.5%，hardened direct 54.4%；只是 CE/对抗微调 flip≈0。
-- “ORPO 单次修复超过 Rerank-Repair / 人审验证有效”——没有对 ORPO 新生成做人审；自动代理 mixed（10 CE +0.018，Qwen 58→56%）。
+- “ORPO 单次修复超过 Rerank-Repair / 人审验证有效”——新盲人审 strict 反而下降（56→46%，1 修复/6 退化）；4 个远程 judge 无提升；仅 10 CE 自动代理 +0.025 且与选择器同源。
