@@ -109,7 +109,7 @@ def main() -> None:
         "3C-Qwen3-LoRA 为 2 seeds 概率平均。",
         "",
         "**结果与定位（mixed / negative）**：3C-Qwen3-LoRA 在 A OOF 上把 QWK 从 3C 的 0.5007 提到 0.5461、"
-        "lenient κ 从 0.4044 提到 0.6348、partial recall 从 46.4% 提到 50.9%；在 B 外部，partial recall 67.1% 是现有 judge 最高"
+        "lenient κ 从 0.4044 提到 0.6348、partial recall 从 46.4% 提到 50.9%；在 B 外部，partial recall 67.0% 是现有 judge 最高"
         "（3C 60.2%），strict κ 0.3410 也略高于 3C 的 0.3040。但它在 B 上的 QWK 0.5236 没有超过 3C（0.5342）或 checklist 主模型（0.6407），"
         "lenient κ 0.5621 低于 3C 的 0.6708；与 3C 的 claim-level paired bootstrap 差值均跨 0（ΔQWK −0.011，95% CI [−0.155, +0.144]；"
         "Δstrict +0.037，[−0.189, +0.255]；Δlenient −0.109，[−0.384, +0.174]）；相对 Qwen binary，strict 显著更差"
@@ -206,7 +206,7 @@ def main() -> None:
     abs_anchor = "\n\n**关键词**：方面级情感分析；大语言模型；验证智能体；证据归因；客户之声"
     abs_add = (
         "进一步把 GPU 用于三个深度实验（7.12）：（1）用 4-bit QLoRA 在 4,000 条合成对 + 250 条 A 人审上训练 CORAL 序数 partial-aware 8B judge"
-        "（3C-Qwen3-LoRA，2 seeds，5-fold claim-level OOF，B 外部）：A OOF QWK 0.546（3C 0.501），B partial recall 67.1%（最高）、"
+        "（3C-Qwen3-LoRA，2 seeds，5-fold claim-level OOF，B 外部）：A OOF QWK 0.546（3C 0.501），B partial recall 67.0%（最高）、"
         "strict κ 0.341，但 B QWK 0.524 / lenient κ 0.562 未超过 3C，strict 显著低于 Qwen（Δ −0.260，95% CI [−0.486,−0.025]），是 mixed/negative result；"
         "（2）在 281 条有引用人审行上做 label-preserving 评论注入压力测试：Qwen base clean 84.0%，direct 攻击降到 12.5%（clean-correct flip 85.2%）；"
         "hardened prompt clean 89.0% 但 direct 仍为 54.4%；10 个 CE 均值 clean 74.4%→攻击均值 74.1%（flip 0.5%），对抗微调 BERT/RoBERTa 的 flip=0%，"
@@ -218,7 +218,7 @@ def main() -> None:
 
     # Conclusion addition.
     concl_add = (
-        "进一步做三个 GPU 深度实验（7.12）：3C-Qwen3-LoRA 在 A OOF QWK 0.546（3C 0.501）、B partial recall 67.1%（最高），"
+        "进一步做三个 GPU 深度实验（7.12）：3C-Qwen3-LoRA 在 A OOF QWK 0.546（3C 0.501）、B partial recall 67.0%（最高），"
         "但 B QWK 0.524 未超 3C、strict 显著低于 Qwen（Δ −0.260），是 mixed/negative；评论注入下 Qwen base clean 84.0%→direct 12.5%、"
         "hardened 仅 54.4%，而 CE/对抗微调 flip <1%→0，提示不可信评论文本必须与 judge 指令隔离；"
         "ORPO 单次修复能生成合法 JSON（50/50 relaxed，34/50 strict single JSON）但自动代理 mixed（10 CE +0.018；Qwen 58→56%），"
@@ -229,7 +229,7 @@ def main() -> None:
     # Limitations bullets.
     lim_anchor = "- 验证器与抽取器同源（Qwen3-8B），可能存在同源偏好；跨模型 judge 是对此的补充，但不能完全替代人判。"
     lim_add = (
-        "- 3C-Qwen3-LoRA（7.12.1）只用 4k 合成对 + A 250 行训练，B QWK 0.524 未超 3C 0.534、strict 显著低于 Qwen；partial recall 67.1% 最高但整体是 mixed/negative；未用全量 12.8k 合成对或更大 LoRA 搜索。\n"
+        "- 3C-Qwen3-LoRA（7.12.1）只用 4k 合成对 + A 250 行训练，B QWK 0.524 未超 3C 0.534、strict 显著低于 Qwen；partial recall 67.0% 最高但整体是 mixed/negative；未用全量 12.8k 合成对或更大 LoRA 搜索。\n"
         "- 评论注入（7.12.2）是 281 行、4 类模板化攻击、只改第一条引用、CE 取 max 的受控压力测试，不代表真实评论攻击 prevalence；"
         "hardened prompt 仍不充分，且 CE 绝对 clean 准确率（74–76%）低于 Qwen base（84%）。\n"
         "- ORPO 单次修复（7.12.3）没有对新生成输出做新的人审；B 50 条、248 偏好对、1 epoch、贪心重复 JSON 16/50；自动代理 mixed，"
@@ -305,7 +305,7 @@ def main() -> None:
             "## 20. 你们训练了 8B judge 吗？效果如何？\n\n"
             "训练了。用 4-bit QLoRA 在 Qwen3-8B 上做 3-class 序数 partial-aware judge：4,000 合成 pair 预训练 + A 的 250 行 CORAL 微调，"
             "A 做 claim-level 5-fold OOF、B 50 个新 claim 外部测试（2 seeds）。A OOF QWK 0.546（3C 0.501）、lenient κ 0.635（3C 0.404）、"
-            "partial recall 50.9%；B 外部 partial recall 67.1%（最高，3C 60.2%）、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、"
+            "partial recall 50.9%；B 外部 partial recall 67.0%（最高，3C 60.2%）、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、"
             "lenient κ 0.562 低于 3C 0.671；相对 Qwen strict 显著更差（Δ −0.260，95% CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。"
             "结论：**mixed/negative**；它是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。\n\n"
         )
@@ -343,7 +343,7 @@ def main() -> None:
     if "3C-Qwen3-LoRA" not in rd:
         rb = (
             "- **3C-Qwen3-LoRA（序数 partial-aware 8B judge）**：4-bit QLoRA 在 4k 合成对 + A 250 行训练，"
-            "A OOF QWK 0.546（3C 0.501）、B partial recall 67.1%（最高）但 B QWK 0.524 未超 3C、strict 显著低于 Qwen；"
+            "A OOF QWK 0.546（3C 0.501）、B partial recall 67.0%（最高）但 B QWK 0.524 未超 3C、strict 显著低于 Qwen；"
             "mixed/negative，不能替代 Qwen strict；详见 `research/gpu_upgrade/docs/LORA_JUDGE.md`。\n"
             "- **评论注入鲁棒性**：281 行 label-preserving 注入攻击下，Qwen base clean 84.0%→direct 12.5%（flip 85.2%）；"
             "hardened direct 54.4%；CE 10-judge mean 74.4%→74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%；"
@@ -361,7 +361,7 @@ def main() -> None:
         add = (
             "\n## 备用（不讲）：如果老师问 3C-Qwen3-LoRA\n\n"
             "Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class（no/partial/yes）：4k 合成对预训练 + A 250 行人审微调，5-fold claim-level OOF，B 外部。"
-            "A OOF QWK 0.546（3C 0.501），B partial recall 67.1% 最高（3C 60.2%）、strict κ 0.341；但 B QWK 0.524 低于 3C 0.534、"
+            "A OOF QWK 0.546（3C 0.501），B partial recall 67.0% 最高（3C 60.2%）、strict κ 0.341；但 B QWK 0.524 低于 3C 0.534、"
             "lenient κ 0.562 低于 3C 0.671，strict 显著低于 Qwen（Δ −0.260，CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。"
             "一句话：**mixed/negative，只是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。**\n\n"
             "## 备用（不讲）：如果老师问评论注入\n\n"
@@ -382,7 +382,7 @@ def main() -> None:
     if "第 21 页是" not in rh and anchor in rh:
         extra = (
             "第 21 页是 **3C-Qwen3-LoRA backup**，不讲；如果老师问训练 judge，按第 21 页回答：A OOF QWK 0.546（3C 0.501）、"
-            "B partial 67.1% 最高，但 B QWK 0.524 未超 3C、strict 显著低于 Qwen，mixed/negative。"
+            "B partial 67.0% 最高，但 B QWK 0.524 未超 3C、strict 显著低于 Qwen，mixed/negative。"
             "第 22 页是 **评论注入鲁棒性 backup**，不讲；如果老师问 prompt injection，按第 22 页回答：Qwen base clean 84.0%→direct 12.5%，"
             "hardened direct 54.4%，CE 10-judge flip 0.5%、对抗微调 flip 0%，受控 stress test。"
             "第 23 页是 **ORPO 单次修复 backup**，不讲；如果老师问修复蒸馏，按第 23 页回答：B relaxed JSON 50/50（严格单 JSON 34/50），"

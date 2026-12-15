@@ -636,7 +636,7 @@ def main() -> None:
     items = [
         ("设置", "Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class；4k 合成对 + A 250 行；A 5-fold OOF，B 外部 250 行"),
         ("A OOF", "QWK 0.546（3C 0.501）；lenient κ 0.635（3C 0.404）；partial recall 50.9%"),
-        ("B 外部", "partial 67.1% 最高（3C 60.2%）、strict κ 0.341；但 QWK 0.524 < 3C 0.534、lenient 0.562 < 3C 0.671"),
+        ("B 外部", "partial 67.0% 最高（3C 60.2%）、strict κ 0.341；但 QWK 0.524 < 3C 0.534、lenient 0.562 < 3C 0.671"),
         ("negative", "strict 显著低于 Qwen（Δ −0.260，95% CI [−0.486,−0.025]）；vs 3C 全部 CI 跨 0"),
     ]
     for i, (head, body) in enumerate(items):
@@ -649,12 +649,12 @@ def main() -> None:
     text(s, "最高 partial 召回的 8B judge；\nmixed/negative，\n不能替代 Qwen strict，不宣称 SOTA。",
          9.15, 2.45, 3.2, 1.7, size=14.5, color=NAVY, bold=True, spacing=1.15)
     box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
-    text(s, "Q&A 用：先给 A OOF 0.546 与 B partial 67.1%，再给 vs 3C CI 全跨 0、strict 显著低于 Qwen。",
+    text(s, "Q&A 用：先给 A OOF 0.546 与 B partial 67.0%，再给 vs 3C CI 全跨 0、strict 显著低于 Qwen。",
          1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
     footer(s, 21)
     notes(s, "这是备用页，不讲。3C-Qwen3-LoRA：Qwen3-8B 4-bit QLoRA + CORAL 序数三分类；4k 合成对预训练 + A 250 行人审微调，"
              "2 seeds、A claim-level 5-fold OOF、B 外部 250 行。A OOF QWK 0.546（3C 0.501）、lenient κ 0.635、partial 50.9%；"
-             "B 外部 partial 67.1% 最高、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、lenient 0.562 低于 3C 0.671，"
+             "B 外部 partial 67.0% 最高、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、lenient 0.562 低于 3C 0.671，"
              "相对 Qwen strict 显著更差（Δ −0.260，95% CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。是 mixed/negative，不宣称 SOTA。")
 
     # 22 — backup: prompt injection robustness (not presented)

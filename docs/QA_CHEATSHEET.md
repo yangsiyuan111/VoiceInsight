@@ -101,7 +101,7 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 ## 20. 你们训练了 8B judge 吗？效果如何？
 
-训练了。用 4-bit QLoRA 在 Qwen3-8B 上做 3-class 序数 partial-aware judge：4,000 合成 pair 预训练 + A 的 250 行 CORAL 微调，A 做 claim-level 5-fold OOF、B 50 个新 claim 外部测试（2 seeds）。A OOF QWK 0.546（3C 0.501）、lenient κ 0.635（3C 0.404）、partial recall 50.9%；B 外部 partial recall 67.1%（最高，3C 60.2%）、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、lenient κ 0.562 低于 3C 0.671；相对 Qwen strict 显著更差（Δ −0.260，95% CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。结论：**mixed/negative**；它是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。
+训练了。用 4-bit QLoRA 在 Qwen3-8B 上做 3-class 序数 partial-aware judge：4,000 合成 pair 预训练 + A 的 250 行 CORAL 微调，A 做 claim-level 5-fold OOF、B 50 个新 claim 外部测试（2 seeds）。A OOF QWK 0.546（3C 0.501）、lenient κ 0.635（3C 0.404）、partial recall 50.9%；B 外部 partial recall 67.0%（最高，3C 60.2%）、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、lenient κ 0.562 低于 3C 0.671；相对 Qwen strict 显著更差（Δ −0.260，95% CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。结论：**mixed/negative**；它是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。
 
 ## 21. 评论里塞指令会骗过 judge 吗？你们怎么防？
 

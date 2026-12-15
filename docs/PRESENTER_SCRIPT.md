@@ -167,7 +167,7 @@ C 用 A 的 50 条人审真实 pairs 训练二分类 CE，B 外部测试：stric
 
 ## 备用（不讲）：如果老师问 3C-Qwen3-LoRA
 
-Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class（no/partial/yes）：4k 合成对预训练 + A 250 行人审微调，5-fold claim-level OOF，B 外部。A OOF QWK 0.546（3C 0.501），B partial recall 67.1% 最高（3C 60.2%）、strict κ 0.341；但 B QWK 0.524 低于 3C 0.534、lenient κ 0.562 低于 3C 0.671，strict 显著低于 Qwen（Δ −0.260，CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。一句话：**mixed/negative，只是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。**
+Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class（no/partial/yes）：4k 合成对预训练 + A 250 行人审微调，5-fold claim-level OOF，B 外部。A OOF QWK 0.546（3C 0.501），B partial recall 67.0% 最高（3C 60.2%）、strict κ 0.341；但 B QWK 0.524 低于 3C 0.534、lenient κ 0.562 低于 3C 0.671，strict 显著低于 Qwen（Δ −0.260，CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。一句话：**mixed/negative，只是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。**
 
 ## 备用（不讲）：如果老师问评论注入
 

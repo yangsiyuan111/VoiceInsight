@@ -1,50 +1,60 @@
-# 最终交付清单（持续更新）
+# 技术交付清单（持续更新）
+
+> 更新时间：2026-12-15。完整工作台账见 [`PROJECT_WORKLOG.md`](PROJECT_WORKLOG.md)；数字真源见 [`NUMBERS.md`](NUMBERS.md)。
 
 ## 1. 代码与系统
 - `src/absa/`：taxonomy、抽取、验证（宽松/严格）、修复流水线
 - `src/report/`：聚合、报告生成、claim 核验、claim 修复
 - `src/eval/`：分类指标、bootstrap、McNemar、ABSA 指标
-- `src/llm/`：本地 vLLM 客户端（SQLite 缓存、并发）
-- `scripts/01–20`：数据构建、ASAP 准备、训练、抽取、评测、报告、统计、图表
-- `app/streamlit_app.py`：演示系统（已通过无头渲染测试）
+- `src/llm/`：本地 vLLM 客户端（SQLite 缓存、并发、JSON 解析）
+- `scripts/01–125`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查
+- `app/streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准）
 - `README.md`、`requirements.txt`、`.gitignore`
 
 ## 2. 数据
-- ASAP 4,940 条人工标注测试集（Apache 2.0，已引用）
-- online_shopping_10_cats 62,774 条（冻结划分）
-- ChnSentiCorp 12,000 条（备用）
+- ASAP：4,940 条人工标注测试集（Apache 2.0，已引用），18 类、28,362 条方面-极性标签
+- online_shopping_10_cats：清洗后 62,774 条，划分 43,876 / 9,402 / 9,403（seed=42）
+- ChnSentiCorp：12,000 条（备用，未进入主实验）
+- 报告样本：9 品类、882 条评论、36 份报告、317 条 claims（169 条有引用）
+- 合成 VoC：4,468 条评论 → 450 报告 → 18,446 条 claim-review 对
+- 人审：A 50 claims/250 判断、B 50 claims/250 判断、合并 100/500；Rerank 盲审 85 个改动候选
 - 来源、MD5、许可：`docs/DATA_PROVENANCE.md`
 
-## 3. 实验
+## 3. 实验（全部已完成）
 - 文档级情感：BERT 0.9420 / TF-IDF 0.9336 / Qwen3-8B zero-shot 0.8847 / few-shot 0.8827
-- ASAP 方面级：single_pass / verify_only / evidence_only / full（4,940 条）
-- 验证器敏感性：lenient vs strict（500 条）
-- 报告忠实性：2×2（未验证/已验证 × 无引用/有引用），9 品类 882 条，36 份报告、317 条 claims
-- claim 级核验+修复：未验证 70.2%→78.6%（p=0.0156）；验证 75.3%→78.8%（p=0.375）；合并 169 条 11 修复/1 退化（p=0.0063）
-- 验证器决策分析（拒绝精确率、错误召回率）
-- 结果文件：`results/*.json`、`*.jsonl`；汇总：`docs/RESULTS.md`
+- ASAP 方面级：single_pass / verify_only / evidence_only / full（4,940 条）；strict 子集 500 条
+- 报告忠实性 2×2：9 品类 882 条；claim 修复合并 169 条 11 修复 / 1 退化（p=0.0063）
+- Faithful Repair 因果分解：18,446 对训练 BERT/RoBERTa CE；169 条 claim 的三臂干预；+7–8pp 主要来自改写
+- CRA pilot：169 × 5 版本，3 judge；人审 A；证据 break vs 措辞 break
+- Judge 稳健性：10 个 cross-encoder + 3 集成
+- 3C partial-aware judge：A OOF QWK 0.501；B 外部 QWK 0.534
+- 人审 B + 合并 100 条：Qwen-strict κ=0.519、RoBERTa-lenient κ=0.399
+- C 真实硬负样本 verifier：strict κ 0.127–0.152，lenient 最好 0.508（mixed）
+- Checklist + 自一致性 + 多视图校准：主模型 B QWK 0.641；simple fusion B 0.728 但 A OOF 0.468
+- Rerank-Repair 盲审：B strict 56.0%→64.0%（+8.0pp，4/0，p=0.125），preserved 89.7%
+- 3C-Qwen3-LoRA：A OOF QWK 0.546；B partial recall 67.0%、B QWK 0.524（mixed/negative）
+- 评论注入鲁棒性：281 行、4 类攻击；Qwen base direct 84.0%→12.5%；CE flip 0.5%；对抗微调 flip 0%
+- ORPO 修复蒸馏：119 claims / 248 对；B relaxed JSON 50/50、严格单 JSON 34/50；自动代理 mixed，无新输出人审
+- 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`；汇总：`docs/NUMBERS.md`
 
 ## 4. 文档
-- `docs/REPORT_DRAFT.md`：期末报告初稿（含完整结果表，待最终数字）
-- `docs/RELATED_WORK.md` + `docs/references.bib`：相关工作
-- `docs/PROJECT_DESIGN.md`：研究设计
-- `docs/VERIFIER_ANALYSIS.md`：验证器行为与强度分析
-- `docs/REPORT_STATS.md`：Wilson 置信区间
-- `docs/ASAP_ERROR_ANALYSIS.md`：错误分析
-- `docs/PRESENTATION_DATA_PACK.md`：答辩数据包与话术
-- `docs/EXPERIMENT_LOG.md`：实验日志（含 bug 修复记录）
-- `docs/figures/`：4 张图
+- 完整工作总览：`docs/PROJECT_WORKLOG.md`
+- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**31 页**，CCF 单栏）
+- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**23 页**，含 backup 21–23）
+- 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
+- 研究设计：`docs/PROJECT_DESIGN.md`；相关工作：`docs/RELATED_WORK.md` + `docs/references.bib`
+- 基础分析：`docs/VERIFIER_ANALYSIS.md`、`docs/ASAP_ERROR_ANALYSIS.md`、`docs/REPORT_STATS.md`、`docs/RESULTS.md`、`docs/FAITHFUL_REPAIR.md`
+- GPU 专题：`research/gpu_upgrade/docs/`（10 个主题文档）
+- CRA 专题：`research/cra_pilot/CRA_PILOT.md`、`research/cra_pilot/docs/`
+- 实验日志：`docs/EXPERIMENT_LOG.md`
+- 图表：`docs/figures/`（11 个 PNG）
 
 ## 5. 演示
-- 服务器 Streamlit：`127.0.0.1:8501`
-- 本地隧道：`ssh -L 8501:127.0.0.1:8501 jsjb@<server-host>`
-- 页面：数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / ASAP 结果
+- 服务器 Streamlit：`127.0.0.1:8501`（本地可用 SSH 隧道访问）
+- 页面：数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准
+- 备份演示：`docs/demo_backup.gif`
 
-## 6. 待完成
-- BERT CPU 微调已完成：test Macro-F1 0.9420（2k 子集 0.9408）
-- Git 提交已完成；GitHub 推送需用户确认仓库名与可见性
-- docx/pdf 已导出到本地：docs/report.docx、docs/report.pdf（基于报告草稿，课程模板到手后可重排）
-- 课程报告模板（如有）到手后按模板重排
-
-## 7. 复现
-见 `README.md`；所有 LLM 调用走本地 vLLM，无外部 API 费用；缓存位于 `data/cache/llm_cache.sqlite3`。
+## 6. 复现
+- 见 `README.md` 与 `docs/PROJECT_WORKLOG.md` 第 7 节；
+- 所有 LLM 调用走本地 vLLM Qwen3-8B，无外部 API 费用；缓存位于 `data/cache/llm_cache.sqlite3`；
+- 一致性检查：`python scripts/87_check_project.py`。

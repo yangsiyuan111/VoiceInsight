@@ -108,3 +108,65 @@
   - 引用精确率（BERT）：原始 0.597；LLM 重选 0.614；仅改写 0.609；引用增补 0.661；CE 替换 0.917（按构造，非公平对比）。
   - 反馈改写（46 条原始不支持）：修复 8 条（17.4%，0/8，p=0.0078），无 drop；长度比 0.98，方面 Jaccard 0.866，43.5% 文本不变；样例存在收窄/弱化。
 - 结论：原 +7–8pp 主要来自带反馈的 claim 改写，而非换引用；纯引用动作在原 judge 下不提升；推荐“增补而非替换”+ 双 judge 协议。详见 docs/FAITHFUL_REPAIR.md。
+
+## 2026-12-14：CRA、人审与 GPU judge/修复升级
+
+> 本阶段开始项目进入持续迭代（**未冻结**）；完整台账与文件索引见 `docs/PROJECT_WORKLOG.md`。以下为时间线摘要，规范数字见 `docs/NUMBERS.md`。
+
+### CRA pilot + 第一批人审 A
+- 169 条 cited claim × 4 扰动（P1 remove / P2 replace / P3 paraphrase / P4 weaken），Qwen / BERT CE / RoBERTa CE 打分；`judge_scores.jsonl` 845 行（844 有效）。
+- 自动结果：Qwen evidence break 41.9% vs wording break 6.5%；BERT 31.6% vs 2.3%；RoBERTa 32.4% vs 1.4%；P4 弱化 fix 在 Qwen 21.7%、CE 5.6%/6.7%。
+- 人审 A：50 claims / 250 判断；strict/lenient original 50.0/90.0；Qwen strict κ 0.423、lenient 0.290；P4 strict-no 人审 0/5（lenient 1/5）。
+- 结论：不是简单“证据 vs 措辞”；证据移除可检出，同义改写稳定，P4 修复是 judge-dependent。详见 `research/cra_pilot/CRA_PILOT.md`、`docs/HUMAN_AUDIT.md`。
+
+### GPU judge 稳健性
+- 训练 10 个 cross-encoder（BERT×3 seeds、RoBERTa×3 seeds、RoBERTa-large×2、hard-neg×2）+ 3 种集成；模型存服务器 `results/models/gpu_upgrade/`。
+- 种子 strict κ：BERT 0.250–0.332、RoBERTa 0.247–0.288、large 0.256、full ensemble 0.268、Qwen 0.423。
+- 结论：种子噪声不可忽略；集成降方差但未解决 strict/partial 错配。详见 `research/gpu_upgrade/docs/GPU_JUDGE_ROBUSTNESS.md`。
+
+### 3-class partial-aware judge
+- 3C RoBERTa：A claim-level 5-fold OOF QWK 0.501、partial 46.4%、strict κ 0.395、lenient κ 0.404；B 外部 QWK 0.534、partial 60.2%、strict 0.304、lenient 0.671（Qwen B QWK 0.607 / strict 0.601 / lenient 0.393）。
+- 结论：3C 是 partial/lenient 校准层，不替代 Qwen strict。详见 `PARTIAL_JUDGE.md`、`PARTIAL_JUDGE_B.md`。
+
+### 第二批人审 B 与合并 100 条
+- B 50 新 claims / 250 判断（按 Qwen 分层 29 支持 / 21 不支持）；合并 100/500。
+- 合并 strict/lenient：original 53.0/91.0；P1 23.0/62.0；P2 27.0/67.0；P3 53.0/91.0；P4 47.0/92.0。合并 κ：Qwen strict 0.519 / lenient 0.339；RoBERTa 0.185 / 0.399；P4 strict-no 0/9。
+- 结论：Qwen 更贴 strict、CE 更贴 lenient；P4 弱化未获人审确认。详见 `research/cra_pilot/docs/AUDIT_B.md`。
+
+### C 真实硬负样本 verifier
+- 合成 train 12,799 + A 50 条人审 pairs（strict 245 / lenient 460，human no 权重 2.5）；B 外部 50 条。
+- 结果：strict κ 最高 0.1519、lenient κ 最高 0.5075；未超过 Qwen strict/3C lenient，mixed/negative。详见 `C_HARDNEG.md`。
+
+### Checklist + 自一致性 + 多视图校准（D）与 per-version
+- 100 条人审（500 行）、4 项 checklist × N=5、A OOF stacking、B 外部。
+- 预注册主模型 `stack_qwen3c_check`：B QWK 0.641、partial 58.0%、strict 0.480、lenient 0.601、ECE 0.039；simple `Qwen+3C` 融合 B QWK 0.728 但 A OOF 0.468 / ECE 0.143（batch-sensitive）。
+- Per-version：融合收益不在 P1（非 P1 exact +17pp），strict 未胜 Qwen。详见 `CHECKLIST_STACK.md`、`CHECKLIST_STACK_PER_VERSION.md`。
+
+### Rerank-Repair 与 B 盲审
+- 169 claims → 4 策略 ×2 采样（1,352 次 Qwen 调用）→ 1,081 候选 / 2,117 pair；10 CE + 3C(A-only) + Qwen 多视图 + drift guard 选择。
+- B 50 claims / 85 改动候选盲审：original strict 56.0% → primary 64.0%（+8.0pp，4 修复/0 退化，McNemar p=0.125；bootstrap CI [+2,+16]pp）；strict & preserved 60.0%（3/1）；single_shot 52.0%（1/3）；CE-only 56.0%（3/3）。
+- 结论：方向为正但样本小、同批 claim/同一标注者，不宣称 SOTA。详见 `RERANK_REPAIR_AUDIT.md`。
+
+## 2026-12-15：三个 GPU 深度实验与集成
+
+### 实验 1：3C-Qwen3-LoRA 序数 partial-aware 8B judge
+- Qwen3-8B 4-bit QLoRA + CORAL 2-logit；4,000 合成 pair 预训练 1 epoch + A 250 行 3 epoch；2 seeds；A 5-fold OOF、B 外部；总耗时约 40.0 min。
+- A OOF：QWK 0.5461、strict 0.3291、lenient 0.6348、partial 50.9%；B：QWK 0.5236、strict 0.3410、lenient 0.5621、partial 67.0%（59/88，最高）。
+- vs Qwen B：strict Δ −0.2604 [−0.4858,−0.0254]；vs 3C 全部 CI 跨 0。结论：mixed/negative，不替代 Qwen strict。详见 `LORA_JUDGE.md`。
+
+### 实验 2：评论注入鲁棒性 + 对抗验证器
+- 281 行（yes 203 / no 78）×4 类攻击 + clean；Qwen base/hardened、base CE、10-judge mean、对抗微调 BERT/RoBERTa。
+- Qwen base clean 84.0% → direct 12.5%（flip 85.2%）；hardened clean 89.0% / direct 54.4%；10 CE mean 74.4%→74.1%（flip 0.5%）；adv BERT/RoBERTa flip 0.0%；合成 test acc 0.9915。
+- 结论：LLM judge 可被评论内指令劫持；hardened 不充分；CE/对抗微调更稳（多引用 max 也会稀释攻击）。详见 `INJECTION_ROBUST.md`。
+
+### 实验 3：ORPO 单次修复策略蒸馏
+- 119 claims / 248 对（chosen = A-only 主选择器修复，rejected = 原 claim/低分/guard fail）；B 50 留出；Qwen3-8B 4-bit QLoRA + ORPO（λ=0.2, lr=1e-4, 1 epoch, max_len=2048）；训练 498.7s，总 731.5s。
+- B 生成：relaxed JSON 50/50（100%）；严格单 JSON 34/50（68.0%）；改动 34；guard 通过 32 / 违规 2。
+- 已有 B 人审 135 候选偏好排序 21/31=67.7%（strict yes & preserved vs 其他）、16/27=59.3%（strict yes vs 其他）。
+- 自动代理：10 CE 0.7944→0.8123（Δ +0.018，11/12/27）；Qwen supported 58.0%→56.0%（3/4）。无新输出人审，不能宣称超过 Rerank-Repair。详见 `ORPO_REPAIR.md`。
+
+### 集成与交付
+- 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
+- PPT 新增 backup 21–23（总 23 页）；QA 增至 22 题；NUMBERS 新增 4i–4k；README/讲稿/排练清单同步。
+- 最终报告 `report_ccf.pdf` 31 页；`slides.pptx` 23 页；`scripts/87_check_project.py` 检查通过。
+- 所有 GPU 任务结束后已恢复并验证 vLLM（active / HTTP 200 / 显存约 22.5GB / jiesujiban 端口 302）。

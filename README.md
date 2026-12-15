@@ -6,9 +6,12 @@
 我们实现了一个分类体系参数化的**抽取 → 验证 → 修复**多智能体流水线，并在聚合洞察报告上引入
 **claim 级证据归因核验与修复**。
 
+> 完整工作台账（含全部实验、数字、文件索引与局限）：[`docs/PROJECT_WORKLOG.md`](docs/PROJECT_WORKLOG.md)
+> 项目持续开发中，未冻结；规范数字以 [`docs/NUMBERS.md`](docs/NUMBERS.md) 为准。
+
 ## 核心结果（真实运行）
 
-### 1. 文档级情感（冻结 2k 子集 / 全测试集）
+### 1. 文档级情感（固定 2k 子集 / 全测试集）
 | 方法 | Macro-F1 |
 |---|---|
 | BERT-base-chinese 微调（CPU，15k 样本） | **0.9420**（全测试集） |
@@ -43,17 +46,18 @@
 - **Checklist + 自一致性 + 多视图校准（D）**：在 100 条人审上做 A 开发 / B 外部测试（Qwen 4 项 checklist × N=5，stacking 在 A 上 claim-level OOF）。预注册主模型 `Qwen+3C+checklist` 在 B 外部 QWK 0.641、partial 58.0%、strict κ 0.480（QWK 与 Qwen 0.607 差异不显著，strict 显著低于 Qwen 0.601）；简单 Qwen+3C 融合在 B 外部 QWK 0.7275、lenient 0.7917、partial 77.3%，但 A OOF 仅 QWK 0.468、ECE 0.143，对 batch 敏感、不是稳定 SOTA；checklist 单独 B QWK 0.519、partial 14.8%，N=5 自一致性只提升 0.5–1.4pp。主模型校准最好（ECE 0.039）；per-version 诊断显示融合收益不在 P1（非 P1 / P2+P4 exact +17pp），但 strict 仍未胜 Qwen；详见 `research/gpu_upgrade/docs/CHECKLIST_STACK.md` 与 `CHECKLIST_STACK_PER_VERSION.md`。
 - **Rerank-Repair（E，盲人审）**：169 条 cited claim 生成 4 策略 ×2 候选（1,352 次 Qwen 调用）→ 10 CE + 3C（A-only）+ Qwen 多视图 → 硬 drift guard → 预注册主选择器；B 50 条盲审 85 个改动候选：human strict 56.0%→64.0%（+8.0pp，4 修复/0 退化，McNemar p=0.125；bootstrap CI [+2,+16]pp），strict yes & preserved 56.0%→60.0%（3/1，p=0.625）；single-shot 52.0%（1/3）、CE-only 56.0%（3/3）；详见 `research/gpu_upgrade/docs/RERANK_REPAIR_AUDIT.md`。
 
-- **3C-Qwen3-LoRA（序数 partial-aware 8B judge）**：4-bit QLoRA 在 4k 合成对 + A 250 行训练，A OOF QWK 0.546（3C 0.501）、B partial recall 67.1%（最高）但 B QWK 0.524 未超 3C、strict 显著低于 Qwen；mixed/negative，不能替代 Qwen strict；详见 `research/gpu_upgrade/docs/LORA_JUDGE.md`。
+- **3C-Qwen3-LoRA（序数 partial-aware 8B judge）**：4-bit QLoRA 在 4k 合成对 + A 250 行训练，A OOF QWK 0.546（3C 0.501）、B partial recall 67.0%（最高）但 B QWK 0.524 未超 3C、strict 显著低于 Qwen；mixed/negative，不能替代 Qwen strict；详见 `research/gpu_upgrade/docs/LORA_JUDGE.md`。
 - **评论注入鲁棒性**：281 行 label-preserving 注入攻击下，Qwen base clean 84.0%→direct 12.5%（flip 85.2%）；hardened direct 54.4%；CE 10-judge mean 74.4%→74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%；详见 `research/gpu_upgrade/docs/INJECTION_ROBUST.md`。
 - **ORPO 单次修复蒸馏**：119 claims / 248 对，B 50 留出；relaxed JSON 50/50，严格单 JSON 34/50，改动 34，guard 违规 2；已有 B 候选偏好排序 67.7%/59.3%；自动代理 mixed（10 CE +0.018；Qwen 58→56%），无新的人审、不能宣称超过 Rerank-Repair；详见 `research/gpu_upgrade/docs/ORPO_REPAIR.md`。
 
-## 课程答辩材料（最终版）
-- 最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式）
-- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`
-- 主讲人讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`
+## 课程报告与演示材料（当前版）
+- 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，31 页）
+- PPT：`docs/slides.pptx` / `docs/slides.pdf`（23 页，含 backup 21–23）
+- 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
-- 说明：`docs/report.pdf` 为旧版备份；最终以 `report_ccf.pdf` 为准。
+- 说明：`docs/report.pdf` 为旧版备份；当前以 `report_ccf.pdf` 为准。
 
 ## 目录
 ```
@@ -95,5 +99,5 @@ python -m streamlit run app/streamlit_app.py --server.port 8501 --server.address
 
 ## 计算环境与复现
 - 本地 vLLM 服务：Qwen3-8B，OpenAI 兼容接口，关闭 thinking；所有调用走 SQLite 缓存，无外部 API 费用。
-- 所有随机过程 seed=42；数据划分冻结于 `data/interim/splits_seed42.csv`。
-- 详细实验记录见 `docs/EXPERIMENT_LOG.md`；结果汇总见 `docs/RESULTS.md`。
+- 所有随机过程 seed=42；数据划分固定于 `data/interim/splits_seed42.csv`。
+- 详细实验记录见 `docs/EXPERIMENT_LOG.md`；完整台账见 `docs/PROJECT_WORKLOG.md`；规范数字见 `docs/NUMBERS.md`。

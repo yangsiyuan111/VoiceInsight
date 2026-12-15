@@ -1,6 +1,8 @@
 # 实验结果汇总（自动生成）
 
-## 1. 文档级情感分类（冻结测试集）
+> 说明：本文件是 2026-12-13 基础实验的汇总；后续 GPU 实验与深度实验见 [`PROJECT_WORKLOG.md`](PROJECT_WORKLOG.md) 与 [`NUMBERS.md`](NUMBERS.md)。数字真源以 `NUMBERS.md` 为准。
+
+## 1. 文档级情感分类（固定测试集）
 
 | 方法 | 评测集 | Accuracy | Macro-F1 | 说明 |
 |---|---|---|---|---|

@@ -61,6 +61,16 @@ def main() -> None:
     print("injection doc:", (ROOT / "research/gpu_upgrade/docs/INJECTION_ROBUST.md").exists())
     print("orpo doc:", (ROOT / "research/gpu_upgrade/docs/ORPO_REPAIR.md").exists())
     print("figure exists:", FIG.exists(), "checklist fig:", FIG2.exists())
+    worklog = ROOT / "docs/PROJECT_WORKLOG.md"
+    deliverables = ROOT / "docs/FINAL_DELIVERABLES.md"
+    log = ROOT / "docs/EXPERIMENT_LOG.md"
+    print("worklog exists:", worklog.exists(), "has ledger:", "## 4. 实验总账" in worklog.read_text(encoding="utf-8") if worklog.exists() else False)
+    print("deliverables current:", "31 页" in deliverables.read_text(encoding="utf-8") and "23 页" in deliverables.read_text(encoding="utf-8"))
+    print("experiment log 12-15:", "## 2026-12-15" in log.read_text(encoding="utf-8"))
+    print("numbers updated:", "最后更新：2026-12-15" in NUMBERS.read_text(encoding="utf-8"))
+    text_files = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
+    stale = [str(p.relative_to(ROOT)) for p in text_files if "67.1" in p.read_text(encoding="utf-8")]
+    print("stale 67.1 in docs:", stale)
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
         print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))

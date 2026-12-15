@@ -1,5 +1,7 @@
 # 下一步：CRA 小实验（一步一步来）
 
+> 状态：历史计划（Step 0–5 已完成，并已扩展到 GPU 升级与三个深度实验）。**项目未冻结，持续开发中。** 最新完整台账见 [`docs/PROJECT_WORKLOG.md`](../../../docs/PROJECT_WORKLOG.md)。
+
 ## Context
 
 课程项目已经完成并冻结（`report_ccf.pdf` 17 页、`slides.pptx` 14 页、讲稿/Q&A/排练材料；答辩 2026-12-24，报告 2027-01-08）。现在不急着做新 benchmark、不急着投论文、不急着谈 SOTA。
