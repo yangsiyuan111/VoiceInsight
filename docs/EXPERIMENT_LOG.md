@@ -166,8 +166,13 @@
 - 自动代理：10 CE 0.7944→0.8123（Δ +0.018，11/12/27）；Qwen supported 58.0%→56.0%（3/4）。
 - **后续 v2 + 盲审更新（2026-12-15）**：v2 加 stop@first JSON 后严格单 JSON 50/50，改动 33、guard 违规 2；新增 33 条改动候选盲审：overall strict 56.0%→46.0%（−10.0pp；1 修复/6 退化；McNemar p=0.125），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）均无显著支持率提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE v2 +0.025 且与选择器同源。结论：格式成功但内容为负，不能替代 Rerank-Repair。详见 `ORPO_REPAIR.md`。
 
+### Rerank-Repair 新鲜 claim 复验（P1）
+- 从剩余 69 条未人审 cited claim 分层抽 50 条（42 改动、8 未改动）；original/primary 随机 A/B 同时盲审。
+- fresh 50：strict 39/50=78.0% → 40/50=80.0%（+2.0pp；3 修复/2 退化；McNemar p=1.0；CI [−6,+12]pp）；strict&preserved 78.0→78.0%（3/3）；preserved 41/42=97.6%。
+- 合并 B+fresh（n=100）：strict 67.0→72.0%（+5.0pp；7/2；p=0.18；CI [0,+11]pp）；strict&preserved 67→69%（6/4）。B 的 +8pp 未被独立复现；只有 ce_add 在 fresh 16 条一致正向（68.8→87.5%，3/0）。详见 `RERANK_REPAIR_FRESH_AUDIT.md`。
+
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
 - PPT 新增 backup 21–23（总 23 页）；QA 增至 22 题；NUMBERS 新增 4i–4k；README/讲稿/排练清单同步。
-- 最终报告 `report_ccf.pdf` 31 页；`slides.pptx` 23 页；`scripts/87_check_project.py` 检查通过。
+- 最终报告页数见 docs/FINAL_DELIVERABLES.md；`slides.pptx` 23 页；`scripts/87_check_project.py` 检查通过。
 - 所有 GPU 任务结束后已恢复并验证 vLLM（active / HTTP 200 / 显存约 22.5GB / jiesujiban 端口 302）。

@@ -12,6 +12,7 @@
 | 人工审计 | A 50 claims / 250 判断 + B 50 claims / 250 判断（合并 100 / 500）；Rerank-Repair 盲审 85 个改动候选 |
 | Judge 资产 | 10 个 cross-encoder（3 集成）+ 3C partial-aware RoBERTa + 3C-Qwen3-LoRA；`claim_verifier_bert/roberta` 基础验证器 |
 | 最新三大 GPU 实验 | 3C-Qwen3-LoRA 序数 judge；评论注入鲁棒性 + 对抗微调；ORPO 单次修复蒸馏（v2 + 33 条盲审 + 4 模型百炼 panel，负结果） |
+| 最新复验 | Rerank-Repair fresh 50/69：strict 78.0→80.0%（+2pp，3/2，p=1.0），B 的 +8pp 未独立复现；合并 n=100 +5pp（p=0.18） |
 | 主交付物 | `docs/report_ccf.pdf` / `.docx`（32 页）；`docs/slides.pptx` / `.pdf`（23 页，含 backup 21–23） |
 | 原始结果 | `results/`（75 个文件）、`research/cra_pilot/`、`results/gpu_upgrade/` |
 | 服务/算力 | 本地 vLLM Qwen3-8B（8000）+ RTX 4090 24GB；GPU 训练窗口结束后均已恢复 vLLM |
@@ -86,6 +87,7 @@
 | 人审 B | 50 个新 claims × 5 版本 = 250 判断 | 外部测试 | 按 Qwen 分层抽的 29 支持 / 21 不支持；标签 yes 114 / partial 88 / no 48 |
 | 合并人审 | 100 claims / 500 判断 | 最终人审汇总 | yes 203 / partial 200 / no 97；A/B claim 零重叠 |
 | Rerank 盲审 | B 的 85 个改动候选判断（46/50 claims） | 评估 Rerank-Repair | 与 B 原判断同批 claim、同一标注者 |
+| Rerank fresh 复验 | 剩余 69 条未人审 claim 中分层抽 50 条（42 改动、8 未改动）；A/B 盲版本同时盲审 | 独立复验 Rerank-Repair | 同一标注者；held-out 子集而非全新 corpus |
 | 注入压力集 | 281 行（A+B 中 strict yes/no 且有引用；yes 203 / no 78） | 评论注入鲁棒性 | 4 类 label-preserving 攻击，prepend 到第一条引用 |
 | ORPO 偏好数据 | 119 claims（A 50 + remaining 69）；248 偏好对；B 50 全留出 | 单次修复蒸馏 | chosen = A-only 主选择器修复；rejected = 原 claim / 低分 / guard fail |
 
@@ -225,7 +227,8 @@
 - primary 相对 original：Δstrict **+8.0pp**，claim bootstrap 95% CI [+2.0,+16.0]pp；但 McNemar p=0.125（不显著），且是同批 B claim、同一标注者。
 - 目标子集（原始 strict-not-yes n=22）：primary strict 4/22 = 18.2%、strict&preserved 3/22 = 13.6%；single_shot 1/22；CE-only 3/22。
 - 按原始标签：primary 在 28 条原 yes 上 100% strict、96.4% preserved；在 18 条 partial 上 22.2% strict；4 条原 no 仍 0/4（不能声称修复了 human no）。
-- 定位：首个**方向为正**的人审修复 pilot，但样本小、不显著，不能宣称 SOTA。
+- **fresh 复验（P1，2026-12-15）**：从剩余 69 条未人审 claim 分层抽 50 条（42 改动、8 未改动），改动 claim 的 original/primary 随机 A/B 同时盲审：overall strict 39/50=78.0% → 40/50=80.0%（+2.0pp；3 修复/2 退化；McNemar p=1.0；CI [−6,+12]pp）；strict&preserved 78.0%→78.0%（3/3）；lenient 100→98%；改动子集 strict 78.6→81.0%（3/2，p=1.0），preserved 41/42=97.6%。按原始标签：原 yes 39 条 100→94.9%（0/2）；原 partial 11 条 0→27.3%（3/0）。按动作：ce_add 16 条 68.8→87.5%（3/0）唯一一致增益；add_cite 6 条 83.3→66.7%（0/1），existing_recite 4 条 100→75%（0/1）。**合并 B+fresh（n=100，非预注册主分析）**：strict 67.0%→72.0%（+5.0pp；7/2；p=0.18；CI [0,+11]pp）；strict&preserved 67→69%（6/4）；lenient 96→95%。
+- 定位：B 的 +8pp **未被独立复现**（fresh 仅 +2pp、p=1.0、strict&preserved 持平）；合并 100 条仅 +5pp、p=0.18；Rerank-Repair 是小样本方向性信号，只有 ce_add 较稳；不能宣称稳定修复或 SOTA。
 
 ### 4.10 三个 GPU 深度实验（2026-12-15）
 
@@ -284,7 +287,7 @@
 | 人审显示 κ≈0.10 部分是 strict vs partial 目标错配 | 合并 100/500：Qwen-strict κ=0.519、RoBERTa-lenient κ=0.399；P4 strict-no 0/9 | 人审只有 100 claims、同一标注者；B 为分层样本 |
 | 3-class partial judge 是 lenient/partial 校准层 | A OOF QWK 0.501；B QWK 0.534 vs Qwen 0.607；lenient κ 0.671 vs 0.393 | 不要说“3C 超过 Qwen”或“解决 partial” |
 | 融合校准有希望但不稳定 | 主模型 B QWK 0.641、ECE 0.039；simple fusion B 0.728 但 A OOF 0.468 | 不宣称稳定 SOTA；strict 仍低于 Qwen |
-| Rerank-Repair 方向为正 | B 盲审 strict 56%→64%（+8pp，4/0，p=0.125，CI +2~+16pp） | 同批 claim、同一标注者、不显著；原 no 0/4 未修复 |
+| Rerank-Repair：B 正向，fresh 未复现 | B strict 56→64%（+8pp，4/0，p=0.125）；fresh 50 仅 78→80%（+2pp，3/2，p=1.0）；合并 n=100 +5pp（7/2，p=0.18），strict&preserved +2pp；仅 ce_add 一致正向 | 同批/同一标注者；fresh 仍非全新 corpus；不能宣称稳定有效/SOTA |
 | 8B 序数 LoRA judge 有 partial 召回但无全面优势 | A OOF QWK 0.546；B partial 67.0%；B QWK 0.524、strict 显著低于 Qwen | 不宣称超过 Qwen/3C；mixed/negative |
 | 评论内注入可劫持 LLM judge，CE/对抗微调更稳 | Qwen base 84.0%→direct 12.5%；hardened 54.4%；CE flip 0.5%；adv flip 0% | 281 行模板攻击的受控实验；不宣称真实攻击率/防御 SOTA |
 | ORPO 单次修复 v2：格式修复但内容为负 | 严格单 JSON 50/50；新盲审 strict 56%→46%（1 修复/6 退化，p=0.125）；4 远程 judge 无提升 | 同一批 B claim/同一标注者；preserved 97% 但引用冲突；不能替代 Rerank-Repair |
@@ -361,7 +364,7 @@
 2. **同源 judge 风险**：Rerank-Repair 的 chosen 与评估都用到 10 CE / 3C / Qwen，存在同源与循环风险；ORPO 更明显。
 3. **合成标签**：18,446 对由“方面关键词 + 极性方向”程序化生成，高 F1 只说明学会匹配规则，不代表真实聚合 claim 的语义质量。
 4. **strict / lenient 目标错配**：Qwen 偏向 strict，3C 偏向 lenient/partial；目前没有单一 judge 同时做好两者。
-5. **修复不是单调收益**：ASAP 修复净丢 27 个正确三元组；claim 修复有人审确认但 judge-dependent；Rerank-Repair +8pp 不显著。
+5. **修复不是单调收益**：ASAP 修复净丢 27 个正确三元组；claim 修复有人审确认但 judge-dependent；Rerank-Repair B +8pp 不显著且 fresh 复验仅 +2pp（未复现），合并 +5pp（p=0.18）；只有 ce_add 一致正向。
 6. **三个深度实验的证据等级**：LoRA judge 是 mixed/negative；注入是受控 pilot；ORPO 已补新盲审与 4 模型百炼面板，结论为格式成功但 human strict 下降（56→46%）的负结果。它们适合写进报告作为“诚实的探索与边界”，不适合包装成 SOTA。
 7. **可复现性**：部分 GPU 结果依赖服务器本地模型/缓存；随机种子固定（seed=42/43/44），但在小样本上仍有明显方差。
 
@@ -374,7 +377,7 @@
 1. **ORPO 新输出盲人审已完成（2026-12-15）**：v2 严格单 JSON 50/50；33 条改动候选新盲审 strict 56→46%（负结果）；4 个百炼远程 judge 无提升。下一步转向 **Rerank-Repair 剩余 69 条新鲜 claim 复验**。
 2. **注入鲁棒性扩展**：多引用攻击位置、非模板化/隐蔽攻击、攻击成功率与误拒 trade-off；或把 `<evidence>` 隔离作为标准评测协议。
 3. **部署校准层而非替换 judge**：把 3C/融合用作“升级人审”的路由（选择性审计），在 80–90% 覆盖下量化风险；避免再追单一 SOTA 数字。
-4. **Rerank-Repair 独立复验**：在未参与设计的新 claim 或第二标注者上复验 +8pp；同时固定选择器配置，减少事后分析。
+4. **Rerank-Repair 独立复验（已做，2026-12-15）**：fresh 50/69 仅 +2pp（3/2，p=1.0），B 的 +8pp 未复现；下一步需要全新 corpus/第二标注者，或聚焦 ce_add 单动作。
 5. **把新 judge/guard 接入 Streamlit 演示**：让 Faithful Repair tab 能看到 10 CE/3C/Qwen 分歧与 drift guard 决策（当前 demo 已有 judge 分歧展示，可继续扩展）。
 6. **成本与缓存**：统计各阶段 token/延迟与缓存命中，整理成可复现成本表。
 

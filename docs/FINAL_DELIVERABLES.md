@@ -31,7 +31,7 @@
 - 人审 B + 合并 100 条：Qwen-strict κ=0.519、RoBERTa-lenient κ=0.399
 - C 真实硬负样本 verifier：strict κ 0.127–0.152，lenient 最好 0.508（mixed）
 - Checklist + 自一致性 + 多视图校准：主模型 B QWK 0.641；simple fusion B 0.728 但 A OOF 0.468
-- Rerank-Repair 盲审：B strict 56.0%→64.0%（+8.0pp，4/0，p=0.125），preserved 89.7%
+- Rerank-Repair 盲审 + 新鲜复验：B strict 56.0%→64.0%（+8.0pp，4/0，p=0.125）；fresh 50/69 仅 78.0%→80.0%（+2.0pp，3/2，p=1.0），strict&preserved 78→78（3/3）；合并 n=100 67→72%（+5pp，7/2，p=0.18）；B 的 +8pp 未独立复现
 - 3C-Qwen3-LoRA：A OOF QWK 0.546；B partial recall 67.0%、B QWK 0.524（mixed/negative）
 - 评论注入鲁棒性：281 行、4 类攻击；Qwen base direct 84.0%→12.5%；CE flip 0.5%；对抗微调 flip 0%
 - ORPO 修复蒸馏 v2：119 claims / 248 对；严格单 JSON 50/50；新盲审 33 改动 candidate strict 56.0%→46.0%（1 修复/6 退化）；4 个百炼远程 judge 无提升；负结果

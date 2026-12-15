@@ -83,6 +83,13 @@ def main() -> None:
         if any(x in t for x in ["没有对 ORPO 新生成", "无新输出人审", "未做新的人审"]):
             stale_orpo.append(str(p.relative_to(ROOT)))
     print("stale ORPO no-audit statements:", stale_orpo)
+    fresh_json = ROOT / "results/gpu_upgrade/rerank_repair/fresh_audit_results.json"
+    fresh_doc = ROOT / "research/gpu_upgrade/docs/RERANK_REPAIR_FRESH_AUDIT.md"
+    print("fresh audit json:", fresh_json.exists(), "doc:", fresh_doc.exists())
+    print("report fresh replication:", "新鲜 claim 复验" in md and "39/50 = 78.0%" in md and "40/50 = 80.0%" in md)
+    stale_rerank = [str(p.relative_to(ROOT)) for p in text_files
+                    if "未在新随机 claim 上复验" in p.read_text(encoding="utf-8")]
+    print("stale Rerank no-replication statements:", stale_rerank)
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
         print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))

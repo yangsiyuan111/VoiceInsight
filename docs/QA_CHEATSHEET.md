@@ -97,7 +97,7 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 ## 19. Rerank-Repair 有效吗？
 
-在 B 的 50 条 claim 上盲审了 85 个改动候选。预注册主选择器 `primary_rerank` 把 human strict 从 56.0%（28/50）提到 64.0%（32/50），+8.0pp（4 修复/0 退化；bootstrap 95% CI [+2,+16]pp；exact McNemar p=0.125）。strict yes & preserved 60.0%（30/50；3 修复/1 退化，p=0.625）；preserved 率 89.7%；原 human yes 28 条 strict 全部保持 yes。目标子集原 strict-not-yes（n=22）：primary strict 4/22 = 18.2%，single-shot 1/22 = 4.5%，CE-only 3/22 = 13.6%；4 个修复全部来自 human partial，human no 0/4。single-shot 反而退化到 52.0%（1/3），CE-only 无净收益（3/3）。结论：**首个正面人审修复 pilot，但样本小、同批 claim/同一标注者、无新随机复验，不宣称 SOTA**。
+B 的 50 条 claim 上盲审 85 个改动候选：primary 把 human strict 从 56.0%（28/50）提到 64.0%（32/50），+8.0pp（4 修复/0 退化；CI [+2,+16]pp；McNemar p=0.125），strict&preserved 60.0%（3/1）。但在未参与 A/B 人审的剩余 69 条中抽 50 条做新鲜复验：fresh strict 78.0%（39/50）→80.0%（40/50），仅 **+2.0pp（3 修复/2 退化；p=1.0；CI [−6,+12]pp）**，strict&preserved 78.0%→78.0%（3/3）；合并 B+fresh（n=100）为 67.0%→72.0%（+5.0pp；7/2；p=0.18），strict&preserved 67%→69%（6/4）。按动作：ce_add 在 fresh 16 条上 68.8%→87.5%（3/0），是唯一一致增益；add_cite/existing_recite 有退化。结论：**B 的 +8pp 未被独立复现；Rerank-Repair 是小样本方向性信号，不能声称稳定/SOTA**。
 
 ## 20. 你们训练了 8B judge 吗？效果如何？
 
@@ -126,7 +126,7 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 - “checklist/校准融合显著超过 Qwen strict”——预注册主模型 strict 显著更差（Δ −0.121，CI [−0.251, −0.007]）。
 - “Qwen+3C 融合 0.728 是稳定 SOTA”——A OOF 只有 0.468、ECE 0.143、B 只有 50 个分层 claim，只是 batch 敏感信号。
 - “Checklist 单独解决了 partial”——B partial recall 只有 14.8%，模型严重高报 yes。
-- “Rerank-Repair 显著超过原 claim / 是 SOTA”——strict 4 修复/0 退化但 McNemar p=0.125；50 条同批 B claim、同一标注者、无新随机复验。
+- “Rerank-Repair 显著超过原 claim / 是 SOTA / +8pp 已稳定复现”——B 上 4 修复/0 退化但 p=0.125；fresh 50 复验仅 +2pp（3/2，p=1.0）；合并 n=100 仅 +5pp（7/2，p=0.18）；只有 ce_add 一致正向。
 - “Rerank-Repair 修好了 human no”——原 human no 4 条是 0/4；修复只来自原 human partial。
 - “3C-Qwen3-LoRA 全面超过 Qwen/3C / 是 SOTA”——B strict 显著低于 Qwen；vs 3C 全部 CI 跨 0；只是 B partial recall 最高、A OOF QWK 提升，整体 mixed/negative。
 - “Qwen judge 在评论注入下可靠 / hardened 已解决”——base direct 12.5%，hardened direct 54.4%；只是 CE/对抗微调 flip≈0。

@@ -142,7 +142,7 @@
 - 目标子集（原 human strict-not-yes n=22）：primary strict 4/22 = 18.2%、strict&preserved 3/22 = 13.6%；single_shot 1/22 = 4.5%；CE-only 3/22 = 13.6%。
 - 按动作（primary）：ce_add 7/8 strict，add_cite 6/7，evidence_first 6/7（2 preserved=no），atom 2/2，minimal 1/2，existing 2/3。
 - 来源：`results/gpu_upgrade/rerank_repair/rerank_audit_results.json`、`human_audit_rerank_b.csv`；脚本 `scripts/104–110`。
-- **禁止表述**：不要说 Rerank-Repair 显著超过原 claim（McNemar p=0.125，4 修复/0 退化，样本 50 条）；不要说它是 SOTA（同批 B claim、同一标注者、无新随机复验）；不要说 4 条 human no 被修复（是 0/4）。
+- **禁止表述**：不要说 Rerank-Repair 显著超过原 claim（McNemar p=0.125，4 修复/0 退化，样本 50 条）；不要说它是 SOTA（同批 B claim、同一标注者；fresh 50 复验未复现，见 4l）；不要说 4 条 human no 被修复（是 0/4）。
 
 ## 4i. 3C-Qwen3-LoRA 序数 partial-aware 8B judge（2026-12-15）
 
@@ -184,6 +184,16 @@
 - **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成；非人审）**：strict acc / κ / 支持率原→生成 / gain-loss：DeepSeek-v4.1-flash 85.0% / .701 / 38→38 / 5-5；qwen-plus 72.0% / .435 / 70→72 / 2-1；Kimi-k3.1-pro 84.0% / .681 / 46→44 / 2-3；qwen3.8-flash 86.0% / .719 / 58→56 / 1-2；四个模型 flip McNemar p=1.0，均无显著支持率提升（qwen-plus +2pp、2/1；其余持平或略降）。
 - 来源：`results/gpu_upgrade/dpo_repair/dpo_orpo_eval_v2.json`、`dpo_auto_scores_v2.json`、`qwen_dpo_scores_v2.json`、`orpo_audit_results.json`、`orpo_bailian_panel.json`、`orpo_v2_analysis.json`；脚本 `scripts/126–130`。
 - **禁止表述**：不要说 ORPO 单次修复超过 Rerank-Repair 或“人审验证有效”——新盲审 strict 下降（56→46%，1 修复/6 退化）；4 个远程 judge 也无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理 +0.025 且与选择器同源，不能采信；这是格式可行性 + 内容负结果。
+
+## 4l. Rerank-Repair 新鲜 claim 复验（fresh 50/69，2026-12-15）
+
+- 样本：从未参与 A/B 人审的剩余 69 条 cited claim 中分层抽 50 条（seed=20261216；42 条 primary 改动、8 条未改动）；改动 claim 的 original/primary 以随机 A/B 盲版本同时盲审；未改动复用同一标签。同一标注者；是 held-out 子集而非全新 corpus。
+- fresh 50 主结果：original human strict 39/50 = 78.0% → primary 40/50 = 80.0%（Δ +2.0pp；3 修复/2 退化；McNemar p=1.0；claim bootstrap CI [−6.0,+12.0]pp）；strict&preserved 78.0%→78.0%（3/3）；lenient 100.0%→98.0%；改动子集（n=42）strict 78.6%→81.0%（3/2，p=1.0）；preserved 41/42 = 97.6%。
+- 按原始标签：原 yes（n=39）100%→94.9%（0/2，p=0.5）；原 partial（n=11）0%→27.3%（3/0）；无原 no。
+- 按动作（changed only，n=42）：ce_add 16 条 68.8%→87.5%（3/0，preserved 100%）是唯一一致增益；add_cite 6 条 83.3%→66.7%（0/1）；existing_recite 4 条 100%→75.0%（0/1）；evidence_first 9 条 88.9%→88.9%；atom_preserving 3 条 66.7%→66.7%；existing_rewrite 2 条 100%→100%；minimal_edit 2 条 50%→50%。
+- **合并 B + fresh（n=100；非预注册主分析）**：strict 67/100=67.0% → 72/100=72.0%（Δ +5.0pp；7 修复/2 退化；McNemar p=0.17969；claim bootstrap CI [0.0,+11.0]pp）；strict&preserved 67%→69%（6/4，CI [−4,+8]pp）；lenient 96%→95%。
+- 来源：`results/gpu_upgrade/rerank_repair/fresh_audit_results.json`、`research/cra_pilot/data/human_audit_rerank_fresh.csv`、`research/gpu_upgrade/docs/RERANK_REPAIR_FRESH_AUDIT.md`；脚本 `scripts/131–132`。
+- **禁止表述**：不要说“Rerank-Repair 已稳定提升 +8pp / 已被独立复验”——B 的 +8pp 在 fresh 50 上未复现（仅 +2pp，p=1.0）；合并 100 条 +5pp、p=0.18，strict&preserved +2pp；只有 ce_add 在两批中一致正向；fresh 仍是同一标注者/held-out 子集。不要再写“未在新 claim 上复验”。
 
 ## 5. 成本
 

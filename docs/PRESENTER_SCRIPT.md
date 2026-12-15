@@ -163,7 +163,7 @@ C 用 A 的 50 条人审真实 pairs 训练二分类 CE，B 外部测试：stric
 
 ## 备用（不讲）：如果老师问 Rerank-Repair
 
-我们把 169 条 claim 生成 4 种策略候选，再用 10 个 CE + 3C（只用 A 训练）+ Qwen 多视图保守排序，并加硬漂移守卫。B 的 50 条 claim 盲审 85 个改动候选：预注册主选择器把 human strict 从 **56.0% 提到 64.0%**（+8.0pp，4 修复/0 退化；bootstrap CI [+2,+16]pp，McNemar p=0.125），strict yes & preserved 56.0%→60.0%（3/1，p=0.625），preserved 率 89.7%；原 human yes 28 条 strict 全部保持 yes。single-shot 退化到 52.0%（1/3），CE-only 无净收益（56.0%，3/3）；4 个修复都来自原 human partial，human no 0/4。一句话：**首个正面人审修复 pilot，但 50 条同批 claim、同一标注者，不宣称 SOTA。**
+169 条 claim 生成 4 种策略候选，再用 10 CE + 3C（只用 A 训练）+ Qwen 多视图保守排序，并加硬 drift guard。B 50 条盲审 85 个改动候选：human strict **56.0%→64.0%**（+8.0pp；4 修复/0 退化；CI [+2,+16]pp；McNemar p=0.125），strict&preserved 60.0%（3/1）。但从未人审的剩余 69 条抽 50 条做 fresh 盲审：strict 仅 **78.0%→80.0%（+2.0pp；3 修复/2 退化；p=1.0；CI [−6,+12]pp）**，strict&preserved 78%→78%；合并 B+fresh（n=100）仅 67.0%→72.0%（+5.0pp；7/2；p=0.18），strict&preserved 67%→69%。动作拆解：ce_add 在 fresh 16 条上 68.8%→87.5%（3/0），是唯一一致增益；add_cite/existing_recite 有退化。一句话：**B 的 +8pp 未被独立复现；Rerank-Repair 是小样本方向性信号，只有 ce_add 较稳，不宣称 SOTA。**
 
 ## 备用（不讲）：如果老师问 3C-Qwen3-LoRA
 
