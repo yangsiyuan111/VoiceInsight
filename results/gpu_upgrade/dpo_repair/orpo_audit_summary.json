@@ -1,0 +1,12 @@
+{
+  "n_B_claims": 50,
+  "n_changed": 33,
+  "n_unchanged": 17,
+  "n_judgments": 33,
+  "original_human_support_counts": {
+    "yes": 28,
+    "partial": 18,
+    "no": 4
+  },
+  "note": "Fill via audit_tool_orpo.html, export CSV, then upload as human_audit_orpo_b.csv."
+}

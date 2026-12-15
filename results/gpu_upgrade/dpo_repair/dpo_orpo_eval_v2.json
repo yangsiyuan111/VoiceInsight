@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "model": "/home/jsjb/data/models/Qwen3-8B",
+    "adapter": "/home/jsjb/data/nlp_final/trustvoc/results/gpu_upgrade/dpo_repair/adapters/orpo_seed42",
+    "decoding": "greedy + stop at first complete balanced JSON object",
+    "max_new_tokens": 96,
+    "note": "v2 of Experiment 3b B generation; same adapter as v1; no new human labels."
+  },
+  "elapsed_seconds": 121.8,
+  "generation": {
+    "n_claims": 50,
+    "n_valid": 50,
+    "valid_rate": 1.0,
+    "n_changed": 33,
+    "changed_guard_pass": 31,
+    "changed_guard_violations": 2,
+    "changed_weakening": 0,
+    "changed_strengthening": 1,
+    "changed_dropped_ids": 0,
+    "fields": [
+      "claim_id",
+      "prompt_tokens",
+      "raw_generated",
+      "parsed",
+      "drift",
+      "is_change"
+    ]
+  },
+  "raw_generation_stats": {
+    "n_raw": 50,
+    "strict_single_json": 50,
+    "json_occurrence_counts": {
+      "1": 50
+    },
+    "strict_single_json_rate": 1.0
+  },
+  "comparison_to_v1": {
+    "n_matched": 50,
+    "same_parsed_claim_and_ids": 43,
+    "same_changed_flag": 47
+  }
+}

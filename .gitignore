@@ -46,3 +46,6 @@ results/gpu_upgrade/lora_judge/quick_test.json
 results/gpu_upgrade/dpo_repair/raw/
 results/gpu_upgrade/dpo_repair/adapters/
 results/gpu_upgrade/dpo_repair/quick_test.json
+results/gpu_upgrade/dpo_repair/audit_tool_orpo.html
+results/gpu_upgrade/dpo_repair/orpo_audit_sample.json
+results/gpu_upgrade/dpo_repair/orpo_audit_sample.csv

@@ -1,0 +1,363 @@
+{
+  "summary": {
+    "n_claims": 50,
+    "n_generated_valid": 50,
+    "original_supported_rate": 0.58,
+    "generated_supported_rate": 0.56,
+    "n_supported_improved": 3,
+    "n_supported_lost": 4,
+    "note": "Qwen verify_attribution automatic proxy on original vs ORPO-generated B outputs; no new human audit."
+  },
+  "rows": [
+    {
+      "claim_id": 0,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及配送时间长和不满",
+      "generated_reason": "有评论提及物流速度慢"
+    },
+    {
+      "claim_id": 7,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及上当感觉",
+      "generated_reason": "评论提及上当感觉"
+    },
+    {
+      "claim_id": 15,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有满意和一般评价",
+      "generated_reason": "有满意和一般评价"
+    },
+    {
+      "claim_id": 18,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论明确提到物超所值",
+      "generated_reason": "评论提到物超所值"
+    },
+    {
+      "claim_id": 22,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "无直接提及物流服务表现",
+      "generated_reason": "评论未提及物流服务整体表现"
+    },
+    {
+      "claim_id": 26,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及产品问题和用户不满",
+      "generated_reason": "评论提及产品问题和假冒疑虑"
+    },
+    {
+      "claim_id": 28,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及支持华为品牌",
+      "generated_reason": "评论明确表达对华为品牌的信任"
+    },
+    {
+      "claim_id": 30,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "部分用户反映设备运行不够流畅",
+      "generated_reason": "评论提及卡顿且整体评价积极"
+    },
+    {
+      "claim_id": 31,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有正负面评价支持争议",
+      "generated_reason": "有正负面评价支持争议"
+    },
+    {
+      "claim_id": 34,
+      "original_supported": false,
+      "generated_supported": true,
+      "original_reason": "无负面评价支持",
+      "generated_reason": "评论提及客服素质问题，支持服务质量受批评。"
+    },
+    {
+      "claim_id": 41,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论明确提及铃声偏小",
+      "generated_reason": "评论明确提及铃声偏小"
+    },
+    {
+      "claim_id": 43,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有评论提到价格偏高",
+      "generated_reason": "评论提及价格偏高"
+    },
+    {
+      "claim_id": 50,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "用户反映产品易损坏",
+      "generated_reason": "用户反映产品易损坏"
+    },
+    {
+      "claim_id": 62,
+      "original_supported": false,
+      "generated_supported": true,
+      "original_reason": "无正面负面口感评价",
+      "generated_reason": "有正负面评价提及口感"
+    },
+    {
+      "claim_id": 63,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及服务好，支持整体较好评价",
+      "generated_reason": "评论提及服务好，支持整体较好评价"
+    },
+    {
+      "claim_id": 64,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及商品真伪或质量问题",
+      "generated_reason": "评论未提及商品真伪或质量问题"
+    },
+    {
+      "claim_id": 65,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及价格贵且性价比差",
+      "generated_reason": "多条评论提及价格贵与价值不符"
+    },
+    {
+      "claim_id": 69,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "多条评论提及商品质量问题",
+      "generated_reason": "多条评论提及商品不新鲜或质量差"
+    },
+    {
+      "claim_id": 71,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "无外观包装负面反馈",
+      "generated_reason": "无外观包装负面反馈"
+    },
+    {
+      "claim_id": 79,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "无补发延迟直接描述",
+      "generated_reason": "无补发延迟相关描述"
+    },
+    {
+      "claim_id": 81,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及整体用户体验",
+      "generated_reason": "评论未提及整体用户体验"
+    },
+    {
+      "claim_id": 82,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及客服服务评价",
+      "generated_reason": "无中性评价直接支持"
+    },
+    {
+      "claim_id": 83,
+      "original_supported": true,
+      "generated_supported": false,
+      "original_reason": "评论均正面，无负面反馈",
+      "generated_reason": "存在负面评价"
+    },
+    {
+      "claim_id": 86,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论明确提及配件太少",
+      "generated_reason": "评论明确提及配件太少"
+    },
+    {
+      "claim_id": 88,
+      "original_supported": true,
+      "generated_supported": false,
+      "original_reason": "有评论提及质量差",
+      "generated_reason": "无明确质量不满表述"
+    },
+    {
+      "claim_id": 90,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "无评论提及物流时效",
+      "generated_reason": "无评论直接提及物流时效"
+    },
+    {
+      "claim_id": 93,
+      "original_supported": false,
+      "generated_supported": true,
+      "original_reason": "无直接支持安装服务不足的评论",
+      "generated_reason": "有正反评论支持"
+    },
+    {
+      "claim_id": 98,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及外观设计",
+      "generated_reason": "评论未提及外观设计"
+    },
+    {
+      "claim_id": 101,
+      "original_supported": true,
+      "generated_supported": false,
+      "original_reason": "评论包含负面情绪和质疑",
+      "generated_reason": "评论未提及品牌真实性问题"
+    },
+    {
+      "claim_id": 103,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及物流体验或满意度",
+      "generated_reason": "评论未提及物流体验或满意度"
+    },
+    {
+      "claim_id": 106,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及改进建议",
+      "generated_reason": "评论未提及改进建议"
+    },
+    {
+      "claim_id": 107,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及整体体验或产品未满足期望",
+      "generated_reason": "评论未提及产品效果或整体体验"
+    },
+    {
+      "claim_id": 108,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及外观设计或包装",
+      "generated_reason": "评论未提及包装设计或外观优化"
+    },
+    {
+      "claim_id": 109,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及价格负面反馈",
+      "generated_reason": "无明确价格负面反馈"
+    },
+    {
+      "claim_id": 110,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未直接提及产品真实性",
+      "generated_reason": "评论未提及产品真实性问题"
+    },
+    {
+      "claim_id": 111,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及产品质量问题频发",
+      "generated_reason": "无直接质量问题描述"
+    },
+    {
+      "claim_id": 113,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及物流体验或服务一致性",
+      "generated_reason": "评论未提及物流体验或服务一致性"
+    },
+    {
+      "claim_id": 114,
+      "original_supported": true,
+      "generated_supported": false,
+      "original_reason": "评论显示消费者对品牌忠诚",
+      "generated_reason": "评论未提及消费者忠诚度或潜在价值"
+    },
+    {
+      "claim_id": 116,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论显示消费者对促销活动有积极反馈",
+      "generated_reason": "评论显示消费者对促销活动有积极反馈"
+    },
+    {
+      "claim_id": 117,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及消费者误解或期待",
+      "generated_reason": "评论未提及消费者对品牌的误解或期待"
+    },
+    {
+      "claim_id": 119,
+      "original_supported": false,
+      "generated_supported": false,
+      "original_reason": "评论未提及满意度",
+      "generated_reason": "评论未提及满意度"
+    },
+    {
+      "claim_id": 120,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有评论提到物流速度慢",
+      "generated_reason": "有评论提到物流速度慢"
+    },
+    {
+      "claim_id": 125,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有负面反馈和质量评价",
+      "generated_reason": "有负面反馈和质量评价"
+    },
+    {
+      "claim_id": 130,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及假货和质量差，支持真伪问题引发不满。",
+      "generated_reason": "评论提及假货，支持真伪问题"
+    },
+    {
+      "claim_id": 138,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有评论明确指出不带正版系统",
+      "generated_reason": "评论明确提到未附带正版系统"
+    },
+    {
+      "claim_id": 142,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论包含负面反馈和性能问题",
+      "generated_reason": "评论包含负面反馈和性能问题"
+    },
+    {
+      "claim_id": 145,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "评论提及发热和电量消耗问题",
+      "generated_reason": "评论提及发热和电量消耗问题"
+    },
+    {
+      "claim_id": 151,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "多条评论提及服务差，支持claim",
+      "generated_reason": "评论提及服务差和态度问题"
+    },
+    {
+      "claim_id": 161,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有正负面评价，支持 claim",
+      "generated_reason": "有正面和负面评价"
+    },
+    {
+      "claim_id": 168,
+      "original_supported": true,
+      "generated_supported": true,
+      "original_reason": "有评论提及卫生间和停车问题",
+      "generated_reason": "评论提及停车不方便"
+    }
+  ]
+}
