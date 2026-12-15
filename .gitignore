@@ -39,6 +39,7 @@ results/gpu_upgrade/rerank_repair/pilot*
 results/gpu_upgrade/rerank_repair/fresh_audit_sample.json
 results/gpu_upgrade/rerank_repair/fresh_audit_sample.csv
 results/gpu_upgrade/rerank_repair/audit_tool_rerank_fresh.html
+results/gpu_upgrade/selective_audit/raw/
 
 # transfer artifact
 *.bundle

@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（22 题）
+# 答辩 Q&A Cheat Sheet（23 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -111,6 +111,10 @@ B 的 50 条 claim 上盲审 85 个改动候选：primary 把 human strict 从 5
 
 初版 v1 有 16/50 贪心重复 JSON；v2 加“第一个完整 JSON 即停止”后严格单 JSON 50/50（100%），改动 33、guard 违规 2。我们对 33 条改动候选做了新盲人审（17 条未改动复用 B 原标签）：overall human strict 从 56.0% 降到 46.0%（−10.0pp；1 修复/6 退化；McNemar p=0.125，CI [−20.0,0.0]pp），strict&preserved 同为 46.0%，改动子集 strict 57.6%→42.4%（−15.2pp），preserved 32/33=97.0%；原 strict yes 28 条中 6 条被破坏（p=0.031）。4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）也均无显著支持率提升（仅 qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理 v2 +0.025，且与选择器同源。结论：**格式修好了，但内容盲审为负，单次 ORPO 不能替代 Rerank-Repair**；盲审是同一批 B claim/同一标注者，仍是小样本。
 
+## 23. 多视图选择性审计有效吗？
+
+我们把 Qwen binary、3C RoBERTa、10 CE 与百炼 3 模型面板（DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro）组合成 `p2_stack`，在 A 的 250 行上训练 multinomial logistic（claim-level OOF、阈值 A 校准），在 B 与 fresh（P1 50 claims/92 行）上外部测试。B 上 exact acc 0.792（Qwen 0.576；配对 bootstrap Δ +0.216，CI [+0.076,+0.352]）、lenient κ 0.850、partial recall 0.864，strict κ 0.656；fresh 上 exact 0.837（Qwen 0.793，+0.044，CI [−0.067,+0.160]）、strict κ 0.584。risk–coverage：B 50% 覆盖 exact 0.840 / strict 0.864（100% 0.792/0.832），fresh 50% 覆盖 0.978/0.978（100% 0.837/0.848）。但百炼 binary 单视图 strict 更强（B strict acc 0.892 / κ 0.784；fresh 0.880/0.596）；fresh 类别不均衡（yes 73/partial 18/no 1）且增益不显著；B 已被多次分析。结论：**多视图 stack 对三分类 exact/partial/lenient 与置信度排序有效，适合作“低置信转人审”的工程建议；不能宣称全面超过百炼或 Qwen strict，不宣称 SOTA**。
+
 ---
 
 ## 不要说的话
@@ -131,3 +135,4 @@ B 的 50 条 claim 上盲审 85 个改动候选：primary 把 human strict 从 5
 - “3C-Qwen3-LoRA 全面超过 Qwen/3C / 是 SOTA”——B strict 显著低于 Qwen；vs 3C 全部 CI 跨 0；只是 B partial recall 最高、A OOF QWK 提升，整体 mixed/negative。
 - “Qwen judge 在评论注入下可靠 / hardened 已解决”——base direct 12.5%，hardened direct 54.4%；只是 CE/对抗微调 flip≈0。
 - “ORPO 单次修复超过 Rerank-Repair / 人审验证有效”——新盲人审 strict 反而下降（56→46%，1 修复/6 退化）；4 个远程 judge 无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理 +0.025 且与选择器同源。
+- “p2_stack 全面超过百炼/Qwen strict / 是 SOTA”——B/fresh strict 低于百炼 binary（B 0.892/κ .784；fresh 0.880/κ .596）；fresh exact 增益不显著、类别极不均衡；百炼非人审金标。

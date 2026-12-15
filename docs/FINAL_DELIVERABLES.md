@@ -34,17 +34,18 @@
 - Rerank-Repair 盲审 + 新鲜复验：B strict 56.0%→64.0%（+8.0pp，4/0，p=0.125）；fresh 50/69 仅 78.0%→80.0%（+2.0pp，3/2，p=1.0），strict&preserved 78→78（3/3）；合并 n=100 67→72%（+5pp，7/2，p=0.18）；B 的 +8pp 未独立复现
 - 3C-Qwen3-LoRA：A OOF QWK 0.546；B partial recall 67.0%、B QWK 0.524（mixed/negative）
 - 评论注入鲁棒性：281 行、4 类攻击；Qwen base direct 84.0%→12.5%；CE flip 0.5%；对抗微调 flip 0%
+- P2 多视图选择性审计：A 250 行校准（Qwen+3C+10 CE+百炼 3 panel）；B exact 0.792（vs Qwen 0.576，Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840/fresh 0.978
 - ORPO 修复蒸馏 v2：119 claims / 248 对；严格单 JSON 50/50；新盲审 33 改动 candidate strict 56.0%→46.0%（1 修复/6 退化）；4 个百炼远程 judge 无提升；负结果
-- 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`；汇总：`docs/NUMBERS.md`
+- 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`（含 `selective_audit/`）；汇总：`docs/NUMBERS.md`
 
 ## 4. 文档
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`
-- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**32 页**，CCF 单栏）
-- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**23 页**，含 backup 21–23）
+- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**34 页**，CCF 单栏）
+- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**，含 backup 21–24）
 - 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
 - 研究设计：`docs/PROJECT_DESIGN.md`；相关工作：`docs/RELATED_WORK.md` + `docs/references.bib`
 - 基础分析：`docs/VERIFIER_ANALYSIS.md`、`docs/ASAP_ERROR_ANALYSIS.md`、`docs/REPORT_STATS.md`、`docs/RESULTS.md`、`docs/FAITHFUL_REPAIR.md`
-- GPU 专题：`research/gpu_upgrade/docs/`（10 个主题文档）
+- GPU 专题：`research/gpu_upgrade/docs/`（11 个主题文档，含 `SELECTIVE_AUDIT.md`）
 - CRA 专题：`research/cra_pilot/CRA_PILOT.md`、`research/cra_pilot/docs/`
 - 实验日志：`docs/EXPERIMENT_LOG.md`
 - 图表：`docs/figures/`（11 个 PNG）

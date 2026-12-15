@@ -713,6 +713,36 @@ def main() -> None:
              "百炼 4 模型远程 judge 面板无显著支持率提升（qwen-plus 70→72，2/1；其余 38→38、46→44、58→56；p=1.0）；仅 10 CE 自动代理 +0.025 且与选择器同源。"
              "结论：格式可行但内容负结果，不能替代 Rerank-Repair。")
 
+    # 24 — backup: P2 multi-view selective audit (not presented)
+    s = blank(prs)
+    title(s, "Backup：P2 选择性审计（不讲）", kicker="Q&A backup")
+    items = [
+        ("设置", "A 250 行（OOF 校准）/ B 250 行 / fresh 92 行；视图：Qwen binary、3C、10 CE、百炼 3 模型 panel"),
+        ("B 外部", "p2_stack exact 0.792（Qwen 0.576；Δ +0.216，CI [+0.076,+0.352]）；strict κ 0.656；lenient κ 0.850；partial R 0.864"),
+        ("fresh 外部", "exact 0.837（Qwen 0.793；+0.044，CI 跨 0）；strict κ 0.584；标签 73 yes / 18 partial / 1 no"),
+        ("risk–coverage", "B 50% 覆盖 exact 0.840 / strict 0.864；fresh 50% 覆盖 0.978 / 0.978；100% 分别 0.792/0.832、0.837/0.848"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 2.8, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.9, 0.50, size=10.8, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.55, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "百炼 binary strict 更强\n（B 0.892/κ .784；\nfresh 0.880/κ .596）；\nstack 强在 exact/partial/\nlenient 与置信排序；\n不宣称 SOTA。",
+         9.15, 2.45, 3.2, 2.1, size=12.0, color=NAVY, bold=True, spacing=1.05)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 B exact 0.792 vs Qwen 0.576（CI 显著），再给 fresh 不显著与百炼 strict 更强，最后给 50% 覆盖 0.840/0.978。",
+         1.0, 6.45, 11.4, 0.40, size=11.6, color=WHITE, bold=True)
+    footer(s, 24)
+    notes(s, "这是备用页，不讲。P2 多视图选择性审计：视图=本地 Qwen3-8B binary、3C RoBERTa、10 CE mean/std/min、百炼 3 模型"
+             "（DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro）mean/std。A 250 行/50 claims 做 claim-level 5-fold OOF "
+             "multinomial logistic stacker 与阈值校准；B 250 行、fresh 92 行（P1 50 claims：42 changed×2+8 unchanged）外部测试。"
+             "B：exact 0.792 vs Qwen 0.576（+0.216，配对 bootstrap CI [+0.076,+0.352]），strict κ 0.656、lenient κ 0.850、partial R 0.864；"
+             "fresh：exact 0.837 vs Qwen 0.793（+0.044，CI [−0.067,+0.160]）、strict κ 0.584。risk–coverage 50% 覆盖 B exact 0.840/strict 0.864，"
+             "fresh 0.978/0.978；100% 覆盖 B 0.792/0.832，fresh 0.837/0.848。但百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；"
+             "fresh 类别不均衡（73 yes/18 partial/1 no）；A 小样本、B 已被多次分析；适配“低置信转人审”工程建议，不宣称 SOTA。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

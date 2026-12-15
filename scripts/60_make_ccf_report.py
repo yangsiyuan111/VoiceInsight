@@ -78,7 +78,7 @@ EN_ABSTRACT = (
     "preserved also 46.0% (changed-output preservation 97.0%); a four-model Bailian judge panel (DeepSeek-v4.1-flash, "
     "qwen-plus, Kimi-k3.1-pro, qwen3.8-flash) also finds no significant support-rate gain (qwen-plus +2pp, 2 gains/1 loss; all paired p=1.0). Only the 10-CE automatic proxy is "
     "slightly positive (+0.025), and it shares the selector's source; the single-pass ORPO policy is therefore a "
-    "negative result and does not supersede Rerank-Repair. We therefore recommend a "
+    "negative result and does not supersede Rerank-Repair. In a P2 multi-view selective audit (local Qwen, 3C RoBERTa, 10 CE mean, and a three-model Bailian panel), a stacker calibrated on A (250 rows) reaches on B exact accuracy 0.792 vs. 0.576 for Qwen (+0.216; 95% CI [+0.076,+0.352]), strict kappa 0.656, lenient kappa 0.850 and partial recall 0.864, and on 92 fresh rows exact accuracy 0.837 vs. 0.793 (+0.044; CI [-0.067,+0.160]) and strict kappa 0.584; at 50% coverage risk-coverage exact accuracy is 0.840 (B) and 0.978 (fresh). However, the Bailian binary view alone has higher strict accuracy (B 0.892/kappa 0.784; fresh 0.880/kappa 0.596), and the fresh gain is not significant and is class-imbalanced, so this is an escalation/selective-audit signal rather than a SOTA result. We therefore recommend a "
     "two-judge protocol, citation augmentation instead of replacement, and claim-drift "
     "monitoring."
 )

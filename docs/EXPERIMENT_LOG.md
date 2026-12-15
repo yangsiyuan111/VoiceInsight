@@ -171,6 +171,12 @@
 - fresh 50：strict 39/50=78.0% → 40/50=80.0%（+2.0pp；3 修复/2 退化；McNemar p=1.0；CI [−6,+12]pp）；strict&preserved 78.0→78.0%（3/3）；preserved 41/42=97.6%。
 - 合并 B+fresh（n=100）：strict 67.0→72.0%（+5.0pp；7/2；p=0.18；CI [0,+11]pp）；strict&preserved 67→69%（6/4）。B 的 +8pp 未被独立复现；只有 ce_add 在 fresh 16 条一致正向（68.8→87.5%，3/0）。详见 `RERANK_REPAIR_FRESH_AUDIT.md`。
 
+### P2 多视图选择性审计（Selective Audit）
+- 视图：Qwen binary + 3C RoBERTa + 10 CE + 百炼 3 模型 panel；A 250 行校准（claim-level OOF），B 250 行与 fresh 92 行外部测试。
+- B：p2_stack exact 0.792（vs Qwen 0.576；Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh：exact 0.837（vs 0.793）、strict κ 0.584。
+- risk–coverage 50% 覆盖：B exact 0.840 / strict 0.864；fresh exact 0.978 / strict 0.978；100% 覆盖分别 0.792/0.832、0.837/0.848。
+- 百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；fresh 增益不显著/类别不均衡；不宣称 SOTA。详见 `SELECTIVE_AUDIT.md`。
+
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
 - PPT 新增 backup 21–23（总 23 页）；QA 增至 22 题；NUMBERS 新增 4i–4k；README/讲稿/排练清单同步。

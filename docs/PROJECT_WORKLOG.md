@@ -13,7 +13,8 @@
 | Judge 资产 | 10 个 cross-encoder（3 集成）+ 3C partial-aware RoBERTa + 3C-Qwen3-LoRA；`claim_verifier_bert/roberta` 基础验证器 |
 | 最新三大 GPU 实验 | 3C-Qwen3-LoRA 序数 judge；评论注入鲁棒性 + 对抗微调；ORPO 单次修复蒸馏（v2 + 33 条盲审 + 4 模型百炼 panel，负结果） |
 | 最新复验 | Rerank-Repair fresh 50/69：strict 78.0→80.0%（+2pp，3/2，p=1.0），B 的 +8pp 未独立复现；合并 n=100 +5pp（p=0.18） |
-| 主交付物 | `docs/report_ccf.pdf` / `.docx`（32 页）；`docs/slides.pptx` / `.pdf`（23 页，含 backup 21–23） |
+| P2 选择性审计 | A 250 行校准（Qwen+3C+10 CE+百炼 3 panel）；B exact 0.792（vs Qwen 0.576，Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840 / fresh 0.978 |
+| 主交付物 | `docs/report_ccf.pdf` / `.docx`（34 页）；`docs/slides.pptx` / `.pdf`（24 页，含 backup 21–24） |
 | 原始结果 | `results/`（75 个文件）、`research/cra_pilot/`、`results/gpu_upgrade/` |
 | 服务/算力 | 本地 vLLM Qwen3-8B（8000）+ RTX 4090 24GB；GPU 训练窗口结束后均已恢复 vLLM |
 
@@ -68,7 +69,7 @@
 - **60–61**：CCF 报告与 PPT 生成。
 - **70–74**：CRA 扰动构造、judge 打分、分析与审核工具（A 批）。
 - **80–111**：judge 稳健性、3-class partial judge、B 批人审、C 硬负样本、Checklist/融合校准、per-version 诊断、Rerank-Repair 与盲审。
-- **112–125**：三个 GPU 深度实验（LoRA judge、注入鲁棒性、ORPO repair）及集成写入。
+- **112–125**：三个 GPU 深度实验（LoRA judge、注入鲁棒性、ORPO repair）及集成写入；**131–135**：P1 fresh audit 与 P2 选择性审计。
 - **87**：交付物/章节/表格/数字源一致性检查。
 
 ---
@@ -275,6 +276,18 @@
 - **百炼独立 judge 面板（4 模型，100 行 = 50 原 + 50 生成，非人审）**：strict acc/κ：DeepSeek-v4.1-flash 85.0%/.701、qwen-plus 72.0%/.435、Kimi-k3.1-pro 84.0%/.681、qwen3.8-flash 86.0%/.719；支持率原→生成 38→38、70→72、46→44、58→56；四个模型均无显著支持率提升（仅 qwen-plus +2pp、2/1；其余持平或略降）（flip p=1.0）。
 - 定位：**negative / proof-of-concept**。严格 JSON 格式问题已修，但新盲审 strict 下降、4 个远程 judge 无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理略正且与选择器同源；单次 ORPO 策略不能替代 Rerank-Repair。
 
+### 4.11 P2 多视图选择性审计（2026-12-15）
+
+- 视图：本地 Qwen3-8B binary；3C RoBERTa 3-class；10 CE mean/std/min；百炼 3 模型面板（DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro）mean/std。
+- 数据：A 250 行（50 claims×5，开发/OOF）；B 250 行（50×5，外部）；fresh 92 行（P1 的 50 claims：42 changed×2 + 8 unchanged，外部）。
+- 协议：`p2_stack` = multinomial logistic regression（standardized），A claim-level 5-fold GroupKFold OOF，全量 A 拟合后评 B/fresh；CE/Bailian binary 阈值在 A 上按 strict F1 校准（CE 0.32、Bailian 0.05）。592 行×3 百炼模型全部有效。
+- **B 外部**：p2_stack exact 0.792、macro-F1 0.808、QWK 0.796、strict κ 0.6565、strict acc 0.832、lenient κ 0.8498、partial recall 0.8636、ECE 0.079；Qwen binary 0.576/0.6014/0.3930/partial 0；3C 0.600/0.3040/0.6708/0.6023；百炼 binary exact 0.616/strict κ 0.784/strict acc 0.892/lenient κ 0.384；CE binary exact 0.464/strict κ 0.0624。
+- **fresh 外部**：p2_stack exact 0.837、macro-F1 0.5171、QWK 0.5848、strict κ 0.5842、strict acc 0.8478、lenient κ 无定义（全预测 lenient 正类）、partial recall 0.7778、ECE 0.0944；Qwen 0.7935/strict 0.7935；3C 0.587/strict κ 0.1159；百炼 binary exact 0.7717/strict κ 0.5958/strict acc 0.8804。
+- **配对 bootstrap vs Qwen**：B Δexact +0.216 [+0.076,+0.352]、Δstrict +0.032 [−0.044,+0.128]；fresh Δexact +0.0435 [−0.0667,+0.1596]、Δstrict +0.0543 [−0.0625,+0.1705]。
+- **risk–coverage（p2_stack）**：B 50% 覆盖（125 行）exact 0.840/strict 0.864/lenient 0.976/escalate 0.50；80% 覆盖 0.820/0.845/0.970；100% 0.792/0.832/0.956。fresh 50% 覆盖（46 行）exact 0.978/strict 0.978/lenient 1.000；80% 覆盖 0.865/0.878/0.987；100% 0.837/0.848/0.989。
+- **百炼面板 strict_acc/κ**：A DeepSeek 0.756/.480、qwen3.8-flash 0.788/.557、Kimi 0.848/.669；B 0.872/.742、0.880/.759、0.852/.697；fresh 0.848/.553、0.870/.568、0.859/.645。
+- 定位：multi-view stack 对三分类 exact/partial/lenient 与置信度排序有效；B exact 显著改善但 strict 不显著、且 strict 低于百炼 binary 单视图；fresh 增益不显著、类别极不均衡；B 已被多次分析；A 小样本；不宣称 SOTA。适配“低置信转人审”的工程建议。
+
 ---
 
 ## 5. 结论矩阵：能说什么、不能说什么
@@ -290,6 +303,7 @@
 | Rerank-Repair：B 正向，fresh 未复现 | B strict 56→64%（+8pp，4/0，p=0.125）；fresh 50 仅 78→80%（+2pp，3/2，p=1.0）；合并 n=100 +5pp（7/2，p=0.18），strict&preserved +2pp；仅 ce_add 一致正向 | 同批/同一标注者；fresh 仍非全新 corpus；不能宣称稳定有效/SOTA |
 | 8B 序数 LoRA judge 有 partial 召回但无全面优势 | A OOF QWK 0.546；B partial 67.0%；B QWK 0.524、strict 显著低于 Qwen | 不宣称超过 Qwen/3C；mixed/negative |
 | 评论内注入可劫持 LLM judge，CE/对抗微调更稳 | Qwen base 84.0%→direct 12.5%；hardened 54.4%；CE flip 0.5%；adv flip 0% | 281 行模板攻击的受控实验；不宣称真实攻击率/防御 SOTA |
+| P2 多视图选择性审计 | A 250 行校准；B exact 0.792 vs Qwen 0.576（Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840 / fresh 0.978 | B 已被多次分析；fresh 不显著且类别不均衡；百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；不宣称 SOTA |
 | ORPO 单次修复 v2：格式修复但内容为负 | 严格单 JSON 50/50；新盲审 strict 56%→46%（1 修复/6 退化，p=0.125）；4 远程 judge 无提升 | 同一批 B claim/同一标注者；preserved 97% 但引用冲突；不能替代 Rerank-Repair |
 
 完整“禁止表述”见 [`NUMBERS.md`](NUMBERS.md) 各节与 [`QA_CHEATSHEET.md`](QA_CHEATSHEET.md)。
@@ -299,9 +313,9 @@
 ## 6. 交付物与文件索引
 
 ### 6.1 报告与演示
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**32 页**；7.12 三个 GPU 深度实验，表 17–19）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**34 页**；7.12 三个 GPU 深度实验，表 17–19）
 - 报告源：`docs/REPORT_DRAFT.md`；生成脚本：`scripts/60_make_ccf_report.py`
-- PPT：`docs/slides.pptx` / `docs/slides.pdf`（**23 页**；backup 21–23 对应三个深度实验）；生成脚本：`scripts/61_make_slides.py`
+- PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**；backup 21–24 对应三个深度实验）；生成脚本：`scripts/61_make_slides.py`
 - 答辩材料：`docs/QA_CHEATSHEET.md`（22 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
 - 图表：`docs/figures/`（11 个 PNG，含 report/PPT/demo 图）
@@ -376,7 +390,7 @@
 
 1. **ORPO 新输出盲人审已完成（2026-12-15）**：v2 严格单 JSON 50/50；33 条改动候选新盲审 strict 56→46%（负结果）；4 个百炼远程 judge 无提升。下一步转向 **Rerank-Repair 剩余 69 条新鲜 claim 复验**。
 2. **注入鲁棒性扩展**：多引用攻击位置、非模板化/隐蔽攻击、攻击成功率与误拒 trade-off；或把 `<evidence>` 隔离作为标准评测协议。
-3. **部署校准层而非替换 judge**：把 3C/融合用作“升级人审”的路由（选择性审计），在 80–90% 覆盖下量化风险；避免再追单一 SOTA 数字。
+3. **部署校准层而非替换 judge（P2 已做，2026-12-15）**：p2_stack 风险–覆盖 B 50% 覆盖 exact 0.840 / fresh 0.978；可作为低置信转人审路由；下一步需更大随机样本与第二标注者复验，避免再追单一 SOTA 数字。
 4. **Rerank-Repair 独立复验（已做，2026-12-15）**：fresh 50/69 仅 +2pp（3/2，p=1.0），B 的 +8pp 未复现；下一步需要全新 corpus/第二标注者，或聚焦 ce_add 单动作。
 5. **把新 judge/guard 接入 Streamlit 演示**：让 Faithful Repair tab 能看到 10 CE/3C/Qwen 分歧与 drift guard 决策（当前 demo 已有 judge 分歧展示，可继续扩展）。
 6. **成本与缓存**：统计各阶段 token/延迟与缓存命中，整理成可复现成本表。

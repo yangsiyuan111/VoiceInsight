@@ -177,6 +177,10 @@ Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class（no/partial/yes）：4k 合成对�
 
 119 claims（B 50 留出）/ 248 偏好对，Qwen3-8B QLoRA+ORPO 1 epoch 8.3 分钟。v2 加 stop@first JSON 后严格单 JSON 50/50；改动 33、guard 违规 2。新盲人审 33 条改动候选：overall strict 56.0%→46.0%（−10.0pp；1 修复/6 退化，p=0.125），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板（DeepSeek/qwen-plus/Kimi/Qwen3.8-flash）也无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理 +0.025 且与选择器同源。一句话：**格式修好了，但盲审为负，不能替代 Rerank-Repair。**
 
+## 备用（不讲）：如果老师问 P2 选择性审计 / 多视图校准
+
+我们把本地 Qwen binary、3C RoBERTa、10 CE mean 与百炼 3 模型面板（DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro）组合成 `p2_stack`，在 A 的 250 行上校准（claim-level OOF；CE/Bailian 阈值按 A strict F1 校准），在 B 250 行与 fresh 92 行（P1 的 50 claims）上外部测试。B 上 exact acc 0.792（Qwen 0.576；Δ +0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial recall 0.864；fresh 上 exact 0.837（Qwen 0.793；+0.044，CI 跨 0）、strict κ 0.584。risk–coverage：B 50% 覆盖 exact 0.840 / strict 0.864（100% 0.792/0.832），fresh 50% 覆盖 0.978/0.978（100% 0.837/0.848）。但百炼 binary 单视图 strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；fresh 类别不均衡（73 yes/18 partial/1 no）且 B 已被多次分析。一句话：**适合作为“低置信转人审”的选择性审计信号，不是全面超越百炼/Qwen strict，不宣称 SOTA。**
+
 ## 如果紧张，只记住三句话
 
 1. **我们做的是可信分析，不是情感分类。**

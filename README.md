@@ -50,10 +50,12 @@
 - **评论注入鲁棒性**：281 行 label-preserving 注入攻击下，Qwen base clean 84.0%→direct 12.5%（flip 85.2%）；hardened direct 54.4%；CE 10-judge mean 74.4%→74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%；详见 `research/gpu_upgrade/docs/INJECTION_ROBUST.md`。
 - **ORPO 单次修复蒸馏（v2 + 新盲人审）**：119 claims / 248 对，B 50 留出；v2 约束单 JSON 后严格单 JSON 50/50，改动 33、guard 违规 2；新盲审 33 条改动候选显示 human strict 56.0%→46.0%（−10.0pp；1 修复/6 退化），strict&preserved 同为 46.0%，preserved 97.0%；4 个百炼远程 judge 面板也无显著提升（qwen-plus +2pp、2/1；其余持平或略降），仅 10 CE 自动代理 +0.025（与选择器同源）；属负结果，不能替代 Rerank-Repair；详见 `research/gpu_upgrade/docs/ORPO_REPAIR.md`。
 
+- **P2 多视图选择性审计**：A 250 行校准（Qwen + 3C + 10 CE + 百炼 3 模型 panel）；B 外部 p2_stack exact 0.792（vs Qwen 0.576，Δ +0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh 92 行 exact 0.837、strict κ 0.584；risk–coverage 50% 覆盖 B exact 0.840/fresh 0.978；百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；fresh 增益不显著、类别不均衡，不宣称 SOTA；详见 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
+
 ## 课程报告与演示材料（当前版）
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，32 页）
-- PPT：`docs/slides.pptx` / `docs/slides.pdf`（23 页，含 backup 21–23）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，34 页）
+- PPT：`docs/slides.pptx` / `docs/slides.pdf`（24 页，含 backup 21–24）
 - 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（22 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`

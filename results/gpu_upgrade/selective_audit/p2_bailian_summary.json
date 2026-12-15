@@ -1,0 +1,89 @@
+{
+  "deepseek-v4.1-flash-1214": {
+    "A": {
+      "n": 250,
+      "n_rows_total": 250,
+      "strict_acc": 0.756,
+      "strict_kappa": 0.4796,
+      "lenient_acc": 0.588,
+      "lenient_kappa": 0.2717,
+      "supported_rate": 0.392
+    },
+    "B": {
+      "n": 250,
+      "n_rows_total": 250,
+      "strict_acc": 0.872,
+      "strict_kappa": 0.7416,
+      "lenient_acc": 0.64,
+      "lenient_kappa": 0.3233,
+      "supported_rate": 0.448
+    },
+    "fresh": {
+      "n": 92,
+      "n_rows_total": 92,
+      "strict_acc": 0.8478,
+      "strict_kappa": 0.5531,
+      "lenient_acc": 0.7826,
+      "lenient_kappa": 0.0716,
+      "supported_rate": 0.7717
+    }
+  },
+  "qwen3.8-flash": {
+    "A": {
+      "n": 250,
+      "n_rows_total": 250,
+      "strict_acc": 0.788,
+      "strict_kappa": 0.5566,
+      "lenient_acc": 0.612,
+      "lenient_kappa": 0.2896,
+      "supported_rate": 0.424
+    },
+    "B": {
+      "n": 250,
+      "n_rows_total": 250,
+      "strict_acc": 0.88,
+      "strict_kappa": 0.7588,
+      "lenient_acc": 0.664,
+      "lenient_kappa": 0.3504,
+      "supported_rate": 0.472
+    },
+    "fresh": {
+      "n": 92,
+      "n_rows_total": 92,
+      "strict_acc": 0.8696,
+      "strict_kappa": 0.5684,
+      "lenient_acc": 0.8478,
+      "lenient_kappa": 0.1068,
+      "supported_rate": 0.837
+    }
+  },
+  "kimi-k3.1-pro": {
+    "A": {
+      "n": 250,
+      "n_rows_total": 250,
+      "strict_acc": 0.848,
+      "strict_kappa": 0.6685,
+      "lenient_acc": 0.544,
+      "lenient_kappa": 0.2239,
+      "supported_rate": 0.356
+    },
+    "B": {
+      "n": 250,
+      "n_rows_total": 250,
+      "strict_acc": 0.852,
+      "strict_kappa": 0.6972,
+      "lenient_acc": 0.564,
+      "lenient_kappa": 0.2468,
+      "supported_rate": 0.372
+    },
+    "fresh": {
+      "n": 92,
+      "n_rows_total": 92,
+      "strict_acc": 0.8587,
+      "strict_kappa": 0.6449,
+      "lenient_acc": 0.6848,
+      "lenient_kappa": 0.0444,
+      "supported_rate": 0.6739
+    }
+  }
+}

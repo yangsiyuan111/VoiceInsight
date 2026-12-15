@@ -1,0 +1,36 @@
+{
+  "n_total": 592,
+  "by_split": {
+    "A": 250,
+    "B": 250,
+    "fresh": 92
+  },
+  "by_split_labels": {
+    "A": {
+      "yes": 89,
+      "partial": 112,
+      "no": 49
+    },
+    "B": {
+      "yes": 114,
+      "no": 48,
+      "partial": 88
+    },
+    "fresh": {
+      "yes": 73,
+      "partial": 18,
+      "no": 1
+    }
+  },
+  "features": [
+    "qwen_supported",
+    "three_probs",
+    "three_p_yes",
+    "ce_mean",
+    "ce_std",
+    "ce_min",
+    "n_cited",
+    "has_cited"
+  ],
+  "note": "A=250 (50x5), B=250 (50x5), fresh=92 (42 changed x2 + 8 unchanged); fresh labels from P1 blind audit."
+}

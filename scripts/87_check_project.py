@@ -44,8 +44,11 @@ def main() -> None:
     print("has table 16:", "**表 16 Rerank-Repair" in md)
     print("rerank audit json:", (ROOT / "results/gpu_upgrade/rerank_repair/rerank_audit_results.json").exists())
     print("rerank audit doc:", (ROOT / "research/gpu_upgrade/docs/RERANK_REPAIR_AUDIT.md").exists())
-    print("has 7.13 error:", "### 7.13 错误分析" in md)
-    print("has 7.14 cost:", "### 7.14 成本" in md)
+    print("has 7.13 selective audit:", "### 7.13 多视图选择性审计" in md)
+    print("has table 20:", "**表 20 多视图选择性审计" in md)
+    print("has table 21:", "**表 21 p2_stack" in md)
+    print("has 7.14 error:", "### 7.14 错误分析" in md)
+    print("has 7.15 cost:", "### 7.15 成本" in md)
     print("has 7.12 deep experiments:", "### 7.12 三个 GPU 深度实验" in md)
     print("has table 17:", "**表 17 3C-Qwen3-LoRA" in md)
     print("has table 18:", "**表 18 评论注入" in md)
@@ -53,7 +56,8 @@ def main() -> None:
     print("numbers 4i:", "## 4i." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4j:", "## 4j." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4k:", "## 4k." in NUMBERS.read_text(encoding="utf-8"))
-    print("QA 22:", "（22 题）" in QA.read_text(encoding="utf-8"))
+    print("numbers 4m:", "## 4m." in NUMBERS.read_text(encoding="utf-8"))
+    print("QA 23:", "（23 题）" in QA.read_text(encoding="utf-8"))
     print("lora judge json:", (ROOT / "results/gpu_upgrade/lora_judge/lora_judge_eval.json").exists())
     print("injection json:", (ROOT / "results/gpu_upgrade/injection_robust/injection_analysis.json").exists())
     print("orpo json:", (ROOT / "results/gpu_upgrade/dpo_repair/orpo_analysis.json").exists())
@@ -65,7 +69,7 @@ def main() -> None:
     deliverables = ROOT / "docs/FINAL_DELIVERABLES.md"
     log = ROOT / "docs/EXPERIMENT_LOG.md"
     print("worklog exists:", worklog.exists(), "has ledger:", "## 4. 实验总账" in worklog.read_text(encoding="utf-8") if worklog.exists() else False)
-    print("deliverables current:", "32 页" in deliverables.read_text(encoding="utf-8") and "23 页" in deliverables.read_text(encoding="utf-8"))
+    print("deliverables current:", "34 页" in deliverables.read_text(encoding="utf-8") and "24 页" in deliverables.read_text(encoding="utf-8"))
     print("experiment log 12-15:", "## 2026-12-15" in log.read_text(encoding="utf-8"))
     print("numbers updated:", "最后更新：2026-12-15" in NUMBERS.read_text(encoding="utf-8"))
     text_files = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
@@ -90,6 +94,10 @@ def main() -> None:
     stale_rerank = [str(p.relative_to(ROOT)) for p in text_files
                     if "未在新随机 claim 上复验" in p.read_text(encoding="utf-8")]
     print("stale Rerank no-replication statements:", stale_rerank)
+    p2_eval = ROOT / "results/gpu_upgrade/selective_audit/p2_selective_audit_eval.json"
+    p2_doc = ROOT / "research/gpu_upgrade/docs/SELECTIVE_AUDIT.md"
+    print("p2 eval json:", p2_eval.exists(), "doc:", p2_doc.exists())
+    print("report p2:", "### 7.13 多视图选择性审计" in md and "风险–覆盖" in md and "0.792" in md)
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
         print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))

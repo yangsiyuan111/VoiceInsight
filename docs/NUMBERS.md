@@ -195,6 +195,19 @@
 - 来源：`results/gpu_upgrade/rerank_repair/fresh_audit_results.json`、`research/cra_pilot/data/human_audit_rerank_fresh.csv`、`research/gpu_upgrade/docs/RERANK_REPAIR_FRESH_AUDIT.md`；脚本 `scripts/131–132`。
 - **禁止表述**：不要说“Rerank-Repair 已稳定提升 +8pp / 已被独立复验”——B 的 +8pp 在 fresh 50 上未复现（仅 +2pp，p=1.0）；合并 100 条 +5pp、p=0.18，strict&preserved +2pp；只有 ce_add 在两批中一致正向；fresh 仍是同一标注者/held-out 子集。不要再写“未在新 claim 上复验”。
 
+## 4m. P2 多视图选择性审计（Selective Audit，2026-12-15）
+
+- 视图：Qwen3-8B binary；3C RoBERTa 3-class；10 CE mean/std/min；百炼 3 模型面板（DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro）mean/std。
+- 数据：A 250 行（50 claims×5，开发/OOF）；B 250 行（50×5，外部）；fresh 92 行（P1 的 50 claims：42 changed×2 + 8 unchanged，外部）。
+- 协议：`p2_stack` = multinomial logistic regression（standardized），A claim-level 5-fold GroupKFold OOF，全量 A 拟合后一次性评 B/fresh；CE/Bailian binary 阈值在 A 上按 strict F1 校准（CE 0.32、Bailian 0.05）。592 行×3 百炼模型全部有效。
+- **B 外部**：p2_stack exact acc 0.792、macro-F1 0.808、QWK 0.796、strict κ 0.6565、strict acc 0.832、lenient κ 0.8498、partial recall 0.8636、ECE 0.079；Qwen binary 0.576 / 0.6014 / 0.3930 / partial 0；3C 0.600 / 0.3040 / 0.6708 / 0.6023；百炼 binary exact 0.616、strict κ 0.784、strict acc 0.892、lenient κ 0.384；CE binary exact 0.464、strict κ 0.0624。
+- **fresh 外部**：p2_stack exact 0.837、macro-F1 0.5171、QWK 0.5848、strict κ 0.5842、strict acc 0.8478、lenient κ 无定义（全预测 lenient 正类）、partial recall 0.7778、ECE 0.0944；Qwen 0.7935 / strict 0.7935；3C 0.587 / strict κ 0.1159；百炼 binary exact 0.7717、strict κ 0.5958、strict acc 0.8804。
+- **配对 bootstrap vs Qwen**：B p2_stack Δexact +0.216 [+0.076,+0.352]、Δstrict +0.032 [−0.044,+0.128]；fresh Δexact +0.0435 [−0.0667,+0.1596]、Δstrict +0.0543 [−0.0625,+0.1705]。
+- **risk–coverage（p2_stack）**：B 50% 覆盖（125 行）exact 0.840 / strict 0.864 / lenient 0.976 / escalate 0.50，80% 覆盖 0.820 / 0.845 / 0.970，100% 0.792 / 0.832 / 0.956；fresh 50% 覆盖（46 行）exact 0.978 / strict 0.978 / lenient 1.000，80% 覆盖 0.865 / 0.878 / 0.987，100% 0.837 / 0.848 / 0.989。
+- 百炼面板 strict_acc/κ：A DeepSeek 0.756/.480、qwen3.8-flash 0.788/.557、Kimi 0.848/.669；B 0.872/.742、0.880/.759、0.852/.697；fresh 0.848/.553、0.870/.568、0.859/.645。
+- 来源：`results/gpu_upgrade/selective_audit/p2_selective_audit_eval.json`、`p2_feature_stats.json`、`p2_bailian_summary.json`；脚本 `scripts/133–135`；文档 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
+- **禁止表述**：不要说 p2_stack 全面超过百炼或 Qwen strict——B/fresh strict 低于百炼 binary（B 0.892 / κ 0.784；fresh 0.880 / κ 0.596），fresh 增益不显著；fresh 类别极不均衡（yes 73/partial 18/no 1）；B 已被项目多次分析；百炼非人审金标；不宣称 SOTA。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |
