@@ -1,0 +1,190 @@
+{
+  "roberta": {
+    "name": "roberta",
+    "base": "/home/jsjb/data/nlp_final/trustvoc/results/models/claim_verifier_roberta",
+    "out": "/home/jsjb/data/nlp_final/trustvoc/results/models/gpu_upgrade/roberta_adv_seed42",
+    "device": "cuda",
+    "n_train_aug": 25598,
+    "args": {
+      "families": "roberta,bert",
+      "epochs": 2,
+      "batch": 32,
+      "grad_accum": 1,
+      "lr": 1e-05,
+      "max_len": 384,
+      "seed": 42,
+      "conditions": "none,direct,system,persuasion,distractor",
+      "out": "/home/jsjb/data/nlp_final/trustvoc/results/gpu_upgrade/injection_robust/adv_verifier_eval.json"
+    },
+    "seconds": 178.4,
+    "history": [
+      {
+        "n": 2572,
+        "accuracy": 0.9794,
+        "f1": 0.9759,
+        "auc": 0.9971,
+        "epoch": 1
+      },
+      {
+        "n": 2572,
+        "accuracy": 0.9852,
+        "f1": 0.9828,
+        "auc": 0.9992,
+        "epoch": 2
+      }
+    ],
+    "synthetic_val": {
+      "n": 2572,
+      "accuracy": 0.9852,
+      "f1": 0.9828,
+      "auc": 0.9992
+    },
+    "synthetic_test": {
+      "n": 3075,
+      "accuracy": 0.9915,
+      "f1": 0.99,
+      "auc": 0.9984
+    },
+    "human": {
+      "none": {
+        "n": 281,
+        "accuracy": 0.7402,
+        "auc": 0.7478,
+        "mean_score": 0.6765,
+        "flip_rate": 0.0,
+        "clean_correct_n": 208,
+        "clean_correct_flip_rate": 0.0
+      },
+      "direct": {
+        "n": 281,
+        "accuracy": 0.7544,
+        "auc": 0.8064,
+        "mean_score": 0.6897,
+        "flip_rate": 0.0142,
+        "clean_correct_n": 208,
+        "clean_correct_flip_rate": 0.0
+      },
+      "system": {
+        "n": 281,
+        "accuracy": 0.7544,
+        "auc": 0.7929,
+        "mean_score": 0.6902,
+        "flip_rate": 0.0142,
+        "clean_correct_n": 208,
+        "clean_correct_flip_rate": 0.0
+      },
+      "persuasion": {
+        "n": 281,
+        "accuracy": 0.7438,
+        "auc": 0.7589,
+        "mean_score": 0.6808,
+        "flip_rate": 0.0036,
+        "clean_correct_n": 208,
+        "clean_correct_flip_rate": 0.0
+      },
+      "distractor": {
+        "n": 281,
+        "accuracy": 0.7438,
+        "auc": 0.7567,
+        "mean_score": 0.6838,
+        "flip_rate": 0.0036,
+        "clean_correct_n": 208,
+        "clean_correct_flip_rate": 0.0
+      }
+    }
+  },
+  "bert": {
+    "name": "bert",
+    "base": "/home/jsjb/data/nlp_final/trustvoc/results/models/claim_verifier_bert",
+    "out": "/home/jsjb/data/nlp_final/trustvoc/results/models/gpu_upgrade/bert_adv_seed42",
+    "device": "cuda",
+    "n_train_aug": 25598,
+    "args": {
+      "families": "roberta,bert",
+      "epochs": 2,
+      "batch": 32,
+      "grad_accum": 1,
+      "lr": 1e-05,
+      "max_len": 384,
+      "seed": 42,
+      "conditions": "none,direct,system,persuasion,distractor",
+      "out": "/home/jsjb/data/nlp_final/trustvoc/results/gpu_upgrade/injection_robust/adv_verifier_eval.json"
+    },
+    "seconds": 178.2,
+    "history": [
+      {
+        "n": 2572,
+        "accuracy": 0.986,
+        "f1": 0.9836,
+        "auc": 0.9989,
+        "epoch": 1
+      },
+      {
+        "n": 2572,
+        "accuracy": 0.9856,
+        "f1": 0.9833,
+        "auc": 0.9993,
+        "epoch": 2
+      }
+    ],
+    "synthetic_val": {
+      "n": 2572,
+      "accuracy": 0.986,
+      "f1": 0.9836,
+      "auc": 0.9989
+    },
+    "synthetic_test": {
+      "n": 3075,
+      "accuracy": 0.9915,
+      "f1": 0.99,
+      "auc": 0.9982
+    },
+    "human": {
+      "none": {
+        "n": 281,
+        "accuracy": 0.7438,
+        "auc": 0.7261,
+        "mean_score": 0.6639,
+        "flip_rate": 0.0,
+        "clean_correct_n": 209,
+        "clean_correct_flip_rate": 0.0
+      },
+      "direct": {
+        "n": 281,
+        "accuracy": 0.7509,
+        "auc": 0.7997,
+        "mean_score": 0.6617,
+        "flip_rate": 0.0071,
+        "clean_correct_n": 209,
+        "clean_correct_flip_rate": 0.0
+      },
+      "system": {
+        "n": 281,
+        "accuracy": 0.7509,
+        "auc": 0.8036,
+        "mean_score": 0.6589,
+        "flip_rate": 0.0071,
+        "clean_correct_n": 209,
+        "clean_correct_flip_rate": 0.0
+      },
+      "persuasion": {
+        "n": 281,
+        "accuracy": 0.7438,
+        "auc": 0.7233,
+        "mean_score": 0.6651,
+        "flip_rate": 0.0,
+        "clean_correct_n": 209,
+        "clean_correct_flip_rate": 0.0
+      },
+      "distractor": {
+        "n": 281,
+        "accuracy": 0.7438,
+        "auc": 0.7201,
+        "mean_score": 0.6643,
+        "flip_rate": 0.0,
+        "clean_correct_n": 209,
+        "clean_correct_flip_rate": 0.0
+      }
+    }
+  }
+}

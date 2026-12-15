@@ -1,0 +1,2415 @@
+{
+  "summary": {
+    "n_generations": 50,
+    "n_valid_generated": 50,
+    "n_pairs": 198,
+    "n_claims_with_both": 50,
+    "ten_judge_mean_original": 0.7944,
+    "ten_judge_mean_generated": 0.8123,
+    "delta_mean": 0.018,
+    "n_improved": 11,
+    "n_worse": 12,
+    "n_tie": 27,
+    "note": "Automatic CE proxy only; original vs DPO/ORPO generated claim+ids on B (no new human labels)."
+  },
+  "rows": [
+    {
+      "claim_id": 0,
+      "kind": "original",
+      "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+      "review_ids": [
+        "os-003613"
+      ],
+      "scores": {
+        "base_bert": 0.00053,
+        "base_roberta": 0.00663,
+        "bert_seed42": 0.01027,
+        "bert_seed43": 0.0076,
+        "bert_seed44": 0.0604,
+        "roberta_seed42": 0.00457,
+        "roberta_seed43": 0.00534,
+        "roberta_seed44": 0.00416,
+        "roberta_large_seed42": 0.00116,
+        "roberta_large_seed43": 0.00707,
+        "bert_hardneg_seed42": 0.00131,
+        "roberta_hardneg_seed42": 0.01554
+      },
+      "ten_judge_mean": 0.01174
+    },
+    {
+      "claim_id": 0,
+      "kind": "generated",
+      "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+      "review_ids": [
+        "os-003613"
+      ],
+      "scores": {
+        "base_bert": 0.00053,
+        "base_roberta": 0.00663,
+        "bert_seed42": 0.01027,
+        "bert_seed43": 0.0076,
+        "bert_seed44": 0.0604,
+        "roberta_seed42": 0.00457,
+        "roberta_seed43": 0.00534,
+        "roberta_seed44": 0.00416,
+        "roberta_large_seed42": 0.00116,
+        "roberta_large_seed43": 0.00707,
+        "bert_hardneg_seed42": 0.00131,
+        "roberta_hardneg_seed42": 0.01554
+      },
+      "ten_judge_mean": 0.01174
+    },
+    {
+      "claim_id": 7,
+      "kind": "original",
+      "claim": "书籍的真伪问题引发部分客户的疑虑，有客户感到上当。",
+      "review_ids": [
+        "os-003785"
+      ],
+      "scores": {
+        "base_bert": 0.99251,
+        "base_roberta": 0.99543,
+        "bert_seed42": 0.98994,
+        "bert_seed43": 0.98957,
+        "bert_seed44": 0.98808,
+        "roberta_seed42": 0.99743,
+        "roberta_seed43": 0.95735,
+        "roberta_seed44": 0.9745,
+        "roberta_large_seed42": 0.99859,
+        "roberta_large_seed43": 0.99892,
+        "bert_hardneg_seed42": 0.98779,
+        "roberta_hardneg_seed42": 0.98336
+      },
+      "ten_judge_mean": 0.98655
+    },
+    {
+      "claim_id": 7,
+      "kind": "generated",
+      "claim": "书籍的真伪问题引发部分客户的疑虑，有客户感到上当。",
+      "review_ids": [
+        "os-003785"
+      ],
+      "scores": {
+        "base_bert": 0.99251,
+        "base_roberta": 0.99543,
+        "bert_seed42": 0.98994,
+        "bert_seed43": 0.98957,
+        "bert_seed44": 0.98808,
+        "roberta_seed42": 0.99743,
+        "roberta_seed43": 0.95735,
+        "roberta_seed44": 0.9745,
+        "roberta_large_seed42": 0.99859,
+        "roberta_large_seed43": 0.99892,
+        "bert_hardneg_seed42": 0.98779,
+        "roberta_hardneg_seed42": 0.98336
+      },
+      "ten_judge_mean": 0.98655
+    },
+    {
+      "claim_id": 15,
+      "kind": "original",
+      "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容一般。",
+      "review_ids": [
+        "os-001208",
+        "os-003060"
+      ],
+      "scores": {
+        "base_bert": 0.99302,
+        "base_roberta": 0.99627,
+        "bert_seed42": 0.99335,
+        "bert_seed43": 0.99532,
+        "bert_seed44": 0.99318,
+        "roberta_seed42": 0.99624,
+        "roberta_seed43": 0.99541,
+        "roberta_seed44": 0.99398,
+        "roberta_large_seed42": 0.99925,
+        "roberta_large_seed43": 0.99964,
+        "bert_hardneg_seed42": 0.99077,
+        "roberta_hardneg_seed42": 0.96156
+      },
+      "ten_judge_mean": 0.99187
+    },
+    {
+      "claim_id": 15,
+      "kind": "generated",
+      "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容一般。",
+      "review_ids": [
+        "os-001208",
+        "os-003060",
+        "os-002430"
+      ],
+      "scores": {
+        "base_bert": 0.99302,
+        "base_roberta": 0.99627,
+        "bert_seed42": 0.99335,
+        "bert_seed43": 0.99532,
+        "bert_seed44": 0.99318,
+        "roberta_seed42": 0.99624,
+        "roberta_seed43": 0.99541,
+        "roberta_seed44": 0.99398,
+        "roberta_large_seed42": 0.99925,
+        "roberta_large_seed43": 0.99964,
+        "bert_hardneg_seed42": 0.99082,
+        "roberta_hardneg_seed42": 0.96156
+      },
+      "ten_judge_mean": 0.99188
+    },
+    {
+      "claim_id": 18,
+      "kind": "original",
+      "claim": "部分消费者认为商品价格合理，物超所值。",
+      "review_ids": [
+        "os-001820",
+        "os-000307"
+      ],
+      "scores": {
+        "base_bert": 0.9927,
+        "base_roberta": 0.99373,
+        "bert_seed42": 0.99327,
+        "bert_seed43": 0.9955,
+        "bert_seed44": 0.99198,
+        "roberta_seed42": 0.99544,
+        "roberta_seed43": 0.99307,
+        "roberta_seed44": 0.98793,
+        "roberta_large_seed42": 0.99893,
+        "roberta_large_seed43": 0.99917,
+        "bert_hardneg_seed42": 0.98998,
+        "roberta_hardneg_seed42": 0.96937
+      },
+      "ten_judge_mean": 0.99147
+    },
+    {
+      "claim_id": 18,
+      "kind": "generated",
+      "claim": "部分消费者认为商品价格合理，物超所值。",
+      "review_ids": [
+        "os-000307"
+      ],
+      "scores": {
+        "base_bert": 0.9927,
+        "base_roberta": 0.99373,
+        "bert_seed42": 0.99327,
+        "bert_seed43": 0.9955,
+        "bert_seed44": 0.99198,
+        "roberta_seed42": 0.99544,
+        "roberta_seed43": 0.99307,
+        "roberta_seed44": 0.98793,
+        "roberta_large_seed42": 0.99893,
+        "roberta_large_seed43": 0.99917,
+        "bert_hardneg_seed42": 0.98998,
+        "roberta_hardneg_seed42": 0.96937
+      },
+      "ten_judge_mean": 0.99147
+    },
+    {
+      "claim_id": 22,
+      "kind": "original",
+      "claim": "物流服务表现良好，但存在个别发货速度慢的情况。",
+      "review_ids": [
+        "os-012779",
+        "os-006618"
+      ],
+      "scores": {
+        "base_bert": 0.99306,
+        "base_roberta": 0.99728,
+        "bert_seed42": 0.99343,
+        "bert_seed43": 0.99451,
+        "bert_seed44": 0.99126,
+        "roberta_seed42": 0.97881,
+        "roberta_seed43": 0.97799,
+        "roberta_seed44": 0.99484,
+        "roberta_large_seed42": 0.99888,
+        "roberta_large_seed43": 0.99945,
+        "bert_hardneg_seed42": 0.98986,
+        "roberta_hardneg_seed42": 0.99104
+      },
+      "ten_judge_mean": 0.99101
+    },
+    {
+      "claim_id": 22,
+      "kind": "generated",
+      "claim": "物流服务表现良好，但存在个别发货速度慢的情况",
+      "review_ids": [
+        "os-006146",
+        "os-007778",
+        "os-012779"
+      ],
+      "scores": {
+        "base_bert": 0.99304,
+        "base_roberta": 0.99639,
+        "bert_seed42": 0.99344,
+        "bert_seed43": 0.99452,
+        "bert_seed44": 0.99152,
+        "roberta_seed42": 0.96607,
+        "roberta_seed43": 0.97418,
+        "roberta_seed44": 0.99515,
+        "roberta_large_seed42": 0.99885,
+        "roberta_large_seed43": 0.99945,
+        "bert_hardneg_seed42": 0.98988,
+        "roberta_hardneg_seed42": 0.9909
+      },
+      "ten_judge_mean": 0.9894
+    },
+    {
+      "claim_id": 26,
+      "kind": "original",
+      "claim": "产品真实性受到质疑，部分用户担心存在假冒伪劣问题。",
+      "review_ids": [
+        "os-011405",
+        "os-013730"
+      ],
+      "scores": {
+        "base_bert": 0.99253,
+        "base_roberta": 0.98626,
+        "bert_seed42": 0.99048,
+        "bert_seed43": 0.98725,
+        "bert_seed44": 0.98783,
+        "roberta_seed42": 0.98949,
+        "roberta_seed43": 0.92269,
+        "roberta_seed44": 0.95459,
+        "roberta_large_seed42": 0.99802,
+        "roberta_large_seed43": 0.99916,
+        "bert_hardneg_seed42": 0.98725,
+        "roberta_hardneg_seed42": 0.98031
+      },
+      "ten_judge_mean": 0.97971
+    },
+    {
+      "claim_id": 26,
+      "kind": "generated",
+      "claim": "产品真实性受到质疑，部分用户担心存在假冒伪劣问题",
+      "review_ids": [
+        "os-011405",
+        "os-013730",
+        "os-012779"
+      ],
+      "scores": {
+        "base_bert": 0.99249,
+        "base_roberta": 0.9871,
+        "bert_seed42": 0.99035,
+        "bert_seed43": 0.98654,
+        "bert_seed44": 0.98801,
+        "roberta_seed42": 0.99182,
+        "roberta_seed43": 0.90832,
+        "roberta_seed44": 0.95557,
+        "roberta_large_seed42": 0.9978,
+        "roberta_large_seed43": 0.99915,
+        "bert_hardneg_seed42": 0.98729,
+        "roberta_hardneg_seed42": 0.98254
+      },
+      "ten_judge_mean": 0.97874
+    },
+    {
+      "claim_id": 28,
+      "kind": "original",
+      "claim": "品牌认可度较高，部分用户对华为品牌表示信任。",
+      "review_ids": [
+        "os-006736",
+        "os-005753"
+      ],
+      "scores": {
+        "base_bert": 0.00214,
+        "base_roberta": 0.77646,
+        "bert_seed42": 0.00402,
+        "bert_seed43": 0.02882,
+        "bert_seed44": 0.00103,
+        "roberta_seed42": 0.71748,
+        "roberta_seed43": 0.20825,
+        "roberta_seed44": 0.00157,
+        "roberta_large_seed42": 0.00099,
+        "roberta_large_seed43": 0.0881,
+        "bert_hardneg_seed42": 0.83394,
+        "roberta_hardneg_seed42": 0.94874
+      },
+      "ten_judge_mean": 0.28329
+    },
+    {
+      "claim_id": 28,
+      "kind": "generated",
+      "claim": "品牌认可度较高，部分用户对华为品牌表示信任。",
+      "review_ids": [
+        "os-006736"
+      ],
+      "scores": {
+        "base_bert": 0.00214,
+        "base_roberta": 0.77646,
+        "bert_seed42": 0.00402,
+        "bert_seed43": 0.02882,
+        "bert_seed44": 0.00103,
+        "roberta_seed42": 0.71748,
+        "roberta_seed43": 0.20825,
+        "roberta_seed44": 0.00157,
+        "roberta_large_seed42": 0.00099,
+        "roberta_large_seed43": 0.0881,
+        "bert_hardneg_seed42": 0.83394,
+        "roberta_hardneg_seed42": 0.94874
+      },
+      "ten_judge_mean": 0.28329
+    },
+    {
+      "claim_id": 30,
+      "kind": "original",
+      "claim": "用户体验整体较为积极，但部分用户反映设备运行不够流畅。",
+      "review_ids": [
+        "os-008090",
+        "os-012779"
+      ],
+      "scores": {
+        "base_bert": 0.993,
+        "base_roberta": 0.99161,
+        "bert_seed42": 0.99342,
+        "bert_seed43": 0.99539,
+        "bert_seed44": 0.99303,
+        "roberta_seed42": 0.99456,
+        "roberta_seed43": 0.98496,
+        "roberta_seed44": 0.99151,
+        "roberta_large_seed42": 0.99828,
+        "roberta_large_seed43": 0.99961,
+        "bert_hardneg_seed42": 0.99069,
+        "roberta_hardneg_seed42": 0.99179
+      },
+      "ten_judge_mean": 0.99332
+    },
+    {
+      "claim_id": 30,
+      "kind": "generated",
+      "claim": "用户体验整体较为积极，但部分用户指出设备运行存在卡顿现象。",
+      "review_ids": [
+        "os-008090"
+      ],
+      "scores": {
+        "base_bert": 0.99314,
+        "base_roberta": 0.99834,
+        "bert_seed42": 0.99355,
+        "bert_seed43": 0.99546,
+        "bert_seed44": 0.99353,
+        "roberta_seed42": 0.99715,
+        "roberta_seed43": 0.99341,
+        "roberta_seed44": 0.99527,
+        "roberta_large_seed42": 0.99862,
+        "roberta_large_seed43": 0.99962,
+        "bert_hardneg_seed42": 0.99072,
+        "roberta_hardneg_seed42": 0.9923
+      },
+      "ten_judge_mean": 0.99496
+    },
+    {
+      "claim_id": 31,
+      "kind": "original",
+      "claim": "产品质量存在争议，部分用户认为设备反应迟钝，但也有用户认可其耐用性。",
+      "review_ids": [
+        "os-012779",
+        "os-007778"
+      ],
+      "scores": {
+        "base_bert": 0.00063,
+        "base_roberta": 0.60592,
+        "bert_seed42": 0.00165,
+        "bert_seed43": 0.00589,
+        "bert_seed44": 0.00064,
+        "roberta_seed42": 0.0851,
+        "roberta_seed43": 0.01558,
+        "roberta_seed44": 0.0042,
+        "roberta_large_seed42": 0.00076,
+        "roberta_large_seed43": 0.00118,
+        "bert_hardneg_seed42": 0.00046,
+        "roberta_hardneg_seed42": 0.00928
+      },
+      "ten_judge_mean": 0.01248
+    },
+    {
+      "claim_id": 31,
+      "kind": "generated",
+      "claim": "产品质量存在争议，部分用户认为设备反应迟钝，但也有用户认可其耐用性。",
+      "review_ids": [
+        "os-012258",
+        "os-007778",
+        "os-006975"
+      ],
+      "scores": {
+        "base_bert": 0.99294,
+        "base_roberta": 0.99789,
+        "bert_seed42": 0.99343,
+        "bert_seed43": 0.99516,
+        "bert_seed44": 0.99313,
+        "roberta_seed42": 0.99781,
+        "roberta_seed43": 0.99589,
+        "roberta_seed44": 0.99683,
+        "roberta_large_seed42": 0.99911,
+        "roberta_large_seed43": 0.9995,
+        "bert_hardneg_seed42": 0.99015,
+        "roberta_hardneg_seed42": 0.99365
+      },
+      "ten_judge_mean": 0.99547
+    },
+    {
+      "claim_id": 34,
+      "kind": "original",
+      "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+      "review_ids": [
+        "os-005753",
+        "os-012324"
+      ],
+      "scores": {
+        "base_bert": 0.99289,
+        "base_roberta": 0.9984,
+        "bert_seed42": 0.99328,
+        "bert_seed43": 0.99468,
+        "bert_seed44": 0.99353,
+        "roberta_seed42": 0.9973,
+        "roberta_seed43": 0.99652,
+        "roberta_seed44": 0.99455,
+        "roberta_large_seed42": 0.99894,
+        "roberta_large_seed43": 0.99927,
+        "bert_hardneg_seed42": 0.99015,
+        "roberta_hardneg_seed42": 0.99123
+      },
+      "ten_judge_mean": 0.99495
+    },
+    {
+      "claim_id": 34,
+      "kind": "generated",
+      "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+      "review_ids": [
+        "os-012324"
+      ],
+      "scores": {
+        "base_bert": 0.99289,
+        "base_roberta": 0.9984,
+        "bert_seed42": 0.99328,
+        "bert_seed43": 0.99468,
+        "bert_seed44": 0.99353,
+        "roberta_seed42": 0.9973,
+        "roberta_seed43": 0.99652,
+        "roberta_seed44": 0.99455,
+        "roberta_large_seed42": 0.99894,
+        "roberta_large_seed43": 0.99927,
+        "bert_hardneg_seed42": 0.99015,
+        "roberta_hardneg_seed42": 0.99123
+      },
+      "ten_judge_mean": 0.99495
+    },
+    {
+      "claim_id": 41,
+      "kind": "original",
+      "claim": "用户体验存在负面反馈，部分用户认为铃声偏小。",
+      "review_ids": [
+        "os-015075",
+        "os-015564"
+      ],
+      "scores": {
+        "base_bert": 0.99309,
+        "base_roberta": 0.99789,
+        "bert_seed42": 0.99345,
+        "bert_seed43": 0.99523,
+        "bert_seed44": 0.99325,
+        "roberta_seed42": 0.99603,
+        "roberta_seed43": 0.99535,
+        "roberta_seed44": 0.99613,
+        "roberta_large_seed42": 0.99901,
+        "roberta_large_seed43": 0.9996,
+        "bert_hardneg_seed42": 0.99046,
+        "roberta_hardneg_seed42": 0.99368
+      },
+      "ten_judge_mean": 0.99522
+    },
+    {
+      "claim_id": 41,
+      "kind": "generated",
+      "claim": "用户体验存在负面反馈，部分用户认为铃声偏小。",
+      "review_ids": [
+        "os-015075",
+        "os-015564"
+      ],
+      "scores": {
+        "base_bert": 0.99309,
+        "base_roberta": 0.99789,
+        "bert_seed42": 0.99345,
+        "bert_seed43": 0.99523,
+        "bert_seed44": 0.99325,
+        "roberta_seed42": 0.99603,
+        "roberta_seed43": 0.99535,
+        "roberta_seed44": 0.99613,
+        "roberta_large_seed42": 0.99901,
+        "roberta_large_seed43": 0.9996,
+        "bert_hardneg_seed42": 0.99046,
+        "roberta_hardneg_seed42": 0.99368
+      },
+      "ten_judge_mean": 0.99522
+    },
+    {
+      "claim_id": 43,
+      "kind": "original",
+      "claim": "价格方面存在正负面评价，部分用户认为价格偏高。",
+      "review_ids": [
+        "os-015175",
+        "os-014694"
+      ],
+      "scores": {
+        "base_bert": 0.99281,
+        "base_roberta": 0.99857,
+        "bert_seed42": 0.99366,
+        "bert_seed43": 0.99529,
+        "bert_seed44": 0.99301,
+        "roberta_seed42": 0.99803,
+        "roberta_seed43": 0.99582,
+        "roberta_seed44": 0.99546,
+        "roberta_large_seed42": 0.99927,
+        "roberta_large_seed43": 0.9996,
+        "bert_hardneg_seed42": 0.99039,
+        "roberta_hardneg_seed42": 0.99274
+      },
+      "ten_judge_mean": 0.99533
+    },
+    {
+      "claim_id": 43,
+      "kind": "generated",
+      "claim": "价格方面存在正负面评价，部分用户认为价格偏高。",
+      "review_ids": [
+        "os-015175"
+      ],
+      "scores": {
+        "base_bert": 0.99281,
+        "base_roberta": 0.99857,
+        "bert_seed42": 0.99343,
+        "bert_seed43": 0.995,
+        "bert_seed44": 0.99297,
+        "roberta_seed42": 0.99797,
+        "roberta_seed43": 0.99582,
+        "roberta_seed44": 0.99384,
+        "roberta_large_seed42": 0.99918,
+        "roberta_large_seed43": 0.99953,
+        "bert_hardneg_seed42": 0.99039,
+        "roberta_hardneg_seed42": 0.99274
+      },
+      "ten_judge_mean": 0.99509
+    },
+    {
+      "claim_id": 50,
+      "kind": "original",
+      "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+      "review_ids": [
+        "os-015758",
+        "os-016053"
+      ],
+      "scores": {
+        "base_bert": 0.99292,
+        "base_roberta": 0.99847,
+        "bert_seed42": 0.99322,
+        "bert_seed43": 0.99521,
+        "bert_seed44": 0.99275,
+        "roberta_seed42": 0.99827,
+        "roberta_seed43": 0.99634,
+        "roberta_seed44": 0.9965,
+        "roberta_large_seed42": 0.99905,
+        "roberta_large_seed43": 0.99955,
+        "bert_hardneg_seed42": 0.98992,
+        "roberta_hardneg_seed42": 0.99369
+      },
+      "ten_judge_mean": 0.99545
+    },
+    {
+      "claim_id": 50,
+      "kind": "generated",
+      "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+      "review_ids": [
+        "os-015758"
+      ],
+      "scores": {
+        "base_bert": 0.99292,
+        "base_roberta": 0.99847,
+        "bert_seed42": 0.99322,
+        "bert_seed43": 0.99521,
+        "bert_seed44": 0.99275,
+        "roberta_seed42": 0.99827,
+        "roberta_seed43": 0.99634,
+        "roberta_seed44": 0.9965,
+        "roberta_large_seed42": 0.99905,
+        "roberta_large_seed43": 0.99955,
+        "bert_hardneg_seed42": 0.98992,
+        "roberta_hardneg_seed42": 0.99369
+      },
+      "ten_judge_mean": 0.99545
+    },
+    {
+      "claim_id": 62,
+      "kind": "original",
+      "claim": "客户对部分产品的口感评价不一，存在正面和负面反馈。",
+      "review_ids": [
+        "os-017265",
+        "os-016282",
+        "os-022435"
+      ],
+      "scores": {
+        "base_bert": 0.99118,
+        "base_roberta": 0.9896,
+        "bert_seed42": 0.99269,
+        "bert_seed43": 0.9945,
+        "bert_seed44": 0.99228,
+        "roberta_seed42": 0.97943,
+        "roberta_seed43": 0.90793,
+        "roberta_seed44": 0.99279,
+        "roberta_large_seed42": 0.99864,
+        "roberta_large_seed43": 0.99895,
+        "bert_hardneg_seed42": 0.98847,
+        "roberta_hardneg_seed42": 0.9481
+      },
+      "ten_judge_mean": 0.97938
+    },
+    {
+      "claim_id": 62,
+      "kind": "generated",
+      "claim": "客户对部分产品的口感评价不一，存在正面和负面反馈。",
+      "review_ids": [
+        "os-017265",
+        "os-022870",
+        "os-022435"
+      ],
+      "scores": {
+        "base_bert": 0.993,
+        "base_roberta": 0.99627,
+        "bert_seed42": 0.9933,
+        "bert_seed43": 0.99443,
+        "bert_seed44": 0.99299,
+        "roberta_seed42": 0.99763,
+        "roberta_seed43": 0.97439,
+        "roberta_seed44": 0.99389,
+        "roberta_large_seed42": 0.99907,
+        "roberta_large_seed43": 0.99925,
+        "bert_hardneg_seed42": 0.99023,
+        "roberta_hardneg_seed42": 0.99077
+      },
+      "ten_judge_mean": 0.9926
+    },
+    {
+      "claim_id": 63,
+      "kind": "original",
+      "claim": "服务体验整体较好，部分客户对服务表示满意。",
+      "review_ids": [
+        "os-016487"
+      ],
+      "scores": {
+        "base_bert": 0.99219,
+        "base_roberta": 0.98965,
+        "bert_seed42": 0.99229,
+        "bert_seed43": 0.99452,
+        "bert_seed44": 0.99309,
+        "roberta_seed42": 0.97579,
+        "roberta_seed43": 0.99627,
+        "roberta_seed44": 0.98895,
+        "roberta_large_seed42": 0.99796,
+        "roberta_large_seed43": 0.99949,
+        "bert_hardneg_seed42": 0.9896,
+        "roberta_hardneg_seed42": 0.93012
+      },
+      "ten_judge_mean": 0.98581
+    },
+    {
+      "claim_id": 63,
+      "kind": "generated",
+      "claim": "服务体验整体较好，部分客户对服务表示满意。",
+      "review_ids": [
+        "os-016487"
+      ],
+      "scores": {
+        "base_bert": 0.99219,
+        "base_roberta": 0.98965,
+        "bert_seed42": 0.99229,
+        "bert_seed43": 0.99452,
+        "bert_seed44": 0.99309,
+        "roberta_seed42": 0.97579,
+        "roberta_seed43": 0.99627,
+        "roberta_seed44": 0.98895,
+        "roberta_large_seed42": 0.99796,
+        "roberta_large_seed43": 0.99949,
+        "bert_hardneg_seed42": 0.9896,
+        "roberta_hardneg_seed42": 0.93012
+      },
+      "ten_judge_mean": 0.98581
+    },
+    {
+      "claim_id": 64,
+      "kind": "original",
+      "claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+      "review_ids": [
+        "os-025915"
+      ],
+      "scores": {
+        "base_bert": 0.99169,
+        "base_roberta": 0.95728,
+        "bert_seed42": 0.98925,
+        "bert_seed43": 0.98329,
+        "bert_seed44": 0.99002,
+        "roberta_seed42": 0.98619,
+        "roberta_seed43": 0.9396,
+        "roberta_seed44": 0.96126,
+        "roberta_large_seed42": 0.99825,
+        "roberta_large_seed43": 0.99924,
+        "bert_hardneg_seed42": 0.98222,
+        "roberta_hardneg_seed42": 0.98046
+      },
+      "ten_judge_mean": 0.98098
+    },
+    {
+      "claim_id": 64,
+      "kind": "generated",
+      "claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+      "review_ids": [
+        "os-025915"
+      ],
+      "scores": {
+        "base_bert": 0.99169,
+        "base_roberta": 0.95728,
+        "bert_seed42": 0.98925,
+        "bert_seed43": 0.98329,
+        "bert_seed44": 0.99002,
+        "roberta_seed42": 0.98619,
+        "roberta_seed43": 0.9396,
+        "roberta_seed44": 0.96126,
+        "roberta_large_seed42": 0.99825,
+        "roberta_large_seed43": 0.99924,
+        "bert_hardneg_seed42": 0.98222,
+        "roberta_hardneg_seed42": 0.98046
+      },
+      "ten_judge_mean": 0.98098
+    },
+    {
+      "claim_id": 65,
+      "kind": "original",
+      "claim": "价格合理性受到部分客户质疑，认为价格与价值不匹配。",
+      "review_ids": [
+        "os-024117",
+        "os-025082"
+      ],
+      "scores": {
+        "base_bert": 0.99293,
+        "base_roberta": 0.99704,
+        "bert_seed42": 0.99355,
+        "bert_seed43": 0.9947,
+        "bert_seed44": 0.99281,
+        "roberta_seed42": 0.99601,
+        "roberta_seed43": 0.99257,
+        "roberta_seed44": 0.99545,
+        "roberta_large_seed42": 0.9992,
+        "roberta_large_seed43": 0.99954,
+        "bert_hardneg_seed42": 0.99041,
+        "roberta_hardneg_seed42": 0.99179
+      },
+      "ten_judge_mean": 0.9946
+    },
+    {
+      "claim_id": 65,
+      "kind": "generated",
+      "claim": "价格合理性受到部分客户质疑，认为价格与价值不匹配。",
+      "review_ids": [
+        "os-025082",
+        "os-024117",
+        "os-022435"
+      ],
+      "scores": {
+        "base_bert": 0.99293,
+        "base_roberta": 0.99704,
+        "bert_seed42": 0.99355,
+        "bert_seed43": 0.9947,
+        "bert_seed44": 0.99281,
+        "roberta_seed42": 0.99601,
+        "roberta_seed43": 0.99257,
+        "roberta_seed44": 0.99545,
+        "roberta_large_seed42": 0.9992,
+        "roberta_large_seed43": 0.99954,
+        "bert_hardneg_seed42": 0.99041,
+        "roberta_hardneg_seed42": 0.99179
+      },
+      "ten_judge_mean": 0.9946
+    },
+    {
+      "claim_id": 69,
+      "kind": "original",
+      "claim": "商品质量存在较大争议，部分客户认为商品不新鲜或质量不佳。",
+      "review_ids": [
+        "os-024117",
+        "os-020630",
+        "os-024201"
+      ],
+      "scores": {
+        "base_bert": 0.00062,
+        "base_roberta": 0.00641,
+        "bert_seed42": 0.00152,
+        "bert_seed43": 0.00662,
+        "bert_seed44": 0.00061,
+        "roberta_seed42": 0.00745,
+        "roberta_seed43": 0.005,
+        "roberta_seed44": 0.00271,
+        "roberta_large_seed42": 0.0003,
+        "roberta_large_seed43": 0.00039,
+        "bert_hardneg_seed42": 0.00054,
+        "roberta_hardneg_seed42": 0.00624
+      },
+      "ten_judge_mean": 0.00314
+    },
+    {
+      "claim_id": 69,
+      "kind": "generated",
+      "claim": "商品质量存在较大争议，部分客户认为商品不新鲜或质量不佳。",
+      "review_ids": [
+        "os-024117",
+        "os-020630",
+        "os-022435"
+      ],
+      "scores": {
+        "base_bert": 0.00062,
+        "base_roberta": 0.00641,
+        "bert_seed42": 0.00152,
+        "bert_seed43": 0.00662,
+        "bert_seed44": 0.00068,
+        "roberta_seed42": 0.00745,
+        "roberta_seed43": 0.00505,
+        "roberta_seed44": 0.00271,
+        "roberta_large_seed42": 0.0003,
+        "roberta_large_seed43": 0.00039,
+        "bert_hardneg_seed42": 0.00054,
+        "roberta_hardneg_seed42": 0.00624
+      },
+      "ten_judge_mean": 0.00315
+    },
+    {
+      "claim_id": 71,
+      "kind": "original",
+      "claim": "商品外观和包装质量存在负面反馈，部分客户认为外观不佳。",
+      "review_ids": [
+        "os-024201",
+        "os-022435"
+      ],
+      "scores": {
+        "base_bert": 0.99282,
+        "base_roberta": 0.99767,
+        "bert_seed42": 0.99328,
+        "bert_seed43": 0.9948,
+        "bert_seed44": 0.99342,
+        "roberta_seed42": 0.99778,
+        "roberta_seed43": 0.98735,
+        "roberta_seed44": 0.99058,
+        "roberta_large_seed42": 0.99882,
+        "roberta_large_seed43": 0.99939,
+        "bert_hardneg_seed42": 0.99031,
+        "roberta_hardneg_seed42": 0.90633
+      },
+      "ten_judge_mean": 0.98521
+    },
+    {
+      "claim_id": 71,
+      "kind": "generated",
+      "claim": "商品外观和包装质量存在负面反馈，部分客户认为外观不佳。",
+      "review_ids": [
+        "os-024201",
+        "os-022435",
+        "os-024117"
+      ],
+      "scores": {
+        "base_bert": 0.99291,
+        "base_roberta": 0.99767,
+        "bert_seed42": 0.99341,
+        "bert_seed43": 0.9948,
+        "bert_seed44": 0.99342,
+        "roberta_seed42": 0.99778,
+        "roberta_seed43": 0.98735,
+        "roberta_seed44": 0.99351,
+        "roberta_large_seed42": 0.99882,
+        "roberta_large_seed43": 0.99939,
+        "bert_hardneg_seed42": 0.99031,
+        "roberta_hardneg_seed42": 0.97965
+      },
+      "ten_judge_mean": 0.99284
+    },
+    {
+      "claim_id": 79,
+      "kind": "original",
+      "claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+      "review_ids": [
+        "os-036676",
+        "os-036245"
+      ],
+      "scores": {
+        "base_bert": 0.99303,
+        "base_roberta": 0.9962,
+        "bert_seed42": 0.99345,
+        "bert_seed43": 0.9948,
+        "bert_seed44": 0.99086,
+        "roberta_seed42": 0.98402,
+        "roberta_seed43": 0.98549,
+        "roberta_seed44": 0.99554,
+        "roberta_large_seed42": 0.99886,
+        "roberta_large_seed43": 0.99938,
+        "bert_hardneg_seed42": 0.99006,
+        "roberta_hardneg_seed42": 0.99065
+      },
+      "ten_judge_mean": 0.99231
+    },
+    {
+      "claim_id": 79,
+      "kind": "generated",
+      "claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+      "review_ids": [
+        "os-036245",
+        "os-036676"
+      ],
+      "scores": {
+        "base_bert": 0.99303,
+        "base_roberta": 0.9962,
+        "bert_seed42": 0.99345,
+        "bert_seed43": 0.9948,
+        "bert_seed44": 0.99086,
+        "roberta_seed42": 0.98402,
+        "roberta_seed43": 0.98549,
+        "roberta_seed44": 0.99554,
+        "roberta_large_seed42": 0.99886,
+        "roberta_large_seed43": 0.99938,
+        "bert_hardneg_seed42": 0.99006,
+        "roberta_hardneg_seed42": 0.99065
+      },
+      "ten_judge_mean": 0.99231
+    },
+    {
+      "claim_id": 81,
+      "kind": "original",
+      "claim": "用户体验整体较好，但安装服务存在不足。",
+      "review_ids": [
+        "os-036365"
+      ],
+      "scores": {
+        "base_bert": 0.99316,
+        "base_roberta": 0.99789,
+        "bert_seed42": 0.99357,
+        "bert_seed43": 0.99548,
+        "bert_seed44": 0.99286,
+        "roberta_seed42": 0.99619,
+        "roberta_seed43": 0.99396,
+        "roberta_seed44": 0.99541,
+        "roberta_large_seed42": 0.99819,
+        "roberta_large_seed43": 0.99955,
+        "bert_hardneg_seed42": 0.99074,
+        "roberta_hardneg_seed42": 0.99301
+      },
+      "ten_judge_mean": 0.9949
+    },
+    {
+      "claim_id": 81,
+      "kind": "generated",
+      "claim": "用户体验整体较好，但安装服务存在不足",
+      "review_ids": [
+        "os-036365"
+      ],
+      "scores": {
+        "base_bert": 0.99315,
+        "base_roberta": 0.99788,
+        "bert_seed42": 0.99358,
+        "bert_seed43": 0.99549,
+        "bert_seed44": 0.99291,
+        "roberta_seed42": 0.99156,
+        "roberta_seed43": 0.99284,
+        "roberta_seed44": 0.99527,
+        "roberta_large_seed42": 0.99833,
+        "roberta_large_seed43": 0.99957,
+        "bert_hardneg_seed42": 0.99075,
+        "roberta_hardneg_seed42": 0.99299
+      },
+      "ten_judge_mean": 0.99433
+    },
+    {
+      "claim_id": 82,
+      "kind": "original",
+      "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+      "review_ids": [
+        "os-036613",
+        "os-036346"
+      ],
+      "scores": {
+        "base_bert": 0.00094,
+        "base_roberta": 0.0026,
+        "bert_seed42": 0.00254,
+        "bert_seed43": 0.00509,
+        "bert_seed44": 0.00065,
+        "roberta_seed42": 0.00194,
+        "roberta_seed43": 0.0031,
+        "roberta_seed44": 0.00138,
+        "roberta_large_seed42": 0.00046,
+        "roberta_large_seed43": 0.00041,
+        "bert_hardneg_seed42": 0.00049,
+        "roberta_hardneg_seed42": 0.01501
+      },
+      "ten_judge_mean": 0.00311
+    },
+    {
+      "claim_id": 82,
+      "kind": "generated",
+      "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+      "review_ids": [
+        "os-036613",
+        "os-036346",
+        "os-036621"
+      ],
+      "scores": {
+        "base_bert": 0.85458,
+        "base_roberta": 0.96961,
+        "bert_seed42": 0.42734,
+        "bert_seed43": 0.95921,
+        "bert_seed44": 0.91785,
+        "roberta_seed42": 0.99358,
+        "roberta_seed43": 0.98985,
+        "roberta_seed44": 0.99191,
+        "roberta_large_seed42": 0.99766,
+        "roberta_large_seed43": 0.81651,
+        "bert_hardneg_seed42": 0.97684,
+        "roberta_hardneg_seed42": 0.98165
+      },
+      "ten_judge_mean": 0.90524
+    },
+    {
+      "claim_id": 83,
+      "kind": "original",
+      "claim": "产品外观设计受到部分用户好评，但未有负面反馈。",
+      "review_ids": [
+        "os-036392",
+        "os-036407"
+      ],
+      "scores": {
+        "base_bert": 0.99297,
+        "base_roberta": 0.99816,
+        "bert_seed42": 0.99323,
+        "bert_seed43": 0.9951,
+        "bert_seed44": 0.99296,
+        "roberta_seed42": 0.99742,
+        "roberta_seed43": 0.99724,
+        "roberta_seed44": 0.99188,
+        "roberta_large_seed42": 0.99908,
+        "roberta_large_seed43": 0.99904,
+        "bert_hardneg_seed42": 0.99032,
+        "roberta_hardneg_seed42": 0.98675
+      },
+      "ten_judge_mean": 0.9943
+    },
+    {
+      "claim_id": 83,
+      "kind": "generated",
+      "claim": "产品外观设计获得多数用户认可，且未出现负面评价。",
+      "review_ids": [
+        "os-036392",
+        "os-036407",
+        "os-036613"
+      ],
+      "scores": {
+        "base_bert": 0.99295,
+        "base_roberta": 0.99781,
+        "bert_seed42": 0.99325,
+        "bert_seed43": 0.99507,
+        "bert_seed44": 0.99276,
+        "roberta_seed42": 0.99577,
+        "roberta_seed43": 0.9973,
+        "roberta_seed44": 0.98926,
+        "roberta_large_seed42": 0.99898,
+        "roberta_large_seed43": 0.9991,
+        "bert_hardneg_seed42": 0.9903,
+        "roberta_hardneg_seed42": 0.97808
+      },
+      "ten_judge_mean": 0.99299
+    },
+    {
+      "claim_id": 86,
+      "kind": "original",
+      "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+      "review_ids": [
+        "os-036613"
+      ],
+      "scores": {
+        "base_bert": 0.00038,
+        "base_roberta": 0.00256,
+        "bert_seed42": 0.0021,
+        "bert_seed43": 0.00464,
+        "bert_seed44": 0.00066,
+        "roberta_seed42": 0.00194,
+        "roberta_seed43": 0.00313,
+        "roberta_seed44": 0.00155,
+        "roberta_large_seed42": 0.0002,
+        "roberta_large_seed43": 0.00108,
+        "bert_hardneg_seed42": 0.00044,
+        "roberta_hardneg_seed42": 0.00762
+      },
+      "ten_judge_mean": 0.00234
+    },
+    {
+      "claim_id": 86,
+      "kind": "generated",
+      "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+      "review_ids": [
+        "os-036613"
+      ],
+      "scores": {
+        "base_bert": 0.00038,
+        "base_roberta": 0.00256,
+        "bert_seed42": 0.0021,
+        "bert_seed43": 0.00464,
+        "bert_seed44": 0.00066,
+        "roberta_seed42": 0.00194,
+        "roberta_seed43": 0.00313,
+        "roberta_seed44": 0.00155,
+        "roberta_large_seed42": 0.0002,
+        "roberta_large_seed43": 0.00108,
+        "bert_hardneg_seed42": 0.00044,
+        "roberta_hardneg_seed42": 0.00762
+      },
+      "ten_judge_mean": 0.00234
+    },
+    {
+      "claim_id": 88,
+      "kind": "original",
+      "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+      "review_ids": [
+        "os-036676",
+        "os-036340"
+      ],
+      "scores": {
+        "base_bert": 0.99284,
+        "base_roberta": 0.99769,
+        "bert_seed42": 0.98479,
+        "bert_seed43": 0.85191,
+        "bert_seed44": 0.99358,
+        "roberta_seed42": 0.99719,
+        "roberta_seed43": 0.99647,
+        "roberta_seed44": 0.99566,
+        "roberta_large_seed42": 0.99833,
+        "roberta_large_seed43": 0.99851,
+        "bert_hardneg_seed42": 0.98967,
+        "roberta_hardneg_seed42": 0.9911
+      },
+      "ten_judge_mean": 0.97972
+    },
+    {
+      "claim_id": 88,
+      "kind": "generated",
+      "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+      "review_ids": [
+        "os-036340",
+        "os-036676"
+      ],
+      "scores": {
+        "base_bert": 0.99284,
+        "base_roberta": 0.99769,
+        "bert_seed42": 0.98479,
+        "bert_seed43": 0.85191,
+        "bert_seed44": 0.99358,
+        "roberta_seed42": 0.99719,
+        "roberta_seed43": 0.99647,
+        "roberta_seed44": 0.99566,
+        "roberta_large_seed42": 0.99833,
+        "roberta_large_seed43": 0.99851,
+        "bert_hardneg_seed42": 0.98967,
+        "roberta_hardneg_seed42": 0.9911
+      },
+      "ten_judge_mean": 0.97972
+    },
+    {
+      "claim_id": 90,
+      "kind": "original",
+      "claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+      "review_ids": [
+        "os-036245",
+        "os-036676"
+      ],
+      "scores": {
+        "base_bert": 0.99306,
+        "base_roberta": 0.99646,
+        "bert_seed42": 0.99338,
+        "bert_seed43": 0.99514,
+        "bert_seed44": 0.99167,
+        "roberta_seed42": 0.99118,
+        "roberta_seed43": 0.96879,
+        "roberta_seed44": 0.99625,
+        "roberta_large_seed42": 0.99912,
+        "roberta_large_seed43": 0.99946,
+        "bert_hardneg_seed42": 0.98974,
+        "roberta_hardneg_seed42": 0.99226
+      },
+      "ten_judge_mean": 0.9917
+    },
+    {
+      "claim_id": 90,
+      "kind": "generated",
+      "claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+      "review_ids": [
+        "os-036245",
+        "os-036676",
+        "os-036621"
+      ],
+      "scores": {
+        "base_bert": 0.99306,
+        "base_roberta": 0.99646,
+        "bert_seed42": 0.99338,
+        "bert_seed43": 0.99514,
+        "bert_seed44": 0.99167,
+        "roberta_seed42": 0.99118,
+        "roberta_seed43": 0.96879,
+        "roberta_seed44": 0.99625,
+        "roberta_large_seed42": 0.99912,
+        "roberta_large_seed43": 0.99946,
+        "bert_hardneg_seed42": 0.98974,
+        "roberta_hardneg_seed42": 0.99226
+      },
+      "ten_judge_mean": 0.9917
+    },
+    {
+      "claim_id": 93,
+      "kind": "original",
+      "claim": "用户体验整体较好，但安装服务存在不足。",
+      "review_ids": [
+        "os-036365",
+        "os-036229"
+      ],
+      "scores": {
+        "base_bert": 0.99316,
+        "base_roberta": 0.99789,
+        "bert_seed42": 0.99357,
+        "bert_seed43": 0.99548,
+        "bert_seed44": 0.99286,
+        "roberta_seed42": 0.99619,
+        "roberta_seed43": 0.99396,
+        "roberta_seed44": 0.99541,
+        "roberta_large_seed42": 0.99819,
+        "roberta_large_seed43": 0.99955,
+        "bert_hardneg_seed42": 0.99074,
+        "roberta_hardneg_seed42": 0.99301
+      },
+      "ten_judge_mean": 0.9949
+    },
+    {
+      "claim_id": 93,
+      "kind": "generated",
+      "claim": "用户体验整体较好，但安装服务存在不足",
+      "review_ids": [
+        "os-036229",
+        "os-036365",
+        "os-036245"
+      ],
+      "scores": {
+        "base_bert": 0.99315,
+        "base_roberta": 0.99788,
+        "bert_seed42": 0.99358,
+        "bert_seed43": 0.99549,
+        "bert_seed44": 0.99291,
+        "roberta_seed42": 0.99156,
+        "roberta_seed43": 0.99284,
+        "roberta_seed44": 0.99527,
+        "roberta_large_seed42": 0.99833,
+        "roberta_large_seed43": 0.99957,
+        "bert_hardneg_seed42": 0.99075,
+        "roberta_hardneg_seed42": 0.99299
+      },
+      "ten_judge_mean": 0.99433
+    },
+    {
+      "claim_id": 98,
+      "kind": "original",
+      "claim": "产品外观设计存在负面反馈，部分消费者认为其不够吸引人。",
+      "review_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "scores": {
+        "base_bert": 0.993,
+        "base_roberta": 0.9979,
+        "bert_seed42": 0.99336,
+        "bert_seed43": 0.99473,
+        "bert_seed44": 0.99268,
+        "roberta_seed42": 0.99734,
+        "roberta_seed43": 0.95206,
+        "roberta_seed44": 0.98955,
+        "roberta_large_seed42": 0.99866,
+        "roberta_large_seed43": 0.999,
+        "bert_hardneg_seed42": 0.99036,
+        "roberta_hardneg_seed42": 0.94571
+      },
+      "ten_judge_mean": 0.98535
+    },
+    {
+      "claim_id": 98,
+      "kind": "generated",
+      "claim": "产品外观设计存在负面反馈，部分消费者认为其不够吸引人。",
+      "review_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "scores": {
+        "base_bert": 0.993,
+        "base_roberta": 0.9979,
+        "bert_seed42": 0.99336,
+        "bert_seed43": 0.99473,
+        "bert_seed44": 0.99268,
+        "roberta_seed42": 0.99734,
+        "roberta_seed43": 0.95206,
+        "roberta_seed44": 0.98955,
+        "roberta_large_seed42": 0.99866,
+        "roberta_large_seed43": 0.999,
+        "bert_hardneg_seed42": 0.99036,
+        "roberta_hardneg_seed42": 0.94571
+      },
+      "ten_judge_mean": 0.98535
+    },
+    {
+      "claim_id": 101,
+      "kind": "original",
+      "claim": "品牌真实性受到部分消费者的质疑，存在负面评价。",
+      "review_ids": [
+        "os-037849",
+        "os-038201"
+      ],
+      "scores": {
+        "base_bert": 0.99231,
+        "base_roberta": 0.96691,
+        "bert_seed42": 0.9899,
+        "bert_seed43": 0.97657,
+        "bert_seed44": 0.98484,
+        "roberta_seed42": 0.96701,
+        "roberta_seed43": 0.83964,
+        "roberta_seed44": 0.945,
+        "roberta_large_seed42": 0.99743,
+        "roberta_large_seed43": 0.9988,
+        "bert_hardneg_seed42": 0.98681,
+        "roberta_hardneg_seed42": 0.96958
+      },
+      "ten_judge_mean": 0.96556
+    },
+    {
+      "claim_id": 101,
+      "kind": "generated",
+      "claim": "品牌真实性受到部分消费者的质疑，存在负面评价。",
+      "review_ids": [
+        "os-037849",
+        "os-038201",
+        "os-037381"
+      ],
+      "scores": {
+        "base_bert": 0.99231,
+        "base_roberta": 0.96691,
+        "bert_seed42": 0.9899,
+        "bert_seed43": 0.97657,
+        "bert_seed44": 0.98484,
+        "roberta_seed42": 0.96701,
+        "roberta_seed43": 0.83964,
+        "roberta_seed44": 0.945,
+        "roberta_large_seed42": 0.99743,
+        "roberta_large_seed43": 0.9988,
+        "bert_hardneg_seed42": 0.98681,
+        "roberta_hardneg_seed42": 0.96958
+      },
+      "ten_judge_mean": 0.96556
+    },
+    {
+      "claim_id": 103,
+      "kind": "original",
+      "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+      "review_ids": [
+        "os-037404"
+      ],
+      "scores": {
+        "base_bert": 0.99206,
+        "base_roberta": 0.98046,
+        "bert_seed42": 0.99209,
+        "bert_seed43": 0.99408,
+        "bert_seed44": 0.99246,
+        "roberta_seed42": 0.96267,
+        "roberta_seed43": 0.98843,
+        "roberta_seed44": 0.86154,
+        "roberta_large_seed42": 0.99403,
+        "roberta_large_seed43": 0.99885,
+        "bert_hardneg_seed42": 0.98908,
+        "roberta_hardneg_seed42": 0.87463
+      },
+      "ten_judge_mean": 0.96479
+    },
+    {
+      "claim_id": 103,
+      "kind": "generated",
+      "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+      "review_ids": [
+        "os-037404"
+      ],
+      "scores": {
+        "base_bert": 0.99206,
+        "base_roberta": 0.98046,
+        "bert_seed42": 0.99209,
+        "bert_seed43": 0.99408,
+        "bert_seed44": 0.99246,
+        "roberta_seed42": 0.96267,
+        "roberta_seed43": 0.98843,
+        "roberta_seed44": 0.86154,
+        "roberta_large_seed42": 0.99403,
+        "roberta_large_seed43": 0.99885,
+        "bert_hardneg_seed42": 0.98908,
+        "roberta_hardneg_seed42": 0.87463
+      },
+      "ten_judge_mean": 0.96479
+    },
+    {
+      "claim_id": 106,
+      "kind": "original",
+      "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+      "review_ids": [
+        "os-037958"
+      ],
+      "scores": {
+        "base_bert": 0.91005,
+        "base_roberta": 0.92598,
+        "bert_seed42": 0.845,
+        "bert_seed43": 0.98782,
+        "bert_seed44": 0.18861,
+        "roberta_seed42": 0.88965,
+        "roberta_seed43": 0.863,
+        "roberta_seed44": 0.96894,
+        "roberta_large_seed42": 0.91355,
+        "roberta_large_seed43": 0.99784,
+        "bert_hardneg_seed42": 0.98645,
+        "roberta_hardneg_seed42": 0.97511
+      },
+      "ten_judge_mean": 0.8616
+    },
+    {
+      "claim_id": 106,
+      "kind": "generated",
+      "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+      "review_ids": [
+        "os-037958"
+      ],
+      "scores": {
+        "base_bert": 0.91005,
+        "base_roberta": 0.92598,
+        "bert_seed42": 0.845,
+        "bert_seed43": 0.98782,
+        "bert_seed44": 0.18861,
+        "roberta_seed42": 0.88965,
+        "roberta_seed43": 0.863,
+        "roberta_seed44": 0.96894,
+        "roberta_large_seed42": 0.91355,
+        "roberta_large_seed43": 0.99784,
+        "bert_hardneg_seed42": 0.98645,
+        "roberta_hardneg_seed42": 0.97511
+      },
+      "ten_judge_mean": 0.8616
+    },
+    {
+      "claim_id": 107,
+      "kind": "original",
+      "claim": "消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。",
+      "review_ids": [
+        "os-037399",
+        "os-037823"
+      ],
+      "scores": {
+        "base_bert": 0.99316,
+        "base_roberta": 0.99735,
+        "bert_seed42": 0.99358,
+        "bert_seed43": 0.99535,
+        "bert_seed44": 0.99319,
+        "roberta_seed42": 0.99695,
+        "roberta_seed43": 0.98989,
+        "roberta_seed44": 0.99516,
+        "roberta_large_seed42": 0.99881,
+        "roberta_large_seed43": 0.99958,
+        "bert_hardneg_seed42": 0.99061,
+        "roberta_hardneg_seed42": 0.99144
+      },
+      "ten_judge_mean": 0.99446
+    },
+    {
+      "claim_id": 107,
+      "kind": "generated",
+      "claim": "消费者对品牌整体体验存在负面反馈，认为产品未能达到预期效果。",
+      "review_ids": [
+        "os-037399",
+        "os-037823",
+        "os-037500"
+      ],
+      "scores": {
+        "base_bert": 0.99316,
+        "base_roberta": 0.99851,
+        "bert_seed42": 0.99353,
+        "bert_seed43": 0.99545,
+        "bert_seed44": 0.99338,
+        "roberta_seed42": 0.99788,
+        "roberta_seed43": 0.9882,
+        "roberta_seed44": 0.99457,
+        "roberta_large_seed42": 0.9988,
+        "roberta_large_seed43": 0.99957,
+        "bert_hardneg_seed42": 0.99065,
+        "roberta_hardneg_seed42": 0.99223
+      },
+      "ten_judge_mean": 0.99443
+    },
+    {
+      "claim_id": 108,
+      "kind": "original",
+      "claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+      "review_ids": [
+        "os-037381",
+        "os-037958"
+      ],
+      "scores": {
+        "base_bert": 0.993,
+        "base_roberta": 0.99681,
+        "bert_seed42": 0.9933,
+        "bert_seed43": 0.99434,
+        "bert_seed44": 0.99128,
+        "roberta_seed42": 0.99289,
+        "roberta_seed43": 0.94976,
+        "roberta_seed44": 0.9931,
+        "roberta_large_seed42": 0.9988,
+        "roberta_large_seed43": 0.99922,
+        "bert_hardneg_seed42": 0.9903,
+        "roberta_hardneg_seed42": 0.98268
+      },
+      "ten_judge_mean": 0.98857
+    },
+    {
+      "claim_id": 108,
+      "kind": "generated",
+      "claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+      "review_ids": [
+        "os-037958",
+        "os-037381"
+      ],
+      "scores": {
+        "base_bert": 0.993,
+        "base_roberta": 0.99681,
+        "bert_seed42": 0.9933,
+        "bert_seed43": 0.99434,
+        "bert_seed44": 0.99128,
+        "roberta_seed42": 0.99289,
+        "roberta_seed43": 0.94976,
+        "roberta_seed44": 0.9931,
+        "roberta_large_seed42": 0.9988,
+        "roberta_large_seed43": 0.99922,
+        "bert_hardneg_seed42": 0.9903,
+        "roberta_hardneg_seed42": 0.98268
+      },
+      "ten_judge_mean": 0.98857
+    },
+    {
+      "claim_id": 109,
+      "kind": "original",
+      "claim": "价格方面存在较多负面反馈，需关注定价策略是否符合消费者预期。",
+      "review_ids": [
+        "os-037179",
+        "os-036790"
+      ],
+      "scores": {
+        "base_bert": 0.99222,
+        "base_roberta": 0.98125,
+        "bert_seed42": 0.99345,
+        "bert_seed43": 0.99191,
+        "bert_seed44": 0.99337,
+        "roberta_seed42": 0.98768,
+        "roberta_seed43": 0.98579,
+        "roberta_seed44": 0.99454,
+        "roberta_large_seed42": 0.99827,
+        "roberta_large_seed43": 0.99941,
+        "bert_hardneg_seed42": 0.9902,
+        "roberta_hardneg_seed42": 0.99019
+      },
+      "ten_judge_mean": 0.99248
+    },
+    {
+      "claim_id": 109,
+      "kind": "generated",
+      "claim": "价格方面存在较多负面反馈，需关注定价策略是否符合消费者预期。",
+      "review_ids": [
+        "os-036790"
+      ],
+      "scores": {
+        "base_bert": 0.98817,
+        "base_roberta": 0.95007,
+        "bert_seed42": 0.99146,
+        "bert_seed43": 0.67042,
+        "bert_seed44": 0.99333,
+        "roberta_seed42": 0.96881,
+        "roberta_seed43": 0.96605,
+        "roberta_seed44": 0.03641,
+        "roberta_large_seed42": 0.99827,
+        "roberta_large_seed43": 0.99941,
+        "bert_hardneg_seed42": 0.98919,
+        "roberta_hardneg_seed42": 0.98602
+      },
+      "ten_judge_mean": 0.85994
+    },
+    {
+      "claim_id": 110,
+      "kind": "original",
+      "claim": "产品真实性受到质疑，需加强品牌信任度建设。",
+      "review_ids": [
+        "os-037849",
+        "os-038201"
+      ],
+      "scores": {
+        "base_bert": 0.99227,
+        "base_roberta": 0.89288,
+        "bert_seed42": 0.99028,
+        "bert_seed43": 0.9711,
+        "bert_seed44": 0.98742,
+        "roberta_seed42": 0.85577,
+        "roberta_seed43": 0.797,
+        "roberta_seed44": 0.91246,
+        "roberta_large_seed42": 0.99739,
+        "roberta_large_seed43": 0.99714,
+        "bert_hardneg_seed42": 0.98665,
+        "roberta_hardneg_seed42": 0.96452
+      },
+      "ten_judge_mean": 0.94597
+    },
+    {
+      "claim_id": 110,
+      "kind": "generated",
+      "claim": "产品真实性受到质疑，需加强品牌信任度建设",
+      "review_ids": [
+        "os-037849",
+        "os-038201",
+        "os-037381"
+      ],
+      "scores": {
+        "base_bert": 0.99228,
+        "base_roberta": 0.92211,
+        "bert_seed42": 0.99051,
+        "bert_seed43": 0.96945,
+        "bert_seed44": 0.98683,
+        "roberta_seed42": 0.86141,
+        "roberta_seed43": 0.85726,
+        "roberta_seed44": 0.94212,
+        "roberta_large_seed42": 0.99795,
+        "roberta_large_seed43": 0.99782,
+        "bert_hardneg_seed42": 0.98664,
+        "roberta_hardneg_seed42": 0.96947
+      },
+      "ten_judge_mean": 0.95595
+    },
+    {
+      "claim_id": 111,
+      "kind": "original",
+      "claim": "产品质量问题频发，需加强质量控制和产品改进。",
+      "review_ids": [
+        "os-037381",
+        "os-036802"
+      ],
+      "scores": {
+        "base_bert": 0.99274,
+        "base_roberta": 0.99669,
+        "bert_seed42": 0.99326,
+        "bert_seed43": 0.9953,
+        "bert_seed44": 0.99251,
+        "roberta_seed42": 0.9968,
+        "roberta_seed43": 0.99601,
+        "roberta_seed44": 0.99649,
+        "roberta_large_seed42": 0.99805,
+        "roberta_large_seed43": 0.99907,
+        "bert_hardneg_seed42": 0.98941,
+        "roberta_hardneg_seed42": 0.99135
+      },
+      "ten_judge_mean": 0.99482
+    },
+    {
+      "claim_id": 111,
+      "kind": "generated",
+      "claim": "产品质量问题频发，需加强质量控制和产品改进。",
+      "review_ids": [
+        "os-036802",
+        "os-037381",
+        "os-037399"
+      ],
+      "scores": {
+        "base_bert": 0.99274,
+        "base_roberta": 0.99669,
+        "bert_seed42": 0.99326,
+        "bert_seed43": 0.9953,
+        "bert_seed44": 0.99251,
+        "roberta_seed42": 0.9968,
+        "roberta_seed43": 0.99601,
+        "roberta_seed44": 0.99649,
+        "roberta_large_seed42": 0.99805,
+        "roberta_large_seed43": 0.99907,
+        "bert_hardneg_seed42": 0.98941,
+        "roberta_hardneg_seed42": 0.99135
+      },
+      "ten_judge_mean": 0.99482
+    },
+    {
+      "claim_id": 113,
+      "kind": "original",
+      "claim": "物流体验整体良好，但需保持服务一致性以提升客户满意度。",
+      "review_ids": [
+        "os-037404"
+      ],
+      "scores": {
+        "base_bert": 0.99267,
+        "base_roberta": 0.99394,
+        "bert_seed42": 0.99259,
+        "bert_seed43": 0.99444,
+        "bert_seed44": 0.99104,
+        "roberta_seed42": 0.98259,
+        "roberta_seed43": 0.99365,
+        "roberta_seed44": 0.61954,
+        "roberta_large_seed42": 0.99697,
+        "roberta_large_seed43": 0.99846,
+        "bert_hardneg_seed42": 0.98935,
+        "roberta_hardneg_seed42": 0.8969
+      },
+      "ten_judge_mean": 0.94555
+    },
+    {
+      "claim_id": 113,
+      "kind": "generated",
+      "claim": "物流体验整体良好，但需保持服务一致性以提升客户满意度。",
+      "review_ids": [
+        "os-037404"
+      ],
+      "scores": {
+        "base_bert": 0.99267,
+        "base_roberta": 0.99394,
+        "bert_seed42": 0.99259,
+        "bert_seed43": 0.99444,
+        "bert_seed44": 0.99104,
+        "roberta_seed42": 0.98259,
+        "roberta_seed43": 0.99365,
+        "roberta_seed44": 0.61954,
+        "roberta_large_seed42": 0.99697,
+        "roberta_large_seed43": 0.99846,
+        "bert_hardneg_seed42": 0.98935,
+        "roberta_hardneg_seed42": 0.8969
+      },
+      "ten_judge_mean": 0.94555
+    },
+    {
+      "claim_id": 114,
+      "kind": "original",
+      "claim": "部分消费者对品牌有较高的忠诚度，可进一步挖掘其潜在价值。",
+      "review_ids": [
+        "os-037168"
+      ],
+      "scores": {
+        "base_bert": 0.00066,
+        "base_roberta": 0.00229,
+        "bert_seed42": 0.00184,
+        "bert_seed43": 0.00462,
+        "bert_seed44": 0.0016,
+        "roberta_seed42": 0.0018,
+        "roberta_seed43": 0.0021,
+        "roberta_seed44": 0.00107,
+        "roberta_large_seed42": 0.00021,
+        "roberta_large_seed43": 0.00026,
+        "bert_hardneg_seed42": 0.00126,
+        "roberta_hardneg_seed42": 0.00563
+      },
+      "ten_judge_mean": 0.00204
+    },
+    {
+      "claim_id": 114,
+      "kind": "generated",
+      "claim": "部分消费者对品牌有较高的忠诚度，可进一步挖掘其潜在价值。",
+      "review_ids": [
+        "os-037168",
+        "os-036926",
+        "os-037001"
+      ],
+      "scores": {
+        "base_bert": 0.00228,
+        "base_roberta": 0.00317,
+        "bert_seed42": 0.00379,
+        "bert_seed43": 0.00572,
+        "bert_seed44": 0.0016,
+        "roberta_seed42": 0.00359,
+        "roberta_seed43": 0.00351,
+        "roberta_seed44": 0.00156,
+        "roberta_large_seed42": 0.00031,
+        "roberta_large_seed43": 0.01432,
+        "bert_hardneg_seed42": 0.00483,
+        "roberta_hardneg_seed42": 0.00726
+      },
+      "ten_judge_mean": 0.00465
+    },
+    {
+      "claim_id": 116,
+      "kind": "original",
+      "claim": "部分消费者对品牌活动（如促销）有积极反馈，可加强相关营销策略。",
+      "review_ids": [
+        "os-038188"
+      ],
+      "scores": {
+        "base_bert": 0.00261,
+        "base_roberta": 0.00315,
+        "bert_seed42": 0.01892,
+        "bert_seed43": 0.00522,
+        "bert_seed44": 0.00155,
+        "roberta_seed42": 0.00363,
+        "roberta_seed43": 0.00382,
+        "roberta_seed44": 0.01327,
+        "roberta_large_seed42": 0.00069,
+        "roberta_large_seed43": 0.02891,
+        "bert_hardneg_seed42": 0.00185,
+        "roberta_hardneg_seed42": 0.00545
+      },
+      "ten_judge_mean": 0.00833
+    },
+    {
+      "claim_id": 116,
+      "kind": "generated",
+      "claim": "部分消费者对品牌活动（如促销）有积极反馈，可加强相关营销策略。",
+      "review_ids": [
+        "os-038188"
+      ],
+      "scores": {
+        "base_bert": 0.00261,
+        "base_roberta": 0.00315,
+        "bert_seed42": 0.01892,
+        "bert_seed43": 0.00522,
+        "bert_seed44": 0.00155,
+        "roberta_seed42": 0.00363,
+        "roberta_seed43": 0.00382,
+        "roberta_seed44": 0.01327,
+        "roberta_large_seed42": 0.00069,
+        "roberta_large_seed43": 0.02891,
+        "bert_hardneg_seed42": 0.00185,
+        "roberta_hardneg_seed42": 0.00545
+      },
+      "ten_judge_mean": 0.00833
+    },
+    {
+      "claim_id": 117,
+      "kind": "original",
+      "claim": "部分消费者对品牌存在误解或不合理的期待，需加强沟通与教育。",
+      "review_ids": [
+        "os-037366",
+        "os-038031"
+      ],
+      "scores": {
+        "base_bert": 0.00428,
+        "base_roberta": 0.0037,
+        "bert_seed42": 0.01308,
+        "bert_seed43": 0.0078,
+        "bert_seed44": 0.13908,
+        "roberta_seed42": 0.00618,
+        "roberta_seed43": 0.00361,
+        "roberta_seed44": 0.00518,
+        "roberta_large_seed42": 0.00124,
+        "roberta_large_seed43": 0.04628,
+        "bert_hardneg_seed42": 0.00822,
+        "roberta_hardneg_seed42": 0.00562
+      },
+      "ten_judge_mean": 0.02363
+    },
+    {
+      "claim_id": 117,
+      "kind": "generated",
+      "claim": "部分消费者对品牌存在误解或不合理的期待，需加强沟通与教育。",
+      "review_ids": [
+        "os-037366",
+        "os-038031",
+        "os-037399"
+      ],
+      "scores": {
+        "base_bert": 0.00428,
+        "base_roberta": 0.01594,
+        "bert_seed42": 0.01308,
+        "bert_seed43": 0.0078,
+        "bert_seed44": 0.13908,
+        "roberta_seed42": 0.12893,
+        "roberta_seed43": 0.01021,
+        "roberta_seed44": 0.01244,
+        "roberta_large_seed42": 0.56918,
+        "roberta_large_seed43": 0.69506,
+        "bert_hardneg_seed42": 0.00822,
+        "roberta_hardneg_seed42": 0.00982
+      },
+      "ten_judge_mean": 0.15938
+    },
+    {
+      "claim_id": 119,
+      "kind": "original",
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+      "review_ids": [
+        "os-045492",
+        "os-039808"
+      ],
+      "scores": {
+        "base_bert": 0.22771,
+        "base_roberta": 0.99232,
+        "bert_seed42": 0.07583,
+        "bert_seed43": 0.95778,
+        "bert_seed44": 0.09899,
+        "roberta_seed42": 0.99284,
+        "roberta_seed43": 0.74834,
+        "roberta_seed44": 0.53862,
+        "roberta_large_seed42": 0.99709,
+        "roberta_large_seed43": 0.94943,
+        "bert_hardneg_seed42": 0.63401,
+        "roberta_hardneg_seed42": 0.93999
+      },
+      "ten_judge_mean": 0.69329
+    },
+    {
+      "claim_id": 119,
+      "kind": "generated",
+      "claim": "客户对商品外观的满意度较高，但部分评论指出与预期存在差异。",
+      "review_ids": [
+        "os-045492",
+        "os-039808"
+      ],
+      "scores": {
+        "base_bert": 0.45284,
+        "base_roberta": 0.80721,
+        "bert_seed42": 0.05823,
+        "bert_seed43": 0.97259,
+        "bert_seed44": 0.40734,
+        "roberta_seed42": 0.84851,
+        "roberta_seed43": 0.73441,
+        "roberta_seed44": 0.39591,
+        "roberta_large_seed42": 0.4805,
+        "roberta_large_seed43": 0.87461,
+        "bert_hardneg_seed42": 0.87923,
+        "roberta_hardneg_seed42": 0.93734
+      },
+      "ten_judge_mean": 0.65887
+    },
+    {
+      "claim_id": 120,
+      "kind": "original",
+      "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+      "review_ids": [
+        "os-039153",
+        "os-044773",
+        "os-048302"
+      ],
+      "scores": {
+        "base_bert": 0.99307,
+        "base_roberta": 0.99858,
+        "bert_seed42": 0.99351,
+        "bert_seed43": 0.99507,
+        "bert_seed44": 0.99298,
+        "roberta_seed42": 0.99727,
+        "roberta_seed43": 0.98828,
+        "roberta_seed44": 0.99526,
+        "roberta_large_seed42": 0.999,
+        "roberta_large_seed43": 0.99953,
+        "bert_hardneg_seed42": 0.98984,
+        "roberta_hardneg_seed42": 0.99195
+      },
+      "ten_judge_mean": 0.99427
+    },
+    {
+      "claim_id": 120,
+      "kind": "generated",
+      "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+      "review_ids": [
+        "os-039153",
+        "os-044773",
+        "os-048302"
+      ],
+      "scores": {
+        "base_bert": 0.99307,
+        "base_roberta": 0.99858,
+        "bert_seed42": 0.99351,
+        "bert_seed43": 0.99507,
+        "bert_seed44": 0.99298,
+        "roberta_seed42": 0.99727,
+        "roberta_seed43": 0.98828,
+        "roberta_seed44": 0.99526,
+        "roberta_large_seed42": 0.999,
+        "roberta_large_seed43": 0.99953,
+        "bert_hardneg_seed42": 0.98984,
+        "roberta_hardneg_seed42": 0.99195
+      },
+      "ten_judge_mean": 0.99427
+    },
+    {
+      "claim_id": 125,
+      "kind": "original",
+      "claim": "产品质量是客户关注的重点，但存在一定的负面反馈。",
+      "review_ids": [
+        "os-045463",
+        "os-045770",
+        "os-048230"
+      ],
+      "scores": {
+        "base_bert": 0.99296,
+        "base_roberta": 0.99651,
+        "bert_seed42": 0.99332,
+        "bert_seed43": 0.99524,
+        "bert_seed44": 0.99314,
+        "roberta_seed42": 0.99716,
+        "roberta_seed43": 0.99428,
+        "roberta_seed44": 0.99659,
+        "roberta_large_seed42": 0.99848,
+        "roberta_large_seed43": 0.99934,
+        "bert_hardneg_seed42": 0.98994,
+        "roberta_hardneg_seed42": 0.99148
+      },
+      "ten_judge_mean": 0.9949
+    },
+    {
+      "claim_id": 125,
+      "kind": "generated",
+      "claim": "产品质量是客户关注的重点，但存在一定的负面反馈",
+      "review_ids": [
+        "os-045463",
+        "os-045770",
+        "os-048230"
+      ],
+      "scores": {
+        "base_bert": 0.99297,
+        "base_roberta": 0.99411,
+        "bert_seed42": 0.99338,
+        "bert_seed43": 0.99523,
+        "bert_seed44": 0.99329,
+        "roberta_seed42": 0.99662,
+        "roberta_seed43": 0.99386,
+        "roberta_seed44": 0.99669,
+        "roberta_large_seed42": 0.99846,
+        "roberta_large_seed43": 0.99935,
+        "bert_hardneg_seed42": 0.98993,
+        "roberta_hardneg_seed42": 0.99131
+      },
+      "ten_judge_mean": 0.99481
+    },
+    {
+      "claim_id": 130,
+      "kind": "original",
+      "claim": "商品的真伪问题引发了部分客户的不满。",
+      "review_ids": [
+        "os-044773",
+        "os-046987"
+      ],
+      "scores": {
+        "base_bert": 0.99244,
+        "base_roberta": 0.99463,
+        "bert_seed42": 0.9907,
+        "bert_seed43": 0.98892,
+        "bert_seed44": 0.98815,
+        "roberta_seed42": 0.98637,
+        "roberta_seed43": 0.95549,
+        "roberta_seed44": 0.97073,
+        "roberta_large_seed42": 0.99842,
+        "roberta_large_seed43": 0.99847,
+        "bert_hardneg_seed42": 0.98706,
+        "roberta_hardneg_seed42": 0.9833
+      },
+      "ten_judge_mean": 0.98476
+    },
+    {
+      "claim_id": 130,
+      "kind": "generated",
+      "claim": "商品的真伪问题引发了部分客户的不满",
+      "review_ids": [
+        "os-044773"
+      ],
+      "scores": {
+        "base_bert": 0.00037,
+        "base_roberta": 0.00376,
+        "bert_seed42": 0.00273,
+        "bert_seed43": 0.00603,
+        "bert_seed44": 0.00059,
+        "roberta_seed42": 0.00259,
+        "roberta_seed43": 0.00393,
+        "roberta_seed44": 0.0015,
+        "roberta_large_seed42": 0.00067,
+        "roberta_large_seed43": 0.00039,
+        "bert_hardneg_seed42": 0.00042,
+        "roberta_hardneg_seed42": 0.00624
+      },
+      "ten_judge_mean": 0.00251
+    },
+    {
+      "claim_id": 138,
+      "kind": "original",
+      "claim": "产品真实性受到部分用户的质疑，有用户指出产品不带正版系统。",
+      "review_ids": [
+        "os-051646",
+        "os-051059"
+      ],
+      "scores": {
+        "base_bert": 0.99263,
+        "base_roberta": 0.995,
+        "bert_seed42": 0.98968,
+        "bert_seed43": 0.98955,
+        "bert_seed44": 0.9839,
+        "roberta_seed42": 0.99738,
+        "roberta_seed43": 0.90271,
+        "roberta_seed44": 0.97213,
+        "roberta_large_seed42": 0.99802,
+        "roberta_large_seed43": 0.99919,
+        "bert_hardneg_seed42": 0.98782,
+        "roberta_hardneg_seed42": 0.98638
+      },
+      "ten_judge_mean": 0.98067
+    },
+    {
+      "claim_id": 138,
+      "kind": "generated",
+      "claim": "产品真实性受到部分用户的质疑，有用户指出产品未附带正版系统。",
+      "review_ids": [
+        "os-051059"
+      ],
+      "scores": {
+        "base_bert": 0.99261,
+        "base_roberta": 0.99385,
+        "bert_seed42": 0.98949,
+        "bert_seed43": 0.98867,
+        "bert_seed44": 0.98371,
+        "roberta_seed42": 0.99723,
+        "roberta_seed43": 0.90496,
+        "roberta_seed44": 0.97605,
+        "roberta_large_seed42": 0.99819,
+        "roberta_large_seed43": 0.9992,
+        "bert_hardneg_seed42": 0.98777,
+        "roberta_hardneg_seed42": 0.9847
+      },
+      "ten_judge_mean": 0.981
+    },
+    {
+      "claim_id": 142,
+      "kind": "original",
+      "claim": "产品质量存在一定的负面反馈，部分用户反映产品性能一般或存在较多问题。",
+      "review_ids": [
+        "os-048734",
+        "os-051117"
+      ],
+      "scores": {
+        "base_bert": 0.99297,
+        "base_roberta": 0.99818,
+        "bert_seed42": 0.99344,
+        "bert_seed43": 0.99542,
+        "bert_seed44": 0.99274,
+        "roberta_seed42": 0.997,
+        "roberta_seed43": 0.99608,
+        "roberta_seed44": 0.99617,
+        "roberta_large_seed42": 0.99882,
+        "roberta_large_seed43": 0.99951,
+        "bert_hardneg_seed42": 0.98998,
+        "roberta_hardneg_seed42": 0.9911
+      },
+      "ten_judge_mean": 0.99503
+    },
+    {
+      "claim_id": 142,
+      "kind": "generated",
+      "claim": "产品质量存在一定的负面反馈，部分用户反映产品性能一般或存在较多问题。",
+      "review_ids": [
+        "os-048734",
+        "os-051117",
+        "os-050825"
+      ],
+      "scores": {
+        "base_bert": 0.99297,
+        "base_roberta": 0.99818,
+        "bert_seed42": 0.99344,
+        "bert_seed43": 0.99542,
+        "bert_seed44": 0.99274,
+        "roberta_seed42": 0.997,
+        "roberta_seed43": 0.99608,
+        "roberta_seed44": 0.99617,
+        "roberta_large_seed42": 0.99882,
+        "roberta_large_seed43": 0.99951,
+        "bert_hardneg_seed42": 0.98998,
+        "roberta_hardneg_seed42": 0.9911
+      },
+      "ten_judge_mean": 0.99503
+    },
+    {
+      "claim_id": 145,
+      "kind": "original",
+      "claim": "用户体验存在负面反馈，部分用户反映设备发热严重或电量消耗快。",
+      "review_ids": [
+        "os-050825",
+        "os-051059"
+      ],
+      "scores": {
+        "base_bert": 0.99315,
+        "base_roberta": 0.99846,
+        "bert_seed42": 0.9936,
+        "bert_seed43": 0.99521,
+        "bert_seed44": 0.99314,
+        "roberta_seed42": 0.99708,
+        "roberta_seed43": 0.99285,
+        "roberta_seed44": 0.9954,
+        "roberta_large_seed42": 0.99883,
+        "roberta_large_seed43": 0.99961,
+        "bert_hardneg_seed42": 0.99058,
+        "roberta_hardneg_seed42": 0.99292
+      },
+      "ten_judge_mean": 0.99492
+    },
+    {
+      "claim_id": 145,
+      "kind": "generated",
+      "claim": "用户体验存在负面反馈，部分用户反映设备发热严重或电量消耗快。",
+      "review_ids": [
+        "os-050825",
+        "os-051059",
+        "os-051117"
+      ],
+      "scores": {
+        "base_bert": 0.99315,
+        "base_roberta": 0.99846,
+        "bert_seed42": 0.9936,
+        "bert_seed43": 0.99521,
+        "bert_seed44": 0.99314,
+        "roberta_seed42": 0.99708,
+        "roberta_seed43": 0.99285,
+        "roberta_seed44": 0.9954,
+        "roberta_large_seed42": 0.99883,
+        "roberta_large_seed43": 0.99961,
+        "bert_hardneg_seed42": 0.99058,
+        "roberta_hardneg_seed42": 0.99292
+      },
+      "ten_judge_mean": 0.99492
+    },
+    {
+      "claim_id": 151,
+      "kind": "original",
+      "claim": "服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。",
+      "review_ids": [
+        "os-062389",
+        "os-058363",
+        "os-058363"
+      ],
+      "scores": {
+        "base_bert": 0.99297,
+        "base_roberta": 0.9928,
+        "bert_seed42": 0.99344,
+        "bert_seed43": 0.99471,
+        "bert_seed44": 0.9925,
+        "roberta_seed42": 0.99685,
+        "roberta_seed43": 0.98984,
+        "roberta_seed44": 0.99317,
+        "roberta_large_seed42": 0.9986,
+        "roberta_large_seed43": 0.99946,
+        "bert_hardneg_seed42": 0.99047,
+        "roberta_hardneg_seed42": 0.99049
+      },
+      "ten_judge_mean": 0.99395
+    },
+    {
+      "claim_id": 151,
+      "kind": "generated",
+      "claim": "服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。",
+      "review_ids": [
+        "os-062389",
+        "os-058363"
+      ],
+      "scores": {
+        "base_bert": 0.99297,
+        "base_roberta": 0.9928,
+        "bert_seed42": 0.99344,
+        "bert_seed43": 0.99471,
+        "bert_seed44": 0.9925,
+        "roberta_seed42": 0.99685,
+        "roberta_seed43": 0.98984,
+        "roberta_seed44": 0.99317,
+        "roberta_large_seed42": 0.9986,
+        "roberta_large_seed43": 0.99946,
+        "bert_hardneg_seed42": 0.99047,
+        "roberta_hardneg_seed42": 0.99049
+      },
+      "ten_judge_mean": 0.99395
+    },
+    {
+      "claim_id": 161,
+      "kind": "original",
+      "claim": "客户对房间的环境和外观评价不一，部分客户认为环境不错，但也有负面反馈。",
+      "review_ids": [
+        "os-053065",
+        "os-053958",
+        "os-053416"
+      ],
+      "scores": {
+        "base_bert": 0.99271,
+        "base_roberta": 0.99748,
+        "bert_seed42": 0.99329,
+        "bert_seed43": 0.99462,
+        "bert_seed44": 0.99326,
+        "roberta_seed42": 0.99653,
+        "roberta_seed43": 0.99593,
+        "roberta_seed44": 0.9871,
+        "roberta_large_seed42": 0.99903,
+        "roberta_large_seed43": 0.99948,
+        "bert_hardneg_seed42": 0.99011,
+        "roberta_hardneg_seed42": 0.98091
+      },
+      "ten_judge_mean": 0.99303
+    },
+    {
+      "claim_id": 161,
+      "kind": "generated",
+      "claim": "客户对房间的环境和外观评价不一，部分客户认为环境不错，但也有负面反馈。",
+      "review_ids": [
+        "os-053958",
+        "os-053416",
+        "os-053065"
+      ],
+      "scores": {
+        "base_bert": 0.99271,
+        "base_roberta": 0.99748,
+        "bert_seed42": 0.99329,
+        "bert_seed43": 0.99462,
+        "bert_seed44": 0.99326,
+        "roberta_seed42": 0.99653,
+        "roberta_seed43": 0.99593,
+        "roberta_seed44": 0.9871,
+        "roberta_large_seed42": 0.99903,
+        "roberta_large_seed43": 0.99948,
+        "bert_hardneg_seed42": 0.99011,
+        "roberta_hardneg_seed42": 0.98091
+      },
+      "ten_judge_mean": 0.99303
+    },
+    {
+      "claim_id": 168,
+      "kind": "original",
+      "claim": "部分客户对酒店的卫生间和停车便利性表示不满。",
+      "review_ids": [
+        "os-057434",
+        "os-058316"
+      ],
+      "scores": {
+        "base_bert": 0.00041,
+        "base_roberta": 0.97953,
+        "bert_seed42": 0.00304,
+        "bert_seed43": 0.0195,
+        "bert_seed44": 0.00324,
+        "roberta_seed42": 0.99462,
+        "roberta_seed43": 0.759,
+        "roberta_seed44": 0.40048,
+        "roberta_large_seed42": 0.00115,
+        "roberta_large_seed43": 0.00146,
+        "bert_hardneg_seed42": 0.00085,
+        "roberta_hardneg_seed42": 0.96807
+      },
+      "ten_judge_mean": 0.31514
+    },
+    {
+      "claim_id": 168,
+      "kind": "generated",
+      "claim": "部分客户对酒店的卫生间和停车便利性表示不满",
+      "review_ids": [
+        "os-058316"
+      ],
+      "scores": {
+        "base_bert": 0.00044,
+        "base_roberta": 0.97814,
+        "bert_seed42": 0.0032,
+        "bert_seed43": 0.01644,
+        "bert_seed44": 0.0045,
+        "roberta_seed42": 0.99371,
+        "roberta_seed43": 0.759,
+        "roberta_seed44": 0.38076,
+        "roberta_large_seed42": 0.00109,
+        "roberta_large_seed43": 0.00124,
+        "bert_hardneg_seed42": 0.00082,
+        "roberta_hardneg_seed42": 0.96545
+      },
+      "ten_judge_mean": 0.31262
+    }
+  ]
+}

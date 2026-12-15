@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "model": "/home/jsjb/data/models/Qwen3-8B",
+    "n_pairs": 248,
+    "epochs": 1,
+    "lr": 0.0001,
+    "lambda_orpo": 0.2,
+    "max_len": 2048,
+    "lora_r": 8,
+    "seed": 42,
+    "note": "Trained on A+remaining (119 claims), B 50 excluded; no new human labels used for evaluation."
+  },
+  "data_stats": {
+    "n_train_claims": 119,
+    "n_A": 50,
+    "n_remaining": 69,
+    "n_changed_claims": 83,
+    "n_pairs": 248,
+    "chosen_action_counts": {
+      "evidence_first": 17,
+      "ce_add": 17,
+      "minimal_edit": 9,
+      "existing_recite": 13,
+      "add_cite": 12,
+      "existing_rewrite": 8,
+      "atom_preserving": 7
+    },
+    "rejected_action_counts": {
+      "original": 83,
+      "minimal_edit": 44,
+      "evidence_first": 59,
+      "add_cite": 55,
+      "atom_preserving": 3,
+      "ce_add": 4
+    },
+    "group_counts": {
+      "A": 96,
+      "remaining": 152
+    },
+    "note": "Prompts contain raw review texts and stay server-only; B (50 claims) excluded."
+  },
+  "train_seconds": 498.7,
+  "generation": {
+    "n_claims": 50,
+    "n_valid": 50,
+    "valid_rate": 1.0,
+    "n_changed": 34,
+    "changed_guard_pass": 32,
+    "changed_guard_violations": 2,
+    "changed_weakening": 0,
+    "changed_strengthening": 1,
+    "changed_dropped_ids": 0,
+    "fields": [
+      "claim_id",
+      "prompt_tokens",
+      "raw_generated",
+      "parsed",
+      "drift",
+      "is_change"
+    ]
+  },
+  "raw_generation_stats": {
+    "n_raw": 50,
+    "json_occurrence_counts": {
+      "3": 10,
+      "1": 34,
+      "4": 2,
+      "2": 4
+    },
+    "strict_single_json": 34,
+    "strict_single_json_rate": 0.68
+  },
+  "human_candidate_ranking": {
+    "n_candidates": 135,
+    "pairwise_good_vs_not": {
+      "correct": 21,
+      "n": 31,
+      "accuracy": 0.6774
+    },
+    "pairwise_strict_yes_vs_not": {
+      "correct": 16,
+      "n": 27,
+      "accuracy": 0.5926
+    }
+  },
+  "auto_scores": {
+    "n_generations": 50,
+    "n_valid_generated": 50,
+    "n_pairs": 198,
+    "n_claims_with_both": 50,
+    "ten_judge_mean_original": 0.7944,
+    "ten_judge_mean_generated": 0.8123,
+    "delta_mean": 0.018,
+    "n_improved": 11,
+    "n_worse": 12,
+    "n_tie": 27,
+    "note": "Automatic CE proxy only; original vs DPO/ORPO generated claim+ids on B (no new human labels)."
+  },
+  "qwen_scores": {
+    "n_claims": 50,
+    "n_generated_valid": 50,
+    "original_supported_rate": 0.58,
+    "generated_supported_rate": 0.56,
+    "n_supported_improved": 3,
+    "n_supported_lost": 4,
+    "note": "Qwen verify_attribution automatic proxy on original vs ORPO-generated B outputs; no new human audit."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "n_train_claims": 119,
+  "n_A": 50,
+  "n_remaining": 69,
+  "n_changed_claims": 83,
+  "n_pairs": 248,
+  "chosen_action_counts": {
+    "evidence_first": 17,
+    "ce_add": 17,
+    "minimal_edit": 9,
+    "existing_recite": 13,
+    "add_cite": 12,
+    "existing_rewrite": 8,
+    "atom_preserving": 7
+  },
+  "rejected_action_counts": {
+    "original": 83,
+    "minimal_edit": 44,
+    "evidence_first": 59,
+    "add_cite": 55,
+    "atom_preserving": 3,
+    "ce_add": 4
+  },
+  "group_counts": {
+    "A": 96,
+    "remaining": 152
+  },
+  "note": "Prompts contain raw review texts and stay server-only; B (50 claims) excluded."
+}

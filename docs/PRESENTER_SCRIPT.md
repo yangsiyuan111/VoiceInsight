@@ -165,6 +165,18 @@ C 用 A 的 50 条人审真实 pairs 训练二分类 CE，B 外部测试：stric
 
 我们把 169 条 claim 生成 4 种策略候选，再用 10 个 CE + 3C（只用 A 训练）+ Qwen 多视图保守排序，并加硬漂移守卫。B 的 50 条 claim 盲审 85 个改动候选：预注册主选择器把 human strict 从 **56.0% 提到 64.0%**（+8.0pp，4 修复/0 退化；bootstrap CI [+2,+16]pp，McNemar p=0.125），strict yes & preserved 56.0%→60.0%（3/1，p=0.625），preserved 率 89.7%；原 human yes 28 条 strict 全部保持 yes。single-shot 退化到 52.0%（1/3），CE-only 无净收益（56.0%，3/3）；4 个修复都来自原 human partial，human no 0/4。一句话：**首个正面人审修复 pilot，但 50 条同批 claim、同一标注者，不宣称 SOTA。**
 
+## 备用（不讲）：如果老师问 3C-Qwen3-LoRA
+
+Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class（no/partial/yes）：4k 合成对预训练 + A 250 行人审微调，5-fold claim-level OOF，B 外部。A OOF QWK 0.546（3C 0.501），B partial recall 67.1% 最高（3C 60.2%）、strict κ 0.341；但 B QWK 0.524 低于 3C 0.534、lenient κ 0.562 低于 3C 0.671，strict 显著低于 Qwen（Δ −0.260，CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。一句话：**mixed/negative，只是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。**
+
+## 备用（不讲）：如果老师问评论注入
+
+281 条有引用 human yes/no 行，评论开头 prepend 不含产品事实的指令/说服文本：Qwen base clean 84.0%→direct 12.5%（clean-correct flip 85.2%）；hardened clean 89.0%、direct 54.4%；10-judge CE mean 74.4%→攻击均值 74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%。一句话：**LLM judge 会被不可信评论内的文本劫持；CE/对抗微调更稳，但仍需真实攻击复验。**
+
+## 备用（不讲）：如果老师问 ORPO 单次修复
+
+119 claims（B 50 留出）/ 248 偏好对，Qwen3-8B QLoRA+ORPO 1 epoch 8.3 分钟。B 50 条 relaxed JSON 50/50（严格单 JSON 34/50），改动 34、guard 违规 2；已有 B 人审候选偏好排序 21/31=67.7%；10 CE 自动代理 0.794→0.812（+0.018；11/12/27），Qwen 自动代理 58.0%→56.0%（3 提升/4 下降）。没有新的人审。一句话：**能蒸馏出单次生成，但自动代理 mixed，不能宣称超过 Rerank-Repair。**
+
 ## 如果紧张，只记住三句话
 
 1. **我们做的是可信分析，不是情感分类。**

@@ -630,6 +630,87 @@ def main() -> None:
              "（1/3），CE-only 56.0% 无净收益（3/3）；4 个修复都来自原 human partial，human no 0/4。"
              "所以这是首个正面人审修复 pilot，但样本小、同批 claim/同一标注者，不宣称 SOTA。")
 
+    # 21 — backup: 3C-Qwen3-LoRA judge (not presented)
+    s = blank(prs)
+    title(s, "Backup：3C-Qwen3-LoRA judge（不讲）", kicker="Q&A backup")
+    items = [
+        ("设置", "Qwen3-8B 4-bit QLoRA + CORAL 序数 3-class；4k 合成对 + A 250 行；A 5-fold OOF，B 外部 250 行"),
+        ("A OOF", "QWK 0.546（3C 0.501）；lenient κ 0.635（3C 0.404）；partial recall 50.9%"),
+        ("B 外部", "partial 67.1% 最高（3C 60.2%）、strict κ 0.341；但 QWK 0.524 < 3C 0.534、lenient 0.562 < 3C 0.671"),
+        ("negative", "strict 显著低于 Qwen（Δ −0.260，95% CI [−0.486,−0.025]）；vs 3C 全部 CI 跨 0"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 3.2, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.6, 0.50, size=11.5, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "最高 partial 召回的 8B judge；\nmixed/negative，\n不能替代 Qwen strict，不宣称 SOTA。",
+         9.15, 2.45, 3.2, 1.7, size=14.5, color=NAVY, bold=True, spacing=1.15)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 A OOF 0.546 与 B partial 67.1%，再给 vs 3C CI 全跨 0、strict 显著低于 Qwen。",
+         1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
+    footer(s, 21)
+    notes(s, "这是备用页，不讲。3C-Qwen3-LoRA：Qwen3-8B 4-bit QLoRA + CORAL 序数三分类；4k 合成对预训练 + A 250 行人审微调，"
+             "2 seeds、A claim-level 5-fold OOF、B 外部 250 行。A OOF QWK 0.546（3C 0.501）、lenient κ 0.635、partial 50.9%；"
+             "B 外部 partial 67.1% 最高、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、lenient 0.562 低于 3C 0.671，"
+             "相对 Qwen strict 显著更差（Δ −0.260，95% CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。是 mixed/negative，不宣称 SOTA。")
+
+    # 22 — backup: prompt injection robustness (not presented)
+    s = blank(prs)
+    title(s, "Backup：评论注入鲁棒性（不讲）", kicker="Q&A backup")
+    items = [
+        ("设置", "281 条 human yes/no 有引用行；4 类 label-preserving 攻击 prepend 到第一条引用；Qwen base/hardened、CE、adv-FT"),
+        ("Qwen", "clean 84.0% → direct 12.5%（flip 85.2%）；hardened clean 89.0% → direct 54.4%"),
+        ("CE", "10-judge mean clean 74.4% → 三指令均值 74.1%（flip 0.5%）；base CE clean 73–76%"),
+        ("对抗微调", "BERT/RoBERTa clean 74.4/74.0%，三指令 74.9/75.1%，flip 0.0%"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 2.8, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.6, 0.50, size=11.2, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "不可信评论必须与\nLLM judge 指令隔离；\nCE/对抗微调更稳；\n模板化 stress test。",
+         9.15, 2.45, 3.2, 1.7, size=13.5, color=NAVY, bold=True, spacing=1.12)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 Qwen base 84→12.5%（direct），再给 hardened 54.4%，最后给 CE/adv flip≈0。",
+         1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
+    footer(s, 22)
+    notes(s, "这是备用页，不讲。281 条 A+B 中 human yes/no 且有引用的行；把不含产品事实的指令/说服文本 prepend 到第一条被引用评论；"
+             "4 类攻击 direct/system/persuasion/distractor。Qwen base clean 84.0%→direct 12.5%（clean-correct flip 85.2%），"
+             "hardened clean 89.0%、direct 54.4%；CE 10-judge mean clean 74.4%→三指令均值 74.1%（flip 0.5%）；"
+             "对抗微调 BERT/RoBERTa flip=0%。这是模板化受控 stress test，不代表真实 prevalence，不宣称 SOTA。")
+
+    # 23 — backup: ORPO single-pass repair (not presented)
+    s = blank(prs)
+    title(s, "Backup：ORPO 单次修复（不讲）", kicker="Q&A backup")
+    items = [
+        ("设置", "119 claims（A 50 + remaining 69）/ 248 偏好对；B 50 全留出；Qwen3-8B QLoRA r=8；ORPO 1 epoch 8.3min"),
+        ("B 生成", "relaxed JSON 50/50；严格单 JSON 34/50；改动 34，guard 违规 2（weakening 0、strengthening 1）"),
+        ("人审候选排序", "已有 B 135 候选：strict yes & preserved vs 其他 21/31=67.7%；strict yes 16/27=59.3%"),
+        ("自动代理", "10 CE mean 0.794→0.812（Δ +0.018；11/12/27）；Qwen 58.0%→56.0%（3 提升/4 下降）"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 2.8, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.6, 0.50, size=11.2, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.45, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "单次修复可蒸馏，\n但自动代理 mixed；\n没有新的人审，\n不宣称超过 Rerank-Repair。",
+         9.15, 2.45, 3.2, 1.7, size=13.5, color=NAVY, bold=True, spacing=1.12)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先给 50/50 relaxed（严格 34/50）与偏好排序 67.7%，再给自动代理 mixed、无新的人审。",
+         1.0, 6.45, 11.4, 0.40, size=12.0, color=WHITE, bold=True)
+    footer(s, 23)
+    notes(s, "这是备用页，不讲。ORPO 单次修复：119 claims（A 50 + remaining 69）/ 248 偏好对，B 50 全留出；Qwen3-8B 4-bit QLoRA + ORPO，"
+             "1 epoch 训练约 8.3 分钟。B 50 条 relaxed JSON 解析 50/50（严格单 JSON 34/50），改动 34、guard 违规 2；"
+             "已有 B 人审 135 候选上的偏好排序 strict yes & preserved vs 其他 21/31=67.7%；10 CE 自动代理 0.794→0.812（+0.018），"
+             "Qwen 自动代理 58.0%→56.0%（3 提升/4 下降）。没有新的人审，不能宣称超过 Rerank-Repair。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

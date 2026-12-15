@@ -1,0 +1,592 @@
+{
+  "meta": {
+    "model": "/home/jsjb/data/models/Qwen3-8B",
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "max_len": 512,
+    "synth_train": 4000,
+    "synth_epochs": 1,
+    "human_epochs": 3,
+    "human_lr": 0.0001,
+    "seeds": [
+      42,
+      43
+    ],
+    "folds": 5,
+    "n_A": 250,
+    "n_B": 250,
+    "note": "Stage1: synthetic binary; Stage2: human A 3-class ordinal CORAL; B external."
+  },
+  "stage1": {
+    "n_train": 4000,
+    "n_val": 2572,
+    "n_test": 3075,
+    "val": {
+      "n": 2572,
+      "accuracy": 0.9568,
+      "f1": 0.9492,
+      "auc": 0.9858
+    },
+    "test": {
+      "n": 3075,
+      "accuracy": 0.9642,
+      "f1": 0.9572,
+      "auc": 0.9884
+    }
+  },
+  "rows": [
+    {
+      "name": "qwen_binary",
+      "label": "Qwen3-8B binary prompt",
+      "A": {
+        "n": 250,
+        "accuracy": 0.444,
+        "macro_f1": 0.3812,
+        "qwk": 0.4502,
+        "mae": 0.664,
+        "confusion": [
+          [
+            48,
+            0,
+            1
+          ],
+          [
+            70,
+            0,
+            42
+          ],
+          [
+            26,
+            0,
+            63
+          ]
+        ],
+        "strict": {
+          "kappa": 0.4227,
+          "accuracy": 0.724
+        },
+        "lenient": {
+          "kappa": 0.2896,
+          "accuracy": 0.612
+        },
+        "no_recall": 0.9796,
+        "partial_recall": 0.0,
+        "yes_recall": 0.7079,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.307,
+            0.5915
+          ],
+          "partial_recall_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration": {
+          "ece": 0.556,
+          "brier": 1.112,
+          "n_bins": 5
+        }
+      },
+      "B": {
+        "n": 250,
+        "accuracy": 0.576,
+        "macro_f1": 0.4515,
+        "qwk": 0.6066,
+        "mae": 0.496,
+        "confusion": [
+          [
+            47,
+            0,
+            1
+          ],
+          [
+            56,
+            0,
+            32
+          ],
+          [
+            17,
+            0,
+            97
+          ]
+        ],
+        "strict": {
+          "kappa": 0.6014,
+          "accuracy": 0.8
+        },
+        "lenient": {
+          "kappa": 0.393,
+          "accuracy": 0.704
+        },
+        "no_recall": 0.9792,
+        "partial_recall": 0.0,
+        "yes_recall": 0.8509,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.4945,
+            0.707
+          ],
+          "partial_recall_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "calibration": {
+          "ece": 0.424,
+          "brier": 0.848,
+          "n_bins": 5
+        }
+      }
+    },
+    {
+      "name": "three_c_roberta",
+      "label": "3C RoBERTa (binary->3-class)",
+      "A": {
+        "n": 250,
+        "accuracy": 0.552,
+        "macro_f1": 0.552,
+        "qwk": 0.5007,
+        "mae": 0.488,
+        "confusion": [
+          [
+            30,
+            13,
+            6
+          ],
+          [
+            29,
+            52,
+            31
+          ],
+          [
+            4,
+            29,
+            56
+          ]
+        ],
+        "strict": {
+          "kappa": 0.3954,
+          "accuracy": 0.72
+        },
+        "lenient": {
+          "kappa": 0.4044,
+          "accuracy": 0.792
+        },
+        "no_recall": 0.6122,
+        "partial_recall": 0.4643,
+        "yes_recall": 0.6292,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.313,
+            0.6436
+          ],
+          "partial_recall_ci": [
+            0.3032,
+            0.6221
+          ]
+        },
+        "calibration": {
+          "ece": 0.1077,
+          "brier": 0.613,
+          "n_bins": 5
+        }
+      },
+      "B": {
+        "n": 250,
+        "accuracy": 0.6,
+        "macro_f1": 0.6186,
+        "qwk": 0.5342,
+        "mae": 0.456,
+        "confusion": [
+          [
+            44,
+            3,
+            1
+          ],
+          [
+            13,
+            53,
+            22
+          ],
+          [
+            13,
+            48,
+            53
+          ]
+        ],
+        "strict": {
+          "kappa": 0.304,
+          "accuracy": 0.664
+        },
+        "lenient": {
+          "kappa": 0.6708,
+          "accuracy": 0.88
+        },
+        "no_recall": 0.9167,
+        "partial_recall": 0.6023,
+        "yes_recall": 0.4649,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.3729,
+            0.6795
+          ],
+          "partial_recall_ci": [
+            0.434,
+            0.7813
+          ]
+        },
+        "calibration": {
+          "ece": 0.0731,
+          "brier": 0.5062,
+          "n_bins": 5
+        }
+      }
+    },
+    {
+      "name": "checklist_primary",
+      "label": "Checklist + Qwen + 3C (primary stack)",
+      "A": {
+        "n": 250,
+        "accuracy": 0.592,
+        "macro_f1": 0.6086,
+        "qwk": 0.627,
+        "mae": 0.408,
+        "confusion": [
+          [
+            33,
+            16,
+            0
+          ],
+          [
+            15,
+            53,
+            44
+          ],
+          [
+            0,
+            27,
+            62
+          ]
+        ],
+        "strict": {
+          "kappa": 0.406,
+          "accuracy": 0.716
+        },
+        "lenient": {
+          "kappa": 0.6035,
+          "accuracy": 0.876
+        },
+        "no_recall": 0.6735,
+        "partial_recall": 0.4732,
+        "yes_recall": 0.6966,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.4981,
+            0.7367
+          ],
+          "partial_recall_ci": [
+            0.3434,
+            0.6019
+          ]
+        },
+        "calibration": {
+          "ece": 0.0785,
+          "brier": 0.4982,
+          "n_bins": 5
+        }
+      },
+      "B": {
+        "n": 250,
+        "accuracy": 0.636,
+        "macro_f1": 0.6391,
+        "qwk": 0.6407,
+        "mae": 0.376,
+        "confusion": [
+          [
+            31,
+            17,
+            0
+          ],
+          [
+            10,
+            51,
+            27
+          ],
+          [
+            3,
+            34,
+            77
+          ]
+        ],
+        "strict": {
+          "kappa": 0.4803,
+          "accuracy": 0.744
+        },
+        "lenient": {
+          "kappa": 0.6006,
+          "accuracy": 0.88
+        },
+        "no_recall": 0.6458,
+        "partial_recall": 0.5795,
+        "yes_recall": 0.6754,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.5162,
+            0.7348
+          ],
+          "partial_recall_ci": [
+            0.4185,
+            0.7284
+          ]
+        },
+        "calibration": {
+          "ece": 0.0392,
+          "brier": 0.4775,
+          "n_bins": 5
+        }
+      }
+    },
+    {
+      "name": "simple_fusion",
+      "label": "Qwen + 3C simple fusion",
+      "A": {
+        "n": 250,
+        "accuracy": 0.544,
+        "macro_f1": 0.511,
+        "qwk": 0.4683,
+        "mae": 0.472,
+        "confusion": [
+          [
+            14,
+            31,
+            4
+          ],
+          [
+            11,
+            65,
+            36
+          ],
+          [
+            0,
+            32,
+            57
+          ]
+        ],
+        "strict": {
+          "kappa": 0.3843,
+          "accuracy": 0.712
+        },
+        "lenient": {
+          "kappa": 0.2835,
+          "accuracy": 0.816
+        },
+        "no_recall": 0.2857,
+        "partial_recall": 0.5804,
+        "yes_recall": 0.6404,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.3035,
+            0.593
+          ],
+          "partial_recall_ci": [
+            0.4359,
+            0.7232
+          ]
+        },
+        "calibration": {
+          "ece": 0.0454,
+          "brier": 0.5635,
+          "n_bins": 5
+        }
+      },
+      "B": {
+        "n": 250,
+        "accuracy": 0.732,
+        "macro_f1": 0.7498,
+        "qwk": 0.7275,
+        "mae": 0.276,
+        "confusion": [
+          [
+            36,
+            12,
+            0
+          ],
+          [
+            1,
+            68,
+            19
+          ],
+          [
+            2,
+            33,
+            79
+          ]
+        ],
+        "strict": {
+          "kappa": 0.5596,
+          "accuracy": 0.784
+        },
+        "lenient": {
+          "kappa": 0.7917,
+          "accuracy": 0.94
+        },
+        "no_recall": 0.75,
+        "partial_recall": 0.7727,
+        "yes_recall": 0.693,
+        "bootstrap": {
+          "n_boot": 1000,
+          "qwk_ci": [
+            0.6161,
+            0.816
+          ],
+          "partial_recall_ci": [
+            0.6404,
+            0.8877
+          ]
+        },
+        "calibration": {
+          "ece": 0.1434,
+          "brier": 0.444,
+          "n_bins": 5
+        }
+      }
+    },
+    {
+      "name": "lora_judge",
+      "label": "3C-Qwen3-LoRA (ours)",
+      "A": {
+        "n": 250,
+        "accuracy": 0.596,
+        "macro_f1": 0.6151,
+        "qwk": 0.5461,
+        "mae": 0.436,
+        "confusion": [
+          [
+            35,
+            7,
+            7
+          ],
+          [
+            14,
+            57,
+            41
+          ],
+          [
+            1,
+            31,
+            57
+          ]
+        ],
+        "strict": {
+          "kappa": 0.3291,
+          "accuracy": 0.68
+        },
+        "lenient": {
+          "kappa": 0.6348,
+          "accuracy": 0.884
+        },
+        "no_recall": 0.7143,
+        "partial_recall": 0.5089,
+        "yes_recall": 0.6404
+      },
+      "B": {
+        "n": 250,
+        "accuracy": 0.58,
+        "macro_f1": 0.5917,
+        "qwk": 0.5236,
+        "mae": 0.444,
+        "confusion": [
+          [
+            27,
+            21,
+            0
+          ],
+          [
+            4,
+            59,
+            25
+          ],
+          [
+            6,
+            49,
+            59
+          ]
+        ],
+        "strict": {
+          "kappa": 0.341,
+          "accuracy": 0.68
+        },
+        "lenient": {
+          "kappa": 0.5621,
+          "accuracy": 0.876
+        },
+        "no_recall": 0.5625,
+        "partial_recall": 0.6705,
+        "yes_recall": 0.5175
+      }
+    }
+  ],
+  "paired_bootstrap_B": {
+    "vs_qwen_binary": {
+      "qwk": {
+        "delta": -0.083,
+        "ci95": [
+          -0.2665,
+          0.0971
+        ],
+        "n_boot": 1000
+      },
+      "strict": {
+        "delta": -0.2604,
+        "ci95": [
+          -0.4858,
+          -0.0254
+        ],
+        "n_boot": 1000
+      },
+      "lenient": {
+        "delta": 0.1691,
+        "ci95": [
+          -0.1248,
+          0.4537
+        ],
+        "n_boot": 1000
+      }
+    },
+    "vs_three_c": {
+      "qwk": {
+        "delta": -0.0106,
+        "ci95": [
+          -0.1547,
+          0.1438
+        ],
+        "n_boot": 1000
+      },
+      "strict": {
+        "delta": 0.037,
+        "ci95": [
+          -0.1892,
+          0.2549
+        ],
+        "n_boot": 1000
+      },
+      "lenient": {
+        "delta": -0.1087,
+        "ci95": [
+          -0.3842,
+          0.1738
+        ],
+        "n_boot": 1000
+      }
+    }
+  },
+  "elapsed_seconds": 2400.5
+}

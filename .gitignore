@@ -39,3 +39,10 @@ results/gpu_upgrade/rerank_repair/pilot*
 
 # transfer artifact
 *.bundle
+
+# GPU deep experiments: adapters / raw prompts stay server-only
+results/gpu_upgrade/lora_judge/adapters/
+results/gpu_upgrade/lora_judge/quick_test.json
+results/gpu_upgrade/dpo_repair/raw/
+results/gpu_upgrade/dpo_repair/adapters/
+results/gpu_upgrade/dpo_repair/quick_test.json

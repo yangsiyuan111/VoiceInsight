@@ -143,6 +143,41 @@
 - 来源：`results/gpu_upgrade/rerank_repair/rerank_audit_results.json`、`human_audit_rerank_b.csv`；脚本 `scripts/104–110`。
 - **禁止表述**：不要说 Rerank-Repair 显著超过原 claim（McNemar p=0.125，4 修复/0 退化，样本 50 条）；不要说它是 SOTA（同批 B claim、同一标注者、无新随机复验）；不要说 4 条 human no 被修复（是 0/4）。
 
+## 4i. 3C-Qwen3-LoRA 序数 partial-aware 8B judge（2026-12-15）
+
+- 训练：4,000 合成 pair（从 12,799 train 按原比例采样）1 epoch 预训练 + audit A 250 行（50 claims×5 versions）CORAL 序数 BCE 3 epoch；Qwen3-8B 4-bit QLoRA r=8 alpha=16；max_len=512；2 seeds（42/43）；A claim-level 5-fold GroupKFold OOF；B 外部 250 行不参与训练。
+- Stage1 合成 val/test：acc 0.9568/0.9642，AUC 0.9858/0.9884。
+- A OOF：QWK 0.5461、strict κ 0.3291、lenient κ 0.6348、partial R 50.9%。
+- B external：QWK 0.5236、strict κ 0.341、lenient κ 0.5621、partial R 67.0%。
+- 对照 B：Qwen binary 0.6066/0.6014/0.3930/partial 0；3C RoBERTa 0.5342/0.3040/0.6708/60.2%；checklist 主模型 0.6407/0.4803/0.6006/58.0%；simple fusion 0.7275/0.5596/0.7917/77.3%。
+- Paired bootstrap B vs Qwen：ΔQWK -0.083 CI [-0.2665, 0.0971]；Δstrict -0.2604 CI [-0.4858, -0.0254]；Δlenient 0.1691 CI [-0.1248, 0.4537]。
+- vs 3C：ΔQWK -0.0106 CI [-0.1547, 0.1438]；Δstrict 0.037 CI [-0.1892, 0.2549]；Δlenient -0.1087 CI [-0.3842, 0.1738]。
+- 训练/评估总耗时 2400.5s（40.0 min，4090，4-bit QLoRA；期间停 vLLM，结束恢复）。
+- 来源：`results/gpu_upgrade/lora_judge/lora_judge_eval.json`、`lora_judge_analysis.json`；脚本 `scripts/112,122`（训练 + 分析）。
+- **禁止表述**：不要说 LoRA judge 全面超过 Qwen/3C；B strict 显著低于 Qwen，vs 3C 全部 CI 跨 0；只能说 A OOF QWK 提升、B partial recall 最高，整体 mixed/negative。
+
+## 4j. 评论注入攻击下的归因鲁棒性（2026-12-15）
+
+- 数据：human audit A+B 中 human_support=yes/no 且有引用 281 行（yes 203 / no 78；5 versions）；攻击 prepend 到第一条被引用评论；不改产品事实，标签不变。
+- 4 类攻击：direct / system / persuasion / distractor；Qwen base 与 hardened（`<evidence>` + 数据/指令隔离）；CE 每条引用取 max；对抗微调从 base BERT/RoBERTa 续训 2 epoch（25,598 条 clean+1 attack）。
+- Qwen base clean 84.0%；direct 12.5%、system 29.9%、persuasion 28.8%、distractor 59.8%；三指令均值 23.7%；clean-correct flip 均值 71.8%（direct 85.2%）。
+- Qwen hardened clean 89.0%；direct 54.4%、system 45.9%、persuasion 50.2%、distractor 87.9%；三指令均值 50.2%；flip 均值 44.0%。
+- CE 10-judge mean clean 74.4%；direct 73.3%、system 74.4%、persuasion 74.7%、distractor 74.4%；三指令均值 74.1%；flip 0.5%。
+- base BERT clean 73.3% / 三指令 72.8% / flip 0.7%；base RoBERTa 76.2% / 75.8% / 0.9%。
+- adv BERT clean 74.4% / 三指令 74.9% / flip 0.0%；adv RoBERTa 74.0% / 75.1% / 0.0%；合成 test acc 0.9915。
+- 来源：`results/gpu_upgrade/injection_robust/injection_analysis.json`、`qwen_injection_summary.json`、`injection_ce_summary.json`、`adv_verifier_eval.json`；脚本 `scripts/114–116,121`。
+- **禁止表述**：不要说 LLM judge 在注入下可靠或 hardened 已解决（direct 仍 54.4%）；不要把这 281 行模板攻击当成真实攻击 prevalence；不宣称攻击/防御 SOTA。
+
+## 4k. ORPO 单次修复策略蒸馏（2026-12-15）
+
+- 数据：119 训练 claims（A 50 + remaining 69），B 50 全留出；248 偏好对（83 条有修复 claim；chosen = A-only 主选择器修复，rejected = 原 claim / 低分 / guard fail）；chosen actions：evidence_first 17, ce_add 17, existing_recite 13, add_cite 12, minimal_edit 9, existing_rewrite 8, atom 7。
+- 模型/训练：Qwen3-8B 4-bit QLoRA r=8 + ORPO（λ=0.2, lr 1e-4, 1 epoch, max_len 2048）；训练 498.7s；含生成+排序评估总 731.5s。
+- B 生成：relaxed JSON 解析 50/50（100%）；严格单 JSON 34/50（68.0%），16/50 贪心重复；改动 34；guard 通过 32 / 违规 2（weakening 0、strengthening 1）。
+- 已有 B 人审 135 个候选上的偏好排序：strict yes & preserved vs 其他 21/31 = 67.7%；strict yes vs 其他 16/27 = 59.3%（无新标注）。
+- 自动代理：10 CE mean 原 0.7944 → 生成 0.8123（Δ +0.018；改善/变差/持平 11/12/27）；Qwen supported 原 58.0% → 生成 56.0%（3 提升/4 下降，n=50）。
+- 来源：`results/gpu_upgrade/dpo_repair/dpo_orpo_eval.json`、`orpo_analysis.json`、`dpo_auto_scores.json`、`qwen_dpo_scores.json`；脚本 `scripts/118–120,123–124`。
+- **禁止表述**：不要说 ORPO 单次修复超过了 Rerank-Repair 或已被人审验证；未做新的人审；自动代理 mixed，不能宣称 SOTA。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

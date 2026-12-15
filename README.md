@@ -43,6 +43,10 @@
 - **Checklist + 自一致性 + 多视图校准（D）**：在 100 条人审上做 A 开发 / B 外部测试（Qwen 4 项 checklist × N=5，stacking 在 A 上 claim-level OOF）。预注册主模型 `Qwen+3C+checklist` 在 B 外部 QWK 0.641、partial 58.0%、strict κ 0.480（QWK 与 Qwen 0.607 差异不显著，strict 显著低于 Qwen 0.601）；简单 Qwen+3C 融合在 B 外部 QWK 0.7275、lenient 0.7917、partial 77.3%，但 A OOF 仅 QWK 0.468、ECE 0.143，对 batch 敏感、不是稳定 SOTA；checklist 单独 B QWK 0.519、partial 14.8%，N=5 自一致性只提升 0.5–1.4pp。主模型校准最好（ECE 0.039）；per-version 诊断显示融合收益不在 P1（非 P1 / P2+P4 exact +17pp），但 strict 仍未胜 Qwen；详见 `research/gpu_upgrade/docs/CHECKLIST_STACK.md` 与 `CHECKLIST_STACK_PER_VERSION.md`。
 - **Rerank-Repair（E，盲人审）**：169 条 cited claim 生成 4 策略 ×2 候选（1,352 次 Qwen 调用）→ 10 CE + 3C（A-only）+ Qwen 多视图 → 硬 drift guard → 预注册主选择器；B 50 条盲审 85 个改动候选：human strict 56.0%→64.0%（+8.0pp，4 修复/0 退化，McNemar p=0.125；bootstrap CI [+2,+16]pp），strict yes & preserved 56.0%→60.0%（3/1，p=0.625）；single-shot 52.0%（1/3）、CE-only 56.0%（3/3）；详见 `research/gpu_upgrade/docs/RERANK_REPAIR_AUDIT.md`。
 
+- **3C-Qwen3-LoRA（序数 partial-aware 8B judge）**：4-bit QLoRA 在 4k 合成对 + A 250 行训练，A OOF QWK 0.546（3C 0.501）、B partial recall 67.1%（最高）但 B QWK 0.524 未超 3C、strict 显著低于 Qwen；mixed/negative，不能替代 Qwen strict；详见 `research/gpu_upgrade/docs/LORA_JUDGE.md`。
+- **评论注入鲁棒性**：281 行 label-preserving 注入攻击下，Qwen base clean 84.0%→direct 12.5%（flip 85.2%）；hardened direct 54.4%；CE 10-judge mean 74.4%→74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%；详见 `research/gpu_upgrade/docs/INJECTION_ROBUST.md`。
+- **ORPO 单次修复蒸馏**：119 claims / 248 对，B 50 留出；relaxed JSON 50/50，严格单 JSON 34/50，改动 34，guard 违规 2；已有 B 候选偏好排序 67.7%/59.3%；自动代理 mixed（10 CE +0.018；Qwen 58→56%），无新的人审、不能宣称超过 Rerank-Repair；详见 `research/gpu_upgrade/docs/ORPO_REPAIR.md`。
+
 ## 课程答辩材料（最终版）
 - 最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式）
 - 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`

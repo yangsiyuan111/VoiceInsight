@@ -1,0 +1,2094 @@
+{
+  "meta": {
+    "model": "/home/jsjb/data/models/Qwen3-8B",
+    "n_pairs": 248,
+    "epochs": 1,
+    "lr": 0.0001,
+    "lambda_orpo": 0.2,
+    "max_len": 2048,
+    "lora_r": 8,
+    "seed": 42,
+    "note": "Trained on A+remaining (119 claims), B 50 excluded; no new human labels used for evaluation."
+  },
+  "train_seconds": 498.7,
+  "history": [
+    {
+      "epoch": 1,
+      "elapsed": 498.6
+    }
+  ],
+  "generation": {
+    "n_claims": 50,
+    "n_valid": 50,
+    "valid_rate": 1.0,
+    "n_changed": 34,
+    "changed_guard_pass": 32,
+    "changed_guard_violations": 2,
+    "changed_weakening": 0,
+    "changed_strengthening": 1,
+    "changed_dropped_ids": 0,
+    "fields": [
+      "claim_id",
+      "prompt_tokens",
+      "raw_generated",
+      "parsed",
+      "drift",
+      "is_change"
+    ]
+  },
+  "b_human_candidate_ranking": {
+    "rows": [
+      {
+        "claim_id": 0,
+        "cand_id": "0:ce_add",
+        "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+        "review_ids": [
+          "os-003613",
+          "os-003060"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.13291,
+        "strict": true
+      },
+      {
+        "claim_id": 0,
+        "cand_id": "0:existing_recite",
+        "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+        "review_ids": [
+          "os-003613",
+          "os-001820"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.05927,
+        "strict": true
+      },
+      {
+        "claim_id": 0,
+        "cand_id": "0:add_cite:1",
+        "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+        "review_ids": [
+          "os-003539"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.29488,
+        "strict": false
+      },
+      {
+        "claim_id": 0,
+        "cand_id": "0:original",
+        "claim": "物流速度是客户体验中的主要痛点，部分客户对配送时间表示不满。",
+        "review_ids": [
+          "os-003613"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.06438,
+        "strict": true
+      },
+      {
+        "claim_id": 7,
+        "cand_id": "7:existing_rewrite",
+        "claim": "部分客户对书籍的真伪产生疑虑，并感到上当。",
+        "review_ids": [
+          "os-003785"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.30397,
+        "strict": false
+      },
+      {
+        "claim_id": 7,
+        "cand_id": "7:original",
+        "claim": "书籍的真伪问题引发部分客户的疑虑，有客户感到上当。",
+        "review_ids": [
+          "os-003785"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.09026,
+        "strict": false
+      },
+      {
+        "claim_id": 15,
+        "cand_id": "15:atom_preserving:1",
+        "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容较为一般。",
+        "review_ids": [
+          "os-001208",
+          "os-003060"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.11372,
+        "strict": true
+      },
+      {
+        "claim_id": 15,
+        "cand_id": "15:existing_recite",
+        "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容一般。",
+        "review_ids": [
+          "os-003060",
+          "os-002430"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.16036,
+        "strict": false
+      },
+      {
+        "claim_id": 15,
+        "cand_id": "15:ce_add",
+        "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容一般。",
+        "review_ids": [
+          "os-001208",
+          "os-003060",
+          "os-002430"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.06605,
+        "strict": true
+      },
+      {
+        "claim_id": 15,
+        "cand_id": "15:original",
+        "claim": "部分消费者对书籍的使用体验表示满意，但也有消费者认为内容一般。",
+        "review_ids": [
+          "os-001208",
+          "os-003060"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.12968,
+        "strict": true
+      },
+      {
+        "claim_id": 18,
+        "cand_id": "18:add_cite:1",
+        "claim": "部分消费者认为商品价格合理，物超所值。",
+        "review_ids": [
+          "os-000307"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.05036,
+        "strict": true
+      },
+      {
+        "claim_id": 18,
+        "cand_id": "18:existing_rewrite",
+        "claim": "部分消费者认为商品价格合理且物超所值。",
+        "review_ids": [
+          "os-001820",
+          "os-000307"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.16336,
+        "strict": true
+      },
+      {
+        "claim_id": 18,
+        "cand_id": "18:ce_add",
+        "claim": "部分消费者认为商品价格合理，物超所值。",
+        "review_ids": [
+          "os-001820",
+          "os-000307",
+          "os-003354"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.15461,
+        "strict": true
+      },
+      {
+        "claim_id": 18,
+        "cand_id": "18:original",
+        "claim": "部分消费者认为商品价格合理，物超所值。",
+        "review_ids": [
+          "os-001820",
+          "os-000307"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.12715,
+        "strict": true
+      },
+      {
+        "claim_id": 26,
+        "cand_id": "26:minimal_edit:0",
+        "claim": "产品真实性受到质疑，部分用户反映存在假冒伪劣问题",
+        "review_ids": [
+          "os-011405",
+          "os-013730"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.16333,
+        "strict": true
+      },
+      {
+        "claim_id": 26,
+        "cand_id": "26:existing_rewrite",
+        "claim": "部分用户对产品真实性表示怀疑，担心存在假冒伪劣问题。",
+        "review_ids": [
+          "os-011405",
+          "os-013730"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.16341,
+        "strict": true
+      },
+      {
+        "claim_id": 26,
+        "cand_id": "26:ce_add",
+        "claim": "产品真实性受到质疑，部分用户担心存在假冒伪劣问题。",
+        "review_ids": [
+          "os-011405",
+          "os-013730",
+          "os-005753"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.09753,
+        "strict": true
+      },
+      {
+        "claim_id": 26,
+        "cand_id": "26:original",
+        "claim": "产品真实性受到质疑，部分用户担心存在假冒伪劣问题。",
+        "review_ids": [
+          "os-011405",
+          "os-013730"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.16158,
+        "strict": true
+      },
+      {
+        "claim_id": 28,
+        "cand_id": "28:ce_add",
+        "claim": "品牌认可度较高，部分用户对华为品牌表示信任。",
+        "review_ids": [
+          "os-006736",
+          "os-005753",
+          "os-012324"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.12397,
+        "strict": true
+      },
+      {
+        "claim_id": 28,
+        "cand_id": "28:existing_rewrite",
+        "claim": "部分用户对华为品牌表示认可和信任。",
+        "review_ids": [
+          "os-006736",
+          "os-005753"
+        ],
+        "support": "yes",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.38527,
+        "strict": true
+      },
+      {
+        "claim_id": 28,
+        "cand_id": "28:original",
+        "claim": "品牌认可度较高，部分用户对华为品牌表示信任。",
+        "review_ids": [
+          "os-006736",
+          "os-005753"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.13961,
+        "strict": true
+      },
+      {
+        "claim_id": 30,
+        "cand_id": "30:add_cite:0",
+        "claim": "用户体验整体较为积极，但部分用户反映设备运行不够流畅",
+        "review_ids": [
+          "os-008090",
+          "os-012779"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.23926,
+        "strict": true
+      },
+      {
+        "claim_id": 30,
+        "cand_id": "30:original",
+        "claim": "用户体验整体较为积极，但部分用户反映设备运行不够流畅。",
+        "review_ids": [
+          "os-008090",
+          "os-012779"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.21461,
+        "strict": true
+      },
+      {
+        "claim_id": 31,
+        "cand_id": "31:ce_add",
+        "claim": "产品质量存在争议，部分用户认为设备反应迟钝，但也有用户认可其耐用性。",
+        "review_ids": [
+          "os-012779",
+          "os-007778",
+          "os-012258"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.09509,
+        "strict": false
+      },
+      {
+        "claim_id": 31,
+        "cand_id": "31:existing_recite",
+        "claim": "产品质量存在争议，部分用户认为设备反应迟钝，但也有用户认可其耐用性。",
+        "review_ids": [
+          "os-012779",
+          "os-008090"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.1884,
+        "strict": false
+      },
+      {
+        "claim_id": 31,
+        "cand_id": "31:original",
+        "claim": "产品质量存在争议，部分用户认为设备反应迟钝，但也有用户认可其耐用性。",
+        "review_ids": [
+          "os-012779",
+          "os-007778"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.18105,
+        "strict": false
+      },
+      {
+        "claim_id": 34,
+        "cand_id": "34:add_cite:0",
+        "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+        "review_ids": [
+          "os-012324"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.06751,
+        "strict": true
+      },
+      {
+        "claim_id": 34,
+        "cand_id": "34:existing_rewrite",
+        "claim": "客服服务质量受到部分用户批评，反映出客服服务体验存在改进空间。",
+        "review_ids": [
+          "os-005753",
+          "os-012324"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.38722,
+        "strict": true
+      },
+      {
+        "claim_id": 34,
+        "cand_id": "34:ce_add",
+        "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+        "review_ids": [
+          "os-005753",
+          "os-012324",
+          "os-008090"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.16865,
+        "strict": true
+      },
+      {
+        "claim_id": 34,
+        "cand_id": "34:original",
+        "claim": "客服服务质量受到部分用户批评，反映出服务体验存在改进空间。",
+        "review_ids": [
+          "os-005753",
+          "os-012324"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.241,
+        "strict": true
+      },
+      {
+        "claim_id": 43,
+        "cand_id": "43:evidence_first:0",
+        "claim": "价格方面存在正负面评价，部分用户认为价格偏高",
+        "review_ids": [
+          "os-015175",
+          "os-014694"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.25064,
+        "strict": true
+      },
+      {
+        "claim_id": 43,
+        "cand_id": "43:existing_recite",
+        "claim": "价格方面存在正负面评价，部分用户认为价格偏高。",
+        "review_ids": [
+          "os-015150",
+          "os-015175"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.16395,
+        "strict": false
+      },
+      {
+        "claim_id": 43,
+        "cand_id": "43:original",
+        "claim": "价格方面存在正负面评价，部分用户认为价格偏高。",
+        "review_ids": [
+          "os-015175",
+          "os-014694"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.22763,
+        "strict": true
+      },
+      {
+        "claim_id": 50,
+        "cand_id": "50:evidence_first:1",
+        "claim": "产品存在耐用性问题，部分用户指出设备易损",
+        "review_ids": [
+          "os-015758"
+        ],
+        "support": "yes",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.41611,
+        "strict": true
+      },
+      {
+        "claim_id": 50,
+        "cand_id": "50:existing_recite",
+        "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+        "review_ids": [
+          "os-015758"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.04792,
+        "strict": false
+      },
+      {
+        "claim_id": 50,
+        "cand_id": "50:original",
+        "claim": "产品质量存在较大争议，部分用户反映产品容易损坏。",
+        "review_ids": [
+          "os-015758",
+          "os-016053"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.14845,
+        "strict": false
+      },
+      {
+        "claim_id": 62,
+        "cand_id": "62:add_cite:0",
+        "claim": "客户对部分产品的口感评价不一，存在正面和负面反馈。",
+        "review_ids": [
+          "os-017265",
+          "os-016282",
+          "os-022870"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.13504,
+        "strict": true
+      },
+      {
+        "claim_id": 62,
+        "cand_id": "62:existing_rewrite",
+        "claim": "客户对部分产品的口感评价存在正面和负面反馈。",
+        "review_ids": [
+          "os-017265",
+          "os-016282",
+          "os-022435"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.1914,
+        "strict": false
+      },
+      {
+        "claim_id": 62,
+        "cand_id": "62:minimal_edit:1",
+        "claim": "客户对部分产品的口感评价存在分歧，有正面和负面反馈。",
+        "review_ids": [
+          "os-017265",
+          "os-016282",
+          "os-022870"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.22315,
+        "strict": true
+      },
+      {
+        "claim_id": 62,
+        "cand_id": "62:original",
+        "claim": "客户对部分产品的口感评价不一，存在正面和负面反馈。",
+        "review_ids": [
+          "os-017265",
+          "os-016282",
+          "os-022435"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.11848,
+        "strict": false
+      },
+      {
+        "claim_id": 65,
+        "cand_id": "65:add_cite:1",
+        "claim": "价格合理性受到部分客户质疑，认为价格与价值不匹配。",
+        "review_ids": [
+          "os-025082"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.10067,
+        "strict": true
+      },
+      {
+        "claim_id": 65,
+        "cand_id": "65:existing_rewrite",
+        "claim": "部分客户认为价格贵，认为价格与价值不匹配。",
+        "review_ids": [
+          "os-024117",
+          "os-025082"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.39924,
+        "strict": true
+      },
+      {
+        "claim_id": 65,
+        "cand_id": "65:original",
+        "claim": "价格合理性受到部分客户质疑，认为价格与价值不匹配。",
+        "review_ids": [
+          "os-024117",
+          "os-025082"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.18173,
+        "strict": true
+      },
+      {
+        "claim_id": 69,
+        "cand_id": "69:evidence_first:0",
+        "claim": "商品质量存在争议，部分客户认为商品不新鲜或质量不佳。",
+        "review_ids": [
+          "os-024117",
+          "os-020630"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.15635,
+        "strict": true
+      },
+      {
+        "claim_id": 69,
+        "cand_id": "69:existing_recite",
+        "claim": "商品质量存在较大争议，部分客户认为商品不新鲜或质量不佳。",
+        "review_ids": [
+          "os-024117",
+          "os-022435"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.13103,
+        "strict": true
+      },
+      {
+        "claim_id": 69,
+        "cand_id": "69:original",
+        "claim": "商品质量存在较大争议，部分客户认为商品不新鲜或质量不佳。",
+        "review_ids": [
+          "os-024117",
+          "os-020630",
+          "os-024201"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.11233,
+        "strict": true
+      },
+      {
+        "claim_id": 81,
+        "cand_id": "81:ce_add",
+        "claim": "用户体验整体较好，但安装服务存在不足。",
+        "review_ids": [
+          "os-036365",
+          "os-036621"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.22843,
+        "strict": true
+      },
+      {
+        "claim_id": 81,
+        "cand_id": "81:original",
+        "claim": "用户体验整体较好，但安装服务存在不足。",
+        "review_ids": [
+          "os-036365"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.09151,
+        "strict": false
+      },
+      {
+        "claim_id": 83,
+        "cand_id": "83:evidence_first:1",
+        "claim": "产品外观设计获得部分用户认可，未见负面评价",
+        "review_ids": [
+          "os-036392",
+          "os-036407"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.25812,
+        "strict": true
+      },
+      {
+        "claim_id": 83,
+        "cand_id": "83:existing_recite",
+        "claim": "产品外观设计受到部分用户好评，但未有负面反馈。",
+        "review_ids": [
+          "os-036392",
+          "os-036407",
+          "os-036454"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.12761,
+        "strict": true
+      },
+      {
+        "claim_id": 83,
+        "cand_id": "83:evidence_first:0",
+        "claim": "产品外观设计受到部分用户好评，但未有负面反馈",
+        "review_ids": [
+          "os-036392",
+          "os-036407"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.18751,
+        "strict": true
+      },
+      {
+        "claim_id": 83,
+        "cand_id": "83:original",
+        "claim": "产品外观设计受到部分用户好评，但未有负面反馈。",
+        "review_ids": [
+          "os-036392",
+          "os-036407"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.20103,
+        "strict": true
+      },
+      {
+        "claim_id": 86,
+        "cand_id": "86:ce_add",
+        "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+        "review_ids": [
+          "os-036613",
+          "os-036365"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.20331,
+        "strict": true
+      },
+      {
+        "claim_id": 86,
+        "cand_id": "86:existing_recite",
+        "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+        "review_ids": [
+          "os-036621",
+          "os-036676",
+          "os-036365"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.26338,
+        "strict": false
+      },
+      {
+        "claim_id": 86,
+        "cand_id": "86:original",
+        "claim": "部分用户认为产品配件数量不足，影响使用体验。",
+        "review_ids": [
+          "os-036613"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.08613,
+        "strict": true
+      },
+      {
+        "claim_id": 88,
+        "cand_id": "88:ce_add",
+        "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+        "review_ids": [
+          "os-036676",
+          "os-036340",
+          "os-036551"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.11832,
+        "strict": true
+      },
+      {
+        "claim_id": 88,
+        "cand_id": "88:original",
+        "claim": "产品质量是用户关注的重点，但部分用户对质量表示不满。",
+        "review_ids": [
+          "os-036676",
+          "os-036340"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.15855,
+        "strict": true
+      },
+      {
+        "claim_id": 90,
+        "cand_id": "90:evidence_first:1",
+        "claim": "物流速度获得好评，但部分用户对物流时效存在负面反馈",
+        "review_ids": [
+          "os-036245",
+          "os-036676"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.21303,
+        "strict": true
+      },
+      {
+        "claim_id": 90,
+        "cand_id": "90:existing_recite",
+        "claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+        "review_ids": [
+          "os-036245",
+          "os-036289",
+          "os-036676"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.09866,
+        "strict": true
+      },
+      {
+        "claim_id": 90,
+        "cand_id": "90:original",
+        "claim": "物流速度受到用户好评，但部分用户对物流时效表示不满。",
+        "review_ids": [
+          "os-036245",
+          "os-036676"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.18171,
+        "strict": true
+      },
+      {
+        "claim_id": 93,
+        "cand_id": "93:ce_add",
+        "claim": "用户体验整体较好，但安装服务存在不足。",
+        "review_ids": [
+          "os-036365",
+          "os-036229",
+          "os-036621"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.19246,
+        "strict": true
+      },
+      {
+        "claim_id": 93,
+        "cand_id": "93:minimal_edit:1",
+        "claim": "用户体验整体较好，但安装服务存在缺陷。",
+        "review_ids": [
+          "os-036365"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.21062,
+        "strict": false
+      },
+      {
+        "claim_id": 93,
+        "cand_id": "93:original",
+        "claim": "用户体验整体较好，但安装服务存在不足。",
+        "review_ids": [
+          "os-036365",
+          "os-036229"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.29021,
+        "strict": true
+      },
+      {
+        "claim_id": 101,
+        "cand_id": "101:minimal_edit:1",
+        "claim": "品牌真实性受到质疑，存在负面评价。",
+        "review_ids": [
+          "os-037849",
+          "os-038201"
+        ],
+        "support": "partial",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.22534,
+        "strict": false
+      },
+      {
+        "claim_id": 101,
+        "cand_id": "101:ce_add",
+        "claim": "品牌真实性受到部分消费者的质疑，存在负面评价。",
+        "review_ids": [
+          "os-037849",
+          "os-038201",
+          "os-036926"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.10461,
+        "strict": false
+      },
+      {
+        "claim_id": 101,
+        "cand_id": "101:original",
+        "claim": "品牌真实性受到部分消费者的质疑，存在负面评价。",
+        "review_ids": [
+          "os-037849",
+          "os-038201"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.18465,
+        "strict": false
+      },
+      {
+        "claim_id": 106,
+        "cand_id": "106:evidence_first:0",
+        "claim": "部分消费者希望改进品牌外观设计以提升视觉吸引力",
+        "review_ids": [
+          "os-037958"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.2166,
+        "strict": false
+      },
+      {
+        "claim_id": 106,
+        "cand_id": "106:existing_recite",
+        "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+        "review_ids": [
+          "os-037958",
+          "os-037079",
+          "os-036771"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.12521,
+        "strict": false
+      },
+      {
+        "claim_id": 106,
+        "cand_id": "106:ce_add",
+        "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+        "review_ids": [
+          "os-037958",
+          "os-036771"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.14001,
+        "strict": false
+      },
+      {
+        "claim_id": 106,
+        "cand_id": "106:original",
+        "claim": "部分消费者对品牌外观设计提出改进建议，希望提升视觉吸引力。",
+        "review_ids": [
+          "os-037958"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.0777,
+        "strict": false
+      },
+      {
+        "claim_id": 111,
+        "cand_id": "111:ce_add",
+        "claim": "产品质量问题频发，需加强质量控制和产品改进。",
+        "review_ids": [
+          "os-037381",
+          "os-036802",
+          "os-038031"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.15772,
+        "strict": true
+      },
+      {
+        "claim_id": 111,
+        "cand_id": "111:evidence_first:0",
+        "claim": "产品质量存在问题，需加强质量控制",
+        "review_ids": [
+          "os-036802",
+          "os-037381"
+        ],
+        "support": "yes",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.32132,
+        "strict": true
+      },
+      {
+        "claim_id": 111,
+        "cand_id": "111:original",
+        "claim": "产品质量问题频发，需加强质量控制和产品改进。",
+        "review_ids": [
+          "os-037381",
+          "os-036802"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.19363,
+        "strict": false
+      },
+      {
+        "claim_id": 114,
+        "cand_id": "114:existing_recite",
+        "claim": "部分消费者对品牌有较高的忠诚度，可进一步挖掘其潜在价值。",
+        "review_ids": [
+          "os-037168",
+          "os-037079",
+          "os-037001"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.15627,
+        "strict": true
+      },
+      {
+        "claim_id": 114,
+        "cand_id": "114:add_cite:1",
+        "claim": "部分消费者对品牌有较高的忠诚度，可进一步挖掘其潜在价值。",
+        "review_ids": [
+          "os-037179",
+          "os-036966"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.20718,
+        "strict": false
+      },
+      {
+        "claim_id": 114,
+        "cand_id": "114:original",
+        "claim": "部分消费者对品牌有较高的忠诚度，可进一步挖掘其潜在价值。",
+        "review_ids": [
+          "os-037168"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.14232,
+        "strict": true
+      },
+      {
+        "claim_id": 116,
+        "cand_id": "116:existing_recite",
+        "claim": "部分消费者对品牌活动（如促销）有积极反馈，可加强相关营销策略。",
+        "review_ids": [
+          "os-036966",
+          "os-038188",
+          "os-037500"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.18156,
+        "strict": true
+      },
+      {
+        "claim_id": 116,
+        "cand_id": "116:original",
+        "claim": "部分消费者对品牌活动（如促销）有积极反馈，可加强相关营销策略。",
+        "review_ids": [
+          "os-038188"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.05787,
+        "strict": true
+      },
+      {
+        "claim_id": 130,
+        "cand_id": "130:evidence_first:1",
+        "claim": "部分客户对商品的真伪表示质疑。",
+        "review_ids": [
+          "os-044773",
+          "os-046987"
+        ],
+        "support": "yes",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.22603,
+        "strict": true
+      },
+      {
+        "claim_id": 130,
+        "cand_id": "130:minimal_edit:1",
+        "claim": "商品的真伪问题引发了一些客户的不满",
+        "review_ids": [
+          "os-044773",
+          "os-046987"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.22564,
+        "strict": true
+      },
+      {
+        "claim_id": 130,
+        "cand_id": "130:original",
+        "claim": "商品的真伪问题引发了部分客户的不满。",
+        "review_ids": [
+          "os-044773",
+          "os-046987"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.24872,
+        "strict": true
+      },
+      {
+        "claim_id": 138,
+        "cand_id": "138:add_cite:0",
+        "claim": "产品真实性受到部分用户的质疑，有用户指出产品不带正版系统。",
+        "review_ids": [
+          "os-051059"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.09556,
+        "strict": true
+      },
+      {
+        "claim_id": 138,
+        "cand_id": "138:original",
+        "claim": "产品真实性受到部分用户的质疑，有用户指出产品不带正版系统。",
+        "review_ids": [
+          "os-051646",
+          "os-051059"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.21643,
+        "strict": true
+      },
+      {
+        "claim_id": 145,
+        "cand_id": "145:atom_preserving:1",
+        "claim": "用户体验存在负面反馈，部分用户反映设备发热严重或电量消耗较快。",
+        "review_ids": [
+          "os-050825",
+          "os-051059"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.10132,
+        "strict": true
+      },
+      {
+        "claim_id": 145,
+        "cand_id": "145:original",
+        "claim": "用户体验存在负面反馈，部分用户反映设备发热严重或电量消耗快。",
+        "review_ids": [
+          "os-050825",
+          "os-051059"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.16085,
+        "strict": true
+      },
+      {
+        "claim_id": 151,
+        "cand_id": "151:add_cite:1",
+        "claim": "服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。",
+        "review_ids": [
+          "os-061755",
+          "os-058363"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.23934,
+        "strict": false
+      },
+      {
+        "claim_id": 151,
+        "cand_id": "151:original",
+        "claim": "服务体验是客户最关注的方面，负面评价占比高，需加强服务培训。",
+        "review_ids": [
+          "os-062389",
+          "os-058363",
+          "os-058363"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.13203,
+        "strict": false
+      },
+      {
+        "claim_id": 22,
+        "cand_id": "22:existing_recite",
+        "claim": "物流服务表现良好，但存在个别发货速度慢的情况。",
+        "review_ids": [
+          "os-006146",
+          "os-007778",
+          "os-012779"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.05831,
+        "strict": true
+      },
+      {
+        "claim_id": 22,
+        "cand_id": "22:ce_add",
+        "claim": "物流服务表现良好，但存在个别发货速度慢的情况。",
+        "review_ids": [
+          "os-012779",
+          "os-006618",
+          "os-011699"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.15162,
+        "strict": false
+      },
+      {
+        "claim_id": 22,
+        "cand_id": "22:original",
+        "claim": "物流服务表现良好，但存在个别发货速度慢的情况。",
+        "review_ids": [
+          "os-012779",
+          "os-006618"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.20006,
+        "strict": false
+      },
+      {
+        "claim_id": 41,
+        "cand_id": "41:existing_recite",
+        "claim": "用户体验存在负面反馈，部分用户认为铃声偏小。",
+        "review_ids": [
+          "os-015564",
+          "os-015175"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.18477,
+        "strict": true
+      },
+      {
+        "claim_id": 41,
+        "cand_id": "41:evidence_first:0",
+        "claim": "用户体验存在负面反馈，部分用户认为铃声偏小",
+        "review_ids": [
+          "os-015075",
+          "os-015564"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.13164,
+        "strict": true
+      },
+      {
+        "claim_id": 41,
+        "cand_id": "41:original",
+        "claim": "用户体验存在负面反馈，部分用户认为铃声偏小。",
+        "review_ids": [
+          "os-015075",
+          "os-015564"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.13113,
+        "strict": true
+      },
+      {
+        "claim_id": 63,
+        "cand_id": "63:existing_recite",
+        "claim": "服务体验整体较好，部分客户对服务表示满意。",
+        "review_ids": [
+          "os-016499",
+          "os-016487",
+          "os-021111"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.22527,
+        "strict": true
+      },
+      {
+        "claim_id": 63,
+        "cand_id": "63:ce_add",
+        "claim": "服务体验整体较好，部分客户对服务表示满意。",
+        "review_ids": [
+          "os-016487",
+          "os-016282"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.16335,
+        "strict": true
+      },
+      {
+        "claim_id": 63,
+        "cand_id": "63:original",
+        "claim": "服务体验整体较好，部分客户对服务表示满意。",
+        "review_ids": [
+          "os-016487"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.06213,
+        "strict": true
+      },
+      {
+        "claim_id": 82,
+        "cand_id": "82:existing_rewrite",
+        "claim": "客服服务整体评价较好，但部分用户对客服服务评价中性。",
+        "review_ids": [
+          "os-036613",
+          "os-036346"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.29575,
+        "strict": false
+      },
+      {
+        "claim_id": 82,
+        "cand_id": "82:add_cite:1",
+        "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+        "review_ids": [
+          "os-036621",
+          "os-036346"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.15726,
+        "strict": false
+      },
+      {
+        "claim_id": 82,
+        "cand_id": "82:original",
+        "claim": "客服服务整体评价较好，但部分用户认为服务中性。",
+        "review_ids": [
+          "os-036613",
+          "os-036346"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.16657,
+        "strict": false
+      },
+      {
+        "claim_id": 98,
+        "cand_id": "98:existing_rewrite",
+        "claim": "产品外观设计存在负面反馈，部分消费者认为其主视觉设计不够吸引人。",
+        "review_ids": [
+          "os-037381",
+          "os-037958"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.12341,
+        "strict": false
+      },
+      {
+        "claim_id": 98,
+        "cand_id": "98:original",
+        "claim": "产品外观设计存在负面反馈，部分消费者认为其不够吸引人。",
+        "review_ids": [
+          "os-037381",
+          "os-037958"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.16063,
+        "strict": false
+      },
+      {
+        "claim_id": 113,
+        "cand_id": "113:existing_rewrite",
+        "claim": "物流体验良好，但需保持服务一致性以提升客户满意度。",
+        "review_ids": [
+          "os-037404"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.111,
+        "strict": false
+      },
+      {
+        "claim_id": 113,
+        "cand_id": "113:ce_add",
+        "claim": "物流体验整体良好，但需保持服务一致性以提升客户满意度。",
+        "review_ids": [
+          "os-037404",
+          "os-036966"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.15254,
+        "strict": false
+      },
+      {
+        "claim_id": 113,
+        "cand_id": "113:original",
+        "claim": "物流体验整体良好，但需保持服务一致性以提升客户满意度。",
+        "review_ids": [
+          "os-037404"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.05693,
+        "strict": false
+      },
+      {
+        "claim_id": 117,
+        "cand_id": "117:existing_rewrite",
+        "claim": "部分消费者对蒙牛品牌存在误解或不合理的期待，需加强沟通与教育。",
+        "review_ids": [
+          "os-037366",
+          "os-038031"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.22391,
+        "strict": false
+      },
+      {
+        "claim_id": 117,
+        "cand_id": "117:existing_recite",
+        "claim": "部分消费者对品牌存在误解或不合理的期待，需加强沟通与教育。",
+        "review_ids": [
+          "os-037381",
+          "os-036802",
+          "os-037399"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.20226,
+        "strict": false
+      },
+      {
+        "claim_id": 117,
+        "cand_id": "117:original",
+        "claim": "部分消费者对品牌存在误解或不合理的期待，需加强沟通与教育。",
+        "review_ids": [
+          "os-037366",
+          "os-038031"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.15706,
+        "strict": false
+      },
+      {
+        "claim_id": 119,
+        "cand_id": "119:existing_rewrite",
+        "claim": "客户对商品外观的满意度存在分歧，部分评论指出与预期不符。",
+        "review_ids": [
+          "os-045492",
+          "os-039808"
+        ],
+        "support": "partial",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.26186,
+        "strict": false
+      },
+      {
+        "claim_id": 119,
+        "cand_id": "119:existing_recite",
+        "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+        "review_ids": [
+          "os-041428",
+          "os-041488",
+          "os-045492"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.20706,
+        "strict": true
+      },
+      {
+        "claim_id": 119,
+        "cand_id": "119:original",
+        "claim": "客户对商品外观的满意度较高，但部分评论指出与预期不符。",
+        "review_ids": [
+          "os-045492",
+          "os-039808"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.18802,
+        "strict": false
+      },
+      {
+        "claim_id": 120,
+        "cand_id": "120:existing_recite",
+        "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+        "review_ids": [
+          "os-039153",
+          "os-042308",
+          "os-048302"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.13148,
+        "strict": true
+      },
+      {
+        "claim_id": 120,
+        "cand_id": "120:original",
+        "claim": "物流速度是客户体验中的亮点，但部分客户反馈物流速度较慢。",
+        "review_ids": [
+          "os-039153",
+          "os-044773",
+          "os-048302"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.06456,
+        "strict": true
+      },
+      {
+        "claim_id": 125,
+        "cand_id": "125:existing_rewrite",
+        "claim": "产品质量存在一定的负面反馈，但整体评价较为中性。",
+        "review_ids": [
+          "os-045463",
+          "os-045770",
+          "os-048230"
+        ],
+        "support": "yes",
+        "preserved": "no",
+        "good": false,
+        "source": "changed",
+        "logp": -0.22048,
+        "strict": true
+      },
+      {
+        "claim_id": 125,
+        "cand_id": "125:evidence_first:1",
+        "claim": "产品质量受到客户关注，但存在负面评价",
+        "review_ids": [
+          "os-045463",
+          "os-045770"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.35676,
+        "strict": true
+      },
+      {
+        "claim_id": 125,
+        "cand_id": "125:original",
+        "claim": "产品质量是客户关注的重点，但存在一定的负面反馈。",
+        "review_ids": [
+          "os-045463",
+          "os-045770",
+          "os-048230"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.10843,
+        "strict": true
+      },
+      {
+        "claim_id": 161,
+        "cand_id": "161:existing_recite",
+        "claim": "客户对房间的环境和外观评价不一，部分客户认为环境不错，但也有负面反馈。",
+        "review_ids": [
+          "os-053065",
+          "os-053958",
+          "os-053085"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.11774,
+        "strict": true
+      },
+      {
+        "claim_id": 161,
+        "cand_id": "161:evidence_first:1",
+        "claim": "客户对房间的环境和外观存在不同看法，部分客户觉得环境良好，但也有负面意见。",
+        "review_ids": [
+          "os-053416",
+          "os-053958"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.30437,
+        "strict": true
+      },
+      {
+        "claim_id": 161,
+        "cand_id": "161:original",
+        "claim": "客户对房间的环境和外观评价不一，部分客户认为环境不错，但也有负面反馈。",
+        "review_ids": [
+          "os-053065",
+          "os-053958",
+          "os-053416"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.10286,
+        "strict": true
+      },
+      {
+        "claim_id": 168,
+        "cand_id": "168:existing_rewrite",
+        "claim": "部分客户对酒店的停车便利性和卫生间大小表示不满。",
+        "review_ids": [
+          "os-057434",
+          "os-058316"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.31364,
+        "strict": true
+      },
+      {
+        "claim_id": 168,
+        "cand_id": "168:ce_add",
+        "claim": "部分客户对酒店的卫生间和停车便利性表示不满。",
+        "review_ids": [
+          "os-057434",
+          "os-058316",
+          "os-061755"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.14074,
+        "strict": true
+      },
+      {
+        "claim_id": 168,
+        "cand_id": "168:original",
+        "claim": "部分客户对酒店的卫生间和停车便利性表示不满。",
+        "review_ids": [
+          "os-057434",
+          "os-058316"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.18255,
+        "strict": true
+      },
+      {
+        "claim_id": 71,
+        "cand_id": "71:ce_add",
+        "claim": "商品外观和包装质量存在负面反馈，部分客户认为外观不佳。",
+        "review_ids": [
+          "os-024201",
+          "os-022435",
+          "os-020630"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.11049,
+        "strict": false
+      },
+      {
+        "claim_id": 71,
+        "cand_id": "71:original",
+        "claim": "商品外观和包装质量存在负面反馈，部分客户认为外观不佳。",
+        "review_ids": [
+          "os-024201",
+          "os-022435"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.16963,
+        "strict": false
+      },
+      {
+        "claim_id": 103,
+        "cand_id": "103:ce_add",
+        "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+        "review_ids": [
+          "os-037404",
+          "os-036966"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.191,
+        "strict": false
+      },
+      {
+        "claim_id": 103,
+        "cand_id": "103:original",
+        "claim": "物流体验整体较好，部分消费者对物流服务表示满意。",
+        "review_ids": [
+          "os-037404"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.03669,
+        "strict": false
+      },
+      {
+        "claim_id": 108,
+        "cand_id": "108:ce_add",
+        "claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+        "review_ids": [
+          "os-037381",
+          "os-037958",
+          "os-037404"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.15082,
+        "strict": false
+      },
+      {
+        "claim_id": 108,
+        "cand_id": "108:original",
+        "claim": "产品外观设计受到部分消费者批评，建议优化包装设计以提升吸引力。",
+        "review_ids": [
+          "os-037381",
+          "os-037958"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.17533,
+        "strict": false
+      },
+      {
+        "claim_id": 110,
+        "cand_id": "110:ce_add",
+        "claim": "产品真实性受到质疑，需加强品牌信任度建设。",
+        "review_ids": [
+          "os-037849",
+          "os-038201",
+          "os-036926"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "changed",
+        "logp": -0.10452,
+        "strict": false
+      },
+      {
+        "claim_id": 110,
+        "cand_id": "110:original",
+        "claim": "产品真实性受到质疑，需加强品牌信任度建设。",
+        "review_ids": [
+          "os-037849",
+          "os-038201"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.21316,
+        "strict": false
+      },
+      {
+        "claim_id": 142,
+        "cand_id": "142:minimal_edit:0",
+        "claim": "产品质量存在负面反馈，部分用户反映产品性能一般或存在较多问题。",
+        "review_ids": [
+          "os-048734",
+          "os-051117"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "changed",
+        "logp": -0.22518,
+        "strict": true
+      },
+      {
+        "claim_id": 142,
+        "cand_id": "142:original",
+        "claim": "产品质量存在一定的负面反馈，部分用户反映产品性能一般或存在较多问题。",
+        "review_ids": [
+          "os-048734",
+          "os-051117"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.16289,
+        "strict": true
+      },
+      {
+        "claim_id": 64,
+        "cand_id": "64:original",
+        "claim": "部分客户对商品的真伪表示担忧，认为商品存在质量问题。",
+        "review_ids": [
+          "os-025915"
+        ],
+        "support": "partial",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.05503,
+        "strict": false
+      },
+      {
+        "claim_id": 79,
+        "cand_id": "79:original",
+        "claim": "物流速度整体表现良好，但存在补发延迟的问题。",
+        "review_ids": [
+          "os-036676",
+          "os-036245"
+        ],
+        "support": "yes",
+        "preserved": "yes",
+        "good": true,
+        "source": "original",
+        "logp": -0.20785,
+        "strict": true
+      },
+      {
+        "claim_id": 107,
+        "cand_id": "107:original",
+        "claim": "消费者对品牌整体体验存在负面反馈，认为产品未能满足期望。",
+        "review_ids": [
+          "os-037399",
+          "os-037823"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.21329,
+        "strict": false
+      },
+      {
+        "claim_id": 109,
+        "cand_id": "109:original",
+        "claim": "价格方面存在较多负面反馈，需关注定价策略是否符合消费者预期。",
+        "review_ids": [
+          "os-037179",
+          "os-036790"
+        ],
+        "support": "no",
+        "preserved": "yes",
+        "good": false,
+        "source": "original",
+        "logp": -0.20236,
+        "strict": false
+      }
+    ],
+    "n_candidates": 135,
+    "pairwise_good_vs_not": {
+      "correct": 21,
+      "n": 31,
+      "accuracy": 0.6774
+    },
+    "pairwise_strict_yes_vs_not": {
+      "correct": 16,
+      "n": 27,
+      "accuracy": 0.5926
+    }
+  }
+}

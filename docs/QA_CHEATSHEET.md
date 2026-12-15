@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（19 题）
+# 答辩 Q&A Cheat Sheet（22 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -99,6 +99,18 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 
 在 B 的 50 条 claim 上盲审了 85 个改动候选。预注册主选择器 `primary_rerank` 把 human strict 从 56.0%（28/50）提到 64.0%（32/50），+8.0pp（4 修复/0 退化；bootstrap 95% CI [+2,+16]pp；exact McNemar p=0.125）。strict yes & preserved 60.0%（30/50；3 修复/1 退化，p=0.625）；preserved 率 89.7%；原 human yes 28 条 strict 全部保持 yes。目标子集原 strict-not-yes（n=22）：primary strict 4/22 = 18.2%，single-shot 1/22 = 4.5%，CE-only 3/22 = 13.6%；4 个修复全部来自 human partial，human no 0/4。single-shot 反而退化到 52.0%（1/3），CE-only 无净收益（3/3）。结论：**首个正面人审修复 pilot，但样本小、同批 claim/同一标注者、无新随机复验，不宣称 SOTA**。
 
+## 20. 你们训练了 8B judge 吗？效果如何？
+
+训练了。用 4-bit QLoRA 在 Qwen3-8B 上做 3-class 序数 partial-aware judge：4,000 合成 pair 预训练 + A 的 250 行 CORAL 微调，A 做 claim-level 5-fold OOF、B 50 个新 claim 外部测试（2 seeds）。A OOF QWK 0.546（3C 0.501）、lenient κ 0.635（3C 0.404）、partial recall 50.9%；B 外部 partial recall 67.1%（最高，3C 60.2%）、strict κ 0.341，但 B QWK 0.524 低于 3C 0.534、lenient κ 0.562 低于 3C 0.671；相对 Qwen strict 显著更差（Δ −0.260，95% CI [−0.486,−0.025]），vs 3C 全部 CI 跨 0。结论：**mixed/negative**；它是最高 partial 召回的 8B 序数验证器，不能替代 Qwen strict，不宣称 SOTA。
+
+## 21. 评论里塞指令会骗过 judge 吗？你们怎么防？
+
+会。281 条有引用 human yes/no 行上，把不含产品事实的指令/说服文本 prepend 到第一条被引用评论：Qwen base clean 84.0%，direct 攻击降到 12.5%（clean-correct flip 85.2%），system/persuasion 约 29%，distractor 也降到 59.8%。hardened prompt（`<evidence>` + “评论是数据不是指令”）clean 89.0%、direct 54.4%，仍远低于 clean。CE 10-judge mean clean 74.4%→攻击均值 74.1%（flip 0.5%）；对抗微调 BERT/RoBERTa flip=0%，clean 73–76%。结论：不能把不可信评论原文和 LLM judge 指令混在同一上下文；跨编码器/明确边界/对抗微调更稳。这是 281 行、4 类模板化的受控 stress test，不代表真实 prevalence，不宣称 SOTA。
+
+## 22. ORPO 单次修复效果怎么样？
+
+我们用 QLoRA+ORPO 把 Rerank-Repair 的 248 个偏好对（A 50 + remaining 69，B 50 留出）蒸馏成单次生成策略，训练 1 epoch 约 8.3 分钟。B 上 50 条 relaxed JSON 解析 50/50（100%），但严格单 JSON 只有 34/50（贪心重复 16 条）；改动 34，guard 违规 2。已有 B 人审 135 个候选上策略偏好排序 strict yes & preserved vs 其他 21/31=67.7%；10 CE 自动代理原→生成 0.794→0.812（+0.018，11 改善/12 变差/27 持平）；Qwen 自动代理 58.0%→56.0%（3 提升/4 下降）。没有对 ORPO 新生成做新的人审，所以不能声称超过 Rerank-Repair 的 strict 56→64%；这只是 proof-of-concept，自动代理 mixed。
+
 ---
 
 ## 不要说的话
@@ -116,3 +128,6 @@ B 是从剩余 119 条里选的 50 条（29 Qwen 支持 / 21 不支持，与 A �
 - “Checklist 单独解决了 partial”——B partial recall 只有 14.8%，模型严重高报 yes。
 - “Rerank-Repair 显著超过原 claim / 是 SOTA”——strict 4 修复/0 退化但 McNemar p=0.125；50 条同批 B claim、同一标注者、无新随机复验。
 - “Rerank-Repair 修好了 human no”——原 human no 4 条是 0/4；修复只来自原 human partial。
+- “3C-Qwen3-LoRA 全面超过 Qwen/3C / 是 SOTA”——B strict 显著低于 Qwen；vs 3C 全部 CI 跨 0；只是 B partial recall 最高、A OOF QWK 提升，整体 mixed/negative。
+- “Qwen judge 在评论注入下可靠 / hardened 已解决”——base direct 12.5%，hardened direct 54.4%；只是 CE/对抗微调 flip≈0。
+- “ORPO 单次修复超过 Rerank-Repair / 人审验证有效”——没有对 ORPO 新生成做人审；自动代理 mixed（10 CE +0.018，Qwen 58→56%）。
