@@ -14,7 +14,7 @@
 | 最新三大 GPU 实验 | 3C-Qwen3-LoRA 序数 judge；评论注入鲁棒性 + 对抗微调；ORPO 单次修复蒸馏（v2 + 33 条盲审 + 4 模型百炼 panel，负结果） |
 | 最新复验 | Rerank-Repair fresh 50/69：strict 78.0→80.0%（+2pp，3/2，p=1.0），B 的 +8pp 未独立复现；合并 n=100 +5pp（p=0.18） |
 | P2 选择性审计 | A 250 行校准（Qwen+3C+10 CE+百炼 3 panel）；B exact 0.792（vs Qwen 0.576，Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840 / fresh 0.978 |
-| 主交付物 | `docs/report_ccf.pdf` / `.docx`（36 页，含第 0 节执行摘要）；`docs/slides.pptx` / `.pdf`（24 页，含 backup 21–24） |
+| 主交付物 | `docs/report_ccf.pdf` / `.docx`（38 页，含第 0 节执行摘要与 7.16）；`docs/slides.pptx` / `.pdf`（25 页，含 backup 21–25） |
 | 原始结果 | `results/`（75 个文件）、`research/cra_pilot/`、`results/gpu_upgrade/` |
 | 服务/算力 | 本地 vLLM Qwen3-8B（8000）+ RTX 4090 24GB；GPU 训练窗口结束后均已恢复 vLLM |
 
@@ -297,8 +297,14 @@
 - **Fresh2 新语料**（`research/fresh2/docs/FRESH2_CORPUS.md`）：val+test 18,805 条中排除原报告 882、synth 4,468、claim pool 188 后剩 16,743；9 品类 × 8 packs × 24 条 = **72 packs / 1,728 评论**（含新品类洗发水；热水器因候选 <24 跳过）；full 流水线 2,729 accepted/106 rejected（517.9s）；72/72 报告解析成功 → **685 cited claims**（9.51/报告，过滤 8 个无效引用 id）；seed 20261218 分层抽 **100 claims**，P3/P4 valid 100/100 → 500 版本行。
 - **Fresh2 自动评分**：Qwen binary 500 行全部有效（319 supported；original 82/100、P1 42、P2 41、P3 75、P4 79）；百炼 3 模型面板 500/500 有效（支持率 0.574–0.660）；3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征 CPU 完成（未停共享 vLLM；CE 1822.2s、3C 2117.4s），500 行全部有效（ce_mean_avg 0.6411、three_p_yes_avg 0.3556；与 500 个百炼预测对齐 missing=0）。
 - **闭源端到端基线**（`scripts/144_bailian_e2e_baseline.py`，`147_compare_e2e_pipeline.py`）：同 72 packs 的 24 条原始评论 → 同 schema claims（72/72 解析成功，无无效引用）：DeepSeek-v4.1-flash 700 claims、qwen3.8-flash 523、Kimi-k3.1-pro 687；同一本地 Qwen attribution judge 自动支持率 **95.14% / 93.69% / 95.20%**、共 407k tokens；本地 full 流水线 685 claims 为 **76.50%**（Wilson 73.18–79.52%）。基线 claim 更长（44.0–56.6 vs 24.0 字）、限定词更少（29.8–43.2% vs 75.6%）。**口径**：自动代理、非人审金标；输入/prompt 不同、claim 不配对，不能宣称“闭源模型更好”，只说明本地流水线在自动 judge 下不占优，需要人审基线对照。
-- **主线与复现**：报告新增第 0 节执行摘要（`docs/EXECUTIVE_SUMMARY.md`，报告 34→36 页）；`scripts/145_verify_headline_numbers.py` 80 项断言全部通过（不依赖原始数据）；`tests/test_metrics.py` 9 个单测通过；`.github/workflows/smoke.yml` 自动运行单测 + 数字复算。
-- **待完成**：Fresh2 第一/第二标注者人审（`fresh2_primary`/`fresh2_second`）、A/B 第二标注者（`second_ab_50` 或 `second_ab`）、剩余 69 条 census；标签回收后运行 137/143/146 一次性分析，再更新报告/PPT/NUMBERS。
+- **主线与复现**：报告新增第 0 节执行摘要（`docs/EXECUTIVE_SUMMARY.md`，报告 34→36 页）；`scripts/145_verify_headline_numbers.py` 80 项断言全部通过（不依赖原始数据）；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 自动运行单测 + 数字复算。
+- **人审与确认分析（2026-12-16 晚完成）**：四份盲审 CSV 回收并通过覆盖校验（Fresh2 100 claims/500 行 ×2 标注者、A/B 50 条/250 行第二标注者、census 69 条/344 行）→ 运行 137/143/146：
+  - **Fresh2 H1（主分析，第一标注者）**：Δexact +0.0420，claim-clustered 95% CI [−0.0380, +0.1220] → **未确认**（行级 McNemar 102 vs 81，p=0.139）；p2_stack exact 0.674、strict κ 0.498、lenient κ 0.659、partial R 0.612、ECE 0.057；百炼 binary exact 0.676 / strict acc 0.786 / κ 0.548；secondary Holm 校正后均不显著；risk–coverage 50% 覆盖 exact 0.836 / strict 0.844 / lenient 0.992。
+  - **第二标注者敏感性**：Δexact −0.0420 [−0.1300,+0.0420] 也未确认；stack 显著低于百炼 binary（strict Δ −0.142 [−0.202,−0.082]；exact Δ −0.108 [−0.188,−0.028]）与 Qwen strict（Δ −0.074 [−0.146,−0.002]）。
+  - **IAA**：Fresh2 500 行 exact 0.820、strict κ 0.6459 [0.5323,0.7564]、lenient κ 0.9535、QWK 0.8385、preserved κ 0.8547；A/B 50 条（250 行）exact 0.860、strict κ 0.8097 [0.6560,0.9361]、lenient κ 0.8194、QWK 0.8640，A/B 两批 strict κ 均 0.8019；preserved κ −0.0178（几乎全 yes）。
+  - **P2 标签敏感性（B 子集 23 claims/115 行）**：原标签下 stack−Qwen Δexact +0.2435 [0.0609,0.4261]；第二标签下 +0.1304 [−0.0261,0.2957]（不显著）；两标签下百炼 binary strict（0.896/0.887）均高于 stack（0.809/0.800）。
+  - **169 条全量 census**：original strict 59.76% / lenient 94.08%；P1 29.59%/68.64%；P2 24.85%/71.60%；P3 60.36%/94.08%；P4 54.76%/94.64%（n=168）；剩余 69 条 original strict 69.6% 高于 A/B 53.0%（batch drift 仍存在）。
+  - 定位：Fresh2 **没有确认** p2_stack 的 exact 优势；两标注者结论方向相反且主分析不显著，绝不能宣称“已确认”；P2 仅保留“三分类/partial 校准与低置信转人审”的工程价值，且百炼 binary 单视图在 strict 上更强。详见 `research/fresh2/docs/FRESH2_CONFIRMATION*.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/NUMBERS.md` 4o–4q。
 
 ---
 
@@ -317,6 +323,10 @@
 | 评论内注入可劫持 LLM judge，CE/对抗微调更稳 | Qwen base 84.0%→direct 12.5%；hardened 54.4%；CE flip 0.5%；adv flip 0% | 281 行模板攻击的受控实验；不宣称真实攻击率/防御 SOTA |
 | P2 多视图选择性审计 | A 250 行校准；B exact 0.792 vs Qwen 0.576（Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840 / fresh 0.978 | B 已被多次分析；fresh 不显著且类别不均衡；百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；不宣称 SOTA |
 | ORPO 单次修复 v2：格式修复但内容为负 | 严格单 JSON 50/50；新盲审 strict 56%→46%（1 修复/6 退化，p=0.125）；4 远程 judge 无提升 | 同一批 B claim/同一标注者；preserved 97% 但引用冲突；不能替代 Rerank-Repair |
+| **Fresh2 预注册确认：H1 未确认** | 第一标注者 Δexact +0.042 [−0.038,+0.122]（n.s.）；第二标注者 −0.042 [−0.130,+0.042]（n.s.，且 stack strict 显著低于百炼/Qwen）；p2_stack exact 0.674 vs Qwen 0.632 / 百炼 binary 0.676；50% 覆盖 exact 0.836 | 不得说“Fresh2 确认 p2_stack 优”；不得说“证明 Qwen 更好”；百炼 binary strict 仍最强；Qwen one-hot 无置信排序，50% 对比仅形式参考 |
+| **第二标注者 IAA（Fresh2 / A/B 50）** | Fresh2 strict κ 0.646 [0.532,0.756]、lenient κ 0.954、QWK 0.839；A/B 50 条 strict κ 0.810 [0.656,0.936]、lenient κ 0.819；preserved κ Fresh2 0.855 / A/B 50 −0.018（不稳定） | 100/50 claims、两批标注者；strict/lenient 可用但 partial 边界噪声大；不是全量双标 |
+| **169 条全量 census** | original strict 59.8% / lenient 94.1%；P1 29.6%/68.6%；P2 24.9%/71.6%；P3 60.4%/94.1%；P4 54.8%/94.6%（n=168） | 仍单人、分批；剩余 69 条 original strict 69.6% 高于 A/B 53.0%，batch drift 存在；P4 少 1 条 |
+| **闭源端到端基线（自动 judge）** | 同 72 packs 原始评论直出：DeepSeek 95.14% / qwen3.8-flash 93.69% / Kimi 95.20% vs 本地流水线 76.50% 支持率 | 自动 Qwen judge、非人审；输入/prompt 不同、claim 不配对；不能直接宣称闭源模型更好，但说明本地流水线不占优 |
 
 完整“禁止表述”见 [`NUMBERS.md`](NUMBERS.md) 各节与 [`QA_CHEATSHEET.md`](QA_CHEATSHEET.md)。
 
@@ -325,9 +335,9 @@
 ## 6. 交付物与文件索引
 
 ### 6.1 报告与演示
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**36 页**；第 0 节执行摘要；7.12 三个 GPU 深度实验，表 17–19）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**38 页**；第 0 节执行摘要；7.12 三个 GPU 深度实验，表 17–19；7.16 Fresh2 确认，表 22–24）
 - 报告源：`docs/REPORT_DRAFT.md`；生成脚本：`scripts/60_make_ccf_report.py`
-- PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**；backup 21–24 对应三个深度实验）；生成脚本：`scripts/61_make_slides.py`
+- PPT：`docs/slides.pptx` / `docs/slides.pdf`（**25 页**；backup 21–25，含 Fresh2 确认）；生成脚本：`scripts/61_make_slides.py`
 - 答辩材料：`docs/QA_CHEATSHEET.md`（23 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
 - 图表：`docs/figures/`（11 个 PNG，含 report/PPT/demo 图）

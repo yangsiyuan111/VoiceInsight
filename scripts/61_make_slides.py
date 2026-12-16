@@ -743,6 +743,39 @@ def main() -> None:
              "fresh 0.978/0.978；100% 覆盖 B 0.792/0.832，fresh 0.837/0.848。但百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；"
              "fresh 类别不均衡（73 yes/18 partial/1 no）；A 小样本、B 已被多次分析；适配“低置信转人审”工程建议，不宣称 SOTA。")
 
+    # 25 — backup: Fresh2 pre-registered confirmation + second annotator IAA + census (not presented)
+    s = blank(prs)
+    title(s, "Backup：Fresh2 预注册确认（未确认）+ IAA/census（不讲）", kicker="Q&A backup")
+    items = [
+        ("语料/协议", "全新评论 packs：72 报告 / 1,728 评论 / 685 cited claims；抽 100 claims×5=500 行；预注册 H1=stack vs Qwen exact，10k bootstrap"),
+        ("主终点 H1", "Δexact +0.042，95% CI [−0.038,+0.122] → 未确认（McNemar 102 vs 81，p=0.139）；百炼 binary strict 0.786 略高于 stack 0.748"),
+        ("第二标注者", "Δexact −0.042 [−0.130,+0.042] 也未确认；stack strict/exact 显著低于百炼 binary；IAA strict κ 0.646 / lenient κ 0.954"),
+        ("census / 基线", "169 条 census：original strict 59.8%/lenient 94.1%；P1 29.6%/68.6%；P2 24.9%/71.6%；闭源直出自动支持率 93.7–95.2% vs 76.5%"),
+    ]
+    for i, (head, body) in enumerate(items):
+        y = 1.80 + i * 1.15
+        box(s, 0.8, y, 0.12, 0.90, fill=BLUE, shape=MSO_SHAPE.RECTANGLE)
+        text(s, head, 1.15, y, 2.8, 0.40, size=17, color=NAVY, bold=True)
+        text(s, body, 1.15, y + 0.38, 7.9, 0.50, size=10.8, color=GRAY)
+    box(s, 8.9, 1.85, 3.7, 2.55, fill=LIGHT)
+    text(s, "一句话", 9.15, 2.00, 3.2, 0.40, size=14, color=BLUE, bold=True)
+    text(s, "Fresh2 没确认 stack\n优于单 judge；\n保留三分类/partial\n与置信排序校准；\n百炼 binary strict\n仍最强；不宣称 SOTA。",
+         9.15, 2.45, 3.2, 2.1, size=11.6, color=NAVY, bold=True, spacing=1.0)
+    box(s, 0.8, 6.35, 11.8, 0.55, fill=NAVY)
+    text(s, "Q&A 用：先承认 H1 未确认（CI 含 0），再给第二标注者方向相反且也未确认、IAA κ、169 census，最后强调百炼 strict 更强。",
+         1.0, 6.45, 11.4, 0.40, size=11.6, color=WHITE, bold=True)
+    footer(s, 25)
+    notes(s, "这是备用页，不讲。Fresh2 预注册确认：全新评论 packs（9 品类×8×24=72 报告/1,728 评论/685 cited claims，"
+             "含新品类洗发水），抽 100 claims×5 版本=500 行；预注册主终点 H1=p2_stack 3-class exact accuracy > Qwen binary 代理，"
+             "claim-clustered 10,000 bootstrap（seed=42）。第一标注者（no 77/partial 139/yes 284）：Δexact=+0.042，CI [−0.038,+0.122]，"
+             "未确认；行级 McNemar 102 vs 81，p=0.139；secondary Holm 后均不显著；p2_stack ECE 0.057、partial R 0.612，但 strict acc 0.748 低于百炼 binary 0.786。"
+             "risk–coverage 50% 覆盖 exact 0.836/strict 0.844；Qwen one-hot 无置信排序，同覆盖率对比仅形式参考。第二标注者（no 75/partial 81/yes 344）："
+             "Δexact=−0.042 [−0.130,+0.042]，也未确认；stack 显著低于百炼 binary（strict Δ −0.142 [−0.202,−0.082]；exact Δ −0.108 [−0.188,−0.028]）"
+             "与 Qwen strict（Δ −0.074 [−0.146,−0.002]）。IAA（500 行）：exact 0.820、strict κ 0.646 [0.532,0.756]、lenient κ 0.954、QWK 0.839；"
+             "A/B 50 条第二标注者 strict κ 0.810。169 条全量 census：original strict 59.8%/lenient 94.1%、P1 29.6%/68.6%、P2 24.9%/71.6%、"
+             "P3 60.4%/94.1%、P4 54.8%/94.6%（n=168）。闭源端到端基线（自动 Qwen judge、非人审、输入不同）：DeepSeek 95.14%、qwen3.8-flash 93.69%、"
+             "Kimi 95.20% vs 本地流水线 76.50%。")
+
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)
     print(f"wrote {OUT} ({len(prs.slides)} slides)")

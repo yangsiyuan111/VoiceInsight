@@ -116,3 +116,20 @@ def test_fresh2_analysis_kappa_binary():
     assert mod.kappa_bin(y, y) == 1.0
     k = mod.kappa_bin(y, [True, False, False, True])
     assert k is not None and abs(k) < 1e-9
+
+
+def test_chinese_audit_label_normalization():
+    an = load_script("fresh2_an3", "143_analyze_fresh2.py")
+    assert an.norm_support("支持") == "yes"
+    assert an.norm_support("部分支持") == "partial"
+    assert an.norm_support("不支持") == "no"
+    assert an.norm_support("yes") == "yes"
+    assert an.norm_preserved("保持") == "yes"
+    assert an.norm_preserved("改变了") == "no"
+    assert an.norm_preserved("") == ""
+    iaa = load_script("iaa2", "137_analyze_second_annotator.py")
+    assert iaa.norm("支持") == "yes"
+    assert iaa.norm("部分支持") == "partial"
+    assert iaa.norm("不支持") == "no"
+    assert iaa.norm("保持") == "yes"
+    assert iaa.norm("改变了") == "no"

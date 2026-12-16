@@ -218,7 +218,41 @@
 - **闭源端到端基线**（`144` + `147`，同 72 packs×24 原始评论 → 同 JSON schema；72/72 解析成功）：DeepSeek-v4.1-flash 700 claims / Qwen attribution 支持率 **95.14%**（Wilson 93.29–96.50%；132,649 tokens）；qwen3.8-flash 523 claims / **93.69%**（91.27–95.47%；146,164 tokens）；Kimi-k3.1-pro 687 claims / **95.20%**（93.33–96.56%；128,604 tokens）；本地 full 流水线同报告集 685 claims / **76.50%**（73.18–79.52%）。基线 claim 均长 44.0–56.6 字、限定词占比 29.8–43.2%；流水线 24.0 字 / 75.6%。per-pack 均值 0.934–0.952 vs 0.767。**注意：自动代理、非人审；输入/prompt 不同且 claim 不配对，不能直接说“闭源模型更好”。**
 - 3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征（`141 --phase features`，CPU，未停 vLLM）：CE 1822.2s、3C 2117.4s；500 行全部有效（`ce_mean_avg` 0.6411、`three_p_yes_avg` 0.3556；31 行无有效引用 → CE=0）；详见 `results/fresh2/fresh2_feature_stats.json`。500 行特征与 500 个百炼三模型预测已对齐（3 模型 missing=0）。
 - 预注册协议：`docs/PREREGISTRATION_FRESH2.md`；盲审包：`docs/AUDIT_PACKAGES_V2.md`；语料文档：`research/fresh2/docs/FRESH2_CORPUS.md`。
-- **禁止表述**：在人审标签收齐并运行 `143_analyze_fresh2.py` 之前，不得宣称 Fresh2 确认了/否定了 H1；不得把自动 Qwen/百炼支持率当人审金标；不得把基线 95% 与流水线 76.5% 直接当作“模型质量差距”（输入/prompt 不同、claim 不配对、非人审）。
+- **禁止表述**：不得把自动 Qwen/百炼支持率当人审金标；不得把基线 95% 与流水线 76.5% 直接当作“模型质量差距”（输入/prompt 不同、claim 不配对、非人审）。人审已收齐并运行 `143_analyze_fresh2.py`，结果见 4o/4p/4q。
+
+## 4o. Fresh2 预注册确认结果（2026-12-16，人审 100 claims × 5 版本 = 500 行完成）
+
+- 主分析（第一标注者，预注册口径）：label counts no 77 / partial 139 / yes 284；**H1 Δexact accuracy（p2_stack − Qwen binary 代理）= +0.0420（claim-clustered 95% CI [−0.0380, +0.1220]；10,000 bootstrap，seed=42）→ 未确认（CI 含 0）**；行级 exact McNemar 102 vs 81（p=0.139）。
+- 各视图（exact acc / strict κ / strict acc / lenient κ / partial R / ECE）：Qwen binary 0.632 / 0.522 / 0.770 / 0.436 / 0.000 / 0.368；3C RoBERTa 0.494 / 0.201 / 0.590 / 0.358 / 0.367 / 0.144；CE10 binary 0.540 / 0.185 / 0.610 / 0.355 / 0.000 / 0.460；百炼 binary 0.676 / 0.548 / 0.786 / 0.570 / 0.000 / 0.324；p2_stack 0.674 / 0.498 / 0.748 / 0.659 / 0.612 / 0.057。
+- 次要终点（Holm 3 个 McNemar）：stack vs Qwen strict Δ −0.022 [−0.086, +0.042]，p_raw 0.375 → p_holm 0.750；stack vs 百炼 binary strict Δ −0.038 [−0.096, +0.020]、Δstrict κ −0.050 [−0.153, +0.059]，p_raw 0.078 → p_holm 0.235；stack vs 百炼 exact Δ −0.002 [−0.076, +0.074]，p_holm 1.0。
+- risk–coverage（p2_stack）：50% 覆盖（250 行）exact 0.836 / strict agr 0.844 / lenient agr 0.992；60% 0.803/0.820/0.983；80% 0.748/0.785/0.963；100% 0.674/0.748/0.916。（Qwen binary 为 one-hot、置信度全 1，无法排序；“stack vs Qwen 同覆盖率”对比仅按行序形式参考，不作有效结论。）
+- 按版本 human support（yes/partial/no）：original 78/19/3；P1_remove 39/25/36；P2_replace 18/50/32；P3_paraphrase 80/17/3；P4_weaken 69/28/3；P3/P4 preserved rate 197/200=0.985。
+- **第二标注者敏感性**（500 行）：label counts no 75 / partial 81 / yes 344；H1 Δexact = −0.0420 [−0.1300, +0.0420]，仍未确认；stack vs 百炼 strict Δ −0.142 [−0.202, −0.082]（p_holm<0.001）、Δstrict κ −0.232 [−0.334, −0.125]、exact Δ −0.108 [−0.188, −0.028]（p_holm=6e-05）；stack vs Qwen strict Δ −0.074 [−0.146, −0.002]（p_holm=0.0013）——第二标注者口径下 stack 显著低于百炼 binary 与 Qwen strict。
+- 来源：`results/fresh2/fresh2_eval.json`、`fresh2_eval_second.json`、`research/fresh2/docs/FRESH2_CONFIRMATION.md`、`FRESH2_CONFIRMATION_SECOND.md`；脚本 `scripts/143_analyze_fresh2.py`。
+- **禁止表述**：不得说“Fresh2 确认了 p2_stack 优于 Qwen”；不得说“Fresh2 证明 Qwen 更好”（主分析 CI 含 0）；不得只报第二标注者的显著项或隐去其方向；不得把 50% risk–coverage 与 Qwen 的形式对比当作有效结论；不得把 Fresh2 说成跨域泛化。
+
+## 4p. 第二标注者 IAA 与 P2 标签敏感性（2026-12-16）
+
+- Fresh2 IAA（500 行 / 100 claims，第一 vs 第二标注者）：exact 0.820 [0.762, 0.876]；strict κ 0.6459 [0.5323, 0.7564]；lenient κ 0.9535 [0.8991, 0.9921]；QWK 0.8385 [0.7641, 0.8964]；preserved n=200、一致 0.995、κ 0.8547；分歧 90/500（多为 partial vs yes）。
+- A/B 50 条 IAA（250 行 / 50 claims）：exact 0.860 [0.772, 0.936]；strict κ 0.8097 [0.6560, 0.9361]；lenient κ 0.8194 [0.6110, 0.9575]；QWK 0.8640 [0.7683, 0.9409]；A/B 两批 strict κ 均 0.8019；preserved n=100 一致 0.920、κ −0.0178（几乎全 yes，不稳定）。
+- P2 B 子集（第二标注者覆盖 23 claims / 115 行）：两标签 exact 一致 0.8696、strict κ 0.8019、QWK 0.7624；原始标签下 p2_stack 0.791 vs Qwen 0.548，stack−Qwen Δexact +0.2435 [0.0609, 0.4261]；第二标签下 0.748 vs 0.617，Δ +0.1304 [−0.0261, 0.2957]（不显著）；两种标签下 Bailian binary strict（0.896 / 0.887）均高于 stack（0.809 / 0.800）。
+- 来源：`results/fresh2/iaa/agreement_report.json`、`results/second_annotator/ab50_iaa/agreement_report.json`、`results/second_annotator/ab50_p2_reeval.json`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`；脚本 `137`、`146`。
+- **禁止表述**：不得称“人审标签无噪声”——strict κ 0.65–0.81、lenient κ 0.95 说明 strict/lenient 可用但 partial 边界噪声大；不得把第二标注者的 P2 结果隐藏或当作主要审计结论。
+
+## 4q. 169 条全量 census（原标注者补齐剩余 69 条，2026-12-16）
+
+| 版本 | n | yes | partial | no | strict | lenient |
+|---|---:|---:|---:|---:|---:|---:|
+| original | 169 | 101 | 58 | 10 | 0.5976 | 0.9408 |
+| P1_remove | 169 | 50 | 66 | 53 | 0.2959 | 0.6864 |
+| P2_replace | 169 | 42 | 79 | 48 | 0.2485 | 0.7160 |
+| P3_paraphrase | 169 | 102 | 57 | 10 | 0.6036 | 0.9408 |
+| P4_weaken | 168 | 92 | 67 | 9 | 0.5476 | 0.9464 |
+
+- 剩余 69 条单独：original strict 0.6957 / lenient 0.9855；P1 0.3913/0.7826；P2 0.2174/0.7826；P3 0.7101/0.9855；P4 0.6618/0.9853。
+- 观察：original strict 59.8%、lenient 94.1%；去掉引用（P1）或替换引用（P2）使 strict 降到 25–30%、lenient 降到 69–72%；P3/P4 接近 original（P4 略低）。剩余 69 条本身比合并 A/B 更正面（original strict 69.6% vs 53.0%），同一标注者的 batch drift 仍存在；全量按 census 描述，不与 A/B 当作无偏总体估计混用。P4 只有 168 条有效。
+- 来源：`results/second_annotator/census_summary.json`；脚本 `137 --mode census`。
+- **禁止表述**：不得把全量 169 条 census 说成“随机无偏金标”（仍单人、分批、A/B 分层）；不得省略 P4 只有 168 条有效。
 
 ## 5. 成本
 

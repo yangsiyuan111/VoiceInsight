@@ -4,6 +4,12 @@
 所有包均由 `scripts/136_make_blind_audit.py` 生成；工具是**离线单文件 HTML**，不含版本名（P1–P4）、judge 预测或第一标注者标签。
 slot → version 的映射只保存在服务器端 `audit_key.json`，导出的 CSV 只含匿名 slot（`original`, `v1..v4`）。
 
+## 0. 回收状态（2026-12-16 晚）
+
+- 四份标注已回收并通过覆盖校验：`fresh2_primary`（500 行）、`fresh2_second`（500 行）、`second_ab_50`（250 行）、`census_remaining`（344 行，1 条无效 P4 略去）；标签 CSV 入库于 `research/fresh2/data/human_audit_fresh2_{primary,second}.csv`、`research/cra_pilot/data/human_audit_{second_ab_50,census_remaining}.csv`。
+- 已完成并入库的分析：Fresh2 预注册确认（`results/fresh2/fresh2_eval.json`、`research/fresh2/docs/FRESH2_CONFIRMATION*.md`）、Fresh2 与 A/B 50 条 IAA（`results/fresh2/iaa/agreement_report.json`、`results/second_annotator/ab50_iaa/agreement_report.json`）、169 条全量 census（`results/second_annotator/census_summary.json`）、P2 标签敏感性（`results/second_annotator/ab50_p2_reeval.json`）；汇总见 `research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`。
+- 注意：`fresh2_primary` 为中文标签（支持/部分支持/不支持；保持/改变了），脚本已做统一映射。
+
 ## 1. 四个包
 
 | 包名 | 服务器位置 | 标注者 | claims | 版本行 | 支持判断 | 语义保持判断 | 总判断 | 预计耗时 |

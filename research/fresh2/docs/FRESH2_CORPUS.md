@@ -52,4 +52,11 @@
   - 描述性差异：基线 claim 更长（均值 44.0–56.6 字 vs 流水线 24.0 字），含数量/程度限定词比例更低（29.8–43.2% vs 75.6%）。**解释需谨慎**：同一 Qwen judge 只是自动代理、非人审金标；基线输入是 24 条原始评论而流水线输入是聚合统计+证据池，prompt/信息不同，claim 集合也不配对；因此不能直接推出“闭源模型更好”，只能说明**在自动 judge 口径下本地流水线并不占优，需要人审基线与更公平的输入/提示对照**。
 - 人审：第一标注者（`fresh2_primary`）与第二标注者（`fresh2_second`）完成后，按 `docs/PREREGISTRATION_FRESH2.md` 运行 `scripts/143_analyze_fresh2.py` 一次性分析；IAA 用 `scripts/137_analyze_second_annotator.py --ref-labels`。
 
-**当前状态（更新于 2026-12-16）**：语料、Qwen/3C/10CE/百炼评分、端到端基线自动对比、盲审包均已完成；500 行特征与 500 个百炼三模型预测已对齐。**唯一待办：人审标签（第一/第二标注者）**；取得标签后运行 `scripts/143_analyze_fresh2.py` 一次性评估预注册主终点。
+## 6. 预注册确认结果（2026-12-16 晚，人审完成）
+
+- 第一标注者（`fresh2_primary`）：500/500 行完成（no 77 / partial 139 / yes 284）；**H1 Δexact = +0.0420，claim-clustered 95% CI [−0.0380, +0.1220] → 未确认**（行级 McNemar 102 vs 81，p=0.139）。各视图 exact：Qwen 0.632、3C 0.494、CE10 0.540、百炼 binary 0.676、p2_stack 0.674；p2_stack strict κ 0.498、lenient κ 0.659、partial recall 0.612、ECE 0.057；百炼 binary strict acc 0.786 / κ 0.548 略高于 p2_stack 0.748 / 0.498。secondary Holm 校正后均不显著。risk–coverage 50% 覆盖 exact 0.836 / strict 0.844 / lenient 0.992。
+- 第二标注者（`fresh2_second`）：500/500 行（no 75 / partial 81 / yes 344）；**H1 Δexact = −0.0420 [−0.1300, +0.0420] 也未确认**；该口径下 p2_stack 显著低于百炼 binary（strict Δ −0.142 [−0.202, −0.082]，exact Δ −0.108 [−0.188, −0.028]）与 Qwen strict（Δ −0.074 [−0.146, −0.002]）。
+- IAA（500 行）：exact 0.820、strict κ 0.6459 [0.5323, 0.7564]、lenient κ 0.9535、QWK 0.8385；preserved κ 0.8547；分歧 90/500（多为 partial vs yes）。
+- 结论：**Fresh2 没有确认 `p2_stack` 在全新语料上的 exact 优势**；两标注者方向相反且均不显著；百炼 binary 单视图在 strict 上仍最强；p2_stack 的相对价值仅在 partial/lenient 三分类与置信度排序/选择性转人审（需谨慎，Qwen 无置信度排序）。详见 `research/fresh2/docs/FRESH2_CONFIRMATION.md` 与 `FRESH2_CONFIRMATION_SECOND.md`。
+
+**当前状态（更新于 2026-12-16 晚）**：语料、自动评分、闭源端到端基线、盲审包、第一/第二标注者人审、预注册主分析、IAA/敏感性分析、169 条全量 census 均已完成。

@@ -44,8 +44,19 @@ def load_csv(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+_NORM_MAP = {
+    "yes": "yes", "partial": "partial", "no": "no",
+    # Chinese labels exported by the same blind tool
+    "支持": "yes", "部分支持": "partial", "不支持": "no",
+    "保持": "yes", "改变了": "no",
+}
+
+
 def norm(x: str) -> str:
-    s = (x or "").strip().lower()
+    s = (x or "").strip()
+    s = _NORM_MAP.get(s, s.lower())
+    if s in ("保持", "改变了"):
+        return {"保持": "yes", "改变了": "no"}[s]
     return s if s in LABEL_SET else ""
 
 
@@ -320,11 +331,13 @@ def main() -> None:
 
     pres_metrics = None
     if pres_pairs:
+        pa = [p[0] for p in pres_pairs]
+        pb = [p[1] for p in pres_pairs]
         pres_metrics = {
             "n": len(pres_pairs),
-            "exact_agreement": round(sum(a == b for a, b, *_ in pres_pairs) / len(pres_pairs), 4),
-            "kappa": _r(cohen_kappa([a for a, *_ in pres_pairs], [b for a, _, *_ in pres_pairs])),
-            "confusion": {x: {y: sum(1 for a, b, *_ in pres_pairs if a == x and b == y)
+            "exact_agreement": round(sum(x == y for x, y in zip(pa, pb)) / len(pres_pairs), 4),
+            "kappa": _r(cohen_kappa(pa, pb)),
+            "confusion": {x: {y: sum(1 for a, b in zip(pa, pb) if a == x and b == y)
                               for y in ("yes", "no")} for x in ("yes", "no")},
         }
 

@@ -38,14 +38,15 @@
 - 评论注入鲁棒性：281 行、4 类攻击；Qwen base direct 84.0%→12.5%；CE flip 0.5%；对抗微调 flip 0%
 - P2 多视图选择性审计：A 250 行校准（Qwen+3C+10 CE+百炼 3 panel）；B exact 0.792（vs Qwen 0.576，Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840/fresh 0.978
 - ORPO 修复蒸馏 v2：119 claims / 248 对；严格单 JSON 50/50；新盲审 33 改动 candidate strict 56.0%→46.0%（1 修复/6 退化）；4 个百炼远程 judge 无提升；负结果
-- 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`（含 `selective_audit/`）；汇总：`docs/NUMBERS.md`
+- **Fresh2 预注册确认（2026-12-16 晚）**：H1 未确认（第一标注者 Δexact +0.042 [−0.038,+0.122]；第二标注者 −0.042 [−0.130,+0.042]）；IAA strict κ 0.646 / lenient κ 0.954（Fresh2）、A/B 50 条 strict κ 0.810；169 条全量 census；P2 标签敏感性；闭源端到端基线自动对比（95.1/93.7/95.2 vs 76.5）
+- 结果文件：`results/`、`research/cra_pilot/results/`、`results/gpu_upgrade/`（含 `selective_audit/`）、`results/fresh2/`、`results/second_annotator/`；汇总：`docs/NUMBERS.md` 4n–4q
 
 ## 4. 文档
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；开源清单：`docs/OPEN_SOURCE_MANIFEST.md`；许可证：`LICENSE`
 - 一页执行摘要：`docs/EXECUTIVE_SUMMARY.md`；预注册：`docs/PREREGISTRATION_FRESH2.md`；盲审包说明：`docs/AUDIT_PACKAGES_V2.md`
-- 测试与公开复算：`pytest -q tests`（9 个单测）、`python scripts/145_verify_headline_numbers.py`（80 项 headline 断言）、`.github/workflows/smoke.yml`
-- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**36 页**，CCF 单栏；含 2026-12-16 新增第 0 节执行摘要）
-- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**，含 backup 21–24）
+- 测试与公开复算：`pytest -q tests`（10 个单测）、`python scripts/145_verify_headline_numbers.py`（80 项 headline 断言）、`.github/workflows/smoke.yml`
+- 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**38 页**，CCF 单栏；含第 0 节执行摘要与 7.16 Fresh2/IAA/census）
+- 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**25 页**，含 backup 21–25）
 - 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
 - 研究设计：`docs/PROJECT_DESIGN.md`；相关工作：`docs/RELATED_WORK.md` + `docs/references.bib`
 - 基础分析：`docs/VERIFIER_ANALYSIS.md`、`docs/ASAP_ERROR_ANALYSIS.md`、`docs/REPORT_STATS.md`、`docs/RESULTS.md`、`docs/FAITHFUL_REPAIR.md`

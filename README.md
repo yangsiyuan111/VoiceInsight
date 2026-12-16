@@ -54,12 +54,12 @@
 
 - **P2 多视图选择性审计**：A 250 行校准（Qwen + 3C + 10 CE + 百炼 3 模型 panel）；B 外部 p2_stack exact 0.792（vs Qwen 0.576，Δ +0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh 92 行 exact 0.837、strict κ 0.584；risk–coverage 50% 覆盖 B exact 0.840/fresh 0.978；百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；fresh 增益不显著、类别不均衡，不宣称 SOTA；详见 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
 
-- **Fresh2 独立确认语料（预注册，进行中）**：在从未用于任何报告/claim 池/合成集的 val+test 评论上，重建 9 品类 × 8 packs × 24 条 = **72 份新报告 / 1,728 条评论 / 685 条 cited claims**（含新品类洗发水），分层抽 100 条 claim → 500 个版本行并生成盲审包；预注册主终点为 `p2_stack` vs Qwen 的 3-class exact accuracy（claim-clustered 10,000 bootstrap，seed=42）。语料与预注册见 `research/fresh2/docs/FRESH2_CORPUS.md`、`docs/PREREGISTRATION_FRESH2.md`；人审标签待收齐后一次性分析，当前不进入已有结论。
+- **Fresh2 预注册独立确认（2026-12-16 完成，负面/未确认）**：全新评论 packs（9 品类 × 8 × 24 条 = 72 报告 / 1,728 评论 / 685 cited claims，含新品类洗发水）抽 100 claims × 5 版本 = 500 行；第一标注者下主终点 H1（`p2_stack` vs Qwen binary exact）Δ = **+0.042，95% CI [−0.038, +0.122]（未确认）**；第二标注者下 Δ = −0.042 [−0.130, +0.042]（也未确认），且 strict/exact 显著低于百炼 binary；IAA strict κ 0.646 / lenient κ 0.954（A/B 50 条第二标注者 strict κ 0.810）；169 条全量 census：original strict 59.8% / lenient 94.1%，P1 29.6%/68.6%，P2 24.9%/71.6%，P3 60.4%/94.1%，P4 54.8%/94.6%。详见 `research/fresh2/docs/FRESH2_CONFIRMATION.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/NUMBERS.md` 4n–4q。
 
 ## 课程报告与演示材料（当前版）
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，36 页，含第 0 节执行摘要）
-- PPT：`docs/slides.pptx` / `docs/slides.pdf`（24 页，含 backup 21–24）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，38 页，含第 0 节执行摘要与 7.16 Fresh2 确认）
+- PPT：`docs/slides.pptx` / `docs/slides.pdf`（25 页，含 backup 21–25）
 - 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`

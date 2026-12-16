@@ -1,0 +1,252 @@
+{
+  "meta": {
+    "package": "second_ab_50",
+    "labels_file": "research/cra_pilot/data/audit_packages/second_ab_50/second_ab_50_human_audit.csv",
+    "protocol": "P2 stacker fitted on A (original labels) only; evaluated on the overlap subset of audit B rows under original vs second-annotator labels. No retraining/tuning.",
+    "n_boot": 4000,
+    "seed": 42,
+    "thresholds": {
+      "ce10_binary": {
+        "threshold": 0.32,
+        "A_strict_f1": 0.6172
+      },
+      "bailian_binary": {
+        "threshold": 0.05,
+        "A_strict_f1": 0.7453
+      }
+    }
+  },
+  "overlap": {
+    "n_rows": 115,
+    "n_claims": 23,
+    "exact_agreement": 0.8696,
+    "strict_kappa": 0.8019,
+    "qwk_3class": 0.7624,
+    "label_counts_original": {
+      "2": 64,
+      "0": 11,
+      "1": 40
+    },
+    "label_counts_second": {
+      "2": 75,
+      "0": 15,
+      "1": 25
+    }
+  },
+  "metrics_original_labels": {
+    "qwen_binary": {
+      "n": 115,
+      "exact_accuracy": 0.5478,
+      "macro_f1": 0.3907,
+      "qwk": 0.461,
+      "strict_kappa": 0.4271,
+      "strict_acc": 0.7217,
+      "lenient_kappa": 0.3009,
+      "lenient_acc": 0.7217,
+      "partial_recall": 0.0,
+      "ece": 0.4522,
+      "brier": 0.9043,
+      "label_counts": {
+        "0": 11,
+        "1": 40,
+        "2": 64
+      }
+    },
+    "three_c_roberta": {
+      "n": 115,
+      "exact_accuracy": 0.5391,
+      "macro_f1": 0.5299,
+      "qwk": 0.4056,
+      "strict_kappa": 0.2729,
+      "strict_acc": 0.6261,
+      "lenient_kappa": 0.4409,
+      "lenient_acc": 0.8522,
+      "partial_recall": 0.525,
+      "ece": 0.1094,
+      "brier": 0.5549,
+      "label_counts": {
+        "0": 11,
+        "1": 40,
+        "2": 64
+      }
+    },
+    "ce10_binary": {
+      "n": 115,
+      "exact_accuracy": 0.513,
+      "macro_f1": 0.3795,
+      "qwk": 0.2632,
+      "strict_kappa": 0.0826,
+      "strict_acc": 0.5652,
+      "lenient_kappa": 0.3901,
+      "lenient_acc": 0.8087,
+      "partial_recall": 0.0,
+      "ece": 0.487,
+      "brier": 0.9739,
+      "label_counts": {
+        "0": 11,
+        "1": 40,
+        "2": 64
+      }
+    },
+    "bailian_binary": {
+      "n": 115,
+      "exact_accuracy": 0.6348,
+      "macro_f1": 0.4397,
+      "qwk": 0.706,
+      "strict_kappa": 0.7852,
+      "strict_acc": 0.8957,
+      "lenient_kappa": 0.3009,
+      "lenient_acc": 0.7217,
+      "partial_recall": 0.0,
+      "ece": 0.3652,
+      "brier": 0.7304,
+      "label_counts": {
+        "0": 11,
+        "1": 40,
+        "2": 64
+      }
+    },
+    "p2_stack": {
+      "n": 115,
+      "exact_accuracy": 0.7913,
+      "macro_f1": 0.8156,
+      "qwk": 0.7522,
+      "strict_kappa": 0.617,
+      "strict_acc": 0.8087,
+      "lenient_kappa": 0.8906,
+      "lenient_acc": 0.9826,
+      "partial_recall": 0.8,
+      "ece": 0.0687,
+      "brier": 0.3229,
+      "label_counts": {
+        "0": 11,
+        "1": 40,
+        "2": 64
+      }
+    }
+  },
+  "metrics_second_labels": {
+    "qwen_binary": {
+      "n": 115,
+      "exact_accuracy": 0.6174,
+      "macro_f1": 0.4125,
+      "qwk": 0.422,
+      "strict_kappa": 0.4161,
+      "strict_acc": 0.7304,
+      "lenient_kappa": 0.316,
+      "lenient_acc": 0.7217,
+      "partial_recall": 0.0,
+      "ece": 0.3826,
+      "brier": 0.7652,
+      "label_counts": {
+        "0": 15,
+        "1": 25,
+        "2": 75
+      }
+    },
+    "three_c_roberta": {
+      "n": 115,
+      "exact_accuracy": 0.4435,
+      "macro_f1": 0.4225,
+      "qwk": 0.3366,
+      "strict_kappa": 0.1601,
+      "strict_acc": 0.5478,
+      "lenient_kappa": 0.3586,
+      "lenient_acc": 0.8174,
+      "partial_recall": 0.36,
+      "ece": 0.1995,
+      "brier": 0.6799,
+      "label_counts": {
+        "0": 15,
+        "1": 25,
+        "2": 75
+      }
+    },
+    "ce10_binary": {
+      "n": 115,
+      "exact_accuracy": 0.6087,
+      "macro_f1": 0.4068,
+      "qwk": 0.2986,
+      "strict_kappa": 0.1706,
+      "strict_acc": 0.6435,
+      "lenient_kappa": 0.367,
+      "lenient_acc": 0.7913,
+      "partial_recall": 0.0,
+      "ece": 0.3913,
+      "brier": 0.7826,
+      "label_counts": {
+        "0": 15,
+        "1": 25,
+        "2": 75
+      }
+    },
+    "bailian_binary": {
+      "n": 115,
+      "exact_accuracy": 0.713,
+      "macro_f1": 0.4763,
+      "qwk": 0.6738,
+      "strict_kappa": 0.7551,
+      "strict_acc": 0.887,
+      "lenient_kappa": 0.4015,
+      "lenient_acc": 0.7565,
+      "partial_recall": 0.0,
+      "ece": 0.287,
+      "brier": 0.5739,
+      "label_counts": {
+        "0": 15,
+        "1": 25,
+        "2": 75
+      }
+    },
+    "p2_stack": {
+      "n": 115,
+      "exact_accuracy": 0.7478,
+      "macro_f1": 0.7266,
+      "qwk": 0.7261,
+      "strict_kappa": 0.5989,
+      "strict_acc": 0.8,
+      "lenient_kappa": 0.7229,
+      "lenient_acc": 0.9478,
+      "partial_recall": 0.88,
+      "ece": 0.0349,
+      "brier": 0.3841,
+      "label_counts": {
+        "0": 15,
+        "1": 25,
+        "2": 75
+      }
+    }
+  },
+  "paired_stack_minus_qwen_original": {
+    "delta_exact_acc": {
+      "point": 0.2435,
+      "ci95": [
+        0.0609,
+        0.4261
+      ]
+    },
+    "delta_strict_agreement": {
+      "point": 0.087,
+      "ci95": [
+        -0.0348,
+        0.2174
+      ]
+    }
+  },
+  "paired_stack_minus_qwen_second": {
+    "delta_exact_acc": {
+      "point": 0.1304,
+      "ci95": [
+        -0.0261,
+        0.2957
+      ]
+    },
+    "delta_strict_agreement": {
+      "point": 0.0696,
+      "ci95": [
+        -0.0522,
+        0.2
+      ]
+    }
+  }
+}

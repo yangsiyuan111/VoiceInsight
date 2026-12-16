@@ -2,7 +2,7 @@
 
 - 仓库：https://github.com/yangsiyuan111/VoiceInsight
 - 整理日期：2026-12-15
-- 当前交付：报告 **36 页**（`docs/report_ccf.pdf` / `.docx`）；PPT **24 页**（`docs/slides.pptx` / `.pdf`）；Q&A **23 题**；`scripts/87_check_project.py` 检查通过。
+- 当前交付：报告 **38 页**（`docs/report_ccf.pdf` / `.docx`）；PPT **25 页**（`docs/slides.pptx` / `.pdf`）；Q&A **23 题**；`scripts/87_check_project.py` 检查通过。
 - 许可证：代码、文档与自产结果采用 **MIT**（见 `LICENSE`）；第三方数据集与预训练模型遵循各自原始许可/条款（见 `docs/DATA_PROVENANCE.md`）。
 
 ## 1. 仓库包含什么
@@ -15,7 +15,8 @@
 | `docs/` | 报告（PDF/DOCX + 草稿）、PPT（PPTX/PDF）、完整工作台账 `PROJECT_WORKLOG.md`、数字真源 `NUMBERS.md`、Q&A、讲稿、实验日志、设计文档、图表、数据来源与许可证记录、**预注册 `PREREGISTRATION_FRESH2.md`、盲审包说明 `AUDIT_PACKAGES_V2.md`、一页执行摘要 `EXECUTIVE_SUMMARY.md`** |
 | `research/gpu_upgrade/docs/` | 11 个专题技术文档：judge 稳健性、3C partial judge、C 硬负样本、checklist/融合校准、Rerank B 盲审、Rerank fresh 复验、3C-Qwen3-LoRA、评论注入鲁棒性、ORPO 修复蒸馏 v2、P2 选择性审计 |
 | `research/cra_pilot/` | CRA 扰动结果、人审 A/B 标签、盲审标签与汇总结果（原始评论/审核页面/盲审 HTML 除外） |
-| `research/fresh2/` | Fresh2 语料文档 `docs/FRESH2_CORPUS.md`（原始评论/claims/盲审 HTML 仅服务器） |
+| `research/fresh2/` | Fresh2 语料与确认文档 `docs/FRESH2_CORPUS.md`、`FRESH2_CONFIRMATION*.md`、人审标签 CSV（原始评论/claims/盲审 HTML 仅服务器） |
+| `research/second_annotator/` | 第二标注者 IAA、P2 标签敏感性与 169 条全量 census 文档 `docs/SECOND_ANNOTATOR_AND_CENSUS.md` |
 | `results/` | 自产实验汇总 JSON/JSONL：基础实验、judge 评估、Rerank 候选评分/选择/盲审、ORPO v2 + 百炼 panel、P2 特征/评估/百炼分数、**Fresh2 计数/清单（`results/fresh2/`）**、以及全部人工审计标签 CSV |
 | `data/` | 仅保留可公开的派生小文件（如 `data/gold/` 的方面标注表）；原始评论与中间缓存不入库 |
 | `legacy/` | 组员早期规划与前端脚手架，保留作来源记录，不参与主流水线 |

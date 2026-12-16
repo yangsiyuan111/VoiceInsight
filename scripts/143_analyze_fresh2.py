@@ -69,9 +69,23 @@ def load_csv(path: Path):
         return list(csv.DictReader(f))
 
 
+_SUPPORT_MAP = {
+    "yes": "yes", "partial": "partial", "no": "no",
+    "支持": "yes", "部分支持": "partial", "不支持": "no",
+}
+_PRESERVE_MAP = {"yes": "yes", "no": "no", "保持": "yes", "改变了": "no"}
+
+
 def norm_support(x) -> str:
-    s = (str(x or "")).strip().lower()
+    s = (str(x or "")).strip()
+    s = _SUPPORT_MAP.get(s, s.lower())
     return s if s in LABELS else ""
+
+
+def norm_preserved(x) -> str:
+    s = (str(x or "")).strip()
+    s = _PRESERVE_MAP.get(s, s.lower())
+    return s if s in ("yes", "no") else ""
 
 
 def attach_bailian(rows: list[dict], bail_path: Path, models: list[str], split_note: str) -> list[str]:
@@ -116,7 +130,7 @@ def load_fresh2_labels(labels_csv: Path, key_path: Path) -> tuple[dict, dict, di
         s = norm_support(r.get("human_support"))
         if s:
             support[(cid, ver)] = s
-        p = norm_support(r.get("human_preserved"))
+        p = norm_preserved(r.get("human_preserved"))
         if p:
             preserved[(cid, ver)] = p
         if slot != "original":
@@ -249,6 +263,9 @@ def main() -> None:
     ap.add_argument("--key", required=True)
     ap.add_argument("--n-boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--out-json", default=str(OUT_JSON))
+    ap.add_argument("--out-doc", default=str(OUT_DOC))
+    ap.add_argument("--tag", default="primary")
     args = ap.parse_args()
 
     support, preserved, needs = load_fresh2_labels(Path(args.labels), Path(args.key))
@@ -310,11 +327,11 @@ def main() -> None:
     h1_ci = h1["delta_exact_acc"]["ci95"]
     h1_significant = bool(h1_ci[0] is not None and h1_ci[0] > 0)
 
-    def strict_bool(v):
-        return (pred_map[v] == 2) == (y == 2)
+    def strict_pred(v):
+        return pred_map[v] == 2
 
-    def exact_bool(v):
-        return pred_map[v] == y
+    def exact_pred(v):
+        return pred_map[v]
 
     # Secondary comparisons (point + cluster bootstrap).
     sec = {
@@ -327,17 +344,17 @@ def main() -> None:
     }
     # Strict kappa delta vs Bailian binary (secondary pre-registered).
     y_strict = (y == 2)
-    kappa_delta = paired_kappa_bootstrap(strict_bool("p2_stack"), strict_bool("bailian_binary"),
+    kappa_delta = paired_kappa_bootstrap(strict_pred("p2_stack"), strict_pred("bailian_binary"),
                                          y_strict, groups, n_boot=args.n_boot, seed=args.seed)
 
-    # Secondary McNemar family (Holm).
+    # Secondary McNemar family (Holm).  mcnemar_exact compares label predictions to y_true.
     mcn = {
-        "stack_vs_qwen_strict": mcnemar_exact(y_strict.tolist(), strict_bool("p2_stack").tolist(),
-                                               strict_bool("qwen_binary").tolist()),
-        "stack_vs_bailian_strict": mcnemar_exact(y_strict.tolist(), strict_bool("p2_stack").tolist(),
-                                                  strict_bool("bailian_binary").tolist()),
-        "stack_vs_bailian_exact": mcnemar_exact(y.tolist(), exact_bool("p2_stack").tolist(),
-                                                 exact_bool("bailian_binary").tolist()),
+        "stack_vs_qwen_strict": mcnemar_exact(y_strict.tolist(), strict_pred("p2_stack").tolist(),
+                                               strict_pred("qwen_binary").tolist()),
+        "stack_vs_bailian_strict": mcnemar_exact(y_strict.tolist(), strict_pred("p2_stack").tolist(),
+                                                  strict_pred("bailian_binary").tolist()),
+        "stack_vs_bailian_exact": mcnemar_exact(y.tolist(), exact_pred("p2_stack").tolist(),
+                                                 exact_pred("bailian_binary").tolist()),
     }
     holm_res = holm({k: v["p_value"] for k, v in mcn.items()})
 
@@ -394,7 +411,8 @@ def main() -> None:
         "meta": {
             "protocol": "Pre-registered Fresh2 confirmation (docs/PREREGISTRATION_FRESH2.md). "
                         "p2_stack refit on A (250 rows) only; thresholds calibrated on A only; "
-                        "fresh2 labels from single blind annotator export; secondary Holm family = 3 McNemar tests.",
+                        "labels from blind human annotator export (primary run or second-annotator sensitivity run); "
+                        "secondary Holm family = 3 McNemar tests; Qwen binary is one-hot (no confidence ranking).",
             "labels_file": str(args.labels), "key_file": str(args.key),
             "n_rows_total": len(rows_all), "n_rows_labeled": len(rows), "n_rows_unlabeled": unlabeled,
             "n_claims_labeled": len(set(groups.tolist())),
@@ -411,8 +429,8 @@ def main() -> None:
             "delta_exact_acc": h1["delta_exact_acc"],
             "delta_strict_agreement": h1["delta_strict_agreement"],
             "significant_ci_excludes_zero": h1_significant,
-            "mcnemar_exact": mcnemar_exact(y.tolist(), exact_bool("p2_stack").tolist(),
-                                           exact_bool("qwen_binary").tolist()),
+            "mcnemar_exact": mcnemar_exact(y.tolist(), exact_pred("p2_stack").tolist(),
+                                           exact_pred("qwen_binary").tolist()),
         },
         "metrics": metrics,
         "secondary": {
@@ -431,15 +449,28 @@ def main() -> None:
             "coef": clf.named_steps["logisticregression"].coef_.round(4).tolist(),
         },
     }
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    result["meta"]["label_tag"] = args.tag
+    out_json = Path(args.out_json); out_doc = Path(args.out_doc)
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # ---------------- Markdown doc ----------------
     def fmt(x):
         return "—" if x is None else f"{x:.3f}" if isinstance(x, float) else str(x)
 
+    iaa_line = ""
+    iaa_path = ROOT / "results/fresh2/iaa/agreement_report.json"
+    if iaa_path.exists():
+        iaa_d = json.loads(iaa_path.read_text(encoding="utf-8"))
+        o = iaa_d["overall"]
+        iaa_line = (
+            f"- 标注者间一致性（独立第二标注者，n={iaa_d['n_support_pairs']}）：exact {o['exact_agreement']:.3f}、"
+            f"strict κ {o['strict_kappa']:.4f}、lenient κ {o['lenient_kappa']:.4f}、QWK {o['qwk_3class']:.4f}；"
+            f"preserved κ {iaa_d['preserved']['kappa']:.4f}。第二标注者标签的敏感性结果见 "
+            f"`FRESH2_CONFIRMATION_SECOND.md`；**主判定仍使用第一标注者（预注册口径）**。"
+        )
     lines = [
-        "# Fresh2 独立确认：预注册分析结果",
+        f"# Fresh2 独立确认：预注册分析结果（{args.tag}）",
         "",
         "日期：2026-12-16 · 预注册：`docs/PREREGISTRATION_FRESH2.md` · 数据：Fresh2（全新评论 packs）",
         "",
@@ -454,6 +485,7 @@ def main() -> None:
         f"n_boot={args.n_boot}，seed={args.seed}。",
         f"- **H1 判定：{'成立（CI 不含 0）' if h1_significant else '未确认（CI 含 0）'}**。",
         f"- 辅助 McNemar（行级 exact）：p={result['H1_primary']['mcnemar_exact']['p_value']}。",
+        iaa_line,
         "",
         "## 2. 各视图指标（Fresh2，有人审标签的行）",
         "",
@@ -486,7 +518,10 @@ def main() -> None:
         "",
         "## 4. 风险–覆盖（p2_stack；50% / 60% / 80% / 100%）",
         "",
-        "| coverage | n_auto | exact acc | strict agr | lenient agr | exact acc 95% CI | 与 Qwen 的 Δexact [95% CI] |",
+        "> 注意：Qwen binary 输出 one-hot（置信度全为 1，无法排序），“与 Qwen 的 Δexact”按行序取前 k 行，仅为形式参考，",
+        "> 不是有效的选择性审计对比；有效的排序来自 p2_stack 自身的后验概率。",
+        "",
+        "| coverage | n_auto | exact acc | strict agr | lenient agr | exact acc 95% CI | 与 Qwen 的 Δexact（参考；Qwen 无置信排序）[95% CI] |",
         "|---|---|---|---|---|---|---|",
     ]
     for row in rc["p2_stack"]["curve"]:
@@ -516,15 +551,15 @@ def main() -> None:
         "## 6. 预注册偏差与限制",
         "",
         "- 本分析是一次性确认；H3（`ce_add` 修复）未在此脚本中运行，按预注册标为 future work / 探索性，不进入确认性结论。",
-        "- 人审为单个标注者的盲审导出；若有第二标注者，另用 `scripts/137_analyze_second_annotator.py` 报告 IAA 与敏感性分析，不替换主分析。",
+        "- 人审：第一标注者为主分析（预注册口径）；第二独立标注者用于 IAA 与敏感性分析，不替换主分析（Fresh2 strict κ=0.646、lenient κ=0.954；A/B 50 条第二标注者 strict κ=0.810）。",
         "- Fresh2 是同一中文电商评论数据集上的新评论 packs（含新品类洗发水），不是跨域泛化测试；100 claims 仍属小样本。",
         "- 百炼是自动远程 judge 面板，不是人审金标；若某个模型缺失，脚本会直接失败并报告，不做静默丢弃。",
         "- 所有结果（含阴性/不显著）须原样报告；不得只报显著项或事后改主终点。",
         "",
     ]
-    OUT_DOC.parent.mkdir(parents=True, exist_ok=True)
-    OUT_DOC.write_text("\n".join(lines), encoding="utf-8")
-    print("wrote", OUT_JSON, OUT_DOC)
+    out_doc.parent.mkdir(parents=True, exist_ok=True)
+    out_doc.write_text("\n".join(lines), encoding="utf-8")
+    print("wrote", out_json, out_doc)
 
 
 if __name__ == "__main__":

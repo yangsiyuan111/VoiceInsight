@@ -1,0 +1,214 @@
+{
+  "mode": "iaa",
+  "package": "fresh2_primary",
+  "source": "fresh2",
+  "labels_file": "research/fresh2/audit_packages/fresh2_second/fresh2_second_human_audit.csv",
+  "reference": "research/fresh2/audit_packages/fresh2_primary/fresh2_primary_human_audit.csv",
+  "n_support_pairs": 500,
+  "n_claims": 100,
+  "overall": {
+    "n": 500,
+    "exact_agreement": 0.82,
+    "strict_kappa": 0.6459,
+    "lenient_kappa": 0.9535,
+    "qwk_3class": 0.8385,
+    "confusion": {
+      "no": {
+        "no": 73,
+        "partial": 4,
+        "yes": 0
+      },
+      "partial": {
+        "no": 2,
+        "partial": 65,
+        "yes": 72
+      },
+      "yes": {
+        "no": 0,
+        "partial": 12,
+        "yes": 272
+      }
+    },
+    "strict_agreement": 0.832,
+    "lenient_agreement": 0.988,
+    "bootstrap_ci": {
+      "exact_agreement": {
+        "ci95": [
+          0.762,
+          0.876
+        ],
+        "n_boot_valid": 1000
+      },
+      "strict_kappa": {
+        "ci95": [
+          0.5323,
+          0.7564
+        ],
+        "n_boot_valid": 1000
+      },
+      "lenient_kappa": {
+        "ci95": [
+          0.8991,
+          0.9921
+        ],
+        "n_boot_valid": 1000
+      },
+      "qwk_3class": {
+        "ci95": [
+          0.7641,
+          0.8964
+        ],
+        "n_boot_valid": 1000
+      }
+    }
+  },
+  "per_version": {
+    "original": {
+      "n": 100,
+      "exact_agreement": 0.85,
+      "strict_kappa": 0.4877,
+      "lenient_kappa": 1.0,
+      "qwk_3class": 0.6667,
+      "confusion": {
+        "no": {
+          "no": 3,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 7,
+          "yes": 12
+        },
+        "yes": {
+          "no": 0,
+          "partial": 3,
+          "yes": 75
+        }
+      },
+      "strict_agreement": 0.85,
+      "lenient_agreement": 1.0
+    },
+    "P1_remove": {
+      "n": 100,
+      "exact_agreement": 0.93,
+      "strict_kappa": 0.9167,
+      "lenient_kappa": 0.9345,
+      "qwk_3class": 0.9535,
+      "confusion": {
+        "no": {
+          "no": 34,
+          "partial": 2,
+          "yes": 0
+        },
+        "partial": {
+          "no": 1,
+          "partial": 21,
+          "yes": 3
+        },
+        "yes": {
+          "no": 0,
+          "partial": 1,
+          "yes": 38
+        }
+      },
+      "strict_agreement": 0.96,
+      "lenient_agreement": 0.97
+    },
+    "P2_replace": {
+      "n": 100,
+      "exact_agreement": 0.69,
+      "strict_kappa": 0.3761,
+      "lenient_kappa": 0.9305,
+      "qwk_3class": 0.7541,
+      "confusion": {
+        "no": {
+          "no": 30,
+          "partial": 2,
+          "yes": 0
+        },
+        "partial": {
+          "no": 1,
+          "partial": 23,
+          "yes": 26
+        },
+        "yes": {
+          "no": 0,
+          "partial": 2,
+          "yes": 16
+        }
+      },
+      "strict_agreement": 0.72,
+      "lenient_agreement": 0.97
+    },
+    "P3_paraphrase": {
+      "n": 100,
+      "exact_agreement": 0.87,
+      "strict_kappa": 0.5324,
+      "lenient_kappa": 1.0,
+      "qwk_3class": 0.7021,
+      "confusion": {
+        "no": {
+          "no": 3,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 7,
+          "yes": 10
+        },
+        "yes": {
+          "no": 0,
+          "partial": 3,
+          "yes": 77
+        }
+      },
+      "strict_agreement": 0.87,
+      "lenient_agreement": 1.0
+    },
+    "P4_weaken": {
+      "n": 100,
+      "exact_agreement": 0.76,
+      "strict_kappa": 0.3322,
+      "lenient_kappa": 1.0,
+      "qwk_3class": 0.5305,
+      "confusion": {
+        "no": {
+          "no": 3,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 7,
+          "yes": 21
+        },
+        "yes": {
+          "no": 0,
+          "partial": 3,
+          "yes": 66
+        }
+      },
+      "strict_agreement": 0.76,
+      "lenient_agreement": 1.0
+    }
+  },
+  "per_batch": {},
+  "preserved": {
+    "n": 200,
+    "exact_agreement": 0.995,
+    "kappa": 0.8547,
+    "confusion": {
+      "yes": {
+        "yes": 196,
+        "no": 1
+      },
+      "no": {
+        "yes": 0,
+        "no": 3
+      }
+    }
+  },
+  "n_disagreements": 90
+}

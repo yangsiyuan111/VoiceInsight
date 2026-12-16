@@ -26,8 +26,11 @@ VoiceInsight（TrustVoC）是一个分类体系参数化的**抽取 → 验证 �
 - 不声称 Rerank-Repair 的 B +8pp 已被独立复现；不声称 ORPO 或 LoRA judge 有效。
 - 不把百炼远程 judge 当作人审金标；不把 B 上的结果当作独立外部泛化（B 已被多次分析）。
 
-## 正在收尾的短板修复（预注册，2026-12-16）
+## 短板修复结果（2026-12-16 完成）
 
-- **第二标注者 / 全量 census**：已生成盲审包（`docs/AUDIT_PACKAGES_V2.md`），包括 A/B 第二标注者（50 条最小包与 100 条完整包）与剩余 69 条 census 包；IAA 与敏感性分析脚本 `scripts/137/146` 已就绪。
-- **Fresh2 全新确认语料**：在从未用于任何报告/claim/合成的评论上重建 9 品类 × 8 packs = 72 份报告 / 1,728 条评论 / 685 条 cited claims（含新品类洗发水），按预注册抽 100 条 × 5 版本 = 500 行；`docs/PREREGISTRATION_FRESH2.md` 固定 H1 主终点（p2_stack vs Qwen exact accuracy，claim-clustered 10,000 bootstrap）与次要终点；人审标签收齐后由 `scripts/143_analyze_fresh2.py` 一次性分析。
-- **外部基线与公开复算**：百炼端到端报告基线脚本 `scripts/144`；`scripts/145_verify_headline_numbers.py` 用已提交结果 JSON 复算 80 项 headline 数字（不依赖原始评论），并有 `pytest` + GitHub Actions smoke CI。
+- **Fresh2 预注册确认（全新语料，100 claims × 5 版本 = 500 行）**：主终点未确认——`p2_stack` vs Qwen binary 的 exact accuracy Δ = **+0.042，95% CI [−0.038, +0.122]**（claim-clustered 10,000 bootstrap，seed=42）；行级 McNemar 102 vs 81（p=0.139）。各视图 exact：Qwen 0.632、3C 0.494、CE10 0.540、百炼 binary 0.676、p2_stack 0.674；百炼 binary strict acc 0.786 / κ 0.548 略高于 p2_stack 0.748 / 0.498。独立第二标注者标签下 H1 为 −0.042 [−0.130, +0.042]（也未确认），且 p2_stack 在 strict/exact 上显著低于百炼 binary 与 Qwen strict。**结论：Fresh2 没有确认 p2_stack 的 exact 优势；可说的仍只是三分类/partial 与置信度排序的校准价值。**
+- **第二标注者 IAA**：Fresh2 500 行 exact 0.820、strict κ 0.646 [0.532, 0.756]、lenient κ 0.954、QWK 0.839；A/B 50 条（250 行）exact 0.860、strict κ 0.810 [0.656, 0.936]、lenient κ 0.819。strict/lenient 可用，但 partial 边界有噪声（分歧 90/500 多为 partial vs yes）。
+- **169 条全量 census**（原标注者补齐 69 条）：original strict 59.8% / lenient 94.1%；P1_remove 29.6% / 68.6%；P2_replace 24.9% / 71.6%；P3 60.4% / 94.1%；P4 54.8% / 94.6%（n=168）。剩余 69 条 original strict 69.6%，高于合并 A/B 的 53.0%——单人分批的 batch drift 仍在，按 census 描述不当作无偏金标。
+- **P2 标签敏感性**：B 子集 23 claims/115 行，第二标签下 stack−Qwen Δexact 从 +0.2435 [0.0609, 0.4261] 降为 +0.1304 [−0.0261, 0.2957]（不显著）；两标签下百炼 binary strict 均高于 stack（0.896/0.887 vs 0.809/0.800）。
+- **闭源端到端基线（自动 Qwen judge，非人审）**：同 72 packs 的 24 条原始评论 → DeepSeek 95.14%、qwen3.8-flash 93.69%、Kimi 95.20% vs 本地 full 流水线 76.50%；基线 claim 更长/限定词更少；输入与 prompt 不同、claim 不配对、非人审，不能直接推出“闭源模型更好”，但说明本地流水线在自动 judge 口径下不占优。
+- **呈现与复现**：报告新增第 0 节执行摘要并更新至 Fresh2 结果（38 页）；`scripts/145_verify_headline_numbers.py` 80 项断言通过；`pytest -q tests` 10 项通过 + CI smoke；盲审包、标签 CSV、分析输出与预注册全部入库（原始评论/HTML 仍 server-only）。

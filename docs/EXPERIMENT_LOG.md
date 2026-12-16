@@ -180,7 +180,7 @@
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
 - PPT 新增 backup 21–24（总 24 页）；QA 增至 23 题；NUMBERS 新增 4i–4m；README/讲稿/排练清单同步。
-- 最终报告 36 页（2026-12-16 加第 0 节执行摘要后；`docs/report_ccf.pdf`）；`slides.pptx` 24 页；`scripts/87_check_project.py` 检查通过。
+- 最终报告 38 页（含第 0 节执行摘要与 7.16；`docs/report_ccf.pdf`）；`slides.pptx` 25 页；`scripts/87_check_project.py` 检查通过。
 - 所有 GPU 任务结束后已恢复并验证 vLLM（active / HTTP 200 / 显存约 22.5GB / jiesujiban 端口 302）。
 ## 2026-12-16：短板修复（预注册、盲审包 V2、Fresh2、外部基线、公开复算）
 
@@ -204,6 +204,17 @@
 - 3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征：CPU 完成（避免停止共享 vLLM；CE 1822.2s、3C 2117.4s）；500 行全部有效，ce_mean_avg 0.6411、three_p_yes_avg 0.3556；31 行无有效引用 → CE=0；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl` 与 `results/fresh2/fresh2_feature_stats.json`；与 500 个百炼三模型预测对齐（missing=0）。
 
 ### 报告与公开复算
-- 报告新增第 0 节执行摘要；重建 `report_ccf.docx/pdf` → 36 页（表 22、参考文献 30 不变）；`docs/EXECUTIVE_SUMMARY.md` 一页版。
-- `scripts/145_verify_headline_numbers.py`：80 项 headline 数字断言全部通过；`tests/test_metrics.py` 9 个单测通过；`.github/workflows/smoke.yml` 跑单测 + 数字复算。
+- 报告新增第 0 节执行摘要并重建 → 36 页（后续新增 7.16 后最终 38 页、表 25、参考文献 30）；`docs/EXECUTIVE_SUMMARY.md` 一页版。
+- `scripts/145_verify_headline_numbers.py`：80 项 headline 数字断言全部通过；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 跑单测 + 数字复算。
 - 待办：收齐 Fresh2 / 第二标注者 / census 人审标签后运行 137、143、146，并更新报告/PPT/NUMBERS。
+
+### 2026-12-16 晚：盲审回收 → Fresh2 预注册确认 / 第二标注者 IAA / 169 census（全部更新）
+
+- 回收 4 份盲审 CSV 并校验覆盖（missing=0 / extra=0 / 重复 key=0 / support 空白=0）：Fresh2 第一标注者（支持 284/部分 139/不支持 77）与第二标注者（yes 344/partial 81/no 75）各 100 claims×5=500 行；A/B 50 条第二标注者 250 行（yes 136/partial 78/no 36）；census 剩余 69 条 344 行（支持 184/部分 127/不支持 33，1 条无效 P4 略去）。中文标签增加映射（支持/部分支持/不支持；保持/改变了）。
+- 修复 143 的 McNemar/κ 传参 bug（此前把 correctness bool 当 label 传给 mcnemar/kappa；已改为预测类/严格预测 bool）并重跑。
+- **Fresh2 主分析（第一标注者，预注册）**：H1 Δexact = +0.0420，claim-clustered 95% CI [−0.0380, +0.1220]（10,000 bootstrap，seed=42）→ **未确认**；行级 McNemar 102 vs 81，p=0.139。视图 exact / strict κ / strict acc / lenient κ / partial R / ECE：Qwen 0.632/0.522/0.770/0.436/0/0.368；3C 0.494/0.201/0.590/0.358/0.367/0.144；CE10 0.540/0.185/0.610/0.355/0/0.460；百炼 binary 0.676/0.548/0.786/0.570/0/0.324；p2_stack 0.674/0.498/0.748/0.659/0.612/0.057。secondary Holm 后均不显著；risk–coverage 50% 覆盖 exact 0.836 / strict 0.844 / lenient 0.992（Qwen one-hot 无排序，同覆盖率对比仅形式参考）。
+- **第二标注者敏感性**：H1 Δexact = −0.0420 [−0.1300, +0.0420] 也未确认；p2_stack 显著低于百炼 binary（strict Δ −0.142 [−0.202,−0.082]、Δκ −0.232 [−0.334,−0.125]、exact Δ −0.108 [−0.188,−0.028]）与 Qwen strict（Δ −0.074 [−0.146,−0.002]）。
+- **IAA**：Fresh2 exact 0.820 / strict κ 0.6459 [0.5323,0.7564] / lenient κ 0.9535 / QWK 0.8385 / preserved κ 0.8547；A/B 50 条 exact 0.860 / strict κ 0.8097 [0.6560,0.9361] / lenient κ 0.8194 / QWK 0.8640（A/B strict κ 均 0.8019）；preserved κ −0.0178（几乎全 yes，不稳定）。
+- **P2 标签敏感性（B 子集 23 claims/115 行）**：stack−Qwen Δexact 原标签 +0.2435 [0.0609,0.4261] → 第二标签 +0.1304 [−0.0261,0.2957]（不显著）；百炼 binary strict 两标签均高于 stack（0.896/0.887 vs 0.809/0.800）。
+- **169 条全量 census**：original strict 59.76% / lenient 94.08%；P1 29.59%/68.64%；P2 24.85%/71.60%；P3 60.36%/94.08%；P4 54.76%/94.64%（n=168）；剩余 69 条 original strict 69.6% vs 合并 A/B 53.0%（batch drift）。
+- 文档更新：`docs/NUMBERS.md` 4o–4q、`research/fresh2/docs/FRESH2_CORPUS.md` §6、`FRESH2_CONFIRMATION*.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/EXECUTIVE_SUMMARY.md`、`README.md`、`docs/PROJECT_WORKLOG.md`、报告 7.16（待重建）。

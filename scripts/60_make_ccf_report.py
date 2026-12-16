@@ -80,7 +80,14 @@ EN_ABSTRACT = (
     "slightly positive (+0.025), and it shares the selector's source; the single-pass ORPO policy is therefore a "
     "negative result and does not supersede Rerank-Repair. In a P2 multi-view selective audit (local Qwen, 3C RoBERTa, 10 CE mean, and a three-model Bailian panel), a stacker calibrated on A (250 rows) reaches on B exact accuracy 0.792 vs. 0.576 for Qwen (+0.216; 95% CI [+0.076,+0.352]), strict kappa 0.656, lenient kappa 0.850 and partial recall 0.864, and on 92 fresh rows exact accuracy 0.837 vs. 0.793 (+0.044; CI [-0.067,+0.160]) and strict kappa 0.584; at 50% coverage risk-coverage exact accuracy is 0.840 (B) and 0.978 (fresh). However, the Bailian binary view alone has higher strict accuracy (B 0.892/kappa 0.784; fresh 0.880/kappa 0.596), and the fresh gain is not significant and is class-imbalanced, so this is an escalation/selective-audit signal rather than a SOTA result. We therefore recommend a "
     "two-judge protocol, citation augmentation instead of replacement, and claim-drift "
-    "monitoring."
+    "monitoring. We further pre-registered an independent Fresh2 confirmation corpus built from never-used reviews "
+    "(72 reports / 1,728 reviews / 685 cited claims; 100 claims x 5 versions = 500 rows) with two blind annotators. "
+    "The primary endpoint was not confirmed: p2_stack vs. Qwen exact accuracy Delta=+0.042 (95% CI [-0.038,+0.122]); "
+    "under the second annotator Delta=-0.042 [-0.130,+0.042] and the stacker's strict/exact scores were significantly "
+    "below the Bailian binary judge and Qwen strict. Inter-annotator agreement was strict kappa 0.646 / lenient kappa 0.954 "
+    "on Fresh2 (A/B 50-claim second annotator strict kappa 0.810). A full 169-claim census gives original strict/lenient "
+    "support of 59.8%/94.1% (P1 29.6%/68.6%, P2 24.9%/71.6%). Under the same automatic Qwen judge, a direct closed-model "
+    "baseline reached 93.7-95.2% support vs. 76.5% for the local pipeline (non-human, different inputs, unpaired claims)."
 )
 EN_KEYWORDS = ("Trustworthy VoC; Aspect-based sentiment analysis; Claim attribution; "
                "Evidence grounding; Large language models")

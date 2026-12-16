@@ -1,0 +1,154 @@
+{
+  "mode": "census",
+  "package": "census_remaining",
+  "source": "cra",
+  "n_claims_labeled": 69,
+  "per_version": {
+    "original": {
+      "n": 69,
+      "yes": 48,
+      "partial": 20,
+      "no": 1,
+      "strict_rate": 0.6957,
+      "lenient_rate": 0.9855,
+      "counts": {
+        "no": 1,
+        "partial": 20,
+        "yes": 48
+      }
+    },
+    "P1_remove": {
+      "n": 69,
+      "yes": 27,
+      "partial": 27,
+      "no": 15,
+      "strict_rate": 0.3913,
+      "lenient_rate": 0.7826,
+      "counts": {
+        "no": 15,
+        "partial": 27,
+        "yes": 27
+      }
+    },
+    "P2_replace": {
+      "n": 69,
+      "yes": 15,
+      "partial": 39,
+      "no": 15,
+      "strict_rate": 0.2174,
+      "lenient_rate": 0.7826,
+      "counts": {
+        "no": 15,
+        "partial": 39,
+        "yes": 15
+      }
+    },
+    "P3_paraphrase": {
+      "n": 69,
+      "yes": 49,
+      "partial": 19,
+      "no": 1,
+      "strict_rate": 0.7101,
+      "lenient_rate": 0.9855,
+      "counts": {
+        "no": 1,
+        "partial": 19,
+        "yes": 49
+      }
+    },
+    "P4_weaken": {
+      "n": 68,
+      "yes": 45,
+      "partial": 22,
+      "no": 1,
+      "strict_rate": 0.6618,
+      "lenient_rate": 0.9853,
+      "counts": {
+        "no": 1,
+        "partial": 22,
+        "yes": 45
+      }
+    }
+  },
+  "preserved": {
+    "P3_paraphrase:no": 3,
+    "P3_paraphrase:yes": 66,
+    "P4_weaken:no": 4,
+    "P4_weaken:yes": 64
+  },
+  "merged_full_census": {
+    "per_version": {
+      "original": {
+        "n": 169,
+        "yes": 101,
+        "partial": 58,
+        "no": 10,
+        "strict_rate": 0.5976,
+        "lenient_rate": 0.9408,
+        "counts": {
+          "no": 10,
+          "partial": 58,
+          "yes": 101
+        },
+        "n_claims": 169
+      },
+      "P1_remove": {
+        "n": 169,
+        "yes": 50,
+        "partial": 66,
+        "no": 53,
+        "strict_rate": 0.2959,
+        "lenient_rate": 0.6864,
+        "counts": {
+          "no": 53,
+          "partial": 66,
+          "yes": 50
+        },
+        "n_claims": 169
+      },
+      "P2_replace": {
+        "n": 169,
+        "yes": 42,
+        "partial": 79,
+        "no": 48,
+        "strict_rate": 0.2485,
+        "lenient_rate": 0.716,
+        "counts": {
+          "no": 48,
+          "partial": 79,
+          "yes": 42
+        },
+        "n_claims": 169
+      },
+      "P3_paraphrase": {
+        "n": 169,
+        "yes": 102,
+        "partial": 57,
+        "no": 10,
+        "strict_rate": 0.6036,
+        "lenient_rate": 0.9408,
+        "counts": {
+          "no": 10,
+          "partial": 57,
+          "yes": 102
+        },
+        "n_claims": 169
+      },
+      "P4_weaken": {
+        "n": 168,
+        "yes": 92,
+        "partial": 67,
+        "no": 9,
+        "strict_rate": 0.5476,
+        "lenient_rate": 0.9464,
+        "counts": {
+          "no": 9,
+          "partial": 67,
+          "yes": 92
+        },
+        "n_claims": 168
+      }
+    },
+    "n_unique_claims": 169
+  }
+}
