@@ -1,0 +1,17 @@
+{
+  "n_rows": 500,
+  "n_claims": 100,
+  "by_version": {
+    "original": 100,
+    "P1_remove": 100,
+    "P2_replace": 100,
+    "P3_paraphrase": 100,
+    "P4_weaken": 100
+  },
+  "qwen_supported": 319,
+  "qwen_supported_rate": 0.638,
+  "ce_mean_avg": 0.6411,
+  "three_p_yes_avg": 0.3556,
+  "has_ce": true,
+  "has_3c": true
+}

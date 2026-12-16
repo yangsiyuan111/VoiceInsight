@@ -201,7 +201,7 @@
 - Qwen binary：500 行 319 supported（0 unparseable）；original 82/100、P1 42/100、P2 41/100、P3 75/100、P4 79/100。
 - 百炼 3 模型面板：500 行×3 全部有效；支持率 DeepSeek-v4.1-flash 0.630、qwen3.8-flash 0.660、Kimi-k3.1-pro 0.574（含扰动行，非人审）。
 - 闭源端到端基线（同 72 packs ×24 原始评论 → 同 JSON schema；72/72 解析成功，0 无效引用 id）：DeepSeek 700 claims / qwen3.8-flash 523 / Kimi 687；同一 Qwen attribution judge 自动支持率 95.14% / 93.69% / 95.20%；token 132,649 / 146,164 / 128,604。本地 full 流水线 685 claims 同 judge 76.50%（Wilson 73.18–79.52%）；claim 均长 24.0 vs 44.0–56.6 字；限定词比例 75.6% vs 29.8–43.2%。**注意**：自动代理、非人审；输入与 prompt 不同、claim 不配对，不能直接推出“闭源模型更好”。
-- 3C + 10 CE 特征：CPU 后台运行（避免停止共享 vLLM）；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl` 与 `results/fresh2/fresh2_feature_stats.json`。
+- 3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征：CPU 完成（避免停止共享 vLLM；CE 1822.2s、3C 2117.4s）；500 行全部有效，ce_mean_avg 0.6411、three_p_yes_avg 0.3556；31 行无有效引用 → CE=0；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl` 与 `results/fresh2/fresh2_feature_stats.json`；与 500 个百炼三模型预测对齐（missing=0）。
 
 ### 报告与公开复算
 - 报告新增第 0 节执行摘要；重建 `report_ccf.docx/pdf` → 36 页（表 22、参考文献 30 不变）；`docs/EXECUTIVE_SUMMARY.md` 一页版。

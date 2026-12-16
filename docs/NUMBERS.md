@@ -216,7 +216,7 @@
 - Fresh2 Qwen binary（`141`，500 行）：319 supported（0 unparseable）；original 82/100、P1 42/100、P2 41/100、P3 75/100、P4 79/100。
 - 百炼 3 模型面板（`142`，500 行×3 全部有效）：支持率 DeepSeek-v4.1-flash 0.630、qwen3.8-flash 0.660、Kimi-k3.1-pro 0.574（含扰动行；自动 judge，非人审）。
 - **闭源端到端基线**（`144` + `147`，同 72 packs×24 原始评论 → 同 JSON schema；72/72 解析成功）：DeepSeek-v4.1-flash 700 claims / Qwen attribution 支持率 **95.14%**（Wilson 93.29–96.50%；132,649 tokens）；qwen3.8-flash 523 claims / **93.69%**（91.27–95.47%；146,164 tokens）；Kimi-k3.1-pro 687 claims / **95.20%**（93.33–96.56%；128,604 tokens）；本地 full 流水线同报告集 685 claims / **76.50%**（73.18–79.52%）。基线 claim 均长 44.0–56.6 字、限定词占比 29.8–43.2%；流水线 24.0 字 / 75.6%。per-pack 均值 0.934–0.952 vs 0.767。**注意：自动代理、非人审；输入/prompt 不同且 claim 不配对，不能直接说“闭源模型更好”。**
-- 3C + 10 CE 特征（`141 --phase features`，CPU）：进行中/完成后补录于 `results/fresh2/fresh2_feature_stats.json`。
+- 3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征（`141 --phase features`，CPU，未停 vLLM）：CE 1822.2s、3C 2117.4s；500 行全部有效（`ce_mean_avg` 0.6411、`three_p_yes_avg` 0.3556；31 行无有效引用 → CE=0）；详见 `results/fresh2/fresh2_feature_stats.json`。500 行特征与 500 个百炼三模型预测已对齐（3 模型 missing=0）。
 - 预注册协议：`docs/PREREGISTRATION_FRESH2.md`；盲审包：`docs/AUDIT_PACKAGES_V2.md`；语料文档：`research/fresh2/docs/FRESH2_CORPUS.md`。
 - **禁止表述**：在人审标签收齐并运行 `143_analyze_fresh2.py` 之前，不得宣称 Fresh2 确认了/否定了 H1；不得把自动 Qwen/百炼支持率当人审金标；不得把基线 95% 与流水线 76.5% 直接当作“模型质量差距”（输入/prompt 不同、claim 不配对、非人审）。
 
