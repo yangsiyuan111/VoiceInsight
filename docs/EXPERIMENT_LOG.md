@@ -218,3 +218,9 @@
 - **P2 标签敏感性（B 子集 23 claims/115 行）**：stack−Qwen Δexact 原标签 +0.2435 [0.0609,0.4261] → 第二标签 +0.1304 [−0.0261,0.2957]（不显著）；百炼 binary strict 两标签均高于 stack（0.896/0.887 vs 0.809/0.800）。
 - **169 条全量 census**：original strict 59.76% / lenient 94.08%；P1 29.59%/68.64%；P2 24.85%/71.60%；P3 60.36%/94.08%；P4 54.76%/94.64%（n=168）；剩余 69 条 original strict 69.6% vs 合并 A/B 53.0%（batch drift）。
 - 文档更新：`docs/NUMBERS.md` 4o–4q、`research/fresh2/docs/FRESH2_CORPUS.md` §6、`FRESH2_CONFIRMATION*.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/EXECUTIVE_SUMMARY.md`、`README.md`、`docs/PROJECT_WORKLOG.md`、报告 7.16（待重建）。
+
+## 2026-12-17：为剩余两个短板准备盲审包（标签待回收，尚未运行分析）
+
+- **A/B 剩余 50 条第二标注者包 `second_ab_rest50`**：`136_make_blind_audit.py` 新增 `--exclude-key`（排除 `second_ab_50` 已覆盖的 50 条），生成 A/B 剩余 50 条（A 23 + B 27）/ 250 行 / 350 判断（支持 250 + preserved 100）；本地 HTML 副本在 `audit_packages_v2/second_ab_rest50_audit_tool.html`，summary 录于 `results/second_annotator/second_ab_rest50_summary.json`。回收后与 `second_ab_50` 合并即可覆盖 A/B 100 条的第二标注者 IAA。
+- **闭源端到端基线盲人审包 `baseline_primary` / `baseline_second`**：预注册 `docs/PREREGISTRATION_BASELINE_AUDIT.md`；按品类分层抽 40 packs（seed 20261219），每 pack 内从 4 来源（local_pipeline、DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro，seed 20261220）各抽 1 条 cited claim → 160 claims，匿名 A–D 打乱；每条只做三态支持判断（160 判断，~1–1.5h）。脚本 `scripts/148_make_baseline_audit.py`（生成，已验证 same mapping）与 `scripts/149_analyze_baseline_audit.py`（分析：各来源 strict/lenient 支持率 + Wilson CI、pack-clustered 配对 bootstrap 10,000 次、McNemar、自动 Qwen vs 人审一致率/κ；用合成标签跑通）。本地 HTML：`audit_packages_v2/baseline_primary_audit_tool.html`、`baseline_second_audit_tool.html`；summary：`results/fresh2/e2e_baseline/baseline_audit_package_summary.json`。
+- 说明：此步不改变任何已有结论；用于检验“自动 Qwen judge 下闭源基线 93.7–95.2% vs 本地 76.5%”的差距在**人审**下是否仍存在，并补齐 A/B 100 条双标注。

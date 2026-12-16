@@ -8,7 +8,7 @@
 
 > 完整工作台账（含全部实验、数字、文件索引与局限）：[`docs/PROJECT_WORKLOG.md`](docs/PROJECT_WORKLOG.md)
 > 开源范围与复现说明：[`docs/OPEN_SOURCE_MANIFEST.md`](docs/OPEN_SOURCE_MANIFEST.md)；许可证：[`LICENSE`](LICENSE)
-> 短板修复与预注册：[`docs/PREREGISTRATION_FRESH2.md`](docs/PREREGISTRATION_FRESH2.md)、[`docs/AUDIT_PACKAGES_V2.md`](docs/AUDIT_PACKAGES_V2.md)
+> 短板修复与预注册：[`docs/PREREGISTRATION_FRESH2.md`](docs/PREREGISTRATION_FRESH2.md)、[`docs/PREREGISTRATION_BASELINE_AUDIT.md`](docs/PREREGISTRATION_BASELINE_AUDIT.md)、[`docs/AUDIT_PACKAGES_V2.md`](docs/AUDIT_PACKAGES_V2.md)
 > 项目持续开发中，未冻结；规范数字以 [`docs/NUMBERS.md`](docs/NUMBERS.md) 为准。
 
 ## 核心结果（真实运行）
@@ -71,7 +71,7 @@ src/absa/       taxonomy、抽取、验证（宽松/严格）、修复流水线
 src/report/     聚合、报告生成、claim 核验与修复
 src/eval/       分类/BASA 指标、bootstrap、McNemar
 src/llm/        本地 vLLM 客户端（SQLite 缓存、并发）
-scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–146）
+scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–149）
 app/            Streamlit 演示系统
 docs/           报告/PPT、工作台账、数字真源、Q&A、专题文档、图表
 research/       CRA 人审与 GPU 升级专题结果/文档（原始评论除外）

@@ -396,7 +396,7 @@
 
 ## 8. 当前局限与风险（统一口径）
 
-1. **小样本人审**：100 claims / 500 判断，同一标注者；B 按 Qwen 分层，不是随机样本；169 条 cited claim 中仍有 69 条未人审。
+1. **人审规模与构成（2026-12-16 更新）**：A/B 100 claims（其中 50 条有独立第二标注者）＋ census 补齐其余 69 条（169 条全量 census，仍同一标注者分批、含 batch drift；P4 168 条有效）＋ Fresh2 100 claims 双标注；A/B 剩余 50 条尚无第二标注者；B 按 Qwen 分层不是随机样本；Fresh2 预注册确认 H1 未确认（见 4.12）。
 2. **同源 judge 风险**：Rerank-Repair 的 chosen 与评估都用到 10 CE / 3C / Qwen，存在同源与循环风险；ORPO 更明显。
 3. **合成标签**：18,446 对由“方面关键词 + 极性方向”程序化生成，高 F1 只说明学会匹配规则，不代表真实聚合 claim 的语义质量。
 4. **strict / lenient 目标错配**：Qwen 偏向 strict，3C 偏向 lenient/partial；目前没有单一 judge 同时做好两者。
@@ -416,6 +416,7 @@
 4. **Rerank-Repair 独立复验（已做，2026-12-15）**：fresh 50/69 仅 +2pp（3/2，p=1.0），B 的 +8pp 未复现；下一步需要全新 corpus/第二标注者，或聚焦 ce_add 单动作。
 5. **把新 judge/guard 接入 Streamlit 演示**：让 Faithful Repair tab 能看到 10 CE/3C/Qwen 分歧与 drift guard 决策（当前 demo 已有 judge 分歧展示，可继续扩展）。
 6. **成本与缓存**：统计各阶段 token/延迟与缓存命中，整理成可复现成本表。
+7. **闭源基线盲人审 + A/B 剩余 50 条第二标注者（2026-12-17 已备好，标签待回收）**：`baseline_primary` / `baseline_second`（40 packs × 4 来源 = 160 claims，160 判断，~1–1.5h）与 `second_ab_rest50`（剩余 50 条 A/B，350 判断）已生成；脚本 `148_make_baseline_audit.py`、`149_analyze_baseline_audit.py`；预注册 `docs/PREREGISTRATION_BASELINE_AUDIT.md`。收到 CSV 后运行 149（基线人审）与 137（rest50 IAA），并把 A/B 100 条第二标注者补齐。
 
 ---
 

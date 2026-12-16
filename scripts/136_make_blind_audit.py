@@ -306,6 +306,7 @@ def main() -> None:
     ap.add_argument("--n-claims", type=int, default=0, help="0 = all eligible")
     ap.add_argument("--seed", type=int, default=20261219)
     ap.add_argument("--out-dir", default="")
+    ap.add_argument("--exclude-key", default="", help="audit_key.json whose claims should be excluded (e.g. already-audited subset)")
     args = ap.parse_args()
 
     cfg = SOURCE_DIRS[args.source]
@@ -333,6 +334,13 @@ def main() -> None:
         eligible = [claims[cid] for cid in sorted(rem)]
     else:  # sample / all
         eligible = [claims[cid] for cid in sorted(claims)]
+
+    if args.exclude_key:
+        ex_key = json.loads(Path(args.exclude_key).read_text(encoding="utf-8"))
+        ex_ids = {int(c["claim_id"]) for c in ex_key.get("claims", [])}
+        before = len(eligible)
+        eligible = [c for c in eligible if int(c["claim_id"]) not in ex_ids]
+        print(f"excluded {before - len(eligible)} claims via {args.exclude_key}")
 
     rng = random.Random(args.seed)
     if args.n_claims and args.n_claims < len(eligible):

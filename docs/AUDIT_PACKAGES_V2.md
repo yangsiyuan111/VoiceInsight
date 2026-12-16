@@ -18,13 +18,15 @@ slot → version 的映射只保存在服务器端 `audit_key.json`，导出的 
 | `second_ab`（完整） | `research/cra_pilot/data/audit_packages/second_ab/` | 第二独立标注者 | 100（A 50 + B 50） | 500 | 500 | 200 | 700 | 约 4.5–7 小时 |
 | `census_remaining` | `research/cra_pilot/data/audit_packages/census_remaining/` | 原标注者（第一人） | 69（A/B 未覆盖的剩余 cited claims） | 344（1 条无效 P4 已略去） | 344 | 137 | 481 | 约 3–4.5 小时 |
 | `fresh2_primary` / `fresh2_second` | `research/fresh2/audit_packages/` | 第一人 / 第二独立标注者 | 100（Fresh2 分层抽样） | 500 | 500 | 200 | 700 | 各约 4.5–7 小时 |
+| `second_ab_rest50`（2026-12-17 新增） | `research/cra_pilot/data/audit_packages/second_ab_rest50/` | 第二独立标注者（补齐 A/B 100 条） | 50（A 23 + B 27） | 250 | 250 | 100 | 350 | 约 2–3.5 小时 |
+| `baseline_primary` / `baseline_second`（2026-12-17 新增） | `research/fresh2/audit_packages/baseline_primary`、`baseline_second/` | 第一人 / 第二独立标注者（选做） | 40 packs × 4 来源 = 160 claims（匿名 A–D） | 160（单版本） | 160 | 0 | 160 | 约 1–1.5 小时 |
 
 - `fresh2_primary` 与 `fresh2_second` 的 slot 映射**完全相同**（同 seed=20261219），只是 localStorage 键不同，方便两位标注者在同一台电脑/同一浏览器下也不会互相覆盖；如果两位在不同机器上标注，任选一个即可。
-- 本地浏览器可直接打开的文件已复制到：`C:\Users\朱润燊\Desktop\nlp小组期末\audit_packages_v2\`
+- 本地浏览器可直接打开的文件已复制到：`C:\Users\朱润燊\Desktop\nlp小组期末\audit_packages_v2\`（含 12-17 新增 `second_ab_rest50_audit_tool.html`、`baseline_primary_audit_tool.html`、`baseline_second_audit_tool.html`）
   （`<包名>_audit_tool.html`、`<包名>_README.md`、`<包名>_summary.json`）。
 - 服务器上的完整目录还包含 `audit_sample.csv`（空白模板）与 `audit_key.json`（勿编辑）。
 - 时间估算按每次判断约 20–35 秒；可以先做 `second_ab_50` 看实际速度，再决定是否做完整的 100 条。
-- **优先级**：① Fresh2 第二标注者 + 第一标注者（决定新的独立确认是否可信）；② `second_ab_50`（给已有 A/B 结果补 IAA）；③ `census_remaining`（补齐 169 条全量，消除“69 条未人审”）。若时间只够一个，做 `fresh2_primary`（第一标注者）。
+- **优先级（2026-12-17 更新）**：Fresh2 与 census 已完成；现在待回收的是 **`second_ab_rest50`（补齐 A/B 100 条的第二标注者）** 与 **`baseline_primary`（闭源端到端基线的人审对照；这是最后一个自动代理 caveat）**；`baseline_second` 为可选第二标注者。
 
 ## 2. 标注规则（与原 A/B 审计保持一致）
 

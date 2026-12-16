@@ -208,7 +208,7 @@
 - 来源：`results/gpu_upgrade/selective_audit/p2_selective_audit_eval.json`、`p2_feature_stats.json`、`p2_bailian_summary.json`；脚本 `scripts/133–135`；文档 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
 - **禁止表述**：不要说 p2_stack 全面超过百炼或 Qwen strict——B/fresh strict 低于百炼 binary（B 0.892 / κ 0.784；fresh 0.880 / κ 0.596），fresh 增益不显著；fresh 类别极不均衡（yes 73/partial 18/no 1）；B 已被项目多次分析；百炼非人审金标；不宣称 SOTA。
 
-## 4n. Fresh2 预注册确认语料（2026-12-16；人审标签待收，主终点尚未评估）
+## 4n. Fresh2 预注册确认语料（2026-12-16；语料与自动评分，确认结果见 4o）
 
 - 来源：online_shopping_10_cats val+test（18,805）排除原报告样本 882、synth 4,468、claim 池 188 → 16,743 候选；seed=20261217；9 品类 × 8 packs × 24 条 = **72 packs / 1,728 评论**（含新品类洗发水；热水器候选 <24 跳过）。
 - full 流水线（05_run_absa）：2,729 accepted / 106 rejected，517.9s；72/72 报告解析成功 → **685 cited claims**（9.51/报告；过滤 8 个无效引用 id）。

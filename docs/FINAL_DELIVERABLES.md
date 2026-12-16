@@ -7,7 +7,7 @@
 - `src/report/`：聚合、报告生成、claim 核验、claim 修复
 - `src/eval/`：分类指标、bootstrap、McNemar、ABSA 指标
 - `src/llm/`：本地 vLLM 客户端（SQLite 缓存、并发、JSON 解析）
-- `scripts/01–147`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查；**2026-12-16 新增 136–147**：盲审包 V2、第二标注者/census/Fresh2 语料与预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评、管线-基线自动对比
+- `scripts/01–149`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查；**2026-12-16 新增 136–149**：盲审包 V2、第二标注者/census/Fresh2 语料与预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评、管线-基线自动对比
 - `app/streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准）
 - `README.md`、`requirements.txt`、`.gitignore`
 
@@ -19,7 +19,7 @@
 - 合成 VoC：4,468 条评论 → 450 报告 → 18,446 条 claim-review 对
 - 人审：A 50 claims/250 判断、B 50 claims/250 判断、合并 100/500；Rerank 盲审 85 个改动候选
 - **Fresh2（预注册全新确认语料）**：val+test 未使用评论 16,743 条候选 → 9 品类 × 8 packs × 24 条 = 72 packs/1,728 评论 → 72 报告/685 cited claims → 分层抽 100 claims（500 版本行、700 判断盲审包）；统计见 `results/fresh2/`、`research/fresh2/docs/FRESH2_CORPUS.md`
-- **盲审包 V2**：`second_ab`（100 claims/700 判断）、`second_ab_50`（50 claims/350 判断）、`census_remaining`（69 claims/481 判断）、`fresh2_primary` + `fresh2_second`（100 claims/700 判断）；说明见 `docs/AUDIT_PACKAGES_V2.md`
+- **盲审包 V2**：`second_ab`（100 claims/700 判断）、`second_ab_50`（50 claims/350 判断）、`census_remaining`（69 claims/481 判断）、`fresh2_primary` + `fresh2_second`（100 claims/700 判断）；说明见 `docs/AUDIT_PACKAGES_V2.md`；**2026-12-17 新增**：`second_ab_rest50`（剩余 50 条 A/B，350 判断）与 `baseline_primary`/`baseline_second`（40 packs × 4 来源 = 160 claims，160 判断；闭源端到端基线盲人审）
 - 来源、MD5、许可：`docs/DATA_PROVENANCE.md`
 
 ## 3. 实验（全部已完成）
@@ -43,7 +43,7 @@
 
 ## 4. 文档
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；开源清单：`docs/OPEN_SOURCE_MANIFEST.md`；许可证：`LICENSE`
-- 一页执行摘要：`docs/EXECUTIVE_SUMMARY.md`；预注册：`docs/PREREGISTRATION_FRESH2.md`；盲审包说明：`docs/AUDIT_PACKAGES_V2.md`
+- 一页执行摘要：`docs/EXECUTIVE_SUMMARY.md`；预注册：`docs/PREREGISTRATION_FRESH2.md`、`docs/PREREGISTRATION_BASELINE_AUDIT.md`；盲审包说明：`docs/AUDIT_PACKAGES_V2.md`
 - 测试与公开复算：`pytest -q tests`（10 个单测）、`python scripts/145_verify_headline_numbers.py`（80 项 headline 断言）、`.github/workflows/smoke.yml`
 - 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**38 页**，CCF 单栏；含第 0 节执行摘要与 7.16 Fresh2/IAA/census）
 - 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**25 页**，含 backup 21–25）
