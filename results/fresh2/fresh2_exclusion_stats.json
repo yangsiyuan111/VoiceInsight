@@ -1,0 +1,40 @@
+{
+  "n_splits_total": 62681,
+  "n_val_test": 18805,
+  "n_excluded_used": 2062,
+  "n_eligible": 16743,
+  "n_packs": 72,
+  "n_reviews_sampled": 1728,
+  "packs_by_category": {
+    "书籍": 8,
+    "平板": 8,
+    "手机": 8,
+    "水果": 8,
+    "洗发水": 8,
+    "蒙牛": 8,
+    "衣服": 8,
+    "计算机": 8,
+    "酒店": 8
+  },
+  "reviews_by_category": {
+    "书籍": 192,
+    "平板": 192,
+    "手机": 192,
+    "水果": 192,
+    "洗发水": 192,
+    "蒙牛": 192,
+    "衣服": 192,
+    "计算机": 192,
+    "酒店": 192
+  },
+  "review_split": {
+    "test": 778,
+    "val": 950
+  },
+  "used_exclusions": {
+    "report_sample_500": 500,
+    "report_sample_extra": 382,
+    "synth_reviews": 4468,
+    "cra_claim_pool_ids": 188
+  }
+}

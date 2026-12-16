@@ -1,0 +1,16 @@
+{
+  "model": "qwen3-8b",
+  "config": "full",
+  "taxonomy": "ecommerce",
+  "n_reviews": 1728,
+  "n_accepted_triples": 2729,
+  "n_rejected_triples": 106,
+  "elapsed_seconds": 517.9,
+  "output": "results/fresh2/absa_full.jsonl",
+  "input": "data/interim/fresh2_reviews.csv",
+  "config_params": {
+    "use_verifier": true,
+    "use_repair": true,
+    "verify_mode": "full"
+  }
+}

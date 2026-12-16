@@ -1,0 +1,61 @@
+{
+  "n_packs": 72,
+  "n_packs_with_claims": 72,
+  "n_packs_failed_parse": 0,
+  "n_claims": 685,
+  "n_claims_cited_valid": 685,
+  "n_claims_raw_had_citation": 685,
+  "n_invalid_citation_ids_removed": 8,
+  "cited_share": 1.0,
+  "claims_per_report": 9.51,
+  "cited_per_report": 9.51,
+  "per_category": {
+    "书籍": {
+      "packs": 8,
+      "claims": 73,
+      "cited_claims": 73
+    },
+    "平板": {
+      "packs": 8,
+      "claims": 79,
+      "cited_claims": 79
+    },
+    "手机": {
+      "packs": 8,
+      "claims": 69,
+      "cited_claims": 69
+    },
+    "水果": {
+      "packs": 8,
+      "claims": 80,
+      "cited_claims": 80
+    },
+    "洗发水": {
+      "packs": 8,
+      "claims": 77,
+      "cited_claims": 77
+    },
+    "蒙牛": {
+      "packs": 8,
+      "claims": 80,
+      "cited_claims": 80
+    },
+    "衣服": {
+      "packs": 8,
+      "claims": 77,
+      "cited_claims": 77
+    },
+    "计算机": {
+      "packs": 8,
+      "claims": 72,
+      "cited_claims": 72
+    },
+    "酒店": {
+      "packs": 8,
+      "claims": 78,
+      "cited_claims": 78
+    }
+  },
+  "elapsed_s": 114.1,
+  "workers": 6
+}

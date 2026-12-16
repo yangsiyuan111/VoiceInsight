@@ -54,3 +54,18 @@ results/gpu_upgrade/dpo_repair/audit_tool_orpo.html
 results/gpu_upgrade/dpo_repair/orpo_audit_sample.json
 results/gpu_upgrade/dpo_repair/orpo_audit_sample.csv
 results/gpu_upgrade/bailian_panel/raw/
+
+# Blind audit packages (contain raw review texts in the HTML) stay server-only
+research/cra_pilot/data/audit_packages/
+research/fresh2/audit_packages/
+
+# Fresh2 confirmation corpus: raw review texts / generated reports / caches stay server-only
+research/fresh2/data/claims_all.jsonl
+research/fresh2/data/claims.jsonl
+research/fresh2/data/perturbations.jsonl
+results/fresh2/absa_full.jsonl
+results/fresh2/absa_full.log
+results/fresh2/absa_full.pid
+results/fresh2/reports.json
+results/fresh2/raw/
+results/fresh2/bailian_raw/

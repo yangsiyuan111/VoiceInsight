@@ -1,0 +1,20 @@
+name: smoke
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  metrics-and-numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal test deps
+        run: pip install numpy scipy scikit-learn pandas pytest
+      - name: Unit tests (metrics, audit helpers, Fresh2 analysis helpers)
+        run: pytest -q tests
+      - name: Verify headline numbers from committed aggregated results
+        run: python scripts/145_verify_headline_numbers.py
