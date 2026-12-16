@@ -304,6 +304,7 @@
   - **IAA**：Fresh2 500 行 exact 0.820、strict κ 0.6459 [0.5323,0.7564]、lenient κ 0.9535、QWK 0.8385、preserved κ 0.8547；A/B 50 条（250 行）exact 0.860、strict κ 0.8097 [0.6560,0.9361]、lenient κ 0.8194、QWK 0.8640，A/B 两批 strict κ 均 0.8019；preserved κ −0.0178（几乎全 yes）。
   - **P2 标签敏感性（B 子集 23 claims/115 行）**：原标签下 stack−Qwen Δexact +0.2435 [0.0609,0.4261]；第二标签下 +0.1304 [−0.0261,0.2957]（不显著）；两标签下百炼 binary strict（0.896/0.887）均高于 stack（0.809/0.800）。
   - **169 条全量 census**：original strict 59.76% / lenient 94.08%；P1 29.59%/68.64%；P2 24.85%/71.60%；P3 60.36%/94.08%；P4 54.76%/94.64%（n=168）；剩余 69 条 original strict 69.6% 高于 A/B 53.0%（batch drift 仍存在）。
+  - **全量 census judge 评估（脚本 150，2026-12-17）**：Qwen strict κ 0.4973 [0.4127,0.5799] / lenient κ 0.4044；BERT 0.170/0.344；RoBERTa 0.167/0.408；CRA 全量人审 strict evidence break 59.4% vs wording break 1.0%、P4 fix 2.9%，Qwen 的 P4 fix 21.7% → 证据主导、judge 高估弱化修复。
   - 定位：Fresh2 **没有确认** p2_stack 的 exact 优势；两标注者结论方向相反且主分析不显著，绝不能宣称“已确认”；P2 仅保留“三分类/partial 校准与低置信转人审”的工程价值，且百炼 binary 单视图在 strict 上更强。详见 `research/fresh2/docs/FRESH2_CONFIRMATION*.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/NUMBERS.md` 4o–4q。
 
 ---

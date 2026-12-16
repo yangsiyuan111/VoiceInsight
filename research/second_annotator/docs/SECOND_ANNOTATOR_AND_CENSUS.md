@@ -71,3 +71,8 @@ python scripts/146_reevaluate_second_labels.py --package-dir research/cra_pilot/
   --out results/second_annotator/ab50_p2_reeval.json
 ```
 （服务器上 labels 路径使用 `audit_packages/<name>/<name>_human_audit.csv`；两份路径内容相同。）
+
+
+## 6. 附：全量 census 上的 judge 评估
+
+见 `FULL_CENSUS_JUDGE_EVAL.md`（脚本 `150_full_census_judge_eval.py`）：Qwen strict κ 0.4973 [0.4127, 0.5799]、lenient κ 0.4044；人审 strict evidence break 0.594 vs wording break 0.010、P4 fix 0.029；Qwen P4 fix 0.217，说明 judge 高估弱化修复。

@@ -71,7 +71,7 @@ def main() -> None:
     print("worklog exists:", worklog.exists(), "has ledger:", "## 4. 实验总账" in worklog.read_text(encoding="utf-8") if worklog.exists() else False)
     print("deliverables current:", "34 页" in deliverables.read_text(encoding="utf-8") and "24 页" in deliverables.read_text(encoding="utf-8"))
     print("experiment log 12-15:", "## 2026-12-15" in log.read_text(encoding="utf-8"))
-    print("numbers updated:", "最后更新：2026-12-16" in NUMBERS.read_text(encoding="utf-8"))
+    print("numbers updated:", "最后更新：2026-12-17" in NUMBERS.read_text(encoding="utf-8"))
     text_files = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
     stale = [str(p.relative_to(ROOT)) for p in text_files if "67.1" in p.read_text(encoding="utf-8")]
     print("stale 67.1 in docs:", stale)

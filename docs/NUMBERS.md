@@ -1,7 +1,7 @@
 # 数字真源（Canonical Numbers）
 
 > 报告、PPT、README、答辩包、Demo 中出现的数字，以本表为准。
-> 最后更新：2026-12-16。来源：`results/`、`research/cra_pilot/results/` 与 `results/gpu_upgrade/`（含 `lora_judge/`、`injection_robust/`、`dpo_repair/`）。
+> 最后更新：2026-12-17。来源：`results/`、`research/cra_pilot/results/` 与 `results/gpu_upgrade/`（含 `lora_judge/`、`injection_robust/`、`dpo_repair/`）。
 > 完整工作台账见 [`PROJECT_WORKLOG.md`](PROJECT_WORKLOG.md)。
 
 ## 1. 文档级情感（测试集 9,403；2k 子集）
@@ -253,6 +253,22 @@
 - 观察：original strict 59.8%、lenient 94.1%；去掉引用（P1）或替换引用（P2）使 strict 降到 25–30%、lenient 降到 69–72%；P3/P4 接近 original（P4 略低）。剩余 69 条本身比合并 A/B 更正面（original strict 69.6% vs 53.0%），同一标注者的 batch drift 仍存在；全量按 census 描述，不与 A/B 当作无偏总体估计混用。P4 只有 168 条有效。
 - 来源：`results/second_annotator/census_summary.json`；脚本 `137 --mode census`。
 - **禁止表述**：不得把全量 169 条 census 说成“随机无偏金标”（仍单人、分批、A/B 分层）；不得省略 P4 只有 168 条有效。
+
+## 4r. 169 条全量 census 上的 Judge 评估与 CRA 敏感性（2026-12-17）
+
+- 使用既有 `research/cra_pilot/results/judge_scores.jsonl`（无新推理）+ 169 条全量 census 标签（844 行；P4 少 1 条），同一标注者分批。
+- Judge vs 全量 census 人审（strict=yes；lenient=yes+partial；claim-clustered bootstrap 1,000 次）：
+  - Qwen：strict acc 0.744 / κ **0.4973** [0.4127, 0.5799]；lenient acc 0.748 / κ 0.4044 [0.3119, 0.4899]；
+  - BERT：strict acc 0.572 / κ 0.170；lenient acc 0.756 / κ 0.344；
+  - RoBERTa：strict acc 0.569 / κ 0.167；lenient acc 0.793 / κ 0.408。
+- CRA 敏感性（全量 census；evidence break = 原支持 claim 在 P1/P2 后不支持；wording break = P3 同义改写后 break；wording fix = 原不支持在 P4 后支持）：
+  - 人审 strict：evidence break **0.594**（n=202），wording break **0.010**（n=101），wording fix **0.029**（n=68）；
+  - 人审 lenient：evidence break 0.258（n=318），wording break 0.000（n=159），wording fix 0.100（n=10）；
+  - Qwen：evidence break 0.419（n=246），wording break 0.065（n=123），wording fix 0.217（n=46）；
+  - BERT：0.316 / 0.023 / 0.056；RoBERTa：0.324 / 0.014 / 0.067。
+- 结论：全量 census 进一步支持“支持性判断主要取决于证据是否存在，而非同义措辞”；Qwen 对改写更敏感（wording break 6.5% vs 人审 1.0%），且对 P4 弱化给出约 21.7% 的“修复”，远高于人审 strict 的 2.9%——说明 judge 会高估弱化修复，与既有 A/B 结论一致。
+- 来源：`results/second_annotator/full_census_judge_eval.json`、`research/second_annotator/docs/FULL_CENSUS_JUDGE_EVAL.md`；脚本 `scripts/150_full_census_judge_eval.py`。
+- **禁止表述**：不得把全量 census 结果说成“随机无偏金标”；不得说“judge 只看措辞/证据”——人审证据敏感性远高于措辞；不得省略 batch drift（A/B vs 剩余 69 条）与 Qwen 对 P4 修复的高估。
 
 ## 5. 成本
 

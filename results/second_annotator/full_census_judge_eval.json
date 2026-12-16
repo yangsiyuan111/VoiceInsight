@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "n_claims": 169,
+    "n_rows": 844,
+    "labels": "A(50)+B(50)+census_remaining(69) merged -> 169 full census; single annotator, batched",
+    "judges": [
+      "qwen",
+      "bert",
+      "roberta"
+    ],
+    "note": "Existing judge_scores.jsonl; no new inference. Judge outputs are binary supported."
+  },
+  "overall": {
+    "qwen": {
+      "n": 844,
+      "strict_acc": 0.7441,
+      "strict_kappa": 0.4973,
+      "lenient_acc": 0.7476,
+      "lenient_kappa": 0.4044
+    },
+    "bert": {
+      "n": 844,
+      "strict_acc": 0.5723,
+      "strict_kappa": 0.17,
+      "lenient_acc": 0.7559,
+      "lenient_kappa": 0.3441
+    },
+    "roberta": {
+      "n": 844,
+      "strict_acc": 0.5687,
+      "strict_kappa": 0.1674,
+      "lenient_acc": 0.7927,
+      "lenient_kappa": 0.4075
+    }
+  },
+  "overall_bootstrap_ci": {
+    "qwen": {
+      "strict_kappa": [
+        0.4127,
+        0.5799
+      ],
+      "lenient_kappa": [
+        0.3119,
+        0.4899
+      ]
+    },
+    "bert": {
+      "strict_kappa": [
+        0.0758,
+        0.2634
+      ],
+      "lenient_kappa": [
+        0.2333,
+        0.4516
+      ]
+    },
+    "roberta": {
+      "strict_kappa": [
+        0.0736,
+        0.257
+      ],
+      "lenient_kappa": [
+        0.2887,
+        0.5174
+      ]
+    }
+  },
+  "per_version": {
+    "original": {
+      "qwen": {
+        "n": 169,
+        "strict_acc": 0.7278,
+        "strict_kappa": 0.4025,
+        "lenient_acc": 0.7751,
+        "lenient_kappa": 0.2484
+      },
+      "bert": {
+        "n": 169,
+        "strict_acc": 0.574,
+        "strict_kappa": 0.0404,
+        "lenient_acc": 0.7988,
+        "lenient_kappa": 0.1854
+      },
+      "roberta": {
+        "n": 169,
+        "strict_acc": 0.5621,
+        "strict_kappa": -0.0019,
+        "lenient_acc": 0.8343,
+        "lenient_kappa": 0.2318
+      }
+    },
+    "P1_remove": {
+      "qwen": {
+        "n": 169,
+        "strict_acc": 0.8107,
+        "strict_kappa": 0.609,
+        "lenient_acc": 0.7515,
+        "lenient_kappa": 0.5168
+      },
+      "bert": {
+        "n": 169,
+        "strict_acc": 0.5799,
+        "strict_kappa": 0.1776,
+        "lenient_acc": 0.7101,
+        "lenient_kappa": 0.4084
+      },
+      "roberta": {
+        "n": 169,
+        "strict_acc": 0.5917,
+        "strict_kappa": 0.2156,
+        "lenient_acc": 0.7456,
+        "lenient_kappa": 0.4713
+      }
+    },
+    "P2_replace": {
+      "qwen": {
+        "n": 169,
+        "strict_acc": 0.7692,
+        "strict_kappa": 0.4981,
+        "lenient_acc": 0.6923,
+        "lenient_kappa": 0.4243
+      },
+      "bert": {
+        "n": 169,
+        "strict_acc": 0.5562,
+        "strict_kappa": 0.1646,
+        "lenient_acc": 0.7041,
+        "lenient_kappa": 0.3747
+      },
+      "roberta": {
+        "n": 169,
+        "strict_acc": 0.568,
+        "strict_kappa": 0.1959,
+        "lenient_acc": 0.7278,
+        "lenient_kappa": 0.4185
+      }
+    },
+    "P3_paraphrase": {
+      "qwen": {
+        "n": 169,
+        "strict_acc": 0.7278,
+        "strict_kappa": 0.4037,
+        "lenient_acc": 0.7574,
+        "lenient_kappa": 0.2293
+      },
+      "bert": {
+        "n": 169,
+        "strict_acc": 0.574,
+        "strict_kappa": 0.0357,
+        "lenient_acc": 0.7929,
+        "lenient_kappa": 0.1788
+      },
+      "roberta": {
+        "n": 169,
+        "strict_acc": 0.574,
+        "strict_kappa": 0.0193,
+        "lenient_acc": 0.8284,
+        "lenient_kappa": 0.2232
+      }
+    },
+    "P4_weaken": {
+      "qwen": {
+        "n": 168,
+        "strict_acc": 0.6845,
+        "strict_kappa": 0.3399,
+        "lenient_acc": 0.7619,
+        "lenient_kappa": 0.1866
+      },
+      "bert": {
+        "n": 168,
+        "strict_acc": 0.5774,
+        "strict_kappa": 0.1093,
+        "lenient_acc": 0.7738,
+        "lenient_kappa": 0.1328
+      },
+      "roberta": {
+        "n": 168,
+        "strict_acc": 0.5476,
+        "strict_kappa": 0.0362,
+        "lenient_acc": 0.8274,
+        "lenient_kappa": 0.1896
+      }
+    }
+  },
+  "cra_sensitivity_full_census": {
+    "human_strict": {
+      "evidence_break_given_supported": 0.5941,
+      "evidence_n": 202,
+      "wording_break_given_supported": 0.0099,
+      "wording_break_n": 101,
+      "wording_fix_given_unsupported": 0.0294,
+      "wording_fix_n": 68
+    },
+    "human_lenient": {
+      "evidence_break_given_supported": 0.2579,
+      "evidence_n": 318,
+      "wording_break_given_supported": 0.0,
+      "wording_break_n": 159,
+      "wording_fix_given_unsupported": 0.1,
+      "wording_fix_n": 10
+    },
+    "judge_qwen": {
+      "evidence_break_given_supported": 0.4187,
+      "evidence_n": 246,
+      "wording_break_given_supported": 0.065,
+      "wording_break_n": 123,
+      "wording_fix_given_unsupported": 0.2174,
+      "wording_fix_n": 46
+    },
+    "judge_bert": {
+      "evidence_break_given_supported": 0.3158,
+      "evidence_n": 266,
+      "wording_break_given_supported": 0.0226,
+      "wording_break_n": 133,
+      "wording_fix_given_unsupported": 0.0556,
+      "wording_fix_n": 36
+    },
+    "judge_roberta": {
+      "evidence_break_given_supported": 0.3237,
+      "evidence_n": 278,
+      "wording_break_given_supported": 0.0144,
+      "wording_break_n": 139,
+      "wording_fix_given_unsupported": 0.0667,
+      "wording_fix_n": 30
+    }
+  }
+}

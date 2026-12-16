@@ -33,4 +33,5 @@ VoiceInsight（TrustVoC）是一个分类体系参数化的**抽取 → 验证 �
 - **169 条全量 census**（原标注者补齐 69 条）：original strict 59.8% / lenient 94.1%；P1_remove 29.6% / 68.6%；P2_replace 24.9% / 71.6%；P3 60.4% / 94.1%；P4 54.8% / 94.6%（n=168）。剩余 69 条 original strict 69.6%，高于合并 A/B 的 53.0%——单人分批的 batch drift 仍在，按 census 描述不当作无偏金标。
 - **P2 标签敏感性**：B 子集 23 claims/115 行，第二标签下 stack−Qwen Δexact 从 +0.2435 [0.0609, 0.4261] 降为 +0.1304 [−0.0261, 0.2957]（不显著）；两标签下百炼 binary strict 均高于 stack（0.896/0.887 vs 0.809/0.800）。
 - **闭源端到端基线（自动 Qwen judge，非人审）**：同 72 packs 的 24 条原始评论 → DeepSeek 95.14%、qwen3.8-flash 93.69%、Kimi 95.20% vs 本地 full 流水线 76.50%；基线 claim 更长/限定词更少；输入与 prompt 不同、claim 不配对、非人审，不能直接推出“闭源模型更好”，但说明本地流水线在自动 judge 口径下不占优。
+- **全量 census judge 评估（2026-12-17）**：Qwen 在全量 169 条 census 上 strict κ 0.497 / lenient κ 0.404，BERT 0.170/0.344，RoBERTa 0.167/0.408；CRA 全量人审 strict 证据 break 59.4% vs 措辞 break 1.0%、P4 修复 2.9%，而 Qwen 的 P4 ‘修复’ 21.7%——全量数据进一步支持“证据主导、judge 高估改写/弱化修复”。
 - **呈现与复现**：报告新增第 0 节执行摘要并更新至 Fresh2 结果（38 页）；`scripts/145_verify_headline_numbers.py` 80 项断言通过；`pytest -q tests` 10 项通过 + CI smoke；盲审包、标签 CSV、分析输出与预注册全部入库（原始评论/HTML 仍 server-only）。

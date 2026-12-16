@@ -633,7 +633,7 @@ IAA 结果表明 strict/lenient 口径下的人审具有中到高一致性（str
 
 **闭源端到端基线（自动 judge 口径）。** 在 Fresh2 的同一 72 packs 上，把 24 条原始评论直接交给百炼模型、用同一 JSON 引用 schema 生成 claims（无抽取/验证阶段），72/72 packs 全部解析成功且无无效引用 id：DeepSeek-v4.1-flash 得 700 条 claims、qwen3.8-flash 523 条、Kimi-k3.1-pro 687 条；用同一本地 Qwen attribution judge 评分，自动支持率分别为 **95.14% / 93.69% / 95.20%**（Wilson 95% CI 93.29–96.50% / 91.27–95.47% / 93.33–96.56%），本地 full 流水线的 685 条 claims 为 **76.50%**（73.18–79.52%）。基线 claim 更长（均值 44.0–56.6 字 vs 24.0 字），含数量/程度限定词的比例更低（29.8–43.2% vs 75.6%）。需要强调：该比较使用同一 Qwen judge 作为自动代理（非人审金标），基线输入是原始评论而流水线输入是聚合统计+证据池，prompt 与信息不同且 claim 集合不配对；因此不能直接推出“闭源模型更好”，但它说明本地流水线在自动 judge 口径下并不占优，需要人审基线与更公平的输入/提示对照。
 
-**小结与边界。** Fresh2 预注册确认的主要结论是**主终点未确认**：`p2_stack` 在全新语料上没有复现 B 上的 exact 优势，第二标注者口径下甚至显著低于百炼 binary 与 Qwen strict；其可靠价值仍在三分类/partial 校准、ECE（0.057）与置信度排序/低置信转人审。第二标注者 IAA 支持“strict/lenient 结论可用、partial 边界有噪声”的判断；169 条全量 census 首次给出了全部真实 cited claim 的逐版本描述统计，但仍为单人、分批、含 batch drift 的标注。Fresh2 仍是同一中文电商评论数据集上的新评论 packs（含新品类洗发水），不是跨域泛化测试；100 claims × 2 标注者仍属小样本。
+**小结与边界。** Fresh2 预注册确认的主要结论是**主终点未确认**：`p2_stack` 在全新语料上没有复现 B 上的 exact 优势，第二标注者口径下甚至显著低于百炼 binary 与 Qwen strict；其可靠价值仍在三分类/partial 校准、ECE（0.057）与置信度排序/低置信转人审。第二标注者 IAA 支持“strict/lenient 结论可用、partial 边界有噪声”的判断；169 条全量 census 首次给出了全部真实 cited claim 的逐版本描述统计，但仍为单人、分批、含 batch drift 的标注。Fresh2 仍是同一中文电商评论数据集上的新评论 packs（含新品类洗发水），不是跨域泛化测试；100 claims × 2 标注者仍属小样本。另在全量 169 条 census 上复核（无新推理）：Qwen strict κ=0.497（lenient κ=0.404），人审 strict 证据 break 59.4% vs 措辞 break 1.0%、P4 弱化修复 2.9%，而 Qwen 的 P4 “修复” 21.7%——全量数据进一步支持“证据是否在引用中主导支持性判断”，同时说明 judge 会高估弱化修复。
 
 ## 8 讨论与局限
 
