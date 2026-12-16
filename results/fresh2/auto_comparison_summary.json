@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "judge": "local Qwen3-8B verify_attribution (automatic proxy; NOT human gold)",
+    "note": "pipeline claims have 1-3 evidence ids from the aggregate evidence pack; baselines receive the same 24 raw reviews per pack and same JSON citation schema, but without extractor/verifier stages. Claim sets are not paired.",
+    "n_packs": 72
+  },
+  "sources": {
+    "local_pipeline_full": {
+      "n_claims": 685,
+      "qwen_supported": 524,
+      "qwen_supported_rate": 0.765,
+      "wilson_95": [
+        0.7318,
+        0.7952
+      ],
+      "mean_claim_chars": 24.0,
+      "quantifier_claim_share": 0.7562
+    },
+    "deepseek-v4.1-flash-1214": {
+      "n_claims": 700,
+      "qwen_supported": 666,
+      "qwen_supported_rate": 0.9514,
+      "wilson_95": [
+        0.9329,
+        0.965
+      ],
+      "mean_claim_chars": 44.0,
+      "quantifier_claim_share": 0.3914
+    },
+    "kimi-k3.1-pro": {
+      "n_claims": 687,
+      "qwen_supported": 654,
+      "qwen_supported_rate": 0.952,
+      "wilson_95": [
+        0.9333,
+        0.9656
+      ],
+      "mean_claim_chars": 56.6,
+      "quantifier_claim_share": 0.2984
+    },
+    "qwen3.8-flash": {
+      "n_claims": 523,
+      "qwen_supported": 490,
+      "qwen_supported_rate": 0.9369,
+      "wilson_95": [
+        0.9127,
+        0.9547
+      ],
+      "mean_claim_chars": 49.6,
+      "quantifier_claim_share": 0.4321
+    }
+  },
+  "per_pack_mean_support_rate": {
+    "local_pipeline_full": [
+      0.7671,
+      72
+    ],
+    "deepseek-v4.1-flash-1214": [
+      0.9515,
+      72
+    ],
+    "kimi-k3.1-pro": [
+      0.9505,
+      72
+    ],
+    "qwen3.8-flash": [
+      0.9344,
+      72
+    ]
+  }
+}

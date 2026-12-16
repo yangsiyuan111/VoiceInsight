@@ -2,7 +2,7 @@
 
 - 仓库：https://github.com/yangsiyuan111/VoiceInsight
 - 整理日期：2026-12-15
-- 当前交付：报告 **34 页**（`docs/report_ccf.pdf` / `.docx`）；PPT **24 页**（`docs/slides.pptx` / `.pdf`）；Q&A **23 题**；`scripts/87_check_project.py` 检查通过。
+- 当前交付：报告 **36 页**（`docs/report_ccf.pdf` / `.docx`）；PPT **24 页**（`docs/slides.pptx` / `.pdf`）；Q&A **23 题**；`scripts/87_check_project.py` 检查通过。
 - 许可证：代码、文档与自产结果采用 **MIT**（见 `LICENSE`）；第三方数据集与预训练模型遵循各自原始许可/条款（见 `docs/DATA_PROVENANCE.md`）。
 
 ## 1. 仓库包含什么
@@ -11,11 +11,12 @@
 |---|---|
 | `src/` | 可复用实现：`absa/`（taxonomy、抽取、宽松/严格验证、修复流水线）、`report/`（聚合、带引用报告、claim 核验与修复）、`eval/`（指标、bootstrap、McNemar）、`llm/`（本地 vLLM 客户端、SQLite 缓存、JSON 解析） |
 | `app/` | `streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准） |
-| `scripts/` | 01–135 全部研究/工程脚本：基础流水线、ASAP 评测、报告 2×2、Faithful Repair、CRA + 人审、10 CE/3C/融合校准、Rerank-Repair、三个 GPU 深度实验、P1 fresh 复验、P2 选择性审计、报告/PPT 构建与一致性检查 |
-| `docs/` | 报告（PDF/DOCX + 草稿）、PPT（PPTX/PDF）、完整工作台账 `PROJECT_WORKLOG.md`、数字真源 `NUMBERS.md`、Q&A、讲稿、实验日志、设计文档、图表、数据来源与许可证记录 |
+| `scripts/` | 01–146 全部研究/工程脚本：基础流水线、ASAP 评测、报告 2×2、Faithful Repair、CRA + 人审、10 CE/3C/融合校准、Rerank-Repair、三个 GPU 深度实验、P1 fresh 复验、P2 选择性审计、**预注册 Fresh2 语料/盲审包/分析（136–146）**、报告/PPT 构建与一致性检查、**公开数字复算 145** |
+| `docs/` | 报告（PDF/DOCX + 草稿）、PPT（PPTX/PDF）、完整工作台账 `PROJECT_WORKLOG.md`、数字真源 `NUMBERS.md`、Q&A、讲稿、实验日志、设计文档、图表、数据来源与许可证记录、**预注册 `PREREGISTRATION_FRESH2.md`、盲审包说明 `AUDIT_PACKAGES_V2.md`、一页执行摘要 `EXECUTIVE_SUMMARY.md`** |
 | `research/gpu_upgrade/docs/` | 11 个专题技术文档：judge 稳健性、3C partial judge、C 硬负样本、checklist/融合校准、Rerank B 盲审、Rerank fresh 复验、3C-Qwen3-LoRA、评论注入鲁棒性、ORPO 修复蒸馏 v2、P2 选择性审计 |
-| `research/cra_pilot/` | CRA 扰动结果、人审 A/B 标签、盲审标签与汇总结果（原始评论/审核页面除外） |
-| `results/` | 自产实验汇总 JSON/JSONL：基础实验、judge 评估、Rerank 候选评分/选择/盲审、ORPO v2 + 百炼 panel、P2 特征/评估/百炼分数、以及全部人工审计标签 CSV |
+| `research/cra_pilot/` | CRA 扰动结果、人审 A/B 标签、盲审标签与汇总结果（原始评论/审核页面/盲审 HTML 除外） |
+| `research/fresh2/` | Fresh2 语料文档 `docs/FRESH2_CORPUS.md`（原始评论/claims/盲审 HTML 仅服务器） |
+| `results/` | 自产实验汇总 JSON/JSONL：基础实验、judge 评估、Rerank 候选评分/选择/盲审、ORPO v2 + 百炼 panel、P2 特征/评估/百炼分数、**Fresh2 计数/清单（`results/fresh2/`）**、以及全部人工审计标签 CSV |
 | `data/` | 仅保留可公开的派生小文件（如 `data/gold/` 的方面标注表）；原始评论与中间缓存不入库 |
 | `legacy/` | 组员早期规划与前端脚手架，保留作来源记录，不参与主流水线 |
 | `README.md` / `LICENSE` / `.env.example` | 入口说明、开源许可、外部 API 环境变量示例 |
@@ -31,6 +32,8 @@
 | 训练好的模型权重：10 个 CE、3C RoBERTa、hard-neg、对抗验证器、LoRA adapters（3C-Qwen3-LoRA / ORPO）、基础验证器 | 体积过大（约 9.3GB，超出 GitHub 限制）且为可复现产物 | `results/models/`、`results/gpu_upgrade/{lora_judge,dpo_repair}/adapters/` |
 | 原始生成/偏好对/候选与远程 judge 原始缓存 | 含完整 prompt 与评论原文；推理结果/汇总已入库 | `results/gpu_upgrade/rerank_repair/raw/`、`dpo_repair/raw/`、`bailian_panel/raw/`、`selective_audit/raw/`（约 2MB+） |
 | 审计 HTML 工具与原始样本（`audit_tool_*.html`、`*_audit_sample.*`、`orpo_audit_sample.*`） | 含评论原文与盲审槽位映射；盲审导出标签 CSV 已入库 | `results/gpu_upgrade/...` |
+| **盲审包 V2**（`research/*/audit_packages/` 下的 `audit_tool.html`、`audit_sample.csv`、`audit_key.json`） | 含被引用评论原文与 slot→version 映射；公开仓库仅保留 `docs/AUDIT_PACKAGES_V2.md` 与计数/说明 | `research/cra_pilot/data/audit_packages/`、`research/fresh2/audit_packages/` |
+| **Fresh2 原始产物**（`data/interim/fresh2_reviews.csv`、`research/fresh2/data/{claims_all,claims,perturbations}.jsonl`、`results/fresh2/{absa_full.jsonl,reports.json,raw/,bailian_raw/}`、`results/fresh2/e2e_baseline/{baseline_raw/,baseline_claims.jsonl,pipeline_claims_scored.jsonl}`） | 含评论原文/完整 prompt/生成原文；公开仓库仅保留计数/清单/聚合汇总 | `data/interim/`、`research/fresh2/data/`、`results/fresh2/` |
 | API key、私有服务地址、服务器登录信息 | 安全：只通过环境变量（见 `.env.example`）提供；私有 MAAS endpoint 通过 `DASHSCOPE_BASE_URL` 覆盖 | 未写入仓库（已对历史提交做脱敏） |
 | 运行日志、缓存 | 非必需、体积/噪声 | `*.log`、`data/cache/` |
 
@@ -43,8 +46,9 @@
 3. 基础流水线：`scripts/02–27`（情感、ASAP 抽取/验证/修复、报告 2×2、claim 修复、操作点）。
 4. Judge 与修复审计：`scripts/35–111`（合成 18,446 对、CE 验证器、CRA、人审 A/B、10 judge 稳健性、3C、C、checklist/融合、Rerank-Repair）。
 5. GPU 深度实验与复验：`scripts/112–135`（3C-Qwen3-LoRA、评论注入、ORPO、P1 fresh 复验、P2 选择性审计）。
-6. 外部百炼 API：设置 `DASHSCOPE_API_KEY`（及可选 `DASHSCOPE_BASE_URL`，默认官方兼容地址 `https://dashscope.aliyuncs.com/compatible-mode/v1`），脚本 `129`、`134` 会读取环境变量并在缺失时退出，不会把 key 写入仓库。
-7. 文档/PPT 重建与检查：`scripts/60_make_ccf_report.py`、`61_make_slides.py`（PDF 转换用 LibreOffice）、`87_check_project.py`。
+6. 预注册确认与盲审包：`scripts/136–147`（盲审包 V2、Fresh2 语料 packs/ABSA/报告/claims/扰动、Qwen/3C/10CE/百炼评分、预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评）；协议见 `docs/PREREGISTRATION_FRESH2.md` 与 `docs/AUDIT_PACKAGES_V2.md`。
+7. 外部百炼 API：设置 `DASHSCOPE_API_KEY`（及可选 `DASHSCOPE_BASE_URL`，默认官方兼容地址 `https://dashscope.aliyuncs.com/compatible-mode/v1`），脚本 `129`、`134`、`142`、`144` 会读取环境变量并在缺失时退出，不会把 key 写入仓库。
+8. 文档/PPT 重建与检查：`scripts/60_make_ccf_report.py`、`61_make_slides.py`（PDF 转换用 LibreOffice）、`87_check_project.py`、`pytest -q tests`、`scripts/145_verify_headline_numbers.py`。
 
 ## 4. 结果边界（与报告一致）
 

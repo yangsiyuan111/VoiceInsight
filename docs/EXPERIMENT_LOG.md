@@ -180,5 +180,30 @@
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
 - PPT 新增 backup 21–24（总 24 页）；QA 增至 23 题；NUMBERS 新增 4i–4m；README/讲稿/排练清单同步。
-- 最终报告 34 页（docs/report_ccf.pdf）；`slides.pptx` 24 页；`scripts/87_check_project.py` 检查通过。
+- 最终报告 36 页（2026-12-16 加第 0 节执行摘要后；`docs/report_ccf.pdf`）；`slides.pptx` 24 页；`scripts/87_check_project.py` 检查通过。
 - 所有 GPU 任务结束后已恢复并验证 vLLM（active / HTTP 200 / 显存约 22.5GB / jiesujiban 端口 302）。
+## 2026-12-16：短板修复（预注册、盲审包 V2、Fresh2、外部基线、公开复算）
+
+### 预注册与盲审包 V2
+- 先写预注册 `docs/PREREGISTRATION_FRESH2.md` 并提交；主终点 H1 = Fresh2 100 claims × 5 版本 `p2_stack` 3-class exact accuracy > Qwen binary 代理，claim-clustered 10,000 次配对 bootstrap（seed=42，95% CI 不含 0）；次要终点 3 个 McNemar（Holm）、risk–coverage、preserved、per-version；thresholds 仅在 A 校准。
+- `scripts/136_make_blind_audit.py` 生成匿名 5 版本盲审包（slot `original`/`v1..v4` 随机；`audit_key.json` 仅服务器；不含 P1–P4 名称/judge/旧标签）：
+  - `second_ab` 100 claims（A50+B50）/500 行/700 判断；`second_ab_50` 50 claims（A27+B23）/350 判断；
+  - `census_remaining` 69 claims/344 行（1 条无效 P4 略去）/481 判断；合并 A/B 可覆盖 169 条全量 census；
+  - `fresh2_primary` 与 `fresh2_second` 100 claims/500 行/700 判断（同 slot 映射、不同 localStorage 键）。
+- `137_analyze_second_annotator.py`（IAA：strict/lenient κ、3-class QWK、聚类 bootstrap、分歧表、census 合并）与 `146_reevaluate_second_labels.py`（第二标签对 B 的 P2 敏感性复评）已写好；146 用“第二标签=原标签”合成测试验证（overlap 115 行/23 claims、agreement 1.0、两套指标完全一致）。
+- 本地 HTML 副本：`C:\Users\朱润燊\Desktop\nlp小组期末\audit_packages_v2\`；说明：`docs/AUDIT_PACKAGES_V2.md`。
+
+### Fresh2 语料（预注册确认集）
+- 来源 val+test（18,805）排除原报告 882、synth 4,468、claim pool 188 → 16,743 候选；seed 20261217；9 品类 × 8 packs × 24 条 = 72 packs / 1,728 评论（含新品类洗发水；热水器候选 <24 跳过）。
+- full 流水线：2,729 accepted / 106 rejected，517.9s；72/72 报告解析成功 → 685 cited claims（9.51/报告；过滤 8 个无效引用 id）；seed 20261218 分层抽 100 claims；P3/P4 valid 100/100；500 版本行；盲审包 `fresh2_primary`/`fresh2_second`。
+
+### Fresh2 自动评分与闭源端到端基线
+- Qwen binary：500 行 319 supported（0 unparseable）；original 82/100、P1 42/100、P2 41/100、P3 75/100、P4 79/100。
+- 百炼 3 模型面板：500 行×3 全部有效；支持率 DeepSeek-v4.1-flash 0.630、qwen3.8-flash 0.660、Kimi-k3.1-pro 0.574（含扰动行，非人审）。
+- 闭源端到端基线（同 72 packs ×24 原始评论 → 同 JSON schema；72/72 解析成功，0 无效引用 id）：DeepSeek 700 claims / qwen3.8-flash 523 / Kimi 687；同一 Qwen attribution judge 自动支持率 95.14% / 93.69% / 95.20%；token 132,649 / 146,164 / 128,604。本地 full 流水线 685 claims 同 judge 76.50%（Wilson 73.18–79.52%）；claim 均长 24.0 vs 44.0–56.6 字；限定词比例 75.6% vs 29.8–43.2%。**注意**：自动代理、非人审；输入与 prompt 不同、claim 不配对，不能直接推出“闭源模型更好”。
+- 3C + 10 CE 特征：CPU 后台运行（避免停止共享 vLLM）；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl` 与 `results/fresh2/fresh2_feature_stats.json`。
+
+### 报告与公开复算
+- 报告新增第 0 节执行摘要；重建 `report_ccf.docx/pdf` → 36 页（表 22、参考文献 30 不变）；`docs/EXECUTIVE_SUMMARY.md` 一页版。
+- `scripts/145_verify_headline_numbers.py`：80 项 headline 数字断言全部通过；`tests/test_metrics.py` 9 个单测通过；`.github/workflows/smoke.yml` 跑单测 + 数字复算。
+- 待办：收齐 Fresh2 / 第二标注者 / census 人审标签后运行 137、143、146，并更新报告/PPT/NUMBERS。

@@ -13,6 +13,18 @@
 
 **关键词**：方面级情感分析；大语言模型；验证智能体；证据归因；客户之声
 
+## 0 执行摘要
+
+**三条核心结论（按证据强度排序）**
+
+1. **修复收益是 judge-dependent 的，主要来自“改写”而非“换引用”。** 原修复把 169 条 cited claim 的支持率提高 11 修复/1 退化（p=0.0063），但因果分解显示增益来自带反馈的改写；只换引用在原 Qwen judge 下不提升（10/10，p=1.0），而跨模型 CE judge 的结论相反（43.8% vs 91.7%）。100 条 claim / 500 判断的人审（A+B）显示 Qwen 与 strict 人审 κ=0.519、RoBERTa 与 lenient κ=0.399，部分分歧是 strict vs partial 目标错配；P4 弱化未把人审 strict-no 修成 yes（0/9）。
+2. **多数“更硬核”的升级如实报告为 mixed / negative。** Rerank-Repair 在 B 上 human strict +8.0pp（4/0，p=0.125），但在未参与 A/B 的 50 条 fresh 复验中仅 +2.0pp（3/2，p=1.0），合并 n=100 为 +5.0pp（7/2，p=0.18），仅 `ce_add` 在两批一致正向；3C-Qwen3-LoRA（A OOF QWK 0.546，B QWK 0.524，strict 显著低于 Qwen）与 ORPO v2（human strict 56.0%→46.0%，1/6，p=0.125；4 个百炼 judge 无显著提升）均为 negative/mixed；评论注入把 Qwen base 从 84.0% 打到 12.5%，而 10 CE mean 仅 74.4%→74.1%。
+3. **可落地的形态是“选择性人审/校准层”，不是替换 judge。** P2 多视图（Qwen + 3C + 10 CE + 百炼 3 模型）在 B 上 exact 0.792 vs Qwen 0.576（Δ +0.216，95% CI [+0.076,+0.352]），但 fresh 92 行不显著（Δ +0.044，CI [−0.067,+0.160]），且百炼 binary strict 更强（B 0.892/κ 0.784）；风险–覆盖 50% 覆盖 exact B 0.840 / fresh 0.978，最稳妥用法是低置信转人审的路由与置信排序。
+
+**我们不声称**：不声称 SOTA、不声称“解决 partial”、不声称修复方法已被人审全面验证；不把百炼远程 judge 当作人审金标；B 已被多次分析，fresh 仍是同一语料/同一标注者的小样本。
+
+**正在进行的预注册确认（2026-12-16）**：在从未用于任何报告/claim 池/合成集的评论上重建 Fresh2（9 品类 × 8 packs × 24 条 = 72 份报告 / 1,728 条评论 / 685 条 cited claims，含新品类洗发水），预注册主终点为 `p2_stack` vs Qwen 的 exact accuracy（claim-clustered 10,000 bootstrap）；另生成第二标注者盲审包与剩余 69 条 census 包（`docs/PREREGISTRATION_FRESH2.md`、`docs/AUDIT_PACKAGES_V2.md`）。这些结果尚未进入本报告结论；详见正文 7.13 与附录说明。
+
 ## 1 引言
 
 电商与本地生活平台每天产生海量用户评论。人工阅读难以规模化，因此"用大模型自动总结评论、生成洞察报告"成为常见方案。然而，直接让大模型阅读评论并生成结论存在三类风险：

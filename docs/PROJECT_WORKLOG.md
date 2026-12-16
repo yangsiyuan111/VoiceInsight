@@ -14,7 +14,7 @@
 | 最新三大 GPU 实验 | 3C-Qwen3-LoRA 序数 judge；评论注入鲁棒性 + 对抗微调；ORPO 单次修复蒸馏（v2 + 33 条盲审 + 4 模型百炼 panel，负结果） |
 | 最新复验 | Rerank-Repair fresh 50/69：strict 78.0→80.0%（+2pp，3/2，p=1.0），B 的 +8pp 未独立复现；合并 n=100 +5pp（p=0.18） |
 | P2 选择性审计 | A 250 行校准（Qwen+3C+10 CE+百炼 3 panel）；B exact 0.792（vs Qwen 0.576，Δ+0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850；fresh 92 行 exact 0.837、strict κ 0.584；50% 覆盖 B exact 0.840 / fresh 0.978 |
-| 主交付物 | `docs/report_ccf.pdf` / `.docx`（34 页）；`docs/slides.pptx` / `.pdf`（24 页，含 backup 21–24） |
+| 主交付物 | `docs/report_ccf.pdf` / `.docx`（36 页，含第 0 节执行摘要）；`docs/slides.pptx` / `.pdf`（24 页，含 backup 21–24） |
 | 原始结果 | `results/`（75 个文件）、`research/cra_pilot/`、`results/gpu_upgrade/` |
 | 服务/算力 | 本地 vLLM Qwen3-8B（8000）+ RTX 4090 24GB；GPU 训练窗口结束后均已恢复 vLLM |
 
@@ -288,6 +288,18 @@
 - **百炼面板 strict_acc/κ**：A DeepSeek 0.756/.480、qwen3.8-flash 0.788/.557、Kimi 0.848/.669；B 0.872/.742、0.880/.759、0.852/.697；fresh 0.848/.553、0.870/.568、0.859/.645。
 - 定位：multi-view stack 对三分类 exact/partial/lenient 与置信度排序有效；B exact 显著改善但 strict 不显著、且 strict 低于百炼 binary 单视图；fresh 增益不显著、类别极不均衡；B 已被多次分析；A 小样本；不宣称 SOTA。适配“低置信转人审”的工程建议。
 
+### 4.12 2026-12-16 短板修复：预注册、盲审包 V2、Fresh2 与外部基线
+
+针对 2026-12-16 评估指出的短板（单人标注、原 fresh 非全新语料、B 被反复分析、缺闭源基线、34 页主线分散、工程复现），执行以下工作（**不改写已有 A/B/fresh 结论**）：
+
+- **预注册**（`docs/PREREGISTRATION_FRESH2.md`，先于 Fresh2 数据构建提交）：主终点 H1 = Fresh2 100 claims × 5 版本上 `p2_stack` 3-class exact accuracy > Qwen binary 代理，claim-clustered 10,000 次配对 bootstrap（seed 42），95% CI 不含 0；次要终点（3 个 McNemar，Holm 校正；risk–coverage；preserved；per-version）与限制预先固定。`p2_stack` 仅在 A 250 行重新拟合，阈值只在 A 校准，不在 Fresh2 调参。
+- **盲审包 V2**（`scripts/136_make_blind_audit.py`；`docs/AUDIT_PACKAGES_V2.md`）：匿名 slot（`original`/`v1..v4`，版本顺序随机）+ 隐藏 `audit_key.json`，不含 P1–P4 名称/judge 预测/旧标签。4 个包：`second_ab`（100 claims/500 行/700 判断）、`second_ab_50`（50 claims/350 判断最小包）、`census_remaining`（剩余 69 claims/344 行/481 判断，补齐 169 全量 census）、`fresh2_primary` + `fresh2_second`（100 claims/500 行/700 判断；同 slot 映射不同 localStorage 键）。分析脚本：`137_analyze_second_annotator.py`（IAA/κ/QWK/聚类 bootstrap/分歧表/census 合并；本地单测通过）、`146_reevaluate_second_labels.py`（第二标注者标签对 B 的 P2 敏感性复评；用“第二标签=原标签”合成测试验证：overlap 115 行/23 claims、一致性 1.0、两套指标完全相同）。
+- **Fresh2 新语料**（`research/fresh2/docs/FRESH2_CORPUS.md`）：val+test 18,805 条中排除原报告 882、synth 4,468、claim pool 188 后剩 16,743；9 品类 × 8 packs × 24 条 = **72 packs / 1,728 评论**（含新品类洗发水；热水器因候选 <24 跳过）；full 流水线 2,729 accepted/106 rejected（517.9s）；72/72 报告解析成功 → **685 cited claims**（9.51/报告，过滤 8 个无效引用 id）；seed 20261218 分层抽 **100 claims**，P3/P4 valid 100/100 → 500 版本行。
+- **Fresh2 自动评分**：Qwen binary 500 行全部有效（319 supported；original 82/100、P1 42、P2 41、P3 75、P4 79）；百炼 3 模型面板 500/500 有效（支持率 0.574–0.660）；3C + 10 CE 特征在 CPU 后台提取（未停共享 vLLM）。
+- **闭源端到端基线**（`scripts/144_bailian_e2e_baseline.py`，`147_compare_e2e_pipeline.py`）：同 72 packs 的 24 条原始评论 → 同 schema claims（72/72 解析成功，无无效引用）：DeepSeek-v4.1-flash 700 claims、qwen3.8-flash 523、Kimi-k3.1-pro 687；同一本地 Qwen attribution judge 自动支持率 **95.14% / 93.69% / 95.20%**、共 407k tokens；本地 full 流水线 685 claims 为 **76.50%**（Wilson 73.18–79.52%）。基线 claim 更长（44.0–56.6 vs 24.0 字）、限定词更少（29.8–43.2% vs 75.6%）。**口径**：自动代理、非人审金标；输入/prompt 不同、claim 不配对，不能宣称“闭源模型更好”，只说明本地流水线在自动 judge 下不占优，需要人审基线对照。
+- **主线与复现**：报告新增第 0 节执行摘要（`docs/EXECUTIVE_SUMMARY.md`，报告 34→36 页）；`scripts/145_verify_headline_numbers.py` 80 项断言全部通过（不依赖原始数据）；`tests/test_metrics.py` 9 个单测通过；`.github/workflows/smoke.yml` 自动运行单测 + 数字复算。
+- **待完成**：Fresh2 第一/第二标注者人审（`fresh2_primary`/`fresh2_second`）、A/B 第二标注者（`second_ab_50` 或 `second_ab`）、剩余 69 条 census；标签回收后运行 137/143/146 一次性分析，再更新报告/PPT/NUMBERS。
+
 ---
 
 ## 5. 结论矩阵：能说什么、不能说什么
@@ -313,7 +325,7 @@
 ## 6. 交付物与文件索引
 
 ### 6.1 报告与演示
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**34 页**；7.12 三个 GPU 深度实验，表 17–19）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**36 页**；第 0 节执行摘要；7.12 三个 GPU 深度实验，表 17–19）
 - 报告源：`docs/REPORT_DRAFT.md`；生成脚本：`scripts/60_make_ccf_report.py`
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（**24 页**；backup 21–24 对应三个深度实验）；生成脚本：`scripts/61_make_slides.py`
 - 答辩材料：`docs/QA_CHEATSHEET.md`（23 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`

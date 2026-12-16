@@ -1,7 +1,7 @@
 # 数字真源（Canonical Numbers）
 
 > 报告、PPT、README、答辩包、Demo 中出现的数字，以本表为准。
-> 最后更新：2026-12-15。来源：`results/`、`research/cra_pilot/results/` 与 `results/gpu_upgrade/`（含 `lora_judge/`、`injection_robust/`、`dpo_repair/`）。
+> 最后更新：2026-12-16。来源：`results/`、`research/cra_pilot/results/` 与 `results/gpu_upgrade/`（含 `lora_judge/`、`injection_robust/`、`dpo_repair/`）。
 > 完整工作台账见 [`PROJECT_WORKLOG.md`](PROJECT_WORKLOG.md)。
 
 ## 1. 文档级情感（测试集 9,403；2k 子集）
@@ -207,6 +207,18 @@
 - 百炼面板 strict_acc/κ：A DeepSeek 0.756/.480、qwen3.8-flash 0.788/.557、Kimi 0.848/.669；B 0.872/.742、0.880/.759、0.852/.697；fresh 0.848/.553、0.870/.568、0.859/.645。
 - 来源：`results/gpu_upgrade/selective_audit/p2_selective_audit_eval.json`、`p2_feature_stats.json`、`p2_bailian_summary.json`；脚本 `scripts/133–135`；文档 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
 - **禁止表述**：不要说 p2_stack 全面超过百炼或 Qwen strict——B/fresh strict 低于百炼 binary（B 0.892 / κ 0.784；fresh 0.880 / κ 0.596），fresh 增益不显著；fresh 类别极不均衡（yes 73/partial 18/no 1）；B 已被项目多次分析；百炼非人审金标；不宣称 SOTA。
+
+## 4n. Fresh2 预注册确认语料（2026-12-16；人审标签待收，主终点尚未评估）
+
+- 来源：online_shopping_10_cats val+test（18,805）排除原报告样本 882、synth 4,468、claim 池 188 → 16,743 候选；seed=20261217；9 品类 × 8 packs × 24 条 = **72 packs / 1,728 评论**（含新品类洗发水；热水器候选 <24 跳过）。
+- full 流水线（05_run_absa）：2,729 accepted / 106 rejected，517.9s；72/72 报告解析成功 → **685 cited claims**（9.51/报告；过滤 8 个无效引用 id）。
+- 确认集：seed=20261218，按品类 round-robin 抽 **100 claims**（书籍 12，其余 8 类各 11）；P3/P4 valid 100/100；500 版本行；盲审包 700 判断（支持 500 + preserved 200）。
+- Fresh2 Qwen binary（`141`，500 行）：319 supported（0 unparseable）；original 82/100、P1 42/100、P2 41/100、P3 75/100、P4 79/100。
+- 百炼 3 模型面板（`142`，500 行×3 全部有效）：支持率 DeepSeek-v4.1-flash 0.630、qwen3.8-flash 0.660、Kimi-k3.1-pro 0.574（含扰动行；自动 judge，非人审）。
+- **闭源端到端基线**（`144` + `147`，同 72 packs×24 原始评论 → 同 JSON schema；72/72 解析成功）：DeepSeek-v4.1-flash 700 claims / Qwen attribution 支持率 **95.14%**（Wilson 93.29–96.50%；132,649 tokens）；qwen3.8-flash 523 claims / **93.69%**（91.27–95.47%；146,164 tokens）；Kimi-k3.1-pro 687 claims / **95.20%**（93.33–96.56%；128,604 tokens）；本地 full 流水线同报告集 685 claims / **76.50%**（73.18–79.52%）。基线 claim 均长 44.0–56.6 字、限定词占比 29.8–43.2%；流水线 24.0 字 / 75.6%。per-pack 均值 0.934–0.952 vs 0.767。**注意：自动代理、非人审；输入/prompt 不同且 claim 不配对，不能直接说“闭源模型更好”。**
+- 3C + 10 CE 特征（`141 --phase features`，CPU）：进行中/完成后补录于 `results/fresh2/fresh2_feature_stats.json`。
+- 预注册协议：`docs/PREREGISTRATION_FRESH2.md`；盲审包：`docs/AUDIT_PACKAGES_V2.md`；语料文档：`research/fresh2/docs/FRESH2_CORPUS.md`。
+- **禁止表述**：在人审标签收齐并运行 `143_analyze_fresh2.py` 之前，不得宣称 Fresh2 确认了/否定了 H1；不得把自动 Qwen/百炼支持率当人审金标；不得把基线 95% 与流水线 76.5% 直接当作“模型质量差距”（输入/prompt 不同、claim 不配对、非人审）。
 
 ## 5. 成本
 

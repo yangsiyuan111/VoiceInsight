@@ -71,7 +71,7 @@ def main() -> None:
     print("worklog exists:", worklog.exists(), "has ledger:", "## 4. 实验总账" in worklog.read_text(encoding="utf-8") if worklog.exists() else False)
     print("deliverables current:", "34 页" in deliverables.read_text(encoding="utf-8") and "24 页" in deliverables.read_text(encoding="utf-8"))
     print("experiment log 12-15:", "## 2026-12-15" in log.read_text(encoding="utf-8"))
-    print("numbers updated:", "最后更新：2026-12-15" in NUMBERS.read_text(encoding="utf-8"))
+    print("numbers updated:", "最后更新：2026-12-16" in NUMBERS.read_text(encoding="utf-8"))
     text_files = list((ROOT / "docs").glob("*.md")) + [ROOT / "README.md"]
     stale = [str(p.relative_to(ROOT)) for p in text_files if "67.1" in p.read_text(encoding="utf-8")]
     print("stale 67.1 in docs:", stale)
@@ -98,6 +98,20 @@ def main() -> None:
     p2_doc = ROOT / "research/gpu_upgrade/docs/SELECTIVE_AUDIT.md"
     print("p2 eval json:", p2_eval.exists(), "doc:", p2_doc.exists())
     print("report p2:", "### 7.13 多视图选择性审计" in md and "风险–覆盖" in md and "0.792" in md)
+    # 2026-12-16: pre-registration, blind audit packages V2, Fresh2 corpus, verification harness
+    print("prereg fresh2:", (ROOT / "docs/PREREGISTRATION_FRESH2.md").exists())
+    print("audit packages v2 doc:", (ROOT / "docs/AUDIT_PACKAGES_V2.md").exists())
+    f2_stats = ROOT / "results/fresh2/fresh2_claims_stats.json"
+    if f2_stats.exists():
+        s = json.loads(f2_stats.read_text(encoding="utf-8"))
+        print("fresh2 corpus: sampled=", s.get("n_sampled"), "claims_all=", s.get("n_claims_all"),
+              "p3_valid=", s.get("p3_valid"), "p4_valid=", s.get("p4_valid"))
+    print("fresh2 eval json (after labels):", (ROOT / "results/fresh2/fresh2_eval.json").exists())
+    print("scripts 136-146:", all((ROOT / f"scripts/{i}_").exists() or bool(list((ROOT / "scripts").glob(f"{i}_*.py")))
+                                   for i in range(136, 147)))
+    print("tests:", (ROOT / "tests/test_metrics.py").exists(),
+          "ci:", (ROOT / ".github/workflows/smoke.yml").exists(),
+          "verify script:", (ROOT / "scripts/145_verify_headline_numbers.py").exists())
     if EVAL.exists():
         d = json.loads(EVAL.read_text(encoding="utf-8"))["models"]
         print("models evaluated:", len([k for k in d if not k.startswith("ensemble")]))

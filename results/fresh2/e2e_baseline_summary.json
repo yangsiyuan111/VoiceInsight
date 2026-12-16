@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "models": [
+      "deepseek-v4.1-flash-1214",
+      "qwen3.8-flash",
+      "kimi-k3.1-pro"
+    ],
+    "n_packs": 72,
+    "judge": "local Qwen3-8B verify_attribution (automatic proxy, not human gold)",
+    "prompt_note": "same 24 raw reviews per pack + same JSON schema as report stage; no extractor/verifier"
+  },
+  "pipeline": {
+    "n_reports": 72,
+    "n_claims": 685,
+    "n_cited_claims": 685,
+    "claims_per_report": 9.51
+  },
+  "models": {
+    "deepseek-v4.1-flash-1214": {
+      "n_packs_parsed": 72,
+      "n_packs_total": 72,
+      "n_parse_fail": 0,
+      "n_claims": 700,
+      "n_cited_claims": 700,
+      "cited_share": 1.0,
+      "claims_per_report": 9.72,
+      "n_invalid_citation_ids_removed": 0,
+      "qwen_supported_rate": 0.9514,
+      "n_qwen_scored": 700,
+      "usage_tokens": {
+        "prompt_tokens": 92348,
+        "completion_tokens": 40301,
+        "total_tokens": 132649
+      },
+      "errors": 0
+    },
+    "qwen3.8-flash": {
+      "n_packs_parsed": 72,
+      "n_packs_total": 72,
+      "n_parse_fail": 0,
+      "n_claims": 523,
+      "n_cited_claims": 523,
+      "cited_share": 1.0,
+      "claims_per_report": 7.26,
+      "n_invalid_citation_ids_removed": 0,
+      "qwen_supported_rate": 0.9369,
+      "n_qwen_scored": 523,
+      "usage_tokens": {
+        "prompt_tokens": 100308,
+        "completion_tokens": 45856,
+        "total_tokens": 146164
+      },
+      "errors": 0
+    },
+    "kimi-k3.1-pro": {
+      "n_packs_parsed": 72,
+      "n_packs_total": 72,
+      "n_parse_fail": 0,
+      "n_claims": 687,
+      "n_cited_claims": 687,
+      "cited_share": 1.0,
+      "claims_per_report": 9.54,
+      "n_invalid_citation_ids_removed": 0,
+      "qwen_supported_rate": 0.952,
+      "n_qwen_scored": 687,
+      "usage_tokens": {
+        "prompt_tokens": 88725,
+        "completion_tokens": 39879,
+        "total_tokens": 128604
+      },
+      "errors": 0
+    }
+  }
+}

@@ -8,6 +8,7 @@
 
 > 完整工作台账（含全部实验、数字、文件索引与局限）：[`docs/PROJECT_WORKLOG.md`](docs/PROJECT_WORKLOG.md)
 > 开源范围与复现说明：[`docs/OPEN_SOURCE_MANIFEST.md`](docs/OPEN_SOURCE_MANIFEST.md)；许可证：[`LICENSE`](LICENSE)
+> 短板修复与预注册：[`docs/PREREGISTRATION_FRESH2.md`](docs/PREREGISTRATION_FRESH2.md)、[`docs/AUDIT_PACKAGES_V2.md`](docs/AUDIT_PACKAGES_V2.md)
 > 项目持续开发中，未冻结；规范数字以 [`docs/NUMBERS.md`](docs/NUMBERS.md) 为准。
 
 ## 核心结果（真实运行）
@@ -53,9 +54,11 @@
 
 - **P2 多视图选择性审计**：A 250 行校准（Qwen + 3C + 10 CE + 百炼 3 模型 panel）；B 外部 p2_stack exact 0.792（vs Qwen 0.576，Δ +0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh 92 行 exact 0.837、strict κ 0.584；risk–coverage 50% 覆盖 B exact 0.840/fresh 0.978；百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；fresh 增益不显著、类别不均衡，不宣称 SOTA；详见 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
 
+- **Fresh2 独立确认语料（预注册，进行中）**：在从未用于任何报告/claim 池/合成集的 val+test 评论上，重建 9 品类 × 8 packs × 24 条 = **72 份新报告 / 1,728 条评论 / 685 条 cited claims**（含新品类洗发水），分层抽 100 条 claim → 500 个版本行并生成盲审包；预注册主终点为 `p2_stack` vs Qwen 的 3-class exact accuracy（claim-clustered 10,000 bootstrap，seed=42）。语料与预注册见 `research/fresh2/docs/FRESH2_CORPUS.md`、`docs/PREREGISTRATION_FRESH2.md`；人审标签待收齐后一次性分析，当前不进入已有结论。
+
 ## 课程报告与演示材料（当前版）
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，34 页）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，36 页，含第 0 节执行摘要）
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（24 页，含 backup 21–24）
 - 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
@@ -68,7 +71,7 @@ src/absa/       taxonomy、抽取、验证（宽松/严格）、修复流水线
 src/report/     聚合、报告生成、claim 核验与修复
 src/eval/       分类/BASA 指标、bootstrap、McNemar
 src/llm/        本地 vLLM 客户端（SQLite 缓存、并发）
-scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–135）
+scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–146）
 app/            Streamlit 演示系统
 docs/           报告/PPT、工作台账、数字真源、Q&A、专题文档、图表
 research/       CRA 人审与 GPU 升级专题结果/文档（原始评论除外）
@@ -95,6 +98,8 @@ python scripts/13_repair_reports.py --condition verified_cited --out results/rep
 python scripts/14_compile_results.py
 python scripts/18_make_figures.py
 python scripts/87_check_project.py          # 交付物/数字/页面一致性检查
+python scripts/145_verify_headline_numbers.py  # 无需原始数据的公开数字复算（80 项断言）
+pytest -q tests                             # 指标 / 审计辅助函数单元测试
 python -m streamlit run app/streamlit_app.py --server.port 8501 --server.address 127.0.0.1
 ```
 

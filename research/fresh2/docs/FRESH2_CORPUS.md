@@ -41,10 +41,15 @@
 
 ## 5. 自动评分与确认分析（状态）
 
-- Qwen binary（`scripts/141_score_fresh2_judges.py --phase qwen`）：500 行，319 行 supported（63.8%），0 unparseable。
-- 3C RoBERTa + 10 CE 特征：`scripts/141_score_fresh2_judges.py --phase features`（CPU 后台执行；避免影响共享 vLLM 服务；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl`）。
-- 百炼 3 模型面板：`scripts/142_bailian_fresh2_judge.py`（待特征行生成后运行；key 仅环境变量）。
-- 端到端闭源基线：`scripts/144_bailian_e2e_baseline.py`（同一 72 packs 的 24 条原始评论 → 同 schema claims → 同一 Qwen attribution judge；自动代理，非人审金标）。
+- Qwen binary（`scripts/141_score_fresh2_judges.py --phase qwen`）：500 行，319 行 supported（63.8%），0 unparseable；分版本 support：original 82/100、P1 42/100、P2 41/100、P3 75/100、P4 79/100。
+- 3C RoBERTa + 10 CE 特征：`scripts/141_score_fresh2_judges.py --phase features`（CPU 后台执行，避免触碰共享 vLLM 服务；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl`，汇总 `results/fresh2/fresh2_feature_stats.json`）。
+- 百炼 3 模型面板（`scripts/142_bailian_fresh2_judge.py`）：500 行 × 3 模型全部有效（valid_rate 1.0）；自动支持率 DeepSeek-v4.1-flash 0.630、qwen3.8-flash 0.660、Kimi-k3.1-pro 0.574（含扰动版本；非人审金标；完整分数在 `results/fresh2/fresh2_bailian_scores.jsonl`）。
+- 端到端闭源基线（`scripts/144_bailian_e2e_baseline.py` + `147_compare_e2e_pipeline.py`）：同一 72 packs 的 24 条原始评论直接生成同 schema claims，72/72 packs 全部解析成功，无无效引用 id（0 个被过滤）：
+  - DeepSeek-v4.1-flash：700 claims（9.72/报告），Qwen attribution 自动支持率 **95.14%**（Wilson 93.29–96.50%），132,649 tokens；
+  - qwen3.8-flash：523 claims（7.26/报告），**93.69%**（91.27–95.47%），146,164 tokens；
+  - Kimi-k3.1-pro：687 claims（9.54/报告），**95.20%**（93.33–96.56%），128,604 tokens；
+  - 本地 full 流水线同报告集：685 claims（9.51/报告），同一 Qwen judge **76.50%**（73.18–79.52%）；per-pack 均值 0.767 vs 基线 0.934–0.952。
+  - 描述性差异：基线 claim 更长（均值 44.0–56.6 字 vs 流水线 24.0 字），含数量/程度限定词比例更低（29.8–43.2% vs 75.6%）。**解释需谨慎**：同一 Qwen judge 只是自动代理、非人审金标；基线输入是 24 条原始评论而流水线输入是聚合统计+证据池，prompt/信息不同，claim 集合也不配对；因此不能直接推出“闭源模型更好”，只能说明**在自动 judge 口径下本地流水线并不占优，需要人审基线与更公平的输入/提示对照**。
 - 人审：第一标注者（`fresh2_primary`）与第二标注者（`fresh2_second`）完成后，按 `docs/PREREGISTRATION_FRESH2.md` 运行 `scripts/143_analyze_fresh2.py` 一次性分析；IAA 用 `scripts/137_analyze_second_annotator.py --ref-labels`。
 
-**当前状态（更新于 2026-12-16）**：语料/自动 Qwen 评分/盲审包已就绪；10 CE+3C 与百炼评分运行中；人审标签待标注。
+**当前状态（更新于 2026-12-16）**：语料、Qwen 评分、百炼面板、端到端基线自动对比、盲审包均已就绪；10 CE + 3C 特征在 CPU 后台收尾；**人审标签待标注（第一/第二标注者）**。预注册主终点尚未评估。
