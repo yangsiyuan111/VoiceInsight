@@ -297,7 +297,7 @@
 - **Fresh2 新语料**（`research/fresh2/docs/FRESH2_CORPUS.md`）：val+test 18,805 条中排除原报告 882、synth 4,468、claim pool 188 后剩 16,743；9 品类 × 8 packs × 24 条 = **72 packs / 1,728 评论**（含新品类洗发水；热水器因候选 <24 跳过）；full 流水线 2,729 accepted/106 rejected（517.9s）；72/72 报告解析成功 → **685 cited claims**（9.51/报告，过滤 8 个无效引用 id）；seed 20261218 分层抽 **100 claims**，P3/P4 valid 100/100 → 500 版本行。
 - **Fresh2 自动评分**：Qwen binary 500 行全部有效（319 supported；original 82/100、P1 42、P2 41、P3 75、P4 79）；百炼 3 模型面板 500/500 有效（支持率 0.574–0.660）；3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征 CPU 完成（未停共享 vLLM；CE 1822.2s、3C 2117.4s），500 行全部有效（ce_mean_avg 0.6411、three_p_yes_avg 0.3556；与 500 个百炼预测对齐 missing=0）。
 - **闭源端到端基线**（`scripts/144_bailian_e2e_baseline.py`，`147_compare_e2e_pipeline.py`）：同 72 packs 的 24 条原始评论 → 同 schema claims（72/72 解析成功，无无效引用）：DeepSeek-v4.1-flash 700 claims、qwen3.8-flash 523、Kimi-k3.1-pro 687；同一本地 Qwen attribution judge 自动支持率 **95.14% / 93.69% / 95.20%**、共 407k tokens；本地 full 流水线 685 claims 为 **76.50%**（Wilson 73.18–79.52%）。基线 claim 更长（44.0–56.6 vs 24.0 字）、限定词更少（29.8–43.2% vs 75.6%）。**口径**：自动代理、非人审金标；输入/prompt 不同、claim 不配对，不能宣称“闭源模型更好”，只说明本地流水线在自动 judge 下不占优，需要人审基线对照。
-- **主线与复现**：报告新增第 0 节执行摘要（`docs/EXECUTIVE_SUMMARY.md`，报告 34→36 页）；`scripts/145_verify_headline_numbers.py` 80 项断言全部通过（不依赖原始数据）；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 自动运行单测 + 数字复算。
+- **主线与复现**：报告新增第 0 节执行摘要（`docs/EXECUTIVE_SUMMARY.md`，报告 34→36 页）；`scripts/145_verify_headline_numbers.py` 134 项断言全部通过（不依赖原始数据）；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 自动运行单测 + 数字复算。
 - **人审与确认分析（2026-12-16 晚完成）**：四份盲审 CSV 回收并通过覆盖校验（Fresh2 100 claims/500 行 ×2 标注者、A/B 50 条/250 行第二标注者、census 69 条/344 行）→ 运行 137/143/146：
   - **Fresh2 H1（主分析，第一标注者）**：Δexact +0.0420，claim-clustered 95% CI [−0.0380, +0.1220] → **未确认**（行级 McNemar 102 vs 81，p=0.139）；p2_stack exact 0.674、strict κ 0.498、lenient κ 0.659、partial R 0.612、ECE 0.057；百炼 binary exact 0.676 / strict acc 0.786 / κ 0.548；secondary Holm 校正后均不显著；risk–coverage 50% 覆盖 exact 0.836 / strict 0.844 / lenient 0.992。
   - **第二标注者敏感性**：Δexact −0.0420 [−0.1300,+0.0420] 也未确认；stack 显著低于百炼 binary（strict Δ −0.142 [−0.202,−0.082]；exact Δ −0.108 [−0.188,−0.028]）与 Qwen strict（Δ −0.074 [−0.146,−0.002]）。
@@ -341,7 +341,7 @@
 - 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏，**39 页**；第 0 节执行摘要；7.12 三个 GPU 深度实验，表 17–19；7.16 Fresh2 确认，表 22–24）
 - 报告源：`docs/REPORT_DRAFT.md`；生成脚本：`scripts/60_make_ccf_report.py`
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（**25 页**；backup 21–25，含 Fresh2 确认）；生成脚本：`scripts/61_make_slides.py`
-- 答辩材料：`docs/QA_CHEATSHEET.md`（23 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
+- 答辩材料：`docs/QA_CHEATSHEET.md`（26 题）、`docs/NUMBERS.md`、`docs/PRESENTER_SCRIPT.md`、`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
 - 图表：`docs/figures/`（11 个 PNG，含 report/PPT/demo 图）
 

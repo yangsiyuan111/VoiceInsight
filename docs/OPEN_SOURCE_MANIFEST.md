@@ -2,7 +2,7 @@
 
 - 仓库：https://github.com/yangsiyuan111/VoiceInsight
 - 整理日期：2026-12-15
-- 当前交付：报告 **39 页**（`docs/report_ccf.pdf` / `.docx`）；PPT **25 页**（`docs/slides.pptx` / `.pdf`）；Q&A **23 题**；`scripts/87_check_project.py` 检查通过。
+- 当前交付：报告 **39 页**（`docs/report_ccf.pdf` / `.docx`）；PPT **25 页**（`docs/slides.pptx` / `.pdf`）；Q&A **26 题**；`scripts/87_check_project.py` 检查通过。
 - 许可证：代码、文档与自产结果采用 **MIT**（见 `LICENSE`）；第三方数据集与预训练模型遵循各自原始许可/条款（见 `docs/DATA_PROVENANCE.md`）。
 
 ## 1. 仓库包含什么

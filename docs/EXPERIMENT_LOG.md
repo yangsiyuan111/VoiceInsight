@@ -205,7 +205,7 @@
 
 ### 报告与公开复算
 - 报告新增第 0 节执行摘要并重建 → 36 页（后续新增 7.16 后最终 39 页、表 25、参考文献 30）；`docs/EXECUTIVE_SUMMARY.md` 一页版。
-- `scripts/145_verify_headline_numbers.py`：80 项 headline 数字断言全部通过；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 跑单测 + 数字复算。
+- `scripts/145_verify_headline_numbers.py`：134 项 headline 数字断言全部通过；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 跑单测 + 数字复算。
 - 待办：收齐 Fresh2 / 第二标注者 / census 人审标签后运行 137、143、146，并更新报告/PPT/NUMBERS。
 
 ### 2026-12-16 晚：盲审回收 → Fresh2 预注册确认 / 第二标注者 IAA / 169 census（全部更新）

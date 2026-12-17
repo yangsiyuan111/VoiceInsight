@@ -155,6 +155,73 @@ CHECKS: list[tuple[str, list, object]] = [
      ["risk_coverage", "fresh", "p2_stack", "curve", 0, "exact_accuracy"], 0.9783),
 ]
 
+
+# --- 2026-12-16/17 additions: Fresh2, IAA, census, full-census judge eval, baseline audit ---
+EXTRA_CHECKS: list[tuple[str, list, object]] = [
+    # Fresh2 primary
+    ("results/fresh2/fresh2_eval.json", ["H1_primary", "delta_exact_acc", "point"], 0.042),
+    ("results/fresh2/fresh2_eval.json", ["H1_primary", "delta_exact_acc", "ci95", 0], -0.038),
+    ("results/fresh2/fresh2_eval.json", ["H1_primary", "delta_exact_acc", "ci95", 1], 0.122),
+    ("results/fresh2/fresh2_eval.json", ["H1_primary", "significant_ci_excludes_zero"], False),
+    ("results/fresh2/fresh2_eval.json", ["metrics", "p2_stack", "exact_accuracy"], 0.674),
+    ("results/fresh2/fresh2_eval.json", ["metrics", "p2_stack", "strict_kappa"], 0.4976),
+    ("results/fresh2/fresh2_eval.json", ["metrics", "p2_stack", "strict_acc"], 0.748),
+    ("results/fresh2/fresh2_eval.json", ["metrics", "qwen_binary", "exact_accuracy"], 0.632),
+    ("results/fresh2/fresh2_eval.json", ["metrics", "bailian_binary", "strict_acc"], 0.786),
+    ("results/fresh2/fresh2_eval.json", ["risk_coverage", "p2_stack", "curve", 0, "exact_accuracy"], 0.836),
+    ("results/fresh2/fresh2_eval.json", ["preserved", "preserved_rate"], 0.985),
+    # Fresh2 second annotator sensitivity
+    ("results/fresh2/fresh2_eval_second.json", ["H1_primary", "delta_exact_acc", "point"], -0.042),
+    ("results/fresh2/fresh2_eval_second.json", ["H1_primary", "delta_exact_acc", "ci95", 0], -0.13),
+    ("results/fresh2/fresh2_eval_second.json", ["H1_primary", "significant_ci_excludes_zero"], False),
+    ("results/fresh2/fresh2_eval_second.json", ["metrics", "p2_stack", "strict_acc"], 0.724),
+    ("results/fresh2/fresh2_eval_second.json", ["metrics", "bailian_binary", "strict_acc"], 0.866),
+    # Fresh2 IAA
+    ("results/fresh2/iaa/agreement_report.json", ["overall", "exact_agreement"], 0.82),
+    ("results/fresh2/iaa/agreement_report.json", ["overall", "strict_kappa"], 0.6459),
+    ("results/fresh2/iaa/agreement_report.json", ["overall", "lenient_kappa"], 0.9535),
+    ("results/fresh2/iaa/agreement_report.json", ["overall", "qwk_3class"], 0.8385),
+    ("results/fresh2/iaa/agreement_report.json", ["preserved", "kappa"], 0.8547),
+    # A/B 100 combined second-annotator IAA
+    ("results/second_annotator/ab100_iaa_combined.json", ["overall", "exact_agreement"], 0.85),
+    ("results/second_annotator/ab100_iaa_combined.json", ["overall", "strict_kappa"], 0.7963),
+    ("results/second_annotator/ab100_iaa_combined.json", ["overall", "lenient_kappa"], 0.8465),
+    ("results/second_annotator/ab100_iaa_combined.json", ["overall", "qwk_3class"], 0.8714),
+    ("results/second_annotator/ab100_iaa_combined.json", ["n_support_pairs"], 500),
+    # 169 full census
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "n_unique_claims"], 169),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "original", "strict_rate"], 0.5976),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "original", "lenient_rate"], 0.9408),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "P1_remove", "strict_rate"], 0.2959),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "P2_replace", "strict_rate"], 0.2485),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "P3_paraphrase", "strict_rate"], 0.6036),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "P4_weaken", "strict_rate"], 0.5476),
+    ("results/second_annotator/census_summary.json", ["merged_full_census", "per_version", "P4_weaken", "n"], 168),
+    # Full-census judge eval
+    ("results/second_annotator/full_census_judge_eval.json", ["overall", "qwen", "strict_kappa"], 0.4973),
+    ("results/second_annotator/full_census_judge_eval.json", ["overall", "qwen", "lenient_kappa"], 0.4044),
+    ("results/second_annotator/full_census_judge_eval.json", ["cra_sensitivity_full_census", "human_strict", "evidence_break_given_supported"], 0.5941),
+    ("results/second_annotator/full_census_judge_eval.json", ["cra_sensitivity_full_census", "human_strict", "wording_break_given_supported"], 0.0099),
+    ("results/second_annotator/full_census_judge_eval.json", ["cra_sensitivity_full_census", "human_strict", "wording_fix_given_unsupported"], 0.0294),
+    ("results/second_annotator/full_census_judge_eval.json", ["cra_sensitivity_full_census", "judge_qwen", "wording_fix_given_unsupported"], 0.2174),
+    # Baseline blind human audit
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["per_source", "local_pipeline", "strict_rate"], 0.75),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["per_source", "deepseek-v4.1-flash-1214", "strict_rate"], 0.975),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["per_source", "qwen3.8-flash", "strict_rate"], 1.0),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["per_source", "kimi-k3.1-pro", "strict_rate"], 1.0),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["per_source", "local_pipeline", "lenient_rate"], 0.925),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["paired_pack_level", "strict", "vs_average_baseline", "point"], -0.2417),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["paired_pack_level", "strict", "vs_average_baseline", "ci95", 0], -0.3833),
+    ("results/fresh2/e2e_baseline/baseline_audit_results.json", ["paired_pack_level", "strict", "vs_average_baseline", "ci95", 1], -0.1083),
+    ("results/fresh2/e2e_baseline/baseline_audit_results_second.json", ["per_source", "local_pipeline", "strict_rate"], 0.775),
+    ("results/fresh2/e2e_baseline/baseline_audit_results_second.json", ["paired_pack_level", "strict", "vs_average_baseline", "point"], -0.1833),
+    ("results/fresh2/e2e_baseline/baseline_iaa.json", ["overall", "exact_agreement"], 0.9563),
+    ("results/fresh2/e2e_baseline/baseline_iaa.json", ["overall", "strict_kappa"], 0.6966),
+    ("results/fresh2/e2e_baseline/baseline_iaa.json", ["overall", "lenient_kappa"], 1.0),
+    ("results/fresh2/e2e_baseline/baseline_iaa.json", ["overall", "qwk_3class"], 0.8251),
+]
+CHECKS += EXTRA_CHECKS
+
 def get_path(obj, path):
     cur = obj
     for key in path:

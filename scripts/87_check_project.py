@@ -57,7 +57,7 @@ def main() -> None:
     print("numbers 4j:", "## 4j." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4k:", "## 4k." in NUMBERS.read_text(encoding="utf-8"))
     print("numbers 4m:", "## 4m." in NUMBERS.read_text(encoding="utf-8"))
-    print("QA 23:", "（23 题）" in QA.read_text(encoding="utf-8"))
+    print("QA 26:", "（26 题）" in QA.read_text(encoding="utf-8"))
     print("lora judge json:", (ROOT / "results/gpu_upgrade/lora_judge/lora_judge_eval.json").exists())
     print("injection json:", (ROOT / "results/gpu_upgrade/injection_robust/injection_analysis.json").exists())
     print("orpo json:", (ROOT / "results/gpu_upgrade/dpo_repair/orpo_analysis.json").exists())

@@ -61,7 +61,7 @@
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
 - 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，39 页，含第 0 节执行摘要与 7.16 Fresh2 确认）
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（25 页，含 backup 21–25）
-- 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）
+- 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（26 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`
 - 备份演示：`docs/demo_backup.gif`
 - 说明：`docs/report.pdf` 为旧版备份；当前以 `report_ccf.pdf` 为准。
@@ -99,7 +99,7 @@ python scripts/13_repair_reports.py --condition verified_cited --out results/rep
 python scripts/14_compile_results.py
 python scripts/18_make_figures.py
 python scripts/87_check_project.py          # 交付物/数字/页面一致性检查
-python scripts/145_verify_headline_numbers.py  # 无需原始数据的公开数字复算（80 项断言）
+python scripts/145_verify_headline_numbers.py  # 无需原始数据的公开数字复算（134 项断言）
 pytest -q tests                             # 指标 / 审计辅助函数单元测试
 python -m streamlit run app/streamlit_app.py --server.port 8501 --server.address 127.0.0.1
 ```

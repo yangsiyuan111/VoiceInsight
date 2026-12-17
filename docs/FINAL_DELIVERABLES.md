@@ -44,10 +44,10 @@
 ## 4. 文档
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；开源清单：`docs/OPEN_SOURCE_MANIFEST.md`；许可证：`LICENSE`
 - 一页执行摘要：`docs/EXECUTIVE_SUMMARY.md`；预注册：`docs/PREREGISTRATION_FRESH2.md`、`docs/PREREGISTRATION_BASELINE_AUDIT.md`；盲审包说明：`docs/AUDIT_PACKAGES_V2.md`
-- 测试与公开复算：`pytest -q tests`（10 个单测）、`python scripts/145_verify_headline_numbers.py`（80 项 headline 断言）、`.github/workflows/smoke.yml`
+- 测试与公开复算：`pytest -q tests`（10 个单测）、`python scripts/145_verify_headline_numbers.py`（134 项 headline 断言）、`.github/workflows/smoke.yml`
 - 报告草稿：`docs/REPORT_DRAFT.md`；最终报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（**39 页**，CCF 单栏；含第 0 节执行摘要与 7.16 Fresh2/IAA/census）
 - 答辩 PPT：`docs/slides.pptx` / `docs/slides.pdf`（**25 页**，含 backup 21–25）
-- 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
+- 数字真源：`docs/NUMBERS.md`；Q&A：`docs/QA_CHEATSHEET.md`（26 题）；讲稿：`docs/PRESENTER_SCRIPT.md`
 - 研究设计：`docs/PROJECT_DESIGN.md`；相关工作：`docs/RELATED_WORK.md` + `docs/references.bib`
 - 基础分析：`docs/VERIFIER_ANALYSIS.md`、`docs/ASAP_ERROR_ANALYSIS.md`、`docs/REPORT_STATS.md`、`docs/RESULTS.md`、`docs/FAITHFUL_REPAIR.md`
 - GPU 专题：`research/gpu_upgrade/docs/`（11 个主题文档，含 `SELECTIVE_AUDIT.md`）

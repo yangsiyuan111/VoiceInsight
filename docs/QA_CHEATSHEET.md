@@ -1,4 +1,4 @@
-# 答辩 Q&A Cheat Sheet（23 题）
+# 答辩 Q&A Cheat Sheet（26 题）
 
 > 用法：每题 30 秒以内；先给结论，再给一个数字/例子。不会的题不要编，直接说“这块我们还没做，是下一步”。
 
@@ -115,6 +115,21 @@ B 的 50 条 claim 上盲审 85 个改动候选：primary 把 human strict 从 5
 
 我们把 Qwen binary、3C RoBERTa、10 CE 与百炼 3 模型面板（DeepSeek-v4.1-flash、qwen3.8-flash、Kimi-k3.1-pro）组合成 `p2_stack`，在 A 的 250 行上训练 multinomial logistic（claim-level OOF、阈值 A 校准），在 B 与 fresh（P1 50 claims/92 行）上外部测试。B 上 exact acc 0.792（Qwen 0.576；配对 bootstrap Δ +0.216，CI [+0.076,+0.352]）、lenient κ 0.850、partial recall 0.864，strict κ 0.656；fresh 上 exact 0.837（Qwen 0.793，+0.044，CI [−0.067,+0.160]）、strict κ 0.584。risk–coverage：B 50% 覆盖 exact 0.840 / strict 0.864（100% 0.792/0.832），fresh 50% 覆盖 0.978/0.978（100% 0.837/0.848）。但百炼 binary 单视图 strict 更强（B strict acc 0.892 / κ 0.784；fresh 0.880/0.596）；fresh 类别不均衡（yes 73/partial 18/no 1）且增益不显著；B 已被多次分析。结论：**多视图 stack 对三分类 exact/partial/lenient 与置信度排序有效，适合作“低置信转人审”的工程建议；不能宣称全面超过百炼或 Qwen strict，不宣称 SOTA**。
 
+
+## 24. 你们后来做的 Fresh2 预注册确认结果如何？对项目结论有什么影响？
+
+在从未用于任何报告/claim 池/合成集的评论上重建 Fresh2（9 品类 × 8 packs × 24 条 = 72 报告 / 1,728 评论 / 685 cited claims，含新品类洗发水），抽 100 claims × 5 版本 = 500 行，预注册 H1 = `p2_stack` 3-class exact accuracy > Qwen binary 代理。第一标注者（主分析）：H1 Δexact = **+0.042，95% CI [−0.038, +0.122]**，**未确认**（McNemar 102 vs 81，p=0.139）；`p2_stack` exact 0.674、strict κ 0.498、lenient κ 0.659、partial R 0.612、ECE 0.057；百炼 binary exact 0.676 / strict acc 0.786 / strict κ 0.548 略高于 stack（0.748 / 0.498）；Holm 校正后次要终点都不显著。第二标注者：H1 Δ **−0.042 [−0.130, +0.042]** 也未确认，且 stack 的 strict/exact 显著低于百炼 binary 与 Qwen strict（strict Δ −0.142 [−0.202, −0.082]）。**结论：Fresh2 没有确认 `p2_stack` 在全新语料上的 exact 优势；项目不能宣称 P2 在 B 上的 +0.216 可复现。** 能保留的是三分类/partial 校准、ECE 最低与低置信转人审的工程价值，以及百炼 binary 在 strict 上最强。**不能说“Fresh2 证明 Qwen 更好”**（主分析 CI 含 0，两标注者方向相反），也不能说“Fresh2 是跨域泛化”。
+
+## 25. 第二标注者和 169 条全量 census 说明了什么？
+
+- Fresh2 IAA（500 行）：exact 0.820、strict κ 0.6459 [0.5323, 0.7564]、lenient κ 0.9535、QWK 0.8385；preserved κ 0.8547；分歧 90/500，多为 partial vs yes。A/B 100 条第二标注者（`second_ab_50` + `second_ab_rest50`，500 行）：exact 0.850、strict κ **0.7963** [0.6968, 0.8880]、lenient κ **0.8465** [0.7269, 0.9418]、QWK **0.8714**；A/B 两批 strict κ 0.7479/0.8410，P4 strict κ 0.6648 最低；preserved κ −0.009（几乎全 yes，不稳定）。
+- 169 条全量 census（A/B 100 + 补标的剩余 69，P4 只有 168 条有效）：original strict 59.8% / lenient 94.1%；P1_remove 29.6% / 68.6%；P2_replace 24.9% / 71.6%；P3_paraphrase 60.4% / 94.1%；P4_weaken 54.8% / 94.6%。剩余 69 条 original strict 69.6% vs 合并 A/B 53.0%，同一标注者分批的 batch drift 仍存在。
+- 全量 census 上的 judge 复核：Qwen strict κ 0.4973 [0.4127, 0.5799]、lenient κ 0.4044；人审 strict 证据 break 59.4% vs 措辞 break 1.0%、P4 fix 2.9%，而 Qwen 的 P4 fix 21.7%——全量数据支持“证据是否在引用中主导支持性判断”，且 judge 高估弱化修复。**结论：strict/lenient 标注信度可用，partial 边界是主要噪声；全量 census 仍是单人分批、非随机无偏金标，不替换主分析。**
+
+## 26. 闭源端到端基线对比结果如何？你们还相信自己的流水线吗？
+
+我们按预注册做了两层对照：全量自动 Qwen judge 下百炼直出报告（同一 72 packs 的 24 条原始评论、同 JSON 引用 schema）支持率 95.14% / 93.69% / 95.20%（DeepSeek / qwen3.8-flash / Kimi）vs 本地流水线 76.50%；随后在 40 packs × 4 来源 = 160 claims 上做盲人审（来源匿名 A–D，两标注者）：人审 strict 本地 **75.0%** vs DeepSeek **97.5%** / qwen3.8-flash **100%** / Kimi **100%**，本地−基线平均 **Δ −24.2pp（95% CI [−38.3, −10.8]；McNemar p=0.0117/0.00195/0.00195）**；lenient 92.5% vs 100%（Δ −7.5pp，CI 跨 0，不显著）。第二标注者：本地 77.5% vs 100/92.5/95%，Δ −18.3pp [−32.5, −5.0] 仍显著；两标注者 exact 0.956、strict κ 0.697。自动 Qwen 在这 160 条上给本地 90% vs 基线 95%，高估流水线 15pp、低估基线 2.5–5pp——自动 judge 低估而非高估差距。**结论：本地流水线在 citation-support 上确实弱于闭源强模型直出，这是真实短板，不是 judge 假象；** 但只有 40 packs/来源、单一数据集、主分析单人、基线输入是原始评论而流水线输入是聚合统计+证据池、只评引用支持不评覆盖/可行动性，**不能说“闭源模型全面更好”或“流水线无用”**；本项目的价值在可信性诊断、证据归因/修复审计与选择性人审协议。
+
 ---
 
 ## 不要说的话
@@ -136,3 +151,8 @@ B 的 50 条 claim 上盲审 85 个改动候选：primary 把 human strict 从 5
 - “Qwen judge 在评论注入下可靠 / hardened 已解决”——base direct 12.5%，hardened direct 54.4%；只是 CE/对抗微调 flip≈0。
 - “ORPO 单次修复超过 Rerank-Repair / 人审验证有效”——新盲人审 strict 反而下降（56→46%，1 修复/6 退化）；4 个远程 judge 无显著提升（qwen-plus +2pp、2/1；其余持平或略降）；仅 10 CE 自动代理 +0.025 且与选择器同源。
 - “p2_stack 全面超过百炼/Qwen strict / 是 SOTA”——B/fresh strict 低于百炼 binary（B 0.892/κ .784；fresh 0.880/κ .596）；fresh exact 增益不显著、类别极不均衡；百炼非人审金标。
+- “Fresh2 确认了 p2_stack 优于 Qwen / 证明 Qwen 更好”——H1 未确认（主分析 Δ +0.042，CI [−0.038,+0.122]）；第二标注者 Δ −0.042 也未确认且方向相反。
+- “Fresh2 推翻了整个项目 / 全量 census 证明一切”——Fresh2 只是未确认 P2 exact 优势；全量 census 仍是单人分批。
+- “闭源模型全面优于本地流水线 / 流水线无用”——人审只评 citation support（40 packs/来源，输入/prompt 不同）；流水线在验证/证据约束/可追溯与选择性人审上有价值。
+- “自动 Qwen judge 高估了基线差距”——在 160 条人审样本上它反而低估差距（90% vs 95%，人审 75% vs 97.5–100%）；但全量自动样本不同，不能混比。
+- “A/B 100 条双标注 = 无噪声金标”——strict κ 0.796、lenient κ 0.847 可用，但 partial 边界（P4 strict κ 0.665）噪声明显。
