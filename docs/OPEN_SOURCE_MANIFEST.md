@@ -12,7 +12,7 @@
 | `src/` | 可复用实现：`absa/`（taxonomy、抽取、宽松/严格验证、修复流水线）、`report/`（聚合、带引用报告、claim 核验与修复）、`eval/`（指标、bootstrap、McNemar）、`llm/`（本地 vLLM 客户端、SQLite 缓存、JSON 解析） |
 | `app/` | `streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准） |
 | `scripts/` | 01–152 全部研究/工程脚本：基础流水线、ASAP 评测、报告 2×2、Faithful Repair、CRA + 人审、10 CE/3C/融合校准、Rerank-Repair、三个 GPU 深度实验、P1 fresh 复验、P2 选择性审计、**预注册 Fresh2 语料/盲审包/分析（136–152）**、报告/PPT 构建与一致性检查、**公开数字复算 145** |
-| `docs/` | 报告（PDF/DOCX + 草稿）、PPT（PPTX/PDF）、完整工作台账 `PROJECT_WORKLOG.md`、数字真源 `NUMBERS.md`、Q&A、讲稿、实验日志、设计文档、图表、数据来源与许可证记录、**预注册 `PREREGISTRATION_FRESH2.md` / `PREREGISTRATION_BASELINE_AUDIT.md`、盲审包说明 `AUDIT_PACKAGES_V2.md`、一页执行摘要 `EXECUTIVE_SUMMARY.md`** |
+| `docs/` | 报告（PDF/DOCX + 草稿）、PPT（PPTX/PDF）、完整工作台账 `PROJECT_WORKLOG.md`、数字真源 `NUMBERS.md`、Q&A、讲稿、实验日志、设计文档、图表、数据来源与许可证记录、**预注册 `PREREGISTRATION_FRESH2.md` / `PREREGISTRATION_BASELINE_AUDIT.md`、盲审包说明 `AUDIT_PACKAGES_V2.md`、一页执行摘要 `EXECUTIVE_SUMMARY.md`、文档总索引 `README.md`（docs 内）、服务器说明 `SERVER_OPERATIONS.md`、旧版报告归档 `archive/`** |
 | `research/gpu_upgrade/docs/` | 11 个专题技术文档：judge 稳健性、3C partial judge、C 硬负样本、checklist/融合校准、Rerank B 盲审、Rerank fresh 复验、3C-Qwen3-LoRA、评论注入鲁棒性、ORPO 修复蒸馏 v2、P2 选择性审计 |
 | `research/cra_pilot/` | CRA 扰动结果、人审 A/B 标签、盲审标签与汇总结果（原始评论/审核页面/盲审 HTML 除外） |
 | `research/fresh2/` | Fresh2 语料与确认文档 `docs/FRESH2_CORPUS.md`、`FRESH2_CONFIRMATION*.md`、人审标签 CSV（原始评论/claims/盲审 HTML 仅服务器） |

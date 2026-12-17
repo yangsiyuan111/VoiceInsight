@@ -69,3 +69,26 @@ results/fresh2/absa_full.pid
 results/fresh2/reports.json
 results/fresh2/raw/
 results/fresh2/bailian_raw/
+
+# Local test cache
+.pytest_cache/
+
+# Server-only raw/intermediate outputs (aggregated JSON summaries remain tracked)
+*.pid
+*.bak
+results/absa_*.jsonl
+results/claim_pairs*.jsonl
+results/synth_reports*.jsonl
+results/ecom_*.jsonl
+results/asap_smoke*.jsonl
+results/pred_*.csv
+results/*.joblib
+results/absa_synth_single_pass_summary.json
+results/faithful_interventions.json
+results/gpu_upgrade/injection_robust/pilot_*
+results/fresh2/iaa/disagreements.csv
+results/fresh2/e2e_baseline/baseline_claims.jsonl
+results/fresh2/e2e_baseline/pipeline_claims_scored.jsonl
+results/fresh2/e2e_baseline/baseline_raw/
+results/fresh2/e2e_baseline/e2e_baseline_summary.json
+research/fresh2/data/fresh2_claims_stats.json
