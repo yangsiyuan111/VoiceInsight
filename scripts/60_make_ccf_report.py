@@ -87,7 +87,7 @@ EN_ABSTRACT = (
     "below the Bailian binary judge and Qwen strict. Inter-annotator agreement was strict kappa 0.646 / lenient kappa 0.954 "
     "on Fresh2 (A/B 100-claim second annotator strict kappa 0.796 / lenient kappa 0.847). A full 169-claim census gives original strict/lenient "
     "support of 59.8%/94.1% (P1 29.6%/68.6%, P2 24.9%/71.6%). Under the same automatic Qwen judge, a direct closed-model "
-    "baseline reached 93.7-95.2% support vs. 76.5% for the local pipeline (non-human, different inputs, unpaired claims)."
+    "baseline reached 93.7-95.2% support vs. 76.5% for the local pipeline (non-human, different inputs, unpaired claims). A pre-registered blind human audit of 160 matched claims (40 packs x 4 sources; two annotators) confirmed the gap: human strict support was 75.0% for the local pipeline vs. 97.5-100% for the baselines (delta -24.2pp, 95% CI [-38.3,-10.8]; second annotator delta -18.3pp [-32.5,-5.0]), while lenient support was 92.5% vs. 100% (n.s.) and inter-annotator exact agreement was 0.956 (strict kappa 0.697)."
 )
 EN_KEYWORDS = ("Trustworthy VoC; Aspect-based sentiment analysis; Claim attribution; "
                "Evidence grounding; Large language models")

@@ -7,7 +7,7 @@
 - `src/report/`：聚合、报告生成、claim 核验、claim 修复
 - `src/eval/`：分类指标、bootstrap、McNemar、ABSA 指标
 - `src/llm/`：本地 vLLM 客户端（SQLite 缓存、并发、JSON 解析）
-- `scripts/01–149`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查；**2026-12-16 新增 136–149**：盲审包 V2、第二标注者/census/Fresh2 语料与预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评、管线-基线自动对比
+- `scripts/01–152`：数据构建、训练、ASAP 抽取/验证/修复/评测、报告生成、CRA 扰动、judge 稳健性、3C/融合校准、Rerank-Repair、三个 GPU 深度实验、报告/PPT 构建与一致性检查；**2026-12-16/17 新增 136–152**：盲审包 V2、第二标注者/census/Fresh2 语料与预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评、管线-基线自动对比、全量 census judge 评估（150）、A/B 100 条 IAA 合并（151）、基线人审 IAA（152）
 - `app/streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准）
 - `README.md`、`requirements.txt`、`.gitignore`
 

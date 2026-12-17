@@ -750,7 +750,7 @@ def main() -> None:
         ("语料/协议", "全新评论 packs：72 报告 / 1,728 评论 / 685 cited claims；抽 100 claims×5=500 行；预注册 H1=stack vs Qwen exact，10k bootstrap"),
         ("主终点 H1", "Δexact +0.042，95% CI [−0.038,+0.122] → 未确认（McNemar 102 vs 81，p=0.139）；百炼 binary strict 0.786 略高于 stack 0.748"),
         ("第二标注者", "Δexact −0.042 [−0.130,+0.042] 也未确认；stack strict/exact 显著低于百炼 binary；IAA strict κ 0.646 / lenient κ 0.954"),
-        ("census / 基线", "169 条 census：original strict 59.8%/lenient 94.1%；P1 29.6%/68.6%；P2 24.9%/71.6%；闭源直出自动支持率 93.7–95.2% vs 76.5%"),
+        ("census / 基线", "169 条 census：original strict 59.8%/lenient 94.1%；P2 24.9%/71.6%；基线盲人审 strict：本地 75.0% vs 基线 97.5–100%（Δ −24.2pp，CI 显著），自动 Qwen 90% vs 95% 低估差距"),
     ]
     for i, (head, body) in enumerate(items):
         y = 1.80 + i * 1.15
@@ -774,7 +774,7 @@ def main() -> None:
              "与 Qwen strict（Δ −0.074 [−0.146,−0.002]）。IAA（500 行）：exact 0.820、strict κ 0.646 [0.532,0.756]、lenient κ 0.954、QWK 0.839；"
              "A/B 100 条第二标注者 strict κ 0.796、lenient 0.847。169 条全量 census：original strict 59.8%/lenient 94.1%、P1 29.6%/68.6%、P2 24.9%/71.6%、"
              "P3 60.4%/94.1%、P4 54.8%/94.6%（n=168）。闭源端到端基线（自动 Qwen judge、非人审、输入不同）：DeepSeek 95.14%、qwen3.8-flash 93.69%、"
-             "Kimi 95.20% vs 本地流水线 76.50%。")
+             "Kimi 95.20% vs 本地流水线 76.50%；预注册盲人审 160 claims（双标注）strict：本地 75.0% vs 97.5–100%（Δ −24.2pp [−38.3,−10.8]；第二标注者 Δ −18.3pp [−32.5,−5.0]），lenient 92.5% vs 100%（n.s.），两标注者 exact 0.956/strict κ 0.697；自动 Qwen 在 160 条上 90% vs 95% 低估了差距。")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(OUT)

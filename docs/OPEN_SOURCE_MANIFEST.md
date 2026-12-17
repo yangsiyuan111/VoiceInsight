@@ -11,7 +11,7 @@
 |---|---|
 | `src/` | 可复用实现：`absa/`（taxonomy、抽取、宽松/严格验证、修复流水线）、`report/`（聚合、带引用报告、claim 核验与修复）、`eval/`（指标、bootstrap、McNemar）、`llm/`（本地 vLLM 客户端、SQLite 缓存、JSON 解析） |
 | `app/` | `streamlit_app.py`：6 个 tab 的演示系统（数据概览 / 方面抽取与证据 / 验证日志 / 洞察报告 / Faithful Repair / ASAP 基准） |
-| `scripts/` | 01–149 全部研究/工程脚本：基础流水线、ASAP 评测、报告 2×2、Faithful Repair、CRA + 人审、10 CE/3C/融合校准、Rerank-Repair、三个 GPU 深度实验、P1 fresh 复验、P2 选择性审计、**预注册 Fresh2 语料/盲审包/分析（136–149）**、报告/PPT 构建与一致性检查、**公开数字复算 145** |
+| `scripts/` | 01–152 全部研究/工程脚本：基础流水线、ASAP 评测、报告 2×2、Faithful Repair、CRA + 人审、10 CE/3C/融合校准、Rerank-Repair、三个 GPU 深度实验、P1 fresh 复验、P2 选择性审计、**预注册 Fresh2 语料/盲审包/分析（136–152）**、报告/PPT 构建与一致性检查、**公开数字复算 145** |
 | `docs/` | 报告（PDF/DOCX + 草稿）、PPT（PPTX/PDF）、完整工作台账 `PROJECT_WORKLOG.md`、数字真源 `NUMBERS.md`、Q&A、讲稿、实验日志、设计文档、图表、数据来源与许可证记录、**预注册 `PREREGISTRATION_FRESH2.md` / `PREREGISTRATION_BASELINE_AUDIT.md`、盲审包说明 `AUDIT_PACKAGES_V2.md`、一页执行摘要 `EXECUTIVE_SUMMARY.md`** |
 | `research/gpu_upgrade/docs/` | 11 个专题技术文档：judge 稳健性、3C partial judge、C 硬负样本、checklist/融合校准、Rerank B 盲审、Rerank fresh 复验、3C-Qwen3-LoRA、评论注入鲁棒性、ORPO 修复蒸馏 v2、P2 选择性审计 |
 | `research/cra_pilot/` | CRA 扰动结果、人审 A/B 标签、盲审标签与汇总结果（原始评论/审核页面/盲审 HTML 除外） |
@@ -47,7 +47,7 @@
 3. 基础流水线：`scripts/02–27`（情感、ASAP 抽取/验证/修复、报告 2×2、claim 修复、操作点）。
 4. Judge 与修复审计：`scripts/35–111`（合成 18,446 对、CE 验证器、CRA、人审 A/B、10 judge 稳健性、3C、C、checklist/融合、Rerank-Repair）。
 5. GPU 深度实验与复验：`scripts/112–135`（3C-Qwen3-LoRA、评论注入、ORPO、P1 fresh 复验、P2 选择性审计）。
-6. 预注册确认与盲审包：`scripts/136–149`（盲审包 V2、Fresh2 语料 packs/ABSA/报告/claims/扰动、Qwen/3C/10CE/百炼评分、预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评）；协议见 `docs/PREREGISTRATION_FRESH2.md` 与 `docs/AUDIT_PACKAGES_V2.md`。
+6. 预注册确认与盲审包：`scripts/136–152`（盲审包 V2、Fresh2 语料 packs/ABSA/报告/claims/扰动、Qwen/3C/10CE/百炼评分、预注册分析、百炼端到端基线、公开数字复算、第二标注者敏感性复评）；协议见 `docs/PREREGISTRATION_FRESH2.md` 与 `docs/AUDIT_PACKAGES_V2.md`。
 7. 外部百炼 API：设置 `DASHSCOPE_API_KEY`（及可选 `DASHSCOPE_BASE_URL`，默认官方兼容地址 `https://dashscope.aliyuncs.com/compatible-mode/v1`），脚本 `129`、`134`、`142`、`144` 会读取环境变量并在缺失时退出，不会把 key 写入仓库。
 8. 文档/PPT 重建与检查：`scripts/60_make_ccf_report.py`、`61_make_slides.py`（PDF 转换用 LibreOffice）、`87_check_project.py`、`pytest -q tests`、`scripts/145_verify_headline_numbers.py`。
 

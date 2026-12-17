@@ -234,3 +234,12 @@
 - rest50 单独 IAA：exact 0.840 [0.760,0.912]、strict κ 0.7797 [0.6501,0.8954]、lenient κ 0.8598 [0.7076,0.9706]、QWK 0.8739；分歧 40/250。
 - **A/B 100 条合并（500 行，`scripts/151_combine_second_ab_iaa.py`）**：exact 0.850 [0.788,0.902]；strict κ **0.7963** [0.6968,0.8880]；lenient κ **0.8465** [0.7269,0.9418]；QWK **0.8714** [0.8115,0.9184]；分歧 75/500；A batch strict κ 0.7479 / lenient 0.8227；B batch strict κ 0.8410 / lenient 0.8676；per-version strict κ original 0.8174、P1 0.8448、P2 0.7728、P3 0.8174、P4 0.6648；preserved n=200 一致 0.935、κ −0.0093（几乎全 yes）。来源：`results/second_annotator/ab_rest50_iaa/agreement_report.json`、`ab100_iaa_combined.json`。
 - `baseline_primary_human_audit.csv` 与 `baseline_second_human_audit.csv` 已上传到本地桌面目录，但两份均 **0/160 行有 human_support 标签**（空模板）；未做分析、未写入服务器/仓库；待第一/第二标注者实际标注后导出再运行 149。
+
+### 2026-12-17 晚：闭源端到端基线盲人审完成（160 claims 双标注）
+- 预注册 `docs/PREREGISTRATION_BASELINE_AUDIT.md`；两份标签 CSV 已回收：primary 160/160（yes 149/partial 8/no 3）、second 160/160（yes 146/partial 11/no 3）；覆盖校验 160/160 无缺失。
+- **主分析（第一标注者）**：local_pipeline 30/7/3 → strict 0.750 [0.598,0.858]、lenient 0.925；DeepSeek 39/1/0 → 0.975 [0.871,0.996]；qwen3.8-flash 40/0/0 → 1.000；Kimi 40/0/0 → 1.000。配对 pack bootstrap：本地−基线平均 strict Δ **−0.2417** [−0.3833,−0.1083]，显著；vs DeepSeek Δ −0.225 [−0.375,−0.075]，McNemar p=0.0117；vs qwen3.8-flash/Kimi Δ −0.250 [−0.400,−0.125]，p=0.00195；lenient Δ −0.075 [−0.175,0.000]（p=0.25，不显著）。
+- **第二标注者敏感性**：local 31/6/3=0.775；DeepSeek 1.000；qwen3.8-flash 0.925；Kimi 0.950；本地−基线平均 strict Δ −0.1833 [−0.325,−0.050] 显著；vs DeepSeek p=0.0039、qwen p=0.109、Kimi p=0.065。
+- **IAA（160 claims）**：exact 0.9563 [0.925,0.988]、strict κ 0.6966 [0.4698,0.8823]、lenient κ 1.0、QWK 0.8251 [0.5814,0.9432]；分歧 7/160；local_pipeline 子集 exact 0.975/strict κ 0.931。
+- 自动 Qwen 在同一 160 条：local 0.900 vs human strict 0.750（高估 +0.15）；DeepSeek 0.950 vs 0.975；qwen3.8/Kimi 0.950 vs 1.000；auto-human strict 一致率/κ：pipeline 0.85/0.50，基线 0.925–0.95/≈0（接近天花板）。自动 judge 在该样本上低估差距（5pp vs 人审 strict 24pp）；与全量自动 76.5% vs 95.1/93.7/95.2% 样本不同，不直接混比。
+- 结论：人审确认基线在 citation support 上的 strict 优势真实存在，不是自动 judge 假象；边界：40 packs/来源、主分析单人、单一数据集、基线原始评论 vs 流水线聚合证据、prompt 不同、只评引用支持。
+- 来源：`results/fresh2/e2e_baseline/baseline_audit_results.json`、`baseline_audit_results_second.json`、`baseline_iaa.json`，`research/fresh2/docs/BASELINE_AUDIT.md`、`BASELINE_AUDIT_SECOND.md`；脚本 `148`、`149`、`152`。

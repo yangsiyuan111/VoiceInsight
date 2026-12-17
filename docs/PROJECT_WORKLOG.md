@@ -304,6 +304,7 @@
   - **IAA**：Fresh2 500 行 exact 0.820、strict κ 0.6459 [0.5323,0.7564]、lenient κ 0.9535、QWK 0.8385、preserved κ 0.8547；A/B 50 条（250 行）exact 0.860、strict κ 0.8097 [0.6560,0.9361]、lenient κ 0.8194、QWK 0.8640，A/B 两批 strict κ 均 0.8019；preserved κ −0.0178（几乎全 yes）。
   - **P2 标签敏感性（B 子集 23 claims/115 行）**：原标签下 stack−Qwen Δexact +0.2435 [0.0609,0.4261]；第二标签下 +0.1304 [−0.0261,0.2957]（不显著）；两标签下百炼 binary strict（0.896/0.887）均高于 stack（0.809/0.800）。
   - **169 条全量 census**：original strict 59.76% / lenient 94.08%；P1 29.59%/68.64%；P2 24.85%/71.60%；P3 60.36%/94.08%；P4 54.76%/94.64%（n=168）；剩余 69 条 original strict 69.6% 高于 A/B 53.0%（batch drift 仍存在）。
+  - **闭源端到端基线盲人审（2026-12-17）**：160 claims（40 packs×4 来源）第一标注者 strict：local 30/7/3=0.750 vs DeepSeek 0.975 / qwen3.8-flash 1.000 / Kimi 1.000；本地−基线平均 Δ −0.2417 [−0.3833,−0.1083]，McNemar p=0.0117/0.00195/0.00195；lenient 0.925 vs 1.000（Δ −0.075 [−0.175,0]，n.s.）；第二标注者 local 0.775 vs 1.000/0.925/0.950，Δ −0.1833 [−0.325,−0.050] 显著；两标注者 exact 0.9563、strict κ 0.6966 [0.4698,0.8823]、lenient κ 1.0、QWK 0.8251；自动 Qwen 在 160 条上 0.90 vs 0.95（高估流水线 15pp、低估基线 2.5–5pp）→ 人审确认基线的 citation-support 优势真实存在。
   - **A/B 100 条第二标注者补齐（2026-12-17）**：`second_ab_rest50` 回收（50 条/250 行；yes 116/partial 73/no 61），合并 `second_ab_50` 后 100 条/500 行：exact 0.850、strict κ 0.7963 [0.6968,0.8880]、lenient κ 0.8465 [0.7269,0.9418]、QWK 0.8714；A/B 两批 strict κ 0.7479/0.8410；P4 strict κ 0.6648 最低；preserved κ −0.0093（几乎全 yes）。
   - **全量 census judge 评估（脚本 150，2026-12-17）**：Qwen strict κ 0.4973 [0.4127,0.5799] / lenient κ 0.4044；BERT 0.170/0.344；RoBERTa 0.167/0.408；CRA 全量人审 strict evidence break 59.4% vs wording break 1.0%、P4 fix 2.9%，Qwen 的 P4 fix 21.7% → 证据主导、judge 高估弱化修复。
   - 定位：Fresh2 **没有确认** p2_stack 的 exact 优势；两标注者结论方向相反且主分析不显著，绝不能宣称“已确认”；P2 仅保留“三分类/partial 校准与低置信转人审”的工程价值，且百炼 binary 单视图在 strict 上更强。详见 `research/fresh2/docs/FRESH2_CONFIRMATION*.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/NUMBERS.md` 4o–4q。
@@ -398,7 +399,7 @@
 
 ## 8. 当前局限与风险（统一口径）
 
-1. **人审规模与构成（2026-12-17 更新）**：A/B 100 claims 全部有独立第二标注者（`second_ab_50` + `second_ab_rest50`；strict κ 0.796、lenient κ 0.847、QWK 0.871）＋ census 补齐其余 69 条（169 条全量 census，仍同一标注者分批、含 batch drift；P4 168 条有效）＋ Fresh2 100 claims 双标注（strict κ 0.646、lenient κ 0.954）；B 按 Qwen 分层不是随机样本；Fresh2 预注册确认 H1 未确认（见 4.12）；闭源基线人审包（baseline_primary/second）仍待标注。
+1. **人审规模与构成（2026-12-17 更新）**：A/B 100 claims 全部有独立第二标注者（`second_ab_50` + `second_ab_rest50`；strict κ 0.796、lenient κ 0.847、QWK 0.871）＋ census 补齐其余 69 条（169 条全量 census，仍同一标注者分批、含 batch drift；P4 168 条有效）＋ Fresh2 100 claims 双标注（strict κ 0.646、lenient κ 0.954）＋ 闭源基线盲人审 160 claims 双标注（40 packs×4 来源；strict κ 0.697、exact 0.956）；B 按 Qwen 分层不是随机样本；Fresh2 预注册确认 H1 未确认（见 4.12）；基线人审显示本地流水线 strict 75.0% vs 基线 97.5–100%（Δ −24.2pp，显著），见 4.12。
 2. **同源 judge 风险**：Rerank-Repair 的 chosen 与评估都用到 10 CE / 3C / Qwen，存在同源与循环风险；ORPO 更明显。
 3. **合成标签**：18,446 对由“方面关键词 + 极性方向”程序化生成，高 F1 只说明学会匹配规则，不代表真实聚合 claim 的语义质量。
 4. **strict / lenient 目标错配**：Qwen 偏向 strict，3C 偏向 lenient/partial；目前没有单一 judge 同时做好两者。
@@ -418,7 +419,7 @@
 4. **Rerank-Repair 独立复验（已做，2026-12-15）**：fresh 50/69 仅 +2pp（3/2，p=1.0），B 的 +8pp 未复现；下一步需要全新 corpus/第二标注者，或聚焦 ce_add 单动作。
 5. **把新 judge/guard 接入 Streamlit 演示**：让 Faithful Repair tab 能看到 10 CE/3C/Qwen 分歧与 drift guard 决策（当前 demo 已有 judge 分歧展示，可继续扩展）。
 6. **成本与缓存**：统计各阶段 token/延迟与缓存命中，整理成可复现成本表。
-7. **闭源基线盲人审 + A/B 剩余 50 条第二标注者（2026-12-17 已备好，标签待回收）**：`baseline_primary` / `baseline_second`（40 packs × 4 来源 = 160 claims，160 判断，~1–1.5h）与 `second_ab_rest50`（剩余 50 条 A/B，350 判断）已生成；脚本 `148_make_baseline_audit.py`、`149_analyze_baseline_audit.py`；预注册 `docs/PREREGISTRATION_BASELINE_AUDIT.md`。收到 CSV 后运行 149（基线人审）与 137（rest50 IAA），并把 A/B 100 条第二标注者补齐。
+7. **闭源基线盲人审与 A/B 第二标注者（已完成，2026-12-17）**：`baseline_primary`/`baseline_second`（160 claims 双标注）与 `second_ab_rest50`（50 条/350 判断）均已回收并分析；结果见 4.12、`NUMBERS.md` 4s/4t 与 `research/fresh2/docs/BASELINE_AUDIT*.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`。
 
 ---
 

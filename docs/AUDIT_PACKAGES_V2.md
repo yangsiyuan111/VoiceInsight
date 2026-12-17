@@ -26,7 +26,7 @@ slot → version 的映射只保存在服务器端 `audit_key.json`，导出的 
   （`<包名>_audit_tool.html`、`<包名>_README.md`、`<包名>_summary.json`）。
 - 服务器上的完整目录还包含 `audit_sample.csv`（空白模板）与 `audit_key.json`（勿编辑）。
 - 时间估算按每次判断约 20–35 秒；可以先做 `second_ab_50` 看实际速度，再决定是否做完整的 100 条。
-- 状态（2026-12-17 更新）：Fresh2、census、`second_ab_rest50` 均已完成分析（A/B 100 条双标注合并 strict κ 0.7963 / lenient κ 0.8465 / QWK 0.8714）；**仅剩 `baseline_primary` / `baseline_second` 待标注**（收到两份导出但 human_support 均为空 0/160，需重新标注后导出再运行 149）。
+- 状态（2026-12-17 更新）：全部包已完成分析——Fresh2、census、`second_ab_rest50`（A/B 100 条双标注合并 strict κ 0.7963 / lenient κ 0.8465 / QWK 0.8714）与 `baseline_primary`/`baseline_second`（160 claims 双标注；人审 strict 本地 75.0% vs 基线 97.5–100%，Δ −24.2pp，见 `research/fresh2/docs/BASELINE_AUDIT.md` 与 `NUMBERS.md` 4t）。
 
 ## 2. 标注规则（与原 A/B 审计保持一致）
 

@@ -282,6 +282,22 @@
 - 来源：`results/second_annotator/ab_rest50_iaa/agreement_report.json`、`results/second_annotator/ab100_iaa_combined.json`；脚本 `137`、`151_combine_second_ab_iaa.py`。
 - **禁止表述**：不得把第二标注者标签当一个全量新金标替换原分析（主分析仍为预注册的第一标注者口径；第二标注者为 IAA/敏感性）；不得省略 A/B 两批差异（A strict κ 0.748 vs B 0.841）；preserved κ 不稳定不可解读为“标注者语义判断一致”。
 
+## 4t. 闭源端到端基线盲人审（2026-12-17；40 packs × 4 来源 = 160 claims）
+
+- 预注册 `docs/PREREGISTRATION_BASELINE_AUDIT.md`；包 `baseline_primary` / `baseline_second`；第一标注者 160/160 已标注（yes 149 / partial 8 / no 3），第二标注者 160/160（yes 146 / partial 11 / no 3）。
+- **第一标注者（主分析）各来源 human support**：
+  - local_pipeline：30 yes / 7 partial / 3 no → strict **0.750** [0.598,0.858]，lenient 0.925 [0.801,0.974]；
+  - DeepSeek-v4.1-flash-1214：39/1/0 → strict **0.975** [0.871,0.996]，lenient 1.000；
+  - qwen3.8-flash：40/0/0 → strict **1.000** [0.912,1.000]，lenient 1.000；
+  - Kimi-k3.1-pro：40/0/0 → strict **1.000** [0.912,1.000]，lenient 1.000。
+- **配对比较（同一 pack 内；pack-clustered bootstrap 10,000 次，seed=42）**：本地 − 基线平均 strict Δ = **−0.2417** [−0.3833,−0.1083]（显著）；vs DeepSeek Δ −0.225 [−0.375,−0.075]，McNemar p=0.0117；vs qwen3.8-flash Δ −0.250 [−0.400,−0.125]，p=0.00195；vs Kimi Δ −0.250 [−0.400,−0.125]，p=0.00195。lenient Δ = −0.075 [−0.175,0.000]（CI 含 0，n=3 discordant，p=0.25），不显著。
+- **第二标注者敏感性**：local_pipeline strict 31/6/3 = 0.775 [0.625,0.877]；DeepSeek 40/0/0=1.000；qwen3.8-flash 37/3/0=0.925；Kimi 38/2/0=0.950；本地−基线平均 strict Δ = **−0.1833** [−0.325,−0.050]（显著）；vs DeepSeek p=0.0039；vs qwen3.8-flash Δ −0.150 [−0.300,0.000]、p=0.109；vs Kimi Δ −0.175 [−0.325,−0.025]、p=0.065；lenient 同为主分析 −0.075 [−0.175,0.000]。
+- **两标注者 IAA（160 claims）**：exact 0.9563 [0.925,0.988]；strict κ 0.6966 [0.4698,0.8823]；lenient κ 1.0（两人都不判 no 的正好同 3 条）；QWK 0.8251 [0.5814,0.9432]；分歧 7/160；local_pipeline 子集 exact 0.975 / strict κ 0.931。
+- **自动 Qwen 在这 160 条上的表现**：local_pipeline auto 0.900 vs human strict 0.750（高估 +0.150）；DeepSeek 0.950 vs 0.975（低估 −0.025）；qwen3.8-flash 0.950 vs 1.000（−0.050）；Kimi 0.950 vs 1.000（−0.050）；auto-vs-human strict 一致率/κ：pipeline 0.85/0.50，基线 0.925–0.95/≈0（接近天花板，κ 不稳定）。即自动 Qwen 在高分端低估了基线优势、对流水线偏宽松；该 40-pack 抽样上的自动差距仅 5pp，而 human strict 差距约 24pp。注意不能与全量 Fresh2 自动对比（685 vs 1910 claims；76.5% vs 93.7–95.2%）直接合并比较，样本不同。
+- 结论：**人审确认了闭源端到端基线在“被引用评论是否直接支持 claim”上的 strict 优势是真实存在的，不是仅自动 judge 的假象**（本地 75.0% vs 基线 97.5–100%，Δ −24.2pp，CI 显著；第二标注者 Δ −18.3pp 同样显著）。但仍只是 40 packs/来源、单一标注者主分析、单一数据集，基线输入为原始评论（流水线输入为聚合统计+证据池）、prompt 不同，且只评引用支持，不评覆盖/可行动性；不能据此说“闭源模型全面更好”或“流水线无用”。
+- 来源：`results/fresh2/e2e_baseline/baseline_audit_results.json`、`baseline_audit_results_second.json`、`baseline_iaa.json`、`research/fresh2/docs/BASELINE_AUDIT*.md`；脚本 `148`、`149`、`152`；标签入库 `research/fresh2/data/human_audit_baseline_{primary,second}.csv`。
+- **禁止表述**：不得把这一比较说成“闭源模型全面优于流水线”（仅 citation support、样本小、输入不同）；不得把自动 Qwen 在 160 条上的 5pp 差距与全量 18pp 差距混为一谈（样本不同）；不得因为基线在 40 条上几乎全 yes 就省略受限 κ≈0 的说明；不得把第二标注者结果隐去或替代主分析。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

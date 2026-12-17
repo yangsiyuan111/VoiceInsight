@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "n_pairs": 160,
+    "n_packs": 40,
+    "n_disagreements": 7,
+    "note": "Human labels from two blind annotators on the same 160 baseline-audit claims; source mapping from audit_key.json."
+  },
+  "overall": {
+    "n": 160,
+    "exact_agreement": 0.9563,
+    "strict_kappa": 0.6966,
+    "lenient_kappa": 1.0,
+    "qwk_3class": 0.8251,
+    "confusion": {
+      "no": {
+        "no": 3,
+        "partial": 0,
+        "yes": 0
+      },
+      "partial": {
+        "no": 0,
+        "partial": 6,
+        "yes": 2
+      },
+      "yes": {
+        "no": 0,
+        "partial": 5,
+        "yes": 144
+      }
+    },
+    "strict_agreement": 0.9563,
+    "lenient_agreement": 1.0,
+    "bootstrap_ci": {
+      "exact_agreement": {
+        "ci95": [
+          0.925,
+          0.9875
+        ],
+        "n_boot_valid": 1000
+      },
+      "strict_kappa": {
+        "ci95": [
+          0.4698,
+          0.8823
+        ],
+        "n_boot_valid": 1000
+      },
+      "lenient_kappa": {
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n_boot_valid": 946
+      },
+      "qwk_3class": {
+        "ci95": [
+          0.5814,
+          0.9432
+        ],
+        "n_boot_valid": 1000
+      }
+    }
+  },
+  "per_source": {
+    "local_pipeline": {
+      "n": 40,
+      "exact_agreement": 0.975,
+      "strict_kappa": 0.931,
+      "lenient_kappa": 1.0,
+      "qwk_3class": 0.9658,
+      "confusion": {
+        "no": {
+          "no": 3,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 6,
+          "yes": 1
+        },
+        "yes": {
+          "no": 0,
+          "partial": 0,
+          "yes": 30
+        }
+      },
+      "strict_agreement": 0.975,
+      "lenient_agreement": 1.0
+    },
+    "deepseek-v4.1-flash-1214": {
+      "n": 40,
+      "exact_agreement": 0.975,
+      "strict_kappa": 0.0,
+      "lenient_kappa": null,
+      "qwk_3class": 0.0,
+      "confusion": {
+        "no": {
+          "no": 0,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 0,
+          "yes": 1
+        },
+        "yes": {
+          "no": 0,
+          "partial": 0,
+          "yes": 39
+        }
+      },
+      "strict_agreement": 0.975,
+      "lenient_agreement": 1.0
+    },
+    "qwen3.8-flash": {
+      "n": 40,
+      "exact_agreement": 0.925,
+      "strict_kappa": 0.0,
+      "lenient_kappa": null,
+      "qwk_3class": 0.0,
+      "confusion": {
+        "no": {
+          "no": 0,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 0,
+          "yes": 0
+        },
+        "yes": {
+          "no": 0,
+          "partial": 3,
+          "yes": 37
+        }
+      },
+      "strict_agreement": 0.925,
+      "lenient_agreement": 1.0
+    },
+    "kimi-k3.1-pro": {
+      "n": 40,
+      "exact_agreement": 0.95,
+      "strict_kappa": 0.0,
+      "lenient_kappa": null,
+      "qwk_3class": 0.0,
+      "confusion": {
+        "no": {
+          "no": 0,
+          "partial": 0,
+          "yes": 0
+        },
+        "partial": {
+          "no": 0,
+          "partial": 0,
+          "yes": 0
+        },
+        "yes": {
+          "no": 0,
+          "partial": 2,
+          "yes": 38
+        }
+      },
+      "strict_agreement": 0.95,
+      "lenient_agreement": 1.0
+    }
+  },
+  "disagreements": [
+    {
+      "pack_id": "f2-c00-p04",
+      "source": "deepseek-v4.1-flash-1214",
+      "annotator_1": "partial",
+      "annotator_2": "yes"
+    },
+    {
+      "pack_id": "f2-c00-p08",
+      "source": "qwen3.8-flash",
+      "annotator_1": "yes",
+      "annotator_2": "partial"
+    },
+    {
+      "pack_id": "f2-c03-p01",
+      "source": "qwen3.8-flash",
+      "annotator_1": "yes",
+      "annotator_2": "partial"
+    },
+    {
+      "pack_id": "f2-c04-p03",
+      "source": "local_pipeline",
+      "annotator_1": "partial",
+      "annotator_2": "yes"
+    },
+    {
+      "pack_id": "f2-c04-p06",
+      "source": "kimi-k3.1-pro",
+      "annotator_1": "yes",
+      "annotator_2": "partial"
+    },
+    {
+      "pack_id": "f2-c05-p02",
+      "source": "qwen3.8-flash",
+      "annotator_1": "yes",
+      "annotator_2": "partial"
+    },
+    {
+      "pack_id": "f2-c08-p07",
+      "source": "kimi-k3.1-pro",
+      "annotator_1": "yes",
+      "annotator_2": "partial"
+    }
+  ]
+}

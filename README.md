@@ -55,6 +55,7 @@
 - **P2 多视图选择性审计**：A 250 行校准（Qwen + 3C + 10 CE + 百炼 3 模型 panel）；B 外部 p2_stack exact 0.792（vs Qwen 0.576，Δ +0.216，CI [+0.076,+0.352]）、strict κ 0.656、lenient κ 0.850、partial R 0.864；fresh 92 行 exact 0.837、strict κ 0.584；risk–coverage 50% 覆盖 B exact 0.840/fresh 0.978；百炼 binary strict 更强（B 0.892/κ .784；fresh 0.880/κ .596）；fresh 增益不显著、类别不均衡，不宣称 SOTA；详见 `research/gpu_upgrade/docs/SELECTIVE_AUDIT.md`。
 
 - **Fresh2 预注册独立确认（2026-12-16 完成，负面/未确认）**：全新评论 packs（9 品类 × 8 × 24 条 = 72 报告 / 1,728 评论 / 685 cited claims，含新品类洗发水）抽 100 claims × 5 版本 = 500 行；第一标注者下主终点 H1（`p2_stack` vs Qwen binary exact）Δ = **+0.042，95% CI [−0.038, +0.122]（未确认）**；第二标注者下 Δ = −0.042 [−0.130, +0.042]（也未确认），且 strict/exact 显著低于百炼 binary；IAA strict κ 0.646 / lenient κ 0.954（A/B 50 条第二标注者 strict κ 0.810）；169 条全量 census：original strict 59.8% / lenient 94.1%，P1 29.6%/68.6%，P2 24.9%/71.6%，P3 60.4%/94.1%，P4 54.8%/94.6%。详见 `research/fresh2/docs/FRESH2_CONFIRMATION.md`、`research/second_annotator/docs/SECOND_ANNOTATOR_AND_CENSUS.md`、`docs/NUMBERS.md` 4n–4q。
+- **闭源端到端基线盲人审（2026-12-17）**：40 packs × 4 来源 = 160 claims 双标注；human strict 支持率本地流水线 **75.0%** vs DeepSeek **97.5%** / qwen3.8-flash **100%** / Kimi **100%**，本地−基线平均 **−24.2pp**（95% CI [−38.3,−10.8]）；lenient 92.5% vs 100%（Δ −7.5pp，n.s.）；第二标注者 Δ −18.3pp [−32.5,−5.0]；IAA exact 0.956、strict κ 0.697；自动 Qwen 在该 160 条上（90% vs 95%）低估差距。人审确认 citation-support 差距真实存在；边界见 `research/fresh2/docs/BASELINE_AUDIT.md`、`docs/NUMBERS.md` 4t。
 
 ## 课程报告与演示材料（当前版）
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
@@ -71,7 +72,7 @@ src/absa/       taxonomy、抽取、验证（宽松/严格）、修复流水线
 src/report/     聚合、报告生成、claim 核验与修复
 src/eval/       分类/BASA 指标、bootstrap、McNemar
 src/llm/        本地 vLLM 客户端（SQLite 缓存、并发）
-scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–149）
+scripts/        数据构建、ASAP 准备、训练、实验、评测、统计、图表（01–152）
 app/            Streamlit 演示系统
 docs/           报告/PPT、工作台账、数字真源、Q&A、专题文档、图表
 research/       CRA 人审与 GPU 升级专题结果/文档（原始评论除外）
