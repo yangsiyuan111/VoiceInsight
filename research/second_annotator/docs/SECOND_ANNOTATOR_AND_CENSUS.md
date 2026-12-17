@@ -29,6 +29,16 @@
 - 按批次：A（27 claims）strict κ 0.8019、lenient κ 0.8135；B（23 claims）strict κ 0.8019、lenient κ 0.8271——两批一致。
 - preserved：n=100，一致 0.920，κ −0.0178（几乎全为 yes：原 92 yes/7 no vs 第二 99 yes/1 no；κ 受极端不平衡影响，仅作描述）。
 
+## 2b. A/B 100 条第二标注者 IAA（`second_ab_50` + `second_ab_rest50`，2026-12-17）
+
+- 补齐：`second_ab_rest50`（剩余 50 条 A/B：A 23 + B 27；250 行；支持 250 + preserved 100）已回收；yes 116 / partial 73 / no 61；preserved 100 yes / 0 no。
+- rest50 单独：exact 0.840 [0.760,0.912]、strict κ 0.7797 [0.6501,0.8954]、lenient κ 0.8598 [0.7076,0.9706]、QWK 0.8739 [0.8007,0.9327]；分歧 40/250。
+- **合并 A/B 100 条（500 行）**：exact 0.850 [0.788,0.902]；**strict κ 0.7963** [0.6968,0.8880]；**lenient κ 0.8465** [0.7269,0.9418]；QWK 0.8714 [0.8115,0.9184]；分歧 75/500；second yes 252/partial 151/no 97 vs 原 yes 203/partial 200/no 97。
+- 分批次：A exact 0.824 / strict κ 0.7479 / lenient κ 0.8227 / QWK 0.8377；B exact 0.876 / strict κ 0.8410 / lenient κ 0.8676 / QWK 0.9008。
+- 分版本（exact / strict κ / lenient κ）：original 0.87/0.817/0.756；P1 0.90/0.845/0.914；P2 0.85/0.773/0.886；P3 0.87/0.817/0.756；P4 0.76/0.665/0.594。
+- preserved（n=200）：一致 0.935，κ −0.0093（几乎全 yes，κ 不稳定）。
+- 结论：A/B 全部 100 条双标注完成；strict/lenient 信度较高（κ 0.80/0.85），partial 边界（尤其 P4 strict κ 0.665）仍是主要分歧；不替换原主分析口径。
+
 ## 3. P2 多视图审计在 B 子集上的标签敏感性（`146`）
 
 - 重叠：B 的 50 claims 中第二标注者覆盖 **23 claims / 115 行**；两标注者在该子集 exact 一致 0.8696、strict κ 0.8019、QWK 0.7624；label counts：原 {yes 64, partial 40, no 11} vs 第二 {yes 75, partial 25, no 15}。

@@ -270,6 +270,18 @@
 - 来源：`results/second_annotator/full_census_judge_eval.json`、`research/second_annotator/docs/FULL_CENSUS_JUDGE_EVAL.md`；脚本 `scripts/150_full_census_judge_eval.py`。
 - **禁止表述**：不得把全量 census 结果说成“随机无偏金标”；不得说“judge 只看措辞/证据”——人审证据敏感性远高于措辞；不得省略 batch drift（A/B vs 剩余 69 条）与 Qwen 对 P4 修复的高估。
 
+## 4s. A/B 100 条第二标注者 IAA 补齐（2026-12-17；`second_ab_50` + `second_ab_rest50`）
+
+- `second_ab_rest50`（剩余 50 条 A/B：A 23 + B 27；250 行；支持 250 判断 + preserved 100 判断）已由第二标注者完成并回收（yes 116 / partial 73 / no 61；preserved 100 yes / 0 no）。
+- rest50 单独 IAA：exact 0.840 [0.760,0.912]、strict κ 0.7797 [0.6501,0.8954]、lenient κ 0.8598 [0.7076,0.9706]、QWK 0.8739 [0.8007,0.9327]；分歧 40/250。
+- **合并 A/B 100 条（500 行）**：exact 一致 **0.850** [0.788,0.902]；**strict κ 0.7963** [0.6968,0.8880]；**lenient κ 0.8465** [0.7269,0.9418]；3-class QWK **0.8714** [0.8115,0.9184]；分歧 75/500；second 标签分布 yes 252 / partial 151 / no 97 vs 原标签 yes 203 / partial 200 / no 97。
+- 分批次：A（250 行）exact 0.824 / strict κ 0.7479 / lenient κ 0.8227 / QWK 0.8377；B（250 行）exact 0.876 / strict κ 0.8410 / lenient κ 0.8676 / QWK 0.9008。
+- 分版本（exact / strict κ / lenient κ）：original 0.87/0.817/0.756；P1 0.90/0.845/0.914；P2 0.85/0.773/0.886；P3 0.87/0.817/0.756；P4 0.76/0.665/0.594。
+- preserved（n=200）：一致 0.935，κ −0.0093（原 yes 188/no 12 vs 第二 yes 187/no 13；几乎全 yes，κ 不稳定）。
+- 结论：A/B 全部 100 条现已有独立第二标注者；strict κ 0.796、lenient κ 0.847、QWK 0.871，说明此前 A/B 的 strict/lenient 结论标注信度较高；partial 边界仍是主要分歧来源（P4 strict κ 0.665 最低）。
+- 来源：`results/second_annotator/ab_rest50_iaa/agreement_report.json`、`results/second_annotator/ab100_iaa_combined.json`；脚本 `137`、`151_combine_second_ab_iaa.py`。
+- **禁止表述**：不得把第二标注者标签当一个全量新金标替换原分析（主分析仍为预注册的第一标注者口径；第二标注者为 IAA/敏感性）；不得省略 A/B 两批差异（A strict κ 0.748 vs B 0.841）；preserved κ 不稳定不可解读为“标注者语义判断一致”。
+
 ## 5. 成本
 
 | 运行 | n | 三元组 | 调用 | 墙钟 |

@@ -58,7 +58,7 @@
 
 ## 课程报告与演示材料（当前版）
 - 完整工作总览：`docs/PROJECT_WORKLOG.md`；技术交付清单：`docs/FINAL_DELIVERABLES.md`
-- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，38 页，含第 0 节执行摘要与 7.16 Fresh2 确认）
+- 报告：`docs/report_ccf.pdf` / `docs/report_ccf.docx`（CCF 单栏格式，39 页，含第 0 节执行摘要与 7.16 Fresh2 确认）
 - PPT：`docs/slides.pptx` / `docs/slides.pdf`（25 页，含 backup 21–25）
 - 讲稿：`docs/PRESENTER_SCRIPT.md`；Q&A：`docs/QA_CHEATSHEET.md`（23 题）
 - 数字真源：`docs/NUMBERS.md`；排练清单：`docs/REHEARSAL_CHECKLIST.md`

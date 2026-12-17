@@ -85,7 +85,7 @@ EN_ABSTRACT = (
     "The primary endpoint was not confirmed: p2_stack vs. Qwen exact accuracy Delta=+0.042 (95% CI [-0.038,+0.122]); "
     "under the second annotator Delta=-0.042 [-0.130,+0.042] and the stacker's strict/exact scores were significantly "
     "below the Bailian binary judge and Qwen strict. Inter-annotator agreement was strict kappa 0.646 / lenient kappa 0.954 "
-    "on Fresh2 (A/B 50-claim second annotator strict kappa 0.810). A full 169-claim census gives original strict/lenient "
+    "on Fresh2 (A/B 100-claim second annotator strict kappa 0.796 / lenient kappa 0.847). A full 169-claim census gives original strict/lenient "
     "support of 59.8%/94.1% (P1 29.6%/68.6%, P2 24.9%/71.6%). Under the same automatic Qwen judge, a direct closed-model "
     "baseline reached 93.7-95.2% support vs. 76.5% for the local pipeline (non-human, different inputs, unpaired claims)."
 )

@@ -772,7 +772,7 @@ def main() -> None:
              "risk–coverage 50% 覆盖 exact 0.836/strict 0.844；Qwen one-hot 无置信排序，同覆盖率对比仅形式参考。第二标注者（no 75/partial 81/yes 344）："
              "Δexact=−0.042 [−0.130,+0.042]，也未确认；stack 显著低于百炼 binary（strict Δ −0.142 [−0.202,−0.082]；exact Δ −0.108 [−0.188,−0.028]）"
              "与 Qwen strict（Δ −0.074 [−0.146,−0.002]）。IAA（500 行）：exact 0.820、strict κ 0.646 [0.532,0.756]、lenient κ 0.954、QWK 0.839；"
-             "A/B 50 条第二标注者 strict κ 0.810。169 条全量 census：original strict 59.8%/lenient 94.1%、P1 29.6%/68.6%、P2 24.9%/71.6%、"
+             "A/B 100 条第二标注者 strict κ 0.796、lenient 0.847。169 条全量 census：original strict 59.8%/lenient 94.1%、P1 29.6%/68.6%、P2 24.9%/71.6%、"
              "P3 60.4%/94.1%、P4 54.8%/94.6%（n=168）。闭源端到端基线（自动 Qwen judge、非人审、输入不同）：DeepSeek 95.14%、qwen3.8-flash 93.69%、"
              "Kimi 95.20% vs 本地流水线 76.50%。")
 

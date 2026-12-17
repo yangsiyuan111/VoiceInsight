@@ -180,7 +180,7 @@
 ### 集成与交付
 - 报告新增 7.12（7.12.1–7.12.3）与表 17–19，原 7.12/7.13 顺延为 7.13/7.14；中英文摘要、结论、局限更新。
 - PPT 新增 backup 21–24（总 24 页）；QA 增至 23 题；NUMBERS 新增 4i–4m；README/讲稿/排练清单同步。
-- 最终报告 38 页（含第 0 节执行摘要与 7.16；`docs/report_ccf.pdf`）；`slides.pptx` 25 页；`scripts/87_check_project.py` 检查通过。
+- 最终报告 39 页（含第 0 节执行摘要与 7.16；`docs/report_ccf.pdf`）；`slides.pptx` 25 页；`scripts/87_check_project.py` 检查通过。
 - 所有 GPU 任务结束后已恢复并验证 vLLM（active / HTTP 200 / 显存约 22.5GB / jiesujiban 端口 302）。
 ## 2026-12-16：短板修复（预注册、盲审包 V2、Fresh2、外部基线、公开复算）
 
@@ -204,7 +204,7 @@
 - 3C RoBERTa（A-only，seeds 42/43）+ 10 CE 特征：CPU 完成（避免停止共享 vLLM；CE 1822.2s、3C 2117.4s）；500 行全部有效，ce_mean_avg 0.6411、three_p_yes_avg 0.3556；31 行无有效引用 → CE=0；结果写入 `results/fresh2/raw/p2_fresh2_rows.jsonl` 与 `results/fresh2/fresh2_feature_stats.json`；与 500 个百炼三模型预测对齐（missing=0）。
 
 ### 报告与公开复算
-- 报告新增第 0 节执行摘要并重建 → 36 页（后续新增 7.16 后最终 38 页、表 25、参考文献 30）；`docs/EXECUTIVE_SUMMARY.md` 一页版。
+- 报告新增第 0 节执行摘要并重建 → 36 页（后续新增 7.16 后最终 39 页、表 25、参考文献 30）；`docs/EXECUTIVE_SUMMARY.md` 一页版。
 - `scripts/145_verify_headline_numbers.py`：80 项 headline 数字断言全部通过；`tests/test_metrics.py` 10 个单测通过；`.github/workflows/smoke.yml` 跑单测 + 数字复算。
 - 待办：收齐 Fresh2 / 第二标注者 / census 人审标签后运行 137、143、146，并更新报告/PPT/NUMBERS。
 
@@ -228,3 +228,9 @@
 ### 2026-12-17 补：全量 census 上的 judge 评估与 CRA 敏感性（脚本 150，无新推理）
 - 合并 A/B 100 + census 69 → 169 条全量标签（844 行 matched）：Qwen strict acc 0.744 / κ 0.4973 [0.4127,0.5799]、lenient κ 0.4044；BERT strict κ 0.170 / lenient 0.344；RoBERTa strict κ 0.167 / lenient 0.408。
 - CRA 全量 census：人审 strict evidence break 0.594（n=202）vs wording break 0.010（n=101），P4 fix 0.029（n=68）；Qwen evidence break 0.419 vs wording break 0.065、P4 fix 0.217；BERT/RoBERTa 类似（证据断链远高于措辞变化，且 judge 对 P4 弱化的修复率远高于人审）。输出 `results/second_annotator/full_census_judge_eval.json` 与 `research/second_annotator/docs/FULL_CENSUS_JUDGE_EVAL.md`。
+
+### 2026-12-17 续：second_ab_rest50 回收 → A/B 100 条双标注补齐；基线盲审 CSV 为空
+- `second_ab_rest50_human_audit.csv` 回收：50 claims（A 23 + B 27）/ 250 行；yes 116 / partial 73 / no 61；preserved yes 100 / no 0；覆盖校验通过。
+- rest50 单独 IAA：exact 0.840 [0.760,0.912]、strict κ 0.7797 [0.6501,0.8954]、lenient κ 0.8598 [0.7076,0.9706]、QWK 0.8739；分歧 40/250。
+- **A/B 100 条合并（500 行，`scripts/151_combine_second_ab_iaa.py`）**：exact 0.850 [0.788,0.902]；strict κ **0.7963** [0.6968,0.8880]；lenient κ **0.8465** [0.7269,0.9418]；QWK **0.8714** [0.8115,0.9184]；分歧 75/500；A batch strict κ 0.7479 / lenient 0.8227；B batch strict κ 0.8410 / lenient 0.8676；per-version strict κ original 0.8174、P1 0.8448、P2 0.7728、P3 0.8174、P4 0.6648；preserved n=200 一致 0.935、κ −0.0093（几乎全 yes）。来源：`results/second_annotator/ab_rest50_iaa/agreement_report.json`、`ab100_iaa_combined.json`。
+- `baseline_primary_human_audit.csv` 与 `baseline_second_human_audit.csv` 已上传到本地桌面目录，但两份均 **0/160 行有 human_support 标签**（空模板）；未做分析、未写入服务器/仓库；待第一/第二标注者实际标注后导出再运行 149。
