@@ -92,3 +92,10 @@ results/fresh2/e2e_baseline/pipeline_claims_scored.jsonl
 results/fresh2/e2e_baseline/baseline_raw/
 results/fresh2/e2e_baseline/e2e_baseline_summary.json
 research/fresh2/data/fresh2_claims_stats.json
+
+# Legacy duplicate paths kept on server only (canonical copies tracked elsewhere)
+research/cra_pilot/data/human_audit.csv
+research/cra_pilot/docs/CRA_PILOT.md
+research/cra_pilot/figures/cra_flip_rates.png
+research/cra_pilot/results/cra_results.json
+results/fresh2/e2e_baseline/auto_comparison_summary.json
